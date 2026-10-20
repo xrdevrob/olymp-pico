@@ -71,6 +71,15 @@
         ],
         "splat": {
          "asset": "splats/matterhorn-hoernliweg-finish.spz",
+         "bands": [
+          "splats/matterhorn-hoernliweg-finish-band1.spz",
+          "splats/matterhorn-hoernliweg-finish-band2.spz",
+          "splats/matterhorn-hoernliweg-finish-band3.spz",
+          "splats/matterhorn-hoernliweg-finish-band4.spz",
+          "splats/matterhorn-hoernliweg-finish-band5.spz",
+          "splats/matterhorn-hoernliweg-finish-band6.spz",
+          "splats/matterhorn-hoernliweg-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:Hörnli Hut - Matterhorn.jpg",
@@ -780,6 +789,16 @@
         ],
         "splat": {
          "asset": "splats/eiger-trail-finish.spz",
+         "bands": [
+          "splats/eiger-trail-finish-band0.spz",
+          "splats/eiger-trail-finish-band1.spz",
+          "splats/eiger-trail-finish-band2.spz",
+          "splats/eiger-trail-finish-band3.spz",
+          "splats/eiger-trail-finish-band4.spz",
+          "splats/eiger-trail-finish-band5.spz",
+          "splats/eiger-trail-finish-band6.spz",
+          "splats/eiger-trail-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:141008Jungfrau, Bern, Switzerland31.jpg",
@@ -1468,6 +1487,16 @@
         ],
         "splat": {
          "asset": "splats/pilatus-tomlishorn-finish.spz",
+         "bands": [
+          "splats/pilatus-tomlishorn-finish-band0.spz",
+          "splats/pilatus-tomlishorn-finish-band1.spz",
+          "splats/pilatus-tomlishorn-finish-band2.spz",
+          "splats/pilatus-tomlishorn-finish-band3.spz",
+          "splats/pilatus-tomlishorn-finish-band4.spz",
+          "splats/pilatus-tomlishorn-finish-band5.spz",
+          "splats/pilatus-tomlishorn-finish-band6.spz",
+          "splats/pilatus-tomlishorn-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:Pilatus Tomlishorn.jpg",
@@ -2190,6 +2219,16 @@
         ],
         "splat": {
          "asset": "splats/rigi-kulm-kaltbad-finish.spz",
+         "bands": [
+          "splats/rigi-kulm-kaltbad-finish-band0.spz",
+          "splats/rigi-kulm-kaltbad-finish-band1.spz",
+          "splats/rigi-kulm-kaltbad-finish-band2.spz",
+          "splats/rigi-kulm-kaltbad-finish-band3.spz",
+          "splats/rigi-kulm-kaltbad-finish-band4.spz",
+          "splats/rigi-kulm-kaltbad-finish-band5.spz",
+          "splats/rigi-kulm-kaltbad-finish-band6.spz",
+          "splats/rigi-kulm-kaltbad-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:Rigi Kaltbad-03ASD.jpg",
@@ -2891,6 +2930,15 @@
         ],
         "splat": {
          "asset": "splats/saentis-tierwis-finish.spz",
+         "bands": [
+          "splats/saentis-tierwis-finish-band1.spz",
+          "splats/saentis-tierwis-finish-band2.spz",
+          "splats/saentis-tierwis-finish-band3.spz",
+          "splats/saentis-tierwis-finish-band4.spz",
+          "splats/saentis-tierwis-finish-band5.spz",
+          "splats/saentis-tierwis-finish-band6.spz",
+          "splats/saentis-tierwis-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
@@ -3603,6 +3651,16 @@
         ],
         "splat": {
          "asset": "splats/huangshan-front-mountain-finish.spz",
+         "bands": [
+          "splats/huangshan-front-mountain-finish-band0.spz",
+          "splats/huangshan-front-mountain-finish-band1.spz",
+          "splats/huangshan-front-mountain-finish-band2.spz",
+          "splats/huangshan-front-mountain-finish-band3.spz",
+          "splats/huangshan-front-mountain-finish-band4.spz",
+          "splats/huangshan-front-mountain-finish-band5.spz",
+          "splats/huangshan-front-mountain-finish-band6.spz",
+          "splats/huangshan-front-mountain-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:光明顶风光 - panoramio.jpg",
@@ -4312,6 +4370,16 @@
         ],
         "splat": {
          "asset": "splats/taishan-red-gate-finish.spz",
+         "bands": [
+          "splats/taishan-red-gate-finish-band0.spz",
+          "splats/taishan-red-gate-finish-band1.spz",
+          "splats/taishan-red-gate-finish-band2.spz",
+          "splats/taishan-red-gate-finish-band3.spz",
+          "splats/taishan-red-gate-finish-band4.spz",
+          "splats/taishan-red-gate-finish-band5.spz",
+          "splats/taishan-red-gate-finish-band6.spz",
+          "splats/taishan-red-gate-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:泰山玉皇顶 - Jade Emperor Peak - 2012.07 - panoramio.jpg",
@@ -5031,6 +5099,16 @@
         ],
         "splat": {
          "asset": "splats/huashan-north-to-west-peak-finish.spz",
+         "bands": [
+          "splats/huashan-north-to-west-peak-finish-band0.spz",
+          "splats/huashan-north-to-west-peak-finish-band1.spz",
+          "splats/huashan-north-to-west-peak-finish-band2.spz",
+          "splats/huashan-north-to-west-peak-finish-band3.spz",
+          "splats/huashan-north-to-west-peak-finish-band4.spz",
+          "splats/huashan-north-to-west-peak-finish-band5.spz",
+          "splats/huashan-north-to-west-peak-finish-band6.spz",
+          "splats/huashan-north-to-west-peak-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:West Peak seen from South Peak, Mount Hua.jpg",
@@ -5739,6 +5817,16 @@
         ],
         "splat": {
          "asset": "splats/emeishan-golden-summit-finish.spz",
+         "bands": [
+          "splats/emeishan-golden-summit-finish-band0.spz",
+          "splats/emeishan-golden-summit-finish-band1.spz",
+          "splats/emeishan-golden-summit-finish-band2.spz",
+          "splats/emeishan-golden-summit-finish-band3.spz",
+          "splats/emeishan-golden-summit-finish-band4.spz",
+          "splats/emeishan-golden-summit-finish-band5.spz",
+          "splats/emeishan-golden-summit-finish-band6.spz",
+          "splats/emeishan-golden-summit-finish-band7.spz"
+         ],
          "format": "spz",
          "credit": {
           "title": "File:Golden Summit (Jinding) (17264931860).jpg",

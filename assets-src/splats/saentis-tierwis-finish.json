@@ -1,137 +1,172 @@
 {
- "hike": "saentis-tierwis",
- "place": "Säntis summit",
- "asset": "splats/saentis-tierwis-finish.spz",
- "format": "spz",
- "spzVersion": 3,
- "bytes": 1394599,
- "shDegree": 0,
- "antialiased": false,
- "gaussians": {
-  "raw": 1179648,
-  "afterPrune": 1129936,
-  "final": 101837
- },
- "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
- "transform": {
-  "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-  "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-  "rotation": [
-   [
-    1.0,
-    0.0,
-    0.0
-   ],
-   [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   [
-    0.0,
-    0.0,
-    -1.0
-   ]
-  ],
-  "scale": 0.035273,
-  "translation": [
-   0.00258,
-   -0.2075,
-   0.76669
-  ],
-  "depthRemap": {
-   "nearM": 6.8,
-   "power": 0.5,
-   "capM": 40.78,
-   "farthestBeforeM": 342.9,
-   "farthestAfterM": 39.0,
-   "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-  },
-  "skyCutM": null
- },
- "camera": {
-  "position": [
-   0.0026,
-   -0.2075,
-   0.7667
-  ],
-  "forward": [
-   0.0,
-   0.0,
-   -1.0
-  ],
-  "up": [
-   0.0,
-   1.0,
-   0.0
-  ],
-  "verticalFovDeg": 67.38,
-  "horizontalFovDeg": 90.0
- },
- "contentBounds": {
-  "min": [
-   -0.9385,
-   -0.5,
-   -0.4902
-  ],
-  "max": [
-   0.9385,
-   0.5,
-   0.4902
-  ],
-  "note": "opacity-weighted 1-99 % extent"
- },
- "fullBounds": {
-  "min": [
-   -0.9725000262260437,
-   -0.6123999953269958,
-   -0.4982999861240387
-  ],
-  "max": [
-   0.9797999858856201,
-   0.5446000099182129,
-   0.5878000259399414
-  ]
- },
- "merge": {
-  "cellRad": 0.013237,
-  "nearRefM": 25.77
- },
- "params": {
-  "alphaMin": 0.04,
-  "nearQuantile": 0.05,
-  "depthPower": 0.5,
-  "farMaxFactor": 6.0,
-  "nearCropQuantile": 0.0,
-  "hiddenVisibility": 0.0,
-  "sky": "keep",
-  "skyQuantile": 0.97,
-  "pitchDeg": 0.0,
-  "rollDeg": 0.0,
-  "budgetKB": 1400,
+  "hike": "saentis-tierwis",
+  "place": "Säntis summit",
+  "asset": "splats/saentis-tierwis-finish.spz",
+  "format": "spz",
   "spzVersion": 3,
-  "nearGamma": 0.5,
-  "detailPower": 0.5,
-  "depthStep": 0.06,
-  "spreadBoost": 4.0,
-  "alphaGain": 1.5,
-  "maxCellFactor": 4.0,
-  "radialKeep": 0.3,
-  "frameMargin": 0.02
- },
- "generator": {
-  "generator": "sharp",
-  "checkpoint": "sharp_2572gikvuh.pt",
-  "focalPx": 1727.9999999999998,
-  "imageSize": [
-   3456,
-   2304
-  ]
- },
- "credit": {
-  "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
-  "author": "Uwelino",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
- }
+  "bytes": 1394599,
+  "shDegree": 0,
+  "antialiased": false,
+  "gaussians": {
+    "raw": 1179648,
+    "afterPrune": 1129936,
+    "final": 101837
+  },
+  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "transform": {
+    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
+    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "scale": 0.035273,
+    "translation": [
+      0.00258,
+      -0.2075,
+      0.76669
+    ],
+    "depthRemap": {
+      "nearM": 6.8,
+      "power": 0.5,
+      "capM": 40.78,
+      "farthestBeforeM": 342.9,
+      "farthestAfterM": 39.0,
+      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
+    },
+    "skyCutM": null
+  },
+  "camera": {
+    "position": [
+      0.0026,
+      -0.2075,
+      0.7667
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "verticalFovDeg": 67.38,
+    "horizontalFovDeg": 90.0
+  },
+  "contentBounds": {
+    "min": [
+      -0.9385,
+      -0.5,
+      -0.4902
+    ],
+    "max": [
+      0.9385,
+      0.5,
+      0.4902
+    ],
+    "note": "opacity-weighted 1-99 % extent"
+  },
+  "fullBounds": {
+    "min": [
+      -0.9725000262260437,
+      -0.6123999953269958,
+      -0.4982999861240387
+    ],
+    "max": [
+      0.9797999858856201,
+      0.5446000099182129,
+      0.5878000259399414
+    ]
+  },
+  "merge": {
+    "cellRad": 0.013237,
+    "nearRefM": 25.77
+  },
+  "params": {
+    "alphaMin": 0.04,
+    "nearQuantile": 0.05,
+    "depthPower": 0.5,
+    "farMaxFactor": 6.0,
+    "nearCropQuantile": 0.0,
+    "hiddenVisibility": 0.0,
+    "sky": "keep",
+    "skyQuantile": 0.97,
+    "pitchDeg": 0.0,
+    "rollDeg": 0.0,
+    "budgetKB": 1400,
+    "spzVersion": 3,
+    "nearGamma": 0.5,
+    "detailPower": 0.5,
+    "depthStep": 0.06,
+    "spreadBoost": 4.0,
+    "alphaGain": 1.5,
+    "maxCellFactor": 4.0,
+    "radialKeep": 0.3,
+    "frameMargin": 0.02
+  },
+  "generator": {
+    "generator": "sharp",
+    "checkpoint": "sharp_2572gikvuh.pt",
+    "focalPx": 1727.9999999999998,
+    "imageSize": [
+      3456,
+      2304
+    ]
+  },
+  "credit": {
+    "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
+    "author": "Uwelino",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
+  },
+  "bands": {
+    "assets": [
+      "splats/saentis-tierwis-finish-band1.spz",
+      "splats/saentis-tierwis-finish-band2.spz",
+      "splats/saentis-tierwis-finish-band3.spz",
+      "splats/saentis-tierwis-finish-band4.spz",
+      "splats/saentis-tierwis-finish-band5.spz",
+      "splats/saentis-tierwis-finish-band6.spz",
+      "splats/saentis-tierwis-finish-band7.spz"
+    ],
+    "counts": [
+      909,
+      3443,
+      8949,
+      7954,
+      5818,
+      3651,
+      2564
+    ],
+    "bytes": [
+      13512,
+      51930,
+      133355,
+      115983,
+      86253,
+      54274,
+      38546
+    ],
+    "origin": [
+      -0.0365,
+      -0.4432,
+      0.0144
+    ],
+    "reach": 1.0978
+  }
 }

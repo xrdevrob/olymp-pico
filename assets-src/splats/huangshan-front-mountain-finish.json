@@ -1,137 +1,175 @@
 {
- "hike": "huangshan-front-mountain",
- "place": "Bright Summit (Guangmingding)",
- "asset": "splats/huangshan-front-mountain-finish.spz",
- "format": "spz",
- "spzVersion": 3,
- "bytes": 1376300,
- "shDegree": 0,
- "antialiased": false,
- "gaussians": {
-  "raw": 1179648,
-  "afterPrune": 1138886,
-  "final": 101392
- },
- "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
- "transform": {
-  "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-  "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-  "rotation": [
-   [
-    1.0,
-    0.0,
-    0.0
-   ],
-   [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   [
-    0.0,
-    0.0,
-    -1.0
-   ]
-  ],
-  "scale": 0.016826,
-  "translation": [
-   0.00207,
-   -0.29839,
-   0.81491
-  ],
-  "depthRemap": {
-   "nearM": 26.29,
-   "power": 0.5,
-   "capM": 157.75,
-   "farthestBeforeM": 349.0,
-   "farthestAfterM": 95.8,
-   "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-  },
-  "skyCutM": null
- },
- "camera": {
-  "position": [
-   0.0021,
-   -0.2984,
-   0.8149
-  ],
-  "forward": [
-   0.0,
-   0.0,
-   -1.0
-  ],
-  "up": [
-   0.0,
-   1.0,
-   0.0
-  ],
-  "verticalFovDeg": 71.3,
-  "horizontalFovDeg": 87.44
- },
- "contentBounds": {
-  "min": [
-   -1.0051,
-   -0.5,
-   -0.4311
-  ],
-  "max": [
-   1.0051,
-   0.5,
-   0.4311
-  ],
-  "note": "opacity-weighted 1-99 % extent"
- },
- "fullBounds": {
-  "min": [
-   -1.0503000020980835,
-   -0.593500018119812,
-   -0.4429999887943268
-  ],
-  "max": [
-   1.0496000051498413,
-   0.5297999978065491,
-   0.7541000247001648
-  ]
- },
- "merge": {
-  "cellRad": 0.009348,
-  "nearRefM": 45.52
- },
- "params": {
-  "alphaMin": 0.04,
-  "nearQuantile": 0.05,
-  "depthPower": 0.5,
-  "farMaxFactor": 6.0,
-  "nearCropQuantile": 0.0,
-  "hiddenVisibility": 0.0,
-  "sky": "keep",
-  "skyQuantile": 0.97,
-  "pitchDeg": 0.0,
-  "rollDeg": 0.0,
-  "budgetKB": 1400,
+  "hike": "huangshan-front-mountain",
+  "place": "Bright Summit (Guangmingding)",
+  "asset": "splats/huangshan-front-mountain-finish.spz",
+  "format": "spz",
   "spzVersion": 3,
-  "nearGamma": 0.5,
-  "detailPower": 0.5,
-  "depthStep": 0.06,
-  "spreadBoost": 4.0,
-  "alphaGain": 1.5,
-  "maxCellFactor": 4.0,
-  "radialKeep": 0.3,
-  "frameMargin": 0.02
- },
- "generator": {
-  "generator": "sharp",
-  "checkpoint": "sharp_2572gikvuh.pt",
-  "focalPx": 1907.403188743997,
-  "imageSize": [
-   3648,
-   2736
-  ]
- },
- "credit": {
-  "title": "File:光明顶风光 - panoramio.jpg",
-  "author": "江上清风1961",
-  "license": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
- }
+  "bytes": 1376300,
+  "shDegree": 0,
+  "antialiased": false,
+  "gaussians": {
+    "raw": 1179648,
+    "afterPrune": 1138886,
+    "final": 101392
+  },
+  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "transform": {
+    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
+    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "scale": 0.016826,
+    "translation": [
+      0.00207,
+      -0.29839,
+      0.81491
+    ],
+    "depthRemap": {
+      "nearM": 26.29,
+      "power": 0.5,
+      "capM": 157.75,
+      "farthestBeforeM": 349.0,
+      "farthestAfterM": 95.8,
+      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
+    },
+    "skyCutM": null
+  },
+  "camera": {
+    "position": [
+      0.0021,
+      -0.2984,
+      0.8149
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "verticalFovDeg": 71.3,
+    "horizontalFovDeg": 87.44
+  },
+  "contentBounds": {
+    "min": [
+      -1.0051,
+      -0.5,
+      -0.4311
+    ],
+    "max": [
+      1.0051,
+      0.5,
+      0.4311
+    ],
+    "note": "opacity-weighted 1-99 % extent"
+  },
+  "fullBounds": {
+    "min": [
+      -1.0503000020980835,
+      -0.593500018119812,
+      -0.4429999887943268
+    ],
+    "max": [
+      1.0496000051498413,
+      0.5297999978065491,
+      0.7541000247001648
+    ]
+  },
+  "merge": {
+    "cellRad": 0.009348,
+    "nearRefM": 45.52
+  },
+  "params": {
+    "alphaMin": 0.04,
+    "nearQuantile": 0.05,
+    "depthPower": 0.5,
+    "farMaxFactor": 6.0,
+    "nearCropQuantile": 0.0,
+    "hiddenVisibility": 0.0,
+    "sky": "keep",
+    "skyQuantile": 0.97,
+    "pitchDeg": 0.0,
+    "rollDeg": 0.0,
+    "budgetKB": 1400,
+    "spzVersion": 3,
+    "nearGamma": 0.5,
+    "detailPower": 0.5,
+    "depthStep": 0.06,
+    "spreadBoost": 4.0,
+    "alphaGain": 1.5,
+    "maxCellFactor": 4.0,
+    "radialKeep": 0.3,
+    "frameMargin": 0.02
+  },
+  "generator": {
+    "generator": "sharp",
+    "checkpoint": "sharp_2572gikvuh.pt",
+    "focalPx": 1907.403188743997,
+    "imageSize": [
+      3648,
+      2736
+    ]
+  },
+  "credit": {
+    "title": "File:光明顶风光 - panoramio.jpg",
+    "author": "江上清风1961",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
+  },
+  "bands": {
+    "assets": [
+      "splats/huangshan-front-mountain-finish-band0.spz",
+      "splats/huangshan-front-mountain-finish-band1.spz",
+      "splats/huangshan-front-mountain-finish-band2.spz",
+      "splats/huangshan-front-mountain-finish-band3.spz",
+      "splats/huangshan-front-mountain-finish-band4.spz",
+      "splats/huangshan-front-mountain-finish-band5.spz",
+      "splats/huangshan-front-mountain-finish-band6.spz",
+      "splats/huangshan-front-mountain-finish-band7.spz"
+    ],
+    "counts": [
+      1129,
+      8057,
+      8586,
+      5388,
+      3801,
+      3037,
+      1464,
+      1910
+    ],
+    "bytes": [
+      16366,
+      112608,
+      125830,
+      78734,
+      56607,
+      45151,
+      22357,
+      29027
+    ],
+    "origin": [
+      -0.0327,
+      -0.5429,
+      0.2771
+    ],
+    "reach": 1.2624
+  }
 }

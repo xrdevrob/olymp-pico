@@ -3,7 +3,7 @@
 Hike data (Olymp schema v3) comes from Olymp's bundled Swiss files (read-only) and from
 assets-src/terrain (China, written by build_china.py); model files and placement frames from the
 manifest written by build_models.py. Each hike lists its map styles (first = default). The finish
-milestone gets a "splat" (asset + photo credit) when tools/splats/splats.py has built one
+milestone gets a "splat" (scene, reveal bands and photo credit) when tools/splats/ has built one
 (sidecars in assets-src/splats/).
 
 Run from the project root:
@@ -172,12 +172,15 @@ def finish_splat(hike_id: str) -> dict | None:
     if not side_path.exists():
         return None
     side = json.loads(side_path.read_text())
-    assert (APP_ASSETS / side["asset"]).exists(), side["asset"]
+    # The full scene, plus the lighter reveal bands it blooms in from (tools/splats/bands.py).
+    bands = side["bands"]["assets"] if "bands" in side else []
+    for asset in [side["asset"], *bands]:
+        assert (APP_ASSETS / asset).exists(), asset
     credit = side["credit"]
     assert all(credit.get(k) for k in ("title", "author", "license", "url")), hike_id
     assert credit["url"].startswith("https://commons.wikimedia.org/"), hike_id
     return {
-        "asset": side["asset"], "format": side["format"],
+        "asset": side["asset"], "bands": bands, "format": side["format"],
         "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
     }
 
