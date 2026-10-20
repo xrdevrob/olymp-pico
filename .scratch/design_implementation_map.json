@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "e1c910bde96ada32bc468e1767daa6d2e68da152adcd2acc41ac27d11c339c0b"
+    "sha256": "2264323bf5377433b95c33592b52f8de5ab1e5feddf21f8086734787f4110be8"
   },
   "source_mappings": [
     {
@@ -2687,7 +2687,11 @@
           "implementation": "GaussianSplattingComponent entity (GaussianSplattingResource.load from assets, off the main thread) under a holder that is a child of the view, so it does not turn with the map; the credit panel is an AttachmentPanel under it",
           "heightM": 0.38,
           "baseAbovePlateM": 0.08,
+          "baseRule": "max(baseAbovePlateM, landscape height + gapM): stands clear of the map's highest point, so the peaks never hide it",
+          "gapM": 0.02,
           "forwardM": 0.06,
+          "orientation": "the SDK reads SPZ y-down/z-forward; the splat entity turns 180 degrees about X so it stands upright and faces the wearer",
+          "preload": "the finish milestone's splat loads into the hidden holder as soon as the landscape is ready, so arrival reveals it at once; hiding fades it out and keeps it loaded",
           "reveal": {
             "durationMs": 700,
             "easing": "EaseOutCubic",

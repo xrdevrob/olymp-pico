@@ -501,3 +501,10 @@ also stale: the meshes use different alphas and have no separate rim.
    and pedestals from `meshMaterials`. It stands each item on band plus
    pedestal thickness in place of the removed `liftDp`, and draws a hairline
    in place of the rim stroke.
+
+## Revision 7
+
+Place view, as built and checked in the emulator:
+- The splat stands clear of the map's highest point (landscape height + 2 cm, at least 8 cm above the plate), so the peaks never hide it.
+- The SDK reads SPZ y-down/z-forward; the splat entity turns 180° about X to stand upright and face the wearer.
+- The finish scene preloads into the hidden holder once the landscape is ready, so arrival reveals it at once; hiding fades it out and keeps it loaded.

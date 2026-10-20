@@ -3,7 +3,7 @@
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 6
+  "revision": 7
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -17859,7 +17859,11 @@
     "implementation": "GaussianSplattingComponent entity (GaussianSplattingResource.load from assets, off the main thread) under a holder that is a child of the view, so it does not turn with the map; the credit panel is an AttachmentPanel under it",
     "heightM": 0.38,
     "baseAbovePlateM": 0.08,
+    "baseRule": "max(baseAbovePlateM, landscape height + gapM): stands clear of the map's highest point, so the peaks never hide it",
+    "gapM": 0.02,
     "forwardM": 0.06,
+    "orientation": "the SDK reads SPZ y-down/z-forward; the splat entity turns 180 degrees about X so it stands upright and faces the wearer",
+    "preload": "the finish milestone's splat loads into the hidden holder as soon as the landscape is ready, so arrival reveals it at once; hiding fades it out and keeps it loaded",
     "reveal": {
      "durationMs": 700,
      "easing": "EaseOutCubic",
