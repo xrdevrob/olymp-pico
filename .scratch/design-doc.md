@@ -319,3 +319,159 @@ and 90° checked against geography). Hook: `#state=landscape&rotation=60`.
 Checks: schema valid, surface discipline PASS (0/67 surfaces), embedded spec ==
 `design-spec.json`, no native form controls.
 
+
+## 8 · Revision 5 — package matched to the built app
+
+**Why.** The app moved on after revision 4. It went through device and emulator
+iterations, and the design package had to describe the build again rather than
+an earlier intent. The source of truth for every change below is the
+implementation: `ExploreScreen`, `ExploreUiState`, `ExploreViewModel`, the
+`components/*` composables, `OlympColors`, both `strings.xml` files and
+`assets/catalogue.json`. The preview was rebuilt from the new spec. Its revision
+4 landscape poster path was broken: it read `block.footprintDp`, which revision 4
+had removed.
+
+**What changed in `design-spec.json` (revision 4 → 5).**
+
+1. **Carousel on the base plate (Canyon Crosser floor).** The plate is 98% of
+   the volume width. Each puck is 30% of the plate and stands level on a glass
+   pedestal 1.22 × the puck diameter. The pedestals sit on a hollow ring band
+   whose width is 0.55 × the pedestal and which is centred on the ring radius
+   (plate/2 − pedestal/2). Model and pedestal each lift 2 dp. Items scale from
+   1.0 at the front to 0.72 at the back, and opacity drops from 1 to 0.35.
+   Rotation is spring-driven (damping 0.82, low stiffness) and carries drag
+   momentum (220 dp per item, fling 0.18 s). Explore runs a morph: over 480 ms
+   the front puck glides to the centre and grows to plate size while the rest
+   fade and the bar hides. The landscape then enters from 94% over 420 ms. Mode
+   crossfade is 450 ms with a 150 ms delay on the incoming mode. A country
+   switch fades out over 180 ms and back in over 320 ms (no scale). The
+   brand-colour change from the coordinator's update is also applied:
+   `platterSlate` is replaced by `ringGlass` #FFFFFF24 for the band,
+   `pedestalGlass` #FFFFFF52 and `pedestalRim` #FFFFFF73.
+2. **Glass bar.** A new `carousel-bar` and the reworked `control-strip` are both
+   `sui-augment`. Each is anchored at the volume's bottom-front edge, aligned
+   top-centre so it hangs below the volume, with `followViewpoints` all and
+   corner radius 32. The bar is a 960 dp row:
+   - credits icon button
+   - country toggle (200 dp)
+   - name, then region · summit, then the hike row (distance, ascent, descent,
+     SAC grade)
+   - Explore button above the page control
+
+   The old top header and the caption below the platter are removed.
+3. **Control strip.**
+   - Top row: back, then the title, then a plan button (`ic_info_circle`), then
+     the stats. Stats are centred and use the SAC walking time.
+   - Bottom row: compass, then play/pause (`ic_player_play` / `ic_player_pause`,
+     two nodes switched by `ui.playing`), then a track column holding the new
+     `elevation-profile` `domain_visual` above the slider, then the readout,
+     then the 200 dp style toggle.
+   - Profile: 56 dp high, filled at 28%, 2.5 dp line, coloured by steepness
+     (`gradeGentle` #34C759 below 10%, `gradeModerate` #FFCC00 below 20%,
+     `gradeSteep` #FF3B30 above; climbs or descents, 0.15 km window).
+     Waypoints are peach ticks, the current position is marked, and tap or
+     drag scrubs (`set-progress`).
+4. **Play the hike.** New `ui.playing` and `toggle-play` action.
+   - Duration: walking minutes × 100 ms, clamped to 10–30 s.
+   - Map follow: the map follows the hiker (ease 0.035 per 16 ms frame, centre
+     dead zone 0.12) until the wearer turns the map.
+   - What stops it: scrub, back, load failure and a country change stop
+     playback.
+   - Arrival: the finish's place view is revealed when it has a splat;
+     otherwise its popover opens.
+5. **Plan sheet** (`sui-sheet`, 620 dp).
+   - Grade: SAC grade and name; China is marked "(estimated)" through
+     `estimatedGradeCountries`.
+   - Season: best months, with an out-of-season warning.
+   - Logistics: access, lift and stops (each only when present).
+   - Safety note.
+   - Warnings: primary text with an alert-tinted `ic_exclamation_mark_fill`.
+   - Departure: `sui-stepper`, 30-minute steps within 04:00–16:00, default
+     08:00.
+   - Timing: arrival, and today's sunset (NOAA at the trailhead, local zone).
+   - Daylight verdict: passable at 60 min or more, alert at 0–59 min, error
+     after dark.
+   - Sunset note.
+6. **Credits sheet** (`sui-sheet`, 560 dp). It credits swisstopo, Copernicus
+   DEM and OpenStreetMap/ODbL, and shows "Olymp 1.0".
+7. **Place view.**
+   - Entry: the waypoint popover gains a "View in 3D" `sui-button` when the
+     milestone has a splat.
+   - The view: the new `place-view` `domain_visual` is a Gaussian splat 0.38 m
+     tall, 0.08 m above the plate and 0.06 m forward. It is not turned with the
+     map.
+   - Motion and dimming: it reveals over 700 ms (rise 4 cm, grow from 85%,
+     fade) and hides over 380 ms. The map dims to 30%.
+   - Credit: a credit row shows the name, "Photo: author · licence" and
+     "Back to map".
+8. **China has real terrain-only hikes.** `dataCases.normal` is now generated
+   from the shipped catalogue: 10 hikes with styles, facts, start lat/lon, time
+   zone, north vector, 64-sample profile and route, and milestones
+   (start / waypoint / finish, elevation nullable). The placeholder treatment
+   (`hike: null`, `plannedHike`) survives only in `fallback`, for the five
+   Chinese mountains. `error` now covers a first-attempt catalogue failure (new
+   state `catalogue-unavailable`, "Try again") followed by landscape load
+   failures. The transition `t-landscape-failed` now goes from `landscape`
+   because loading fails after entry, as in the app.
+9. **Walking time.** Swiss Alpine Club rule on the published totals:
+   max(h, v) + min(h, v)/2, where h = km / 4 km/h and v = ascent / 400 m/h +
+   descent / 800 m/h. `walkMinutes` is derived and no longer data. The
+   duration format no longer rounds to 5 minutes, and zh-Hans units are "km" and
+   "m", as in the strings files.
+
+**Also corrected to match the build:**
+- The map-style preference persists across hikes and also picks each puck's
+  model (`ui.mapStyle`, which replaces `ui.styleIndex`).
+- Swiss hikes default to Aerial.
+- Markers have no always-on labels.
+- The map itself can be dragged to turn it (0.35°/dp).
+- Popover padding is 16.
+
+New assets: `icon-info`, `icon-play`, `icon-pause` (ICON 7.0), plus models and
+preview posters for all 10 hikes.
+
+**Preview.** The renderer is still generic.
+
+- Landscape: the posters are now top-down, north-up renders of the round
+  landscape, cut from `assets-src/previews`. They are tilted by the fixed
+  preview camera and turned by `ui.mapRotationDeg`, with markers and the hiker
+  projected from model coordinates through the hike's north vector. Rotation,
+  follow-the-hiker and the `rotation=` hook are therefore visible. Terrain
+  relief is not.
+- Pucks: 3/4 renders with transparent backgrounds.
+- Place view: drawn as a neutral point-cloud stand-in at an assumed
+  0.9 m-wide volume. The assumption is declared in the spec.
+- Sheets: one generic CSS rule (`sui-sheet::part(surface){width:max-content}`)
+  lets the Web sheet wrap its content as the Compose Sheet does.
+- Hooks: `#state=landscape&progress=0.5&rotation=60`, `#country=china`,
+  `#lang=zh`, plus `plan`, `credits`, `place`, `waypoint`, `style`, `play`,
+  `date`, `case`.
+
+**Checks.**
+- check-jsonschema: OK.
+- Surface discipline: PASS (0/137 app surfaces).
+- Icon verify: OK (8 catalog icons and 1 custom, all present in
+  `res/drawable`).
+- The embedded spec equals the file.
+- Body background is `rgb(218, 214, 211)`, no image.
+- No native form controls; all `sui-*` tags are registered.
+- Transitions and actions exercised over the DevTools protocol:
+  - pager, country, credits, the Explore morph (bar hidden) and front-tap
+    Explore
+  - style, profile scrub, waypoint → View in 3D → Back to map
+  - compass rotate and reset, plan stepper (late start → "after sunset")
+  - play / follow / pause, arrival (place view on Hörnliweg, popover on
+    Tomlishorn)
+  - back, the error flow (retry → Explore → unavailable → back) and a carousel
+    drag with fling
+- Screenshots are in `design/review/r5-*.png`.
+
+**Open points.**
+- The catalogue ships no splats yet. One SAMPLE splat (marked `sample: true`)
+  on the Hörnliweg finish exercises the place view.
+- The carousel bar is a fixed 960 dp, wider than the 800 dp minimum volume
+  (true to the build). Watch it on device.
+- The place-credit row has no glass of its own. In the app it is an
+  AttachmentPanel, so its legibility over the dimmed map needs a device check.
+- The vibrant white-label contrast risk on the light preview environment (§6)
+  remains.
