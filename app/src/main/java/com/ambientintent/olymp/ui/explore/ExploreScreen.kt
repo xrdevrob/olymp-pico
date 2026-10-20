@@ -95,8 +95,11 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                 // The carousel stays composed under the hike view, so Back shows it without reloading
                 // its models; it fades with the mode like the AnimatedContent below.
                 val inCarousel = state.mode == ExploreMode.Carousel
+                // After Explore, the grown front puck stays until the landscape has loaded, then they crossfade.
+                var landscapeReady by remember { mutableStateOf(false) }
+                if (inCarousel) landscapeReady = false
                 val carouselShown by animateFloatAsState(
-                    targetValue = if (inCarousel) 1f else 0f,
+                    targetValue = if (inCarousel || (state.mode is ExploreMode.Hike && !landscapeReady)) 1f else 0f,
                     animationSpec = tween(MODE_FADE_MS, delayMillis = if (inCarousel) MODE_FADE_MS / 3 else 0, easing = EaseInOutCubic),
                     label = "carousel-visibility",
                 )
@@ -117,7 +120,7 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                     ) { if (it == EnterExitState.Visible) 1f else 0f }
                     when (mode) {
                         ExploreMode.Carousel -> Unit // composed above
-                        is ExploreMode.Hike -> LandscapeState(state, mode, compact, preloader, onEvent)
+                        is ExploreMode.Hike -> LandscapeState(state, mode, compact, preloader, onEvent, onReady = { landscapeReady = true })
                         is ExploreMode.Unavailable -> state.mountains.firstOrNull { it.id == mode.mountainId }?.let { mountain ->
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })
@@ -226,6 +229,7 @@ private fun AnimatedContentScope.LandscapeState(
     compact: Boolean,
     preloader: LandscapePreloader,
     onEvent: (ExploreEvent) -> Unit,
+    onReady: () -> Unit,
 ) {
     // While this state animates out, the ViewModel has already moved on; keep showing the last values.
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
@@ -247,6 +251,7 @@ private fun AnimatedContentScope.LandscapeState(
         selectedWaypoint = state.selectedWaypoint.takeIf { visible },
         onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
         onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
+        onReady = onReady,
         onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) },
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
         revealedPlace = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible },
