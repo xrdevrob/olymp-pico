@@ -44,3 +44,6 @@ __pycache__/
 
 # Emulator screenshots (tools/emu_capture.sh)
 .scratch/evidence/
+
+# Milestone packages (APK, video): shared directly, not versioned
+release/
