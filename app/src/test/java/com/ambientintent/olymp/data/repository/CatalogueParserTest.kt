@@ -6,7 +6,6 @@ import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -36,11 +35,13 @@ class CatalogueParserTest {
     }
 
     @Test
-    fun `china mountains are placeholders with planned hikes`() {
+    fun `china mountains have terrain-only hikes`() {
         val china = bundledCatalogue.first { it.country == Country.China }
         china.mountains.forEach {
-            assertNull(it.hike)
-            assertNotNull(it.plannedHike)
+            val hike = requireNotNull(it.hike) { it.id }
+            assertEquals(listOf(MapStyleId.Terrain), hike.styles.map { s -> s.id })
+            assertTrue(hike.styles.first().attribution.contains("Copernicus"))
+            assertEquals(64, hike.route.size)
         }
         assertEquals("黄山", china.mountains.first().name.zh)
     }

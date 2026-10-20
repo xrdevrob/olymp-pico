@@ -65,7 +65,7 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `switching to China resets the carousel and placeholders cannot be explored`() = runTest {
+    fun `switching to China resets the carousel and opens its terrain hikes`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onEvent(ExploreEvent.RotateBy(2))
@@ -74,6 +74,17 @@ class ExploreViewModelTest {
         assertEquals(0, s.rotation)
         assertEquals("Huangshan", s.frontMountain?.name?.en)
 
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(ExploreMode.Hike("huangshan"), vm.state.value.mode)
+    }
+
+    @Test
+    fun `mountains without terrain cannot be explored`() = runTest {
+        val noTerrain = com.ambientintent.olymp.bundledCatalogue.map { country ->
+            country.copy(mountains = country.mountains.map { it.copy(hike = null) })
+        }
+        val vm = viewModel(FakeCatalogueRepository { noTerrain })
+        advanceUntilIdle()
         vm.onEvent(ExploreEvent.ExploreFront)
         assertEquals(ExploreMode.Carousel, vm.state.value.mode)
     }

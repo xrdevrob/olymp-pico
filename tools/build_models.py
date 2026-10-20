@@ -1,6 +1,14 @@
-"""Convert Olymp's bundled Swiss hike terrain into glTF 2.0 binary (.glb) models.
+"""Convert hike terrain (Olymp schema v3) into glTF 2.0 binary (.glb) models, one pair per map style.
 
-Run:  uv run --project tools python tools/build_models.py [--olymp-frame]
+Run:  uv run --project tools python tools/build_models.py [--olymp-frame] [--no-install]
+
+Inputs: Swiss hikes from Olymp's bundled data (read-only), China hikes from assets-src/terrain
+(written by tools/build_china.py). Styles:
+  * aerial  - SWISSIMAGE orthophoto (Swiss hikes only):      <id>-landscape.glb, <id>-puck.glb
+  * terrain - relief map baked from the DEM (all hikes):      <id>-landscape-terrain.glb, <id>-puck-terrain.glb
+Both styles share identical geometry, so app-side placement (manifest frame, catalogue model points)
+is style independent. Output goes to assets-src/models and is then copied to
+app/src/main/assets/models (unless --no-install).
 
 Olymp conventions (read from the Olymp Swift/Metal sources):
   * Grid: elevationMeters is row-major; column -> local x, row -> local z
@@ -26,27 +34,40 @@ import math
 import struct
 from pathlib import Path
 
+import shutil
+
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import Delaunay
 
-SOURCE = Path("/Users/rob/Developer/olymp/Olymp/Data")
+from hike_data import hike_path, load_hike_data
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets-src" / "models"
+INSTALL = ROOT / "app" / "src" / "main" / "assets" / "models"
 
+# hike id -> (mountain, mountain zh, summit m, map styles; the first style is the app default)
 HIKES = {
-    "matterhorn-hoernliweg": ("Matterhorn", "马特洪峰", 4478),
-    "eiger-trail": ("Eiger", "艾格峰", 3967),
-    "pilatus-tomlishorn": ("Pilatus", "皮拉图斯山", 2128),
-    "rigi-kulm-kaltbad": ("Rigi", "瑞吉山", 1798),
-    "saentis-tierwis": ("Säntis", "森蒂斯山", 2502),
+    "matterhorn-hoernliweg": ("Matterhorn", "马特洪峰", 4478, ("aerial", "terrain")),
+    "eiger-trail": ("Eiger", "艾格峰", 3967, ("aerial", "terrain")),
+    "pilatus-tomlishorn": ("Pilatus", "皮拉图斯山", 2128, ("aerial", "terrain")),
+    "rigi-kulm-kaltbad": ("Rigi", "瑞吉山", 1798, ("aerial", "terrain")),
+    "saentis-tierwis": ("Säntis", "森蒂斯山", 2502, ("aerial", "terrain")),
+    "huangshan-front-mountain": ("Huangshan", "黄山", 1864, ("terrain",)),
+    "taishan-red-gate": ("Taishan", "泰山", 1545, ("terrain",)),
+    "huashan-north-to-west-peak": ("Huashan", "华山", 2155, ("terrain",)),
+    "emeishan-golden-summit": ("Emeishan", "峨眉山", 3099, ("terrain",)),
+    "yulong-xueshan-spruce-meadow": ("Yulong Xueshan", "玉龙雪山", 5596, ("terrain",)),
 }
 
 LANDSCAPE_SIZE = 0.50      # m, larger horizontal side
 LANDSCAPE_BASE = 0.015     # m, flat bottom below the lowest terrain point
 LANDSCAPE_GRID = 129
-LANDSCAPE_TEX = 2048
+LANDSCAPE_TEX = 2048       # aerial
+TERRAIN_LANDSCAPE_TEX = 1536
+TERRAIN_PUCK_TEX = 512
+TERRAIN_JPEG_QUALITY = 82
 PUCK_DIAMETER = 0.16       # m
 PUCK_EXAGGERATION = 1.5
 PUCK_BASE = 0.008          # m, flat bottom below the lowest terrain point inside the disc
@@ -65,21 +86,25 @@ SIDE_COLOR_LINEAR = [0.030, 0.032, 0.036, 1.0]  # ~#303235 sRGB, dark neutral
 # ---------------------------------------------------------------- data
 
 def load_hike(hike_id: str) -> dict:
-    data = json.loads((SOURCE / f"{hike_id}.json").read_text())
-    assert data["schemaVersion"] == 3
+    data = load_hike_data(hike_id)
     tile, route = data["tile"], data["route"]
     rows, cols = tile["rows"], tile["columns"]
     elev = np.asarray(tile["elevationMeters"], dtype=np.float64).reshape(rows, cols)
-    imagery_meta = json.loads((SOURCE / f"{hike_id}-swissimage.json").read_text())
-    assert "Top-left pixel maps to local (x=0,z=0)" in imagery_meta["rasterConvention"]
-    assert np.allclose(imagery_meta["xAxis"], tile["georeference"]["xAxis"])
-    photo = Image.open(SOURCE / f"{hike_id}-swissimage.jpg").convert("RGB")
+    photo = None
+    imagery = hike_path(hike_id).with_name(f"{hike_id}-swissimage.json")
+    if imagery.exists():
+        imagery_meta = json.loads(imagery.read_text())
+        assert "Top-left pixel maps to local (x=0,z=0)" in imagery_meta["rasterConvention"]
+        assert np.allclose(imagery_meta["xAxis"], tile["georeference"]["xAxis"])
+        photo = Image.open(imagery.with_suffix(".jpg")).convert("RGB")
     return {
         "id": hike_id,
         "elev": elev,
         "width": float(tile["horizontalMeters"][0]),
         "depth": float(tile["horizontalMeters"][1]),
         "north": tile["localNorth"],
+        "xAxis": tile["georeference"]["xAxis"],
+        "zAxis": tile["georeference"]["zAxis"],
         "route": route,
         "photo": photo,
         "attribution": data["source"]["attribution"],
@@ -138,6 +163,96 @@ def draw_overlay(base: Image.Image, route: dict, crop: tuple[float, float, float
     out = base.convert("RGBA")
     out.alpha_composite(overlay)
     return out.convert("RGB")
+
+# ---------------------------------------------------------------- relief map ("terrain" style)
+
+# Hypsometric tint on absolute elevation (m -> sRGB), so low mountains never get snow. The stops are
+# Alpine (treeline ~2,200 m, permanent snow ~3,000 m); TINT_SHIFT_M moves them up where the
+# vegetation and snow belts sit higher, e.g. Yunnan's Yulong Xueshan (snowline ~4,600 m).
+HYPSO_STOPS = [
+    (0, (164, 196, 146)),
+    (700, (182, 207, 155)),
+    (1400, (204, 216, 166)),
+    (1900, (220, 222, 178)),
+    (2300, (228, 218, 186)),
+    (2700, (218, 208, 192)),
+    (3000, (212, 210, 208)),
+    (3300, (236, 238, 240)),
+    (4000, (250, 251, 252)),
+]
+TINT_SHIFT_M = {"emeishan-golden-summit": 500, "yulong-xueshan-spruce-meadow": 1600}
+ROCK = np.array([190, 186, 180], np.float64)
+CONTOUR_COLOR = np.array([92, 74, 56], np.float64)
+# Light directions: azimuth (deg clockwise from north), altitude (deg), weight. NW key light plus
+# softer W and N fills (multi-directional hillshade), so slopes facing away are not crushed to black.
+LIGHTS = [(315, 45, 0.60), (270, 50, 0.20), (360, 50, 0.20)]
+
+
+def hypsometric(e: np.ndarray) -> np.ndarray:
+    xs = [z for z, _ in HYPSO_STOPS]
+    return np.stack([np.interp(e, xs, [c[k] for _, c in HYPSO_STOPS]) for k in range(3)], -1)
+
+
+def relief_image(h: dict, crop: tuple[float, float, float, float], size: int, contour_interval: float,
+                 index_interval: float, contour_strength: float = 1.0) -> Image.Image:
+    """Shaded-relief texture of tile region `crop` (u0, v0, u1, v1): hillshade x hypsometric tint + contours.
+
+    Pixel (row, col) of the result covers local (x, z) like the aerial textures (row 0 = local z = 0).
+    """
+    elev = h["elev"]
+    rows, cols = elev.shape
+    u0, v0, u1, v1 = crop
+    t = (np.arange(size) + 0.5) / size
+    U = u0 + t * (u1 - u0)
+    V = v0 + t * (v1 - v0)
+    cc, rr = np.meshgrid(U * (cols - 1), V * (rows - 1))
+    E = map_coordinates(elev, [rr, cc], order=3, mode="nearest")
+    px_x = (u1 - u0) * h["width"] / size      # metres per pixel along local x / z
+    px_z = (v1 - v0) * h["depth"] / size
+
+    # Hillshade from a lightly smoothed surface (DSM canopy noise and 1-cell steps read as grain).
+    Es = gaussian_filter(E, sigma=max(0.6, 12.0 / px_x))
+    dEz, dEx = np.gradient(Es, px_z, px_x)
+    n = np.stack([-dEx, -dEz, np.ones_like(E)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    xa, za = np.asarray(h["xAxis"], float), np.asarray(h["zAxis"], float)
+    shade = np.zeros_like(E)
+    flat = 0.0
+    for az, alt, w in LIGHTS:
+        a, b = math.radians(az), math.radians(alt)
+        g = np.array([math.sin(a) * math.cos(b), math.cos(a) * math.cos(b)])  # (east, north) towards the light
+        L = np.array([g @ xa, g @ za, math.sin(b)])
+        shade += w * np.clip(n @ L, 0, 1)
+        flat += w * math.sin(b)
+    rel = shade / flat                                    # 1.0 on flat ground
+    slope = np.degrees(np.arctan(np.hypot(dEx, dEz)))
+
+    tint = hypsometric(Es - TINT_SHIFT_M.get(h["id"], 0))
+    rock = np.clip((slope - 32) / 18, 0, 1)[..., None] * 0.55
+    tint = tint * (1 - rock) + ROCK * rock
+    # Printed-relief compositing (Swiss-style): shadows darken towards a cool blue-grey, lit slopes
+    # brighten slightly towards white, flat ground keeps the hypsometric tint.
+    dark = np.clip(rel, 0, 1)[..., None]
+    light = np.clip(rel - 1, 0, 0.6)[..., None]
+    shadow = np.array([0.50, 0.53, 0.61])
+    col = tint * (shadow + (1 - shadow) * dark)
+    col = col + (255 - col) * light * 0.35
+
+    # Contours: anti-aliased lines of constant pixel width (distance to the level / gradient).
+    if contour_interval:
+        Ec = gaussian_filter(E, sigma=max(0.8, 20.0 / px_x))
+        gz, gx = np.gradient(Ec)
+        g = np.hypot(gx, gz) + 1e-6                        # metres per pixel
+        for interval, width, alpha in ((contour_interval, 0.9, 0.16), (index_interval, 1.3, 0.30)):
+            if not interval:
+                continue
+            d = np.abs((Ec + interval / 2) % interval - interval / 2) / g      # pixels to nearest level
+            a = np.clip(1 - (d - width / 2), 0, 1) * alpha * contour_strength
+            spacing = interval / g                                             # pixels between lines
+            a *= np.clip((spacing - 2.5) / 3.0, 0, 1)                          # fade where lines would merge
+            col = col * (1 - a[..., None]) + CONTOUR_COLOR * a[..., None]
+
+    return Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
 
 
 def jpeg_bytes(img: Image.Image, quality: int) -> bytes:
@@ -211,7 +326,7 @@ def merge(parts: list[dict]) -> dict:
 
 # ---------------------------------------------------------------- models
 
-def build_landscape(h: dict, zsign: float) -> tuple[dict, dict, bytes, dict]:
+def build_landscape(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, dict]:
     elev = h["elev"]
     rows, cols = elev.shape
     step = max(1, (cols - 1) // (LANDSCAPE_GRID - 1))
@@ -253,13 +368,18 @@ def build_landscape(h: dict, zsign: float) -> tuple[dict, dict, bytes, dict]:
     loop = np.vstack([grid[0, :], grid[1:, -1], grid[-1, -2::-1], grid[-2:0:-1, 0]]) * np.array([1, 0, 1])
     skirt = merge(walls + [bottom_fan(loop)])
 
-    base = h["photo"].resize((LANDSCAPE_TEX, LANDSCAPE_TEX), Image.LANCZOS)
-    tex = draw_overlay(base, h["route"], (0, 0, 1, 1), outline=13, line=8, marker=15, all_markers=True)
     info = {"scale": scale, "minElevation": min_elev, "baseOffset": LANDSCAPE_BASE, "grid": [r, c]}
-    return terrain, skirt, jpeg_bytes(tex, 86), info
+    if style == "aerial":
+        base = h["photo"].resize((LANDSCAPE_TEX, LANDSCAPE_TEX), Image.LANCZOS)
+        tex = draw_overlay(base, h["route"], (0, 0, 1, 1), outline=13, line=8, marker=15, all_markers=True)
+        return terrain, skirt, jpeg_bytes(tex, 86), info
+    k = TERRAIN_LANDSCAPE_TEX / LANDSCAPE_TEX   # keep the trail the same size on the model as aerial
+    base = relief_image(h, (0, 0, 1, 1), TERRAIN_LANDSCAPE_TEX, contour_interval=100, index_interval=500)
+    tex = draw_overlay(base, h["route"], (0, 0, 1, 1), outline=13 * k, line=8 * k, marker=15 * k, all_markers=True)
+    return terrain, skirt, jpeg_bytes(tex, TERRAIN_JPEG_QUALITY), info
 
 
-def build_puck(h: dict, zsign: float) -> tuple[dict, dict, bytes, dict]:
+def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, dict]:
     elev = h["elev"]
     W, D = h["width"], h["depth"]
     side = min(W, D)                     # disc inscribed in the tile, centred on the tile centre
@@ -301,24 +421,32 @@ def build_puck(h: dict, zsign: float) -> tuple[dict, dict, bytes, dict]:
     wall = wall_strip(rim_loop, radial)
     skirt = merge([wall, bottom_fan(rim * np.array([1, 0, 1]))])
 
-    pw, ph = h["photo"].size
-    box = (round(u0 * pw), round(v0 * ph), round(u1 * pw), round(v1 * ph))
-    base = h["photo"].crop(box).resize((PUCK_TEX, PUCK_TEX), Image.LANCZOS)
-    tex = draw_overlay(base, h["route"], (u0, v0, u1, v1), outline=9, line=5.5, marker=11, all_markers=False)
+    if style == "aerial":
+        size, quality, k = PUCK_TEX, 85, 1.0
+        pw, ph = h["photo"].size
+        box = (round(u0 * pw), round(v0 * ph), round(u1 * pw), round(v1 * ph))
+        base = h["photo"].crop(box).resize((PUCK_TEX, PUCK_TEX), Image.LANCZOS)
+    else:
+        size, quality = TERRAIN_PUCK_TEX, TERRAIN_JPEG_QUALITY
+        k = TERRAIN_PUCK_TEX / PUCK_TEX
+        base = relief_image(h, (u0, v0, u1, v1), size, contour_interval=0, index_interval=0)
+    tex = draw_overlay(base, h["route"], (u0, v0, u1, v1), outline=9 * k, line=5.5 * k, marker=11 * k,
+                       all_markers=False)
     # Pixels well outside the disc are never sampled; flatten them so the JPEG stays small.
-    yy, xx = np.mgrid[0:PUCK_TEX, 0:PUCK_TEX]
-    c = (PUCK_TEX - 1) / 2
-    outside = np.hypot(xx - c, yy - c) > PUCK_TEX / 2 * 1.03
+    yy, xx = np.mgrid[0:size, 0:size]
+    c = (size - 1) / 2
+    outside = np.hypot(xx - c, yy - c) > size / 2 * 1.03
     arr = np.asarray(tex).copy()
     arr[outside] = (48, 50, 53)
     info = {"scale": scale, "verticalScale": vscale, "minElevation": min_elev, "baseOffset": PUCK_BASE,
             "vertices": len(pos)}
-    return terrain, skirt, jpeg_bytes(Image.fromarray(arr), 85), info
+    return terrain, skirt, jpeg_bytes(Image.fromarray(arr), quality), info
 
 
 # ---------------------------------------------------------------- glTF writer
 
-def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes) -> tuple[list[float], list[float]]:
+def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
+              copyright: str) -> tuple[list[float], list[float]]:
     bin_chunk = bytearray()
     buffer_views, accessors = [], []
 
@@ -362,7 +490,7 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes) ->
 
     gltf = {
         "asset": {"version": "2.0", "generator": "olymp-pico tools/build_models.py",
-                  "copyright": "Terrain and imagery © swisstopo"},
+                  "copyright": copyright},
         "scene": 0,
         "scenes": [{"name": name, "nodes": [0]}],
         "nodes": [{"name": name, "mesh": 0}],
@@ -394,24 +522,55 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes) ->
 
 # ---------------------------------------------------------------- main
 
+STYLE_SUFFIX = {"aerial": "", "terrain": "-terrain"}
+
+
+def style_attribution(h: dict, style: str) -> str:
+    return h["attribution"]  # Swiss: "© swisstopo" for both styles; China: Copernicus DEM + OSM
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--olymp-frame", action="store_true",
                         help="keep Olymp's local frame (model z = local z); mirrors real-world geography")
+    parser.add_argument("--no-install", action="store_true", help="do not copy into app/src/main/assets/models")
+    parser.add_argument("hikes", nargs="*", help="limit to these hike ids (manifest keeps the others)")
     args = parser.parse_args()
     zsign = 1.0 if args.olymp_frame else -1.0
     OUT.mkdir(parents=True, exist_ok=True)
 
+    previous = {}
+    if (OUT / "manifest.json").exists():
+        previous = {e["id"]: e for e in json.loads((OUT / "manifest.json").read_text())}
+
     manifest = []
-    for hike_id, (mountain, mountain_zh, summit) in HIKES.items():
+    for hike_id, (mountain, mountain_zh, summit, styles) in HIKES.items():
+        if args.hikes and hike_id not in args.hikes:
+            if hike_id in previous:
+                manifest.append(previous[hike_id])
+            continue
         h = load_hike(hike_id)
         route = h["route"]
-        land_file, puck_file = f"{hike_id}-landscape.glb", f"{hike_id}-puck.glb"
-
-        terrain, skirt, jpeg, land = build_landscape(h, zsign)
-        lmin, lmax = write_glb(OUT / land_file, f"{hike_id}-landscape", terrain, skirt, jpeg)
-        terrain, skirt, jpeg, puck = build_puck(h, zsign)
-        pmin, pmax = write_glb(OUT / puck_file, f"{hike_id}-puck", terrain, skirt, jpeg)
+        style_entries = []
+        for style in styles:
+            land_file = f"{hike_id}-landscape{STYLE_SUFFIX[style]}.glb"
+            puck_file = f"{hike_id}-puck{STYLE_SUFFIX[style]}.glb"
+            attribution = style_attribution(h, style)
+            terrain, skirt, jpeg, land = build_landscape(h, zsign, style)
+            copyright = "Terrain and imagery © swisstopo" if style == "aerial" else attribution
+            lmin, lmax = write_glb(OUT / land_file, f"{hike_id}-landscape{STYLE_SUFFIX[style]}", terrain, skirt,
+                                   jpeg, copyright)
+            land_tris = (len(terrain["indices"]) + len(skirt["indices"]))
+            terrain, skirt, jpeg, puck = build_puck(h, zsign, style)
+            pmin, pmax = write_glb(OUT / puck_file, f"{hike_id}-puck{STYLE_SUFFIX[style]}", terrain, skirt,
+                                   jpeg, copyright)
+            puck_tris = (len(terrain["indices"]) + len(skirt["indices"]))
+            style_entries.append({"id": style, "landscapeFile": land_file, "puckFile": puck_file,
+                                  "attribution": attribution,
+                                  "landscapeTriangles": land_tris, "puckTriangles": puck_tris})
+            sizes = [(OUT / f).stat().st_size / 1e6 for f in (land_file, puck_file)]
+            print(f"{hike_id} [{style}]: landscape {sizes[0]:.2f} MB ({land_tris} tris), "
+                  f"puck {sizes[1]:.2f} MB ({puck_tris} tris)")
 
         north = np.array([h["north"][0], zsign * h["north"][1]])
         manifest.append({
@@ -424,14 +583,12 @@ def main() -> None:
             "distanceKm": route["distanceKilometers"],
             "ascentM": route["ascentMeters"],
             "descentM": route["descentMeters"],
-            "attribution": h["attribution"],
-            "landscapeFile": land_file,
-            "puckFile": puck_file,
+            "styles": style_entries,
             "landscapeSizeMeters": [round(b - a, 5) for a, b in zip(lmin, lmax)],
             "puckSizeMeters": [round(b - a, 5) for a, b in zip(pmin, pmax)],
-            # Placement helpers for runtime overlays. Route point (x, z) in 0..1 maps to the
-            # landscape at ((x-0.5)*tileMeters[0]*scale, (elev-minElevation)*scale+baseOffset,
-            # zSign*(z-0.5)*tileMeters[1]*scale).
+            # Placement helpers for runtime overlays (identical for every style). Route point (x, z)
+            # in 0..1 maps to the landscape at ((x-0.5)*tileMeters[0]*scale,
+            # (elev-minElevation)*scale+baseOffset, zSign*(z-0.5)*tileMeters[1]*scale).
             "frame": {
                 "zSign": zsign,
                 "northXZ": [round(float(north[0]), 6), round(float(north[1]), 6)],
@@ -440,11 +597,21 @@ def main() -> None:
                 "puck": {k: round(v, 9) for k, v in puck.items() if k != "vertices"},
             },
         })
-        sizes = [(OUT / f).stat().st_size / 1e6 for f in (land_file, puck_file)]
-        print(f"{hike_id}: landscape {sizes[0]:.2f} MB, puck {sizes[1]:.2f} MB ({puck['vertices']} puck verts)")
 
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"wrote {OUT / 'manifest.json'}")
+
+    if not args.no_install:
+        # Mirror assets-src/models into the app (GLBs + manifest), dropping stale files.
+        INSTALL.mkdir(parents=True, exist_ok=True)
+        wanted = {"manifest.json"} | {s[k] for e in manifest for s in e["styles"] for k in ("landscapeFile", "puckFile")}
+        for f in INSTALL.iterdir():
+            if f.suffix in (".glb", ".json") and f.name not in wanted:
+                f.unlink()
+        for name in sorted(wanted):
+            shutil.copy2(OUT / name, INSTALL / name)
+        total = sum(f.stat().st_size for f in INSTALL.iterdir() if f.is_file())
+        print(f"installed {len(wanted)} files into {INSTALL.relative_to(ROOT)} ({total / 1e6:.2f} MB total)")
 
 
 if __name__ == "__main__":

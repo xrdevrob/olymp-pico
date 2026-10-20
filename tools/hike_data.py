@@ -1,0 +1,91 @@
+"""Shared helpers for hike data files in Olymp's schema v3 (Swiss: Olymp/Data, China: assets-src/terrain).
+
+A hike file has `source`, `tile` (257 x 257 `elevationMeters`, row-major, column -> local x,
+row -> local z, `horizontalMeters`, `localNorth`, `georeference`) and `route` (`points` and
+milestone `coordinate`s as normalized (x, z) in 0..1 on the tile).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+OLYMP_DATA = Path("/Users/rob/Developer/olymp/Olymp/Data")   # read-only Swiss source
+CHINA_DATA = ROOT / "assets-src" / "terrain"                 # written by build_china.py
+
+PROFILE_SMOOTHING_M = 180.0  # width of the distance-weighted moving average applied to elevation profiles
+
+
+def hike_path(hike_id: str) -> Path:
+    local = CHINA_DATA / f"{hike_id}.json"
+    return local if local.exists() else OLYMP_DATA / f"{hike_id}.json"
+
+
+def load_hike_data(hike_id: str) -> dict:
+    data = json.loads(hike_path(hike_id).read_text())
+    assert data["schemaVersion"] == 3, hike_id
+    return data
+
+
+def elevation_grid(data: dict) -> np.ndarray:
+    tile = data["tile"]
+    return np.asarray(tile["elevationMeters"], dtype=np.float64).reshape(tile["rows"], tile["columns"])
+
+
+def bilinear(grid: np.ndarray, x, z):
+    """Sample a rows x cols grid at normalized (x=column, z=row) coordinates (scalars or arrays)."""
+    rows, cols = grid.shape
+    c = np.clip(np.asarray(x, dtype=float), 0.0, 1.0) * (cols - 1)
+    r = np.clip(np.asarray(z, dtype=float), 0.0, 1.0) * (rows - 1)
+    c0 = np.minimum(np.floor(c).astype(int), cols - 2)
+    r0 = np.minimum(np.floor(r).astype(int), rows - 2)
+    fc, fr = c - c0, r - r0
+    top = grid[r0, c0] * (1 - fc) + grid[r0, c0 + 1] * fc
+    bottom = grid[r0 + 1, c0] * (1 - fc) + grid[r0 + 1, c0 + 1] * fc
+    out = top * (1 - fr) + bottom * fr
+    return float(out) if out.ndim == 0 else out
+
+
+def route_xz(data: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Normalized route x, z and cumulative horizontal distance in metres along the route."""
+    width_m, depth_m = data["tile"]["horizontalMeters"]
+    pts = data["route"]["points"]
+    xs = np.array([p["x"] for p in pts])
+    zs = np.array([p["z"] for p in pts])
+    dist = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(xs) * width_m, np.diff(zs) * depth_m))])
+    return xs, zs, dist
+
+
+def smooth_profile(dist: np.ndarray, elev: np.ndarray, width_m: float = PROFILE_SMOOTHING_M,
+                   step_m: float = 5.0) -> tuple[np.ndarray, np.ndarray]:
+    """Distance-weighted moving average: resample evenly every `step_m`, then a centred box filter
+    `width_m` wide (shrinking symmetrically at the ends so start and finish keep their elevation)."""
+    n = max(2, int(np.ceil(dist[-1] / step_m)) + 1)
+    d = np.linspace(0.0, dist[-1], n)
+    e = np.interp(d, dist, elev)
+    half = max(1, int(round(width_m / 2 / (d[1] - d[0]))))
+    csum = np.concatenate([[0.0], np.cumsum(e)])
+    i = np.arange(n)
+    k = np.minimum(np.minimum(i, n - 1 - i), half)
+    smoothed = (csum[i + k + 1] - csum[i - k]) / (2 * k + 1)
+    return d, smoothed
+
+
+def climb(elev: np.ndarray) -> tuple[float, float]:
+    """Total ascent and descent (m) of an elevation series."""
+    diff = np.diff(elev)
+    return float(diff[diff > 0].sum()), float(-diff[diff < 0].sum())
+
+
+def route_profile(data: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Smoothed (distance m, elevation m) along the route, sampled every 5 m."""
+    grid = elevation_grid(data)
+    xs, zs, dist = route_xz(data)
+    # Densify before sampling the DEM so long straight OSM segments are not under-sampled.
+    dense = np.arange(0.0, dist[-1], 5.0)
+    dense = np.append(dense, dist[-1])
+    ex = bilinear(grid, np.interp(dense, dist, xs), np.interp(dense, dist, zs))
+    return smooth_profile(dense, ex)

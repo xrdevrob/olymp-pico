@@ -1,0 +1,3 @@
+# Raw downloads (Copernicus DEM tiles, Overpass extracts). Rebuild with tools/build_china.py --fetch.
+*
+!.gitignore

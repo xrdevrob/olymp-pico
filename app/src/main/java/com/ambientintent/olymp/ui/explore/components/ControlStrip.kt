@@ -103,7 +103,8 @@ internal fun ControlStrip(
 /** `style-toggle`: Terrain | Aerial, in the design's order. */
 @Composable
 private fun StyleToggle(selected: MapStyleId, available: List<MapStyleId>, onSelect: (MapStyleId) -> Unit) {
-    SegmentControl {
+    // A fixed width keeps the toggle compact so the slider keeps the rest of the row.
+    SegmentControl(modifier = Modifier.width(200.dp)) {
         listOf(MapStyleId.Terrain to R.string.style_terrain, MapStyleId.Aerial to R.string.style_aerial)
             .filter { it.first in available }
             .forEach { (id, label) ->

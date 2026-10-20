@@ -1,6 +1,6 @@
 """Reads the built .glb files back and renders verification previews with a small software rasterizer.
 
-Run:  uv run --project tools python tools/render_previews.py
+Run:  uv run --project tools python tools/render_previews.py [hike-or-style-id ...]
 
 Each PNG shows a 3/4 view (camera above the front-right, +x/+z side) and a top-down view
 rotated so geographic north points up (from manifest frame.northXZ). It also prints geometry checks:
@@ -201,12 +201,17 @@ def preview(path: Path, north_xz: list[float]) -> dict:
 
 
 def main() -> None:
+    import sys
+    only = set(sys.argv[1:])  # optional: limit to these hike ids or style ids
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((MODELS / "manifest.json").read_text())
     for entry in manifest:
-        for key in ("landscapeFile", "puckFile"):
-            checks = preview(MODELS / entry[key], entry["frame"]["northXZ"])
-            print(entry[key], checks)
+        for style in entry["styles"]:
+            if only and entry["id"] not in only and style["id"] not in only:
+                continue
+            for key in ("landscapeFile", "puckFile"):
+                checks = preview(MODELS / style[key], entry["frame"]["northXZ"])
+                print(style[key], checks, flush=True)
 
 
 if __name__ == "__main__":

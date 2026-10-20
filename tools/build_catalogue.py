@@ -1,8 +1,8 @@
 """Build app/src/main/assets/catalogue.json: the mountains shown in the carousel.
 
-Swiss hikes come from Olymp's bundled route data (read-only) plus the model
-manifest written by build_models.py. China entries are placeholders until
-their terrain is produced (PRD milestone V3).
+Hike data (Olymp schema v3) comes from Olymp's bundled Swiss files (read-only) and from
+assets-src/terrain (China, written by build_china.py); model files and placement frames from the
+manifest written by build_models.py. Each hike lists its map styles (first = default).
 
 Run from the project root:
     uv run --project tools python tools/build_catalogue.py
@@ -11,13 +11,13 @@ Run from the project root:
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 import numpy as np
 
+from hike_data import bilinear, climb, elevation_grid, load_hike_data, route_profile, route_xz
+
 ROOT = Path(__file__).resolve().parent.parent
-OLYMP_DATA = Path("/Users/rob/Developer/olymp/Olymp/Data")
 MANIFEST = ROOT / "assets-src/models/manifest.json"
 OUT = ROOT / "app/src/main/assets/catalogue.json"
 PROFILE_SAMPLES = 64
@@ -51,49 +51,39 @@ SWISS = {
     },
 }
 
-CHINA = [
-    ("huangshan", "Huangshan", "黄山", "Anhui, China", "中国 · 安徽省", 1864,
-     "Front-mountain route: Yungu to Bright Summit", "前山线路：云谷寺至光明顶"),
-    ("taishan", "Taishan", "泰山", "Shandong, China", "中国 · 山东省", 1545,
-     "Red Gate to the Jade Emperor Peak", "红门至玉皇顶"),
-    ("huashan", "Huashan", "华山", "Shaanxi, China", "中国 · 陕西省", 2155,
-     "North Peak via Green Dragon Ridge to South Peak", "北峰经苍龙岭至南峰"),
-    ("emeishan", "Emeishan", "峨眉山", "Sichuan, China", "中国 · 四川省", 3099,
-     "Leidongping to the Golden Summit", "雷洞坪至金顶"),
-    ("yulong-xueshan", "Yulong Xueshan", "玉龙雪山", "Yunnan, China", "中国 · 云南省", 5596,
-     "Yak Meadow trail", "牦牛坪步道"),
-]
-
-
-def bilinear(grid: np.ndarray, x: float, z: float) -> float:
-    """Sample a rows x cols grid at normalized (x=column, z=row) coordinates."""
-    rows, cols = grid.shape
-    c = min(max(x, 0.0), 1.0) * (cols - 1)
-    r = min(max(z, 0.0), 1.0) * (rows - 1)
-    c0, r0 = int(c), int(r)
-    c1, r1 = min(c0 + 1, cols - 1), min(r0 + 1, rows - 1)
-    fc, fr = c - c0, r - r0
-    top = grid[r0, c0] * (1 - fc) + grid[r0, c1] * fc
-    bottom = grid[r1, c0] * (1 - fc) + grid[r1, c1] * fc
-    return float(top * (1 - fr) + bottom * fr)
+# China: hike id -> mountain id, bilingual copy and region (hike data from build_china.py).
+CHINA = {
+    "huangshan-front-mountain": {
+        "mountainId": "huangshan", "regionZh": "中国 · 安徽省",
+        "hikeNameZh": "前山步道", "routeTypeZh": "单程 · 石阶步道",
+    },
+    "taishan-red-gate": {
+        "mountainId": "taishan", "regionZh": "中国 · 山东省",
+        "hikeNameZh": "红门登山道", "routeTypeZh": "单程 · 石阶步道",
+    },
+    "huashan-north-to-west-peak": {
+        "mountainId": "huashan", "regionZh": "中国 · 陕西省",
+        "hikeNameZh": "北峰至西峰", "routeTypeZh": "单程 · 山脊石阶",
+    },
+    "emeishan-golden-summit": {
+        "mountainId": "emeishan", "regionZh": "中国 · 四川省",
+        "hikeNameZh": "金顶", "routeTypeZh": "单程 · 石阶步道",
+    },
+    "yulong-xueshan-spruce-meadow": {
+        "mountainId": "yulong-xueshan", "regionZh": "中国 · 云南省",
+        "hikeNameZh": "云杉坪", "routeTypeZh": "往返 · 栈道",
+    },
+}
 
 
 def elevation_profile(data: dict) -> list[list[float]]:
-    """Distance (km) / elevation (m) pairs, resampled evenly along the route."""
-    tile = data["tile"]
-    grid = np.asarray(tile["elevationMeters"], dtype=float).reshape(tile["rows"], tile["columns"])
-    width_m, depth_m = tile["horizontalMeters"]
-    pts = data["route"]["points"]
-    xs = np.array([p["x"] for p in pts])
-    zs = np.array([p["z"] for p in pts])
-    seg = np.hypot(np.diff(xs) * width_m, np.diff(zs) * depth_m)
-    dist = np.concatenate([[0.0], np.cumsum(seg)])
+    """Distance (km) / elevation (m) pairs, evenly spaced along the route, from the smoothed profile
+    (hike_data.route_profile: 5 m samples, ~180 m distance-weighted moving average)."""
+    d, e = route_profile(data)
     # Scale to the published route length so the profile and stats agree.
-    dist *= data["route"]["distanceKilometers"] * 1000.0 / dist[-1]
-    targets = np.linspace(0.0, dist[-1], PROFILE_SAMPLES)
-    sx = np.interp(targets, dist, xs)
-    sz = np.interp(targets, dist, zs)
-    return [[round(t / 1000.0, 3), round(bilinear(grid, x, z))] for t, x, z in zip(targets, sx, sz)]
+    scale = data["route"]["distanceKilometers"] * 1000.0 / d[-1]
+    targets = np.linspace(0.0, d[-1], PROFILE_SAMPLES)
+    return [[round(t * scale / 1000.0, 3), round(float(np.interp(t, d, e)))] for t in targets]
 
 
 def model_point(data: dict, frame: dict, size: list[float], x: float, z: float, elev: float) -> list[float]:
@@ -114,85 +104,76 @@ def model_point(data: dict, frame: dict, size: list[float], x: float, z: float, 
 
 def route_model_points(data: dict, frame: dict, size: list[float]) -> list[list[float]]:
     """Trail samples at the same evenly spaced distances as elevation_profile()."""
-    tile = data["tile"]
-    grid = np.asarray(tile["elevationMeters"], dtype=float).reshape(tile["rows"], tile["columns"])
-    width_m, depth_m = tile["horizontalMeters"]
-    pts = data["route"]["points"]
-    xs = np.array([p["x"] for p in pts])
-    zs = np.array([p["z"] for p in pts])
-    dist = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(xs) * width_m, np.diff(zs) * depth_m))])
+    grid = elevation_grid(data)
+    xs, zs, dist = route_xz(data)
     targets = np.linspace(0.0, dist[-1], PROFILE_SAMPLES)
     sx = np.interp(targets, dist, xs)
     sz = np.interp(targets, dist, zs)
     return [model_point(data, frame, size, x, z, bilinear(grid, x, z)) for x, z in zip(sx, sz)]
 
 
-def swiss_mountains(manifest: list[dict]) -> list[dict]:
-    mountains = []
+def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
+    route = data["route"]
+    grid = elevation_grid(data)
+    size = entry["landscapeSizeMeters"]
+    milestones = [
+        {
+            "kind": m["kind"],
+            "name": m["name"],
+            "distanceKm": round(m["distanceKilometers"], 2),
+            "elevationM": m.get("elevationMeters"),
+            "model": model_point(data, entry["frame"], size, m["coordinate"]["x"], m["coordinate"]["z"],
+                                 bilinear(grid, m["coordinate"]["x"], m["coordinate"]["z"])),
+        }
+        for m in route["milestones"]
+        if m["kind"] != "distance"
+    ]
+    return {
+        "id": entry["id"],
+        "nameEn": route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
+        "nameZh": extra["hikeNameZh"],
+        "summaryEn": route["summary"],
+        "routeTypeEn": route["routeType"],
+        "routeTypeZh": extra["routeTypeZh"],
+        "distanceKm": route["distanceKilometers"],
+        "ascentM": route["ascentMeters"],
+        "descentM": route["descentMeters"],
+        "styles": [
+            {"id": st["id"], "puckAsset": f"models/{st['puckFile']}",
+             "landscapeAsset": f"models/{st['landscapeFile']}", "attribution": short_attribution(st["attribution"])}
+            for st in entry["styles"]
+        ],
+        "landscapeSizeM": size,
+        "milestones": milestones,
+        "profile": elevation_profile(data),
+        "routeModel": route_model_points(data, entry["frame"], size),
+    }
+
+
+def mountains(manifest: list[dict], table: dict, mountain_id) -> list[dict]:
+    out = []
     for entry in manifest:
-        hike_id = entry["id"]
-        data = json.loads((OLYMP_DATA / f"{hike_id}.json").read_text())
-        route = data["route"]
-        extra = SWISS[hike_id]
-        tile = data["tile"]
-        grid = np.asarray(tile["elevationMeters"], dtype=float).reshape(tile["rows"], tile["columns"])
-        size = entry["landscapeSizeMeters"]
-        milestones = [
-            {
-                "kind": m["kind"],
-                "name": m["name"],
-                "distanceKm": round(m["distanceKilometers"], 2),
-                "elevationM": m.get("elevationMeters"),
-                "model": model_point(data, entry["frame"], size, m["coordinate"]["x"], m["coordinate"]["z"],
-                                     bilinear(grid, m["coordinate"]["x"], m["coordinate"]["z"])),
-            }
-            for m in route["milestones"]
-            if m["kind"] != "distance"
-        ]
-        mountains.append({
-            "id": hike_id.split("-")[0],
+        if entry["id"] not in table:
+            continue
+        data = load_hike_data(entry["id"])
+        extra = table[entry["id"]]
+        out.append({
+            "id": mountain_id(entry["id"], extra),
             "nameEn": entry["mountain"],
             "nameZh": entry["mountainZh"],
-            "regionEn": route["region"],
+            "regionEn": data["route"]["region"],
             "regionZh": extra["regionZh"],
             "summitM": entry["summitMeters"],
-            "hike": {
-                "id": hike_id,
-                "nameEn": route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
-                "nameZh": extra["hikeNameZh"],
-                "summaryEn": route["summary"],
-                "routeTypeEn": route["routeType"],
-                "routeTypeZh": extra["routeTypeZh"],
-                "distanceKm": entry["distanceKm"],
-                "ascentM": entry["ascentM"],
-                "descentM": entry["descentM"],
-                "attribution": entry["attribution"],
-                "puckAsset": f"models/{entry['puckFile']}",
-                "landscapeAsset": f"models/{entry['landscapeFile']}",
-                "landscapeSizeM": entry["landscapeSizeMeters"],
-                "milestones": milestones,
-                "profile": elevation_profile(data),
-                "routeModel": route_model_points(data, entry["frame"], size),
-            },
+            "hike": hike_entry(entry, data, extra),
         })
-    return mountains
+    return out
 
 
-def china_mountains() -> list[dict]:
-    return [
-        {
-            "id": mid,
-            "nameEn": en,
-            "nameZh": zh,
-            "regionEn": region_en,
-            "regionZh": region_zh,
-            "summitM": summit,
-            "plannedHikeEn": hike_en,
-            "plannedHikeZh": hike_zh,
-            "hike": None,
-        }
-        for mid, en, zh, region_en, region_zh, summit, hike_en, hike_zh in CHINA
-    ]
+def short_attribution(full: str) -> str:
+    """In-app credit line; the full licence wording lives in docs/DATA.md and the store listing."""
+    if "Copernicus" in full:
+        return "Copernicus DEM · © OpenStreetMap"
+    return full
 
 
 def main() -> None:
@@ -200,8 +181,10 @@ def main() -> None:
     catalogue = {
         "schemaVersion": 1,
         "countries": [
-            {"id": "switzerland", "nameEn": "Switzerland", "nameZh": "瑞士", "mountains": swiss_mountains(manifest)},
-            {"id": "china", "nameEn": "China", "nameZh": "中国", "mountains": china_mountains()},
+            {"id": "switzerland", "nameEn": "Switzerland", "nameZh": "瑞士",
+             "mountains": mountains(manifest, SWISS, lambda hike_id, _: hike_id.split("-")[0])},
+            {"id": "china", "nameEn": "China", "nameZh": "中国",
+             "mountains": mountains(manifest, CHINA, lambda _, extra: extra["mountainId"])},
         ],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -209,12 +192,11 @@ def main() -> None:
     for country in catalogue["countries"]:
         for m in country["mountains"]:
             hike = m["hike"]
-            if hike:
-                prof = hike["profile"]
-                print(f"{m['nameEn']:<15} {hike['distanceKm']:>5} km  profile {prof[0][1]}→{prof[-1][1]} m"
-                      f"  min {min(p[1] for p in prof)} max {max(p[1] for p in prof)}  waypoints {len(hike['milestones'])}")
-            else:
-                print(f"{m['nameEn']:<15} placeholder")
+            prof = np.array(hike["profile"])
+            up, down = climb(prof[:, 1])
+            print(f"{m['nameEn']:<15} {hike['distanceKm']:>5} km  +{hike['ascentM']}/-{hike['descentM']} m"
+                  f"  (64-pt profile +{up:.0f}/-{down:.0f})  profile {prof[0][1]:.0f}→{prof[-1][1]:.0f} m"
+                  f"  styles {[s['id'] for s in hike['styles']]}  waypoints {len(hike['milestones'])}")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")
 
 

@@ -9,9 +9,24 @@
     "distanceKm": 4.32,
     "ascentM": 788,
     "descentM": 114,
-    "attribution": "© swisstopo",
-    "landscapeFile": "matterhorn-hoernliweg-landscape.glb",
-    "puckFile": "matterhorn-hoernliweg-puck.glb",
+    "styles": [
+      {
+        "id": "aerial",
+        "landscapeFile": "matterhorn-hoernliweg-landscape.glb",
+        "puckFile": "matterhorn-hoernliweg-puck.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      },
+      {
+        "id": "terrain",
+        "landscapeFile": "matterhorn-hoernliweg-landscape-terrain.glb",
+        "puckFile": "matterhorn-hoernliweg-puck-terrain.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
     "landscapeSizeMeters": [
       0.5,
       0.27519,
@@ -55,9 +70,24 @@
     "distanceKm": 5.73,
     "ascentM": 118,
     "descentM": 808,
-    "attribution": "© swisstopo",
-    "landscapeFile": "eiger-trail-landscape.glb",
-    "puckFile": "eiger-trail-puck.glb",
+    "styles": [
+      {
+        "id": "aerial",
+        "landscapeFile": "eiger-trail-landscape.glb",
+        "puckFile": "eiger-trail-puck.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      },
+      {
+        "id": "terrain",
+        "landscapeFile": "eiger-trail-landscape-terrain.glb",
+        "puckFile": "eiger-trail-puck-terrain.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
     "landscapeSizeMeters": [
       0.5,
       0.32756,
@@ -101,9 +131,24 @@
     "distanceKm": 1.36,
     "ascentM": 214,
     "descentM": 187,
-    "attribution": "© swisstopo",
-    "landscapeFile": "pilatus-tomlishorn-landscape.glb",
-    "puckFile": "pilatus-tomlishorn-puck.glb",
+    "styles": [
+      {
+        "id": "aerial",
+        "landscapeFile": "pilatus-tomlishorn-landscape.glb",
+        "puckFile": "pilatus-tomlishorn-puck.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      },
+      {
+        "id": "terrain",
+        "landscapeFile": "pilatus-tomlishorn-landscape-terrain.glb",
+        "puckFile": "pilatus-tomlishorn-puck-terrain.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
     "landscapeSizeMeters": [
       0.5,
       0.24839,
@@ -147,9 +192,24 @@
     "distanceKm": 4.49,
     "ascentM": 35,
     "descentM": 397,
-    "attribution": "© swisstopo",
-    "landscapeFile": "rigi-kulm-kaltbad-landscape.glb",
-    "puckFile": "rigi-kulm-kaltbad-puck.glb",
+    "styles": [
+      {
+        "id": "aerial",
+        "landscapeFile": "rigi-kulm-kaltbad-landscape.glb",
+        "puckFile": "rigi-kulm-kaltbad-puck.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      },
+      {
+        "id": "terrain",
+        "landscapeFile": "rigi-kulm-kaltbad-landscape-terrain.glb",
+        "puckFile": "rigi-kulm-kaltbad-puck-terrain.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
     "landscapeSizeMeters": [
       0.5,
       0.17126,
@@ -193,9 +253,24 @@
     "distanceKm": 4.77,
     "ascentM": 1261,
     "descentM": 124,
-    "attribution": "© swisstopo",
-    "landscapeFile": "saentis-tierwis-landscape.glb",
-    "puckFile": "saentis-tierwis-puck.glb",
+    "styles": [
+      {
+        "id": "aerial",
+        "landscapeFile": "saentis-tierwis-landscape.glb",
+        "puckFile": "saentis-tierwis-puck.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      },
+      {
+        "id": "terrain",
+        "landscapeFile": "saentis-tierwis-landscape-terrain.glb",
+        "puckFile": "saentis-tierwis-puck-terrain.glb",
+        "attribution": "© swisstopo",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
     "landscapeSizeMeters": [
       0.5,
       0.25703,
@@ -225,6 +300,271 @@
         "scale": 6.284e-05,
         "verticalScale": 9.426e-05,
         "minElevation": 1303.763345707,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "huangshan-front-mountain",
+    "mountain": "Huangshan",
+    "mountainZh": "黄山",
+    "hikeName": "Huangshan · Front Mountain Trail",
+    "region": "Anhui, China",
+    "summitMeters": 1864,
+    "distanceKm": 4.75,
+    "ascentM": 1087,
+    "descentM": 93,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "huangshan-front-mountain-landscape-terrain.glb",
+        "puckFile": "huangshan-front-mountain-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.14004,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.0634,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        5600.0,
+        5600.0
+      ],
+      "landscape": {
+        "scale": 8.9286e-05,
+        "minElevation": 429.3,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 2.8571e-05,
+        "verticalScale": 4.2857e-05,
+        "minElevation": 528.131457857,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "taishan-red-gate",
+    "mountain": "Taishan",
+    "mountainZh": "泰山",
+    "hikeName": "Taishan · Red Gate Stairway",
+    "region": "Shandong, China",
+    "summitMeters": 1545,
+    "distanceKm": 6.81,
+    "ascentM": 1279,
+    "descentM": 14,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "taishan-red-gate-landscape-terrain.glb",
+        "puckFile": "taishan-red-gate-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.11418,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.05425,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        7000.0,
+        7000.0
+      ],
+      "landscape": {
+        "scale": 7.1429e-05,
+        "minElevation": 140.2,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 2.2857e-05,
+        "verticalScale": 3.4286e-05,
+        "minElevation": 171.613445395,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "huashan-north-to-west-peak",
+    "mountain": "Huashan",
+    "mountainZh": "华山",
+    "hikeName": "Huashan · North to West Peak",
+    "region": "Shaanxi, China",
+    "summitMeters": 2155,
+    "distanceKm": 3.01,
+    "ascentM": 576,
+    "descentM": 174,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "huashan-north-to-west-peak-landscape-terrain.glb",
+        "puckFile": "huashan-north-to-west-peak-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.14725,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.0669,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        5000.0,
+        5000.0
+      ],
+      "landscape": {
+        "scale": 0.0001,
+        "minElevation": 629.1,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 3.2e-05,
+        "verticalScale": 4.8e-05,
+        "minElevation": 723.520799685,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "emeishan-golden-summit",
+    "mountain": "Emeishan",
+    "mountainZh": "峨眉山",
+    "hikeName": "Emeishan · Golden Summit",
+    "region": "Sichuan, China",
+    "summitMeters": 3099,
+    "distanceKm": 3.73,
+    "ascentM": 648,
+    "descentM": 6,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "emeishan-golden-summit-landscape-terrain.glb",
+        "puckFile": "emeishan-golden-summit-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.20602,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.09968,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        5000.0,
+        5000.0
+      ],
+      "landscape": {
+        "scale": 0.0001,
+        "minElevation": 1182.4,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 3.2e-05,
+        "verticalScale": 4.8e-05,
+        "minElevation": 1183.533333333,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "yulong-xueshan-spruce-meadow",
+    "mountain": "Yulong Xueshan",
+    "mountainZh": "玉龙雪山",
+    "hikeName": "Yulong Xueshan · Spruce Meadow",
+    "region": "Yunnan, China",
+    "summitMeters": 5596,
+    "distanceKm": 3.65,
+    "ascentM": 115,
+    "descentM": 115,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "yulong-xueshan-spruce-meadow-landscape-terrain.glb",
+        "puckFile": "yulong-xueshan-spruce-meadow-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 34304,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.17769,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.08458,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        8000.0,
+        8000.0
+      ],
+      "landscape": {
+        "scale": 6.25e-05,
+        "minElevation": 2836.0,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 2e-05,
+        "verticalScale": 3e-05,
+        "minElevation": 2881.5,
         "baseOffset": 0.008
       }
     }
