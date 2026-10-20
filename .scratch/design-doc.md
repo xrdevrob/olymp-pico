@@ -521,3 +521,9 @@ The place view is immersive: "View in 3D" opens the place Stage, the hike volume
 the photo's scene forms as a small diorama ahead of the viewer, then grows until they stand where
 the photo was taken (life size). "Back to map" shrinks it back into the room and returns to the
 hike. Arrival in Play the hike opens the finish popover; the scene opens only on request.
+
+## Revision 10
+
+Place view takes over the space: a surround dome (the photo continued into sky and ground) dissolves
+the room away, then the scene, now about 3.5x denser with true depth and feathered edges, fades in at
+life size. Leaving fades the scene, then the surround, back to the room.

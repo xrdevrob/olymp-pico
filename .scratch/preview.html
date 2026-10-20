@@ -13,13 +13,13 @@ sui-sheet::part(surface) { width: max-content; }
 </style>
 </head>
 <body>
-<main id="app" data-design-spec-revision="9"></main>
+<main id="app" data-design-spec-revision="10"></main>
 <script id="pico-design-spec" type="application/json">{
  "schemaVersion": "1.0",
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 9
+  "revision": 10
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -17873,27 +17873,27 @@ sui-sheet::part(surface) { width: max-content; }
    },
    "props": {
     "container": "Stage 'place' (StageStyle.Mixed), opened with SpatialNavigator.openStage from 'View in 3D' in the waypoint popover; the hike volume minimises itself while it is open and is restored on the way out",
-    "implementation": "one GaussianSplattingComponent entity (loaded off the main thread) under a life-size root that puts the photo's camera at the viewer's eyes (1.6 m), under a pivot 2.4 m ahead at 1.1 m whose scale drives the entrance",
+    "implementation": "life-size root (the photo's camera at the viewer's eyes, 1.6 m) holding the surround dome (textured sphere from tools/splats/dome.py) and one GaussianSplattingComponent entity",
     "lifeSize": "metresPerUnit and camera pose from the catalogue (generator estimate)",
     "entrance": {
-     "form": {
-      "durationMs": 900,
-      "style": "diorama at 4% fades in where it stands"
-     },
-     "hold": "3 x load time, 1.2-9 s: a newly added splat is drawn only after a while, and the growth must be seen",
-     "grow": {
-      "durationMs": 2800,
+     "surround": {
+      "durationMs": 2400,
       "easing": "EaseInOutCubic",
-      "style": "scales about the pivot from the diorama to life size, until the viewer stands where the photo was taken"
+      "style": "the room dissolves into the place's sky and ground"
+     },
+     "hold": "3 x load time, 1.2-9 s: a newly added splat is drawn only after a while",
+     "scene": {
+      "durationMs": 1800,
+      "easing": "EaseInOutCubic",
+      "style": "fades in while settling from 108 % to life size about the viewer's eye"
      }
     },
     "exit": {
-     "shrink": {
-      "durationMs": 1500,
-      "easing": "EaseInOutCubic"
+     "scene": {
+      "durationMs": 700
      },
-     "unform": {
-      "durationMs": 500
+     "surround": {
+      "durationMs": 1600
      },
      "then": "closeStage, restore the hike volume"
     },
@@ -17904,7 +17904,9 @@ sui-sheet::part(surface) { width: max-content; }
      "system close"
     ],
     "whyThisApproach": "PICO SDK 6.1.9 offers no material or shader on splats, and overlapping splat entities do not blend reliably, so the transition is one splat animated by transform and opacity",
-    "fallbackReason": "A Gaussian splat is 3D content; no SpatialUI component renders it."
+    "fallbackReason": "A Gaussian splat is 3D content; no SpatialUI component renders it.",
+    "surround": "the photo continued into sky above and ground below (pull-push fill over a per-latitude gradient), on a double-sided sphere beyond the scene's farthest content (>= 600 m); it replaces the room",
+    "sceneQuality": "about 320-370k Gaussians (4 MB) per scene, true depth (no bas-relief), opacity feathered towards the photo's border so it blends into the surround"
    },
    "parts": {
     "splatStandIn": {
