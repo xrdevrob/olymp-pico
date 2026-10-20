@@ -82,6 +82,7 @@ private const val ENTER_FROM_SCALE = 0.94f
 private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
 private const val MIN_MARKER_SCALE = 0.001f
+private const val SPLAT_FLIP_X_DEG = 180f
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
@@ -91,6 +92,7 @@ private const val PLACE_OUT_MS = 380
 // Place view: about 38 cm tall, standing 8 cm above the plate, slightly towards the viewer.
 private const val PLACE_HEIGHT_M = 0.38f
 private const val PLACE_BASE_M = 0.08f
+private const val PLACE_GAP_M = 0.02f
 private const val PLACE_FORWARD_M = 0.06f
 private const val MAP_DIM = 0.3f
 
@@ -319,6 +321,9 @@ internal fun TrailLandscape(
             scene.place?.let { holder.removeChild(it); it.destroy(true) }
             val entity = Entity().apply {
                 components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource })
+                // The SDK reads SPZ with y down and z forward (measured in the emulator); the
+                // files are y up, so turn them half a turn about X to stand upright and face the viewer.
+                components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
             }
             holder.addChild(entity)
             scene.place = entity
@@ -363,14 +368,16 @@ private fun applyTransform(scene: LandscapeScene) {
 
 /**
  * Place view at [t] (0..1): the splat rises 4 cm and grows from 85% while fading in, standing
- * above the middle of the map and facing the viewer; the map dims behind it.
+ * just above the map's highest point and facing the viewer; the map dims behind it.
  */
 private fun applyPlace(scene: LandscapeScene, t: Float) {
     val holder = scene.placeHolder ?: return
     val s = PLACE_HEIGHT_M * (0.85f + 0.15f * t)
     holder.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, s, s))
-        setPosition(Vector3(0f, -scene.floorY + PLACE_BASE_M + 0.04f * t + PLACE_HEIGHT_M / 2, PLACE_FORWARD_M))
+        // Stand clear of the terrain: a 3D view inside the dimmed map would be hidden by its peaks.
+        val base = maxOf(PLACE_BASE_M, scene.size.y * scene.fit + PLACE_GAP_M)
+        setPosition(Vector3(0f, -scene.floorY + base + 0.04f * t + PLACE_HEIGHT_M / 2, PLACE_FORWARD_M))
     }
     holder.components[OpacityControllerComponent::class.java]?.opacity = t
     // The credit panel sits under the view at normal size.

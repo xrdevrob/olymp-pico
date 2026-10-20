@@ -139,7 +139,7 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `play walks the hiker to the finish, follows with the map and opens the finish waypoint`() = runTest {
+    fun `play walks the hiker to the finish, follows with the map and reveals the finish place`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onEvent(ExploreEvent.ExploreFront)
@@ -154,8 +154,28 @@ class ExploreViewModelTest {
         val s = vm.state.value
         assertFalse(s.playing)
         assertEquals(1f, s.progress?.fraction)
-        assertEquals(s.activeMountain!!.hike!!.milestones.lastIndex, s.selectedWaypoint)
+        // The Hörnlihütte has a destination splat, so arrival reveals it instead of the popover.
+        val finish = s.activeMountain!!.hike!!.milestones.lastIndex
+        assertEquals(finish, s.revealedPlace)
+        assertNull(s.selectedWaypoint)
         assertEquals(true, s.mapRotationDeg != 0f)
+    }
+
+    @Test
+    fun `play opens the finish waypoint when the finish has no place scene`() = runTest {
+        val noSplats = com.ambientintent.olymp.bundledCatalogue.map { country ->
+            country.copy(mountains = country.mountains.map { m ->
+                m.copy(hike = m.hike?.let { h -> h.copy(milestones = h.milestones.map { it.copy(splat = null) }) })
+            })
+        }
+        val vm = viewModel(FakeCatalogueRepository { noSplats })
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.TogglePlay)
+        advanceUntilIdle()
+        val s = vm.state.value
+        assertEquals(s.activeMountain!!.hike!!.milestones.lastIndex, s.selectedWaypoint)
+        assertNull(s.revealedPlace)
     }
 
     @Test
