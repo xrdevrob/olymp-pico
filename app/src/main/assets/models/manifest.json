@@ -1,0 +1,232 @@
+[
+  {
+    "id": "matterhorn-hoernliweg",
+    "mountain": "Matterhorn",
+    "mountainZh": "马特洪峰",
+    "hikeName": "Matterhorn · Hörnliweg",
+    "region": "Valais, Switzerland",
+    "summitMeters": 4478,
+    "distanceKm": 4.32,
+    "ascentM": 788,
+    "descentM": 114,
+    "attribution": "© swisstopo",
+    "landscapeFile": "matterhorn-hoernliweg-landscape.glb",
+    "puckFile": "matterhorn-hoernliweg-puck.glb",
+    "landscapeSizeMeters": [
+      0.5,
+      0.27519,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.12556,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        -0.399628,
+        0.916677
+      ],
+      "tileMeters": [
+        4805.12783750755,
+        4805.12783750755
+      ],
+      "landscape": {
+        "scale": 0.000104056,
+        "minElevation": 1966.0,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 3.3298e-05,
+        "verticalScale": 4.9947e-05,
+        "minElevation": 2114.367363747,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "eiger-trail",
+    "mountain": "Eiger",
+    "mountainZh": "艾格峰",
+    "hikeName": "Eiger · North Face Trail",
+    "region": "Bernese Oberland, Switzerland",
+    "summitMeters": 3967,
+    "distanceKm": 5.73,
+    "ascentM": 118,
+    "descentM": 808,
+    "attribution": "© swisstopo",
+    "landscapeFile": "eiger-trail-landscape.glb",
+    "puckFile": "eiger-trail-puck.glb",
+    "landscapeSizeMeters": [
+      0.5,
+      0.32756,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.15121,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.797075,
+        -0.603881
+      ],
+      "tileMeters": [
+        4160.820671994734,
+        4160.820671994734
+      ],
+      "landscape": {
+        "scale": 0.000120169,
+        "minElevation": 1362.1,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 3.8454e-05,
+        "verticalScale": 5.7681e-05,
+        "minElevation": 1474.711291665,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "pilatus-tomlishorn",
+    "mountain": "Pilatus",
+    "mountainZh": "皮拉图斯山",
+    "hikeName": "Pilatus · Tomlishorn",
+    "region": "Central Switzerland, Switzerland",
+    "summitMeters": 2128,
+    "distanceKm": 1.36,
+    "ascentM": 214,
+    "descentM": 187,
+    "attribution": "© swisstopo",
+    "landscapeFile": "pilatus-tomlishorn-landscape.glb",
+    "puckFile": "pilatus-tomlishorn-puck.glb",
+    "landscapeSizeMeters": [
+      0.5,
+      0.24839,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.11642,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        -0.546346,
+        0.83756
+      ],
+      "tileMeters": [
+        1767.1949005670226,
+        1767.1949005670226
+      ],
+      "landscape": {
+        "scale": 0.000282934,
+        "minElevation": 1302.5,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 9.0539e-05,
+        "verticalScale": 0.000135808,
+        "minElevation": 1325.018116353,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "rigi-kulm-kaltbad",
+    "mountain": "Rigi",
+    "mountainZh": "瑞吉山",
+    "hikeName": "Rigi · Kulm to Kaltbad",
+    "region": "Central Switzerland, Switzerland",
+    "summitMeters": 1798,
+    "distanceKm": 4.49,
+    "ascentM": 35,
+    "descentM": 397,
+    "attribution": "© swisstopo",
+    "landscapeFile": "rigi-kulm-kaltbad-landscape.glb",
+    "puckFile": "rigi-kulm-kaltbad-puck.glb",
+    "landscapeSizeMeters": [
+      0.5,
+      0.17126,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.07037,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        -0.695723,
+        0.71831
+      ],
+      "tileMeters": [
+        2999.1926455363637,
+        2999.1926455363637
+      ],
+      "landscape": {
+        "scale": 0.000166712,
+        "minElevation": 859.1,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 5.3348e-05,
+        "verticalScale": 8.0022e-05,
+        "minElevation": 1016.737101977,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "saentis-tierwis",
+    "mountain": "Säntis",
+    "mountainZh": "森蒂斯山",
+    "hikeName": "Säntis · via Tierwis",
+    "region": "Appenzell Alps, Switzerland",
+    "summitMeters": 2502,
+    "distanceKm": 4.77,
+    "ascentM": 1261,
+    "descentM": 124,
+    "attribution": "© swisstopo",
+    "landscapeFile": "saentis-tierwis-landscape.glb",
+    "puckFile": "saentis-tierwis-puck.glb",
+    "landscapeSizeMeters": [
+      0.5,
+      0.25703,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.12043,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        -0.3752,
+        -0.926944
+      ],
+      "tileMeters": [
+        2546.1619124485437,
+        2546.1619124485437
+      ],
+      "landscape": {
+        "scale": 0.000196374,
+        "minElevation": 1268.6,
+        "baseOffset": 0.015
+      },
+      "puck": {
+        "scale": 6.284e-05,
+        "verticalScale": 9.426e-05,
+        "minElevation": 1303.763345707,
+        "baseOffset": 0.008
+      }
+    }
+  }
+]

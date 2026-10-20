@@ -1,0 +1,6433 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "projectName": "Olymp for PICO",
+    "sourceMode": "product_doc",
+    "revision": 1
+  },
+  "experience": {
+    "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
+    "user": "Curious hiker or armchair traveller using PICO OS 6 in Shared Space",
+    "context": "Seated or standing at a desk or coffee table; the volume sits like a tabletop diorama about an arm's length to 1.5 m away, beside other apps",
+    "singleJob": "Pick a famous mountain from a 3D carousel, then understand its featured hike on a real-terrain landscape",
+    "space": "shared",
+    "form": "volumetric",
+    "signature": "The platter carousel: five real-terrain pucks orbit a slate platter at the bottom of the volume; the front puck is fully present, the rest fade with depth, and the chosen puck grows into its hike landscape in place"
+  },
+  "theme": {
+    "scheme": "vibrant",
+    "colorScheme": {
+      "fillPrimary": {
+        "source": "vibrant",
+        "role": "fillPrimary"
+      },
+      "fillSecondary": {
+        "source": "vibrant",
+        "role": "fillSecondary"
+      },
+      "fillTertiary": {
+        "source": "vibrant",
+        "role": "fillTertiary"
+      },
+      "fillLight": {
+        "source": "vibrant",
+        "role": "fillLight"
+      },
+      "labelPrimaryLight": {
+        "source": "vibrant",
+        "role": "labelPrimaryLight"
+      },
+      "labelPrimary": {
+        "source": "vibrant",
+        "role": "labelPrimary"
+      },
+      "labelSecondary": {
+        "source": "vibrant",
+        "role": "labelSecondary"
+      },
+      "labelTertiary": {
+        "source": "vibrant",
+        "role": "labelTertiary"
+      },
+      "labelQuaternary": {
+        "source": "vibrant",
+        "role": "labelQuaternary"
+      },
+      "lightenHover": {
+        "source": "vibrant",
+        "role": "lightenHover"
+      },
+      "lightenPressed": {
+        "source": "vibrant",
+        "role": "lightenPressed"
+      },
+      "error": {
+        "source": "vibrant",
+        "role": "error"
+      },
+      "alert": {
+        "source": "vibrant",
+        "role": "alert"
+      },
+      "passable": {
+        "source": "vibrant",
+        "role": "passable"
+      },
+      "interaction": {
+        "source": "vibrant",
+        "role": "interaction"
+      },
+      "dividerLine": {
+        "source": "vibrant",
+        "role": "dividerLine"
+      }
+    },
+    "brandColors": {
+      "trailBlue": "#2F7DF6",
+      "trailOutline": "#FFFFFF",
+      "waypointPeach": "#F6C4A0",
+      "waypointInk": "#3A2414",
+      "platterSlate": "#2F343A66",
+      "placeholderStone": "#FFFFFF2E"
+    },
+    "typography": {
+      "display": {
+        "family": "system-sans",
+        "sizeDp": 36,
+        "lineHeightDp": 44,
+        "weight": 700
+      },
+      "headline": {
+        "family": "system-sans",
+        "sizeDp": 24,
+        "lineHeightDp": 30,
+        "weight": 700
+      },
+      "title": {
+        "family": "system-sans",
+        "sizeDp": 20,
+        "lineHeightDp": 26,
+        "weight": 600
+      },
+      "body": {
+        "family": "system-sans",
+        "sizeDp": 16,
+        "lineHeightDp": 22,
+        "weight": 500
+      },
+      "label": {
+        "family": "system-sans",
+        "sizeDp": 14,
+        "lineHeightDp": 18,
+        "weight": 600
+      },
+      "caption": {
+        "family": "system-sans",
+        "sizeDp": 12,
+        "lineHeightDp": 16,
+        "weight": 500
+      }
+    },
+    "spacing": {
+      "small": 8,
+      "regular": 16,
+      "medium": 24,
+      "large": 32
+    }
+  },
+  "surfaces": [
+    {
+      "id": "hike-volume",
+      "type": "volumetric",
+      "defaultSize": {
+        "width": 960,
+        "height": 960,
+        "depth": 960,
+        "unit": "dp"
+      },
+      "minSize": {
+        "width": 800,
+        "height": 800,
+        "depth": 800,
+        "unit": "dp"
+      },
+      "maxSize": {
+        "width": 1440,
+        "height": 1440,
+        "depth": 1440,
+        "unit": "dp"
+      },
+      "rootNodeId": "hike-volume",
+      "placement": {
+        "space": "Shared Space, single Volumetric WindowContainer; coexists with other apps; no Stage, anchors, skybox or free ECS entities",
+        "defaultSizeEvidence": "Set explicitly to 960 x 960 x 960 dp. PICO OS 6.1 sources conflict on the implicit Volumetric default (960 vs 1280 dp); the explicit value was rendered in the PICO Emulator spike (Spatial SDK 6.1.9; OS reported 1920 px per side at density 320). Physical size on hardware is unverified; convert dp to metres only through PhysicalLengthConverter.",
+        "controlStrip": "Toolbar attachment at the volume's bottom front (control-strip), only in the landscape state"
+      }
+    }
+  ],
+  "initialStateId": "carousel",
+  "states": [
+    {
+      "id": "carousel",
+      "surfaceRoots": {
+        "hike-volume": "carousel-root"
+      }
+    },
+    {
+      "id": "landscape",
+      "surfaceRoots": {
+        "hike-volume": "landscape-root"
+      },
+      "entryAction": "enter-landscape"
+    },
+    {
+      "id": "landscape-unavailable",
+      "surfaceRoots": {
+        "hike-volume": "unavailable-root"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-explore",
+      "from": "carousel",
+      "to": "landscape",
+      "trigger": {
+        "nodeId": "explore-button",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "t-explore-front",
+      "from": "carousel",
+      "to": "landscape",
+      "trigger": {
+        "nodeId": "mountain-carousel",
+        "event": "front-item-tap"
+      }
+    },
+    {
+      "id": "t-explore-failed",
+      "from": "carousel",
+      "to": "landscape-unavailable",
+      "trigger": {
+        "nodeId": "explore-button",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "t-back",
+      "from": "landscape",
+      "to": "carousel",
+      "trigger": {
+        "nodeId": "back-button",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "t-unavailable-back",
+      "from": "landscape-unavailable",
+      "to": "carousel",
+      "trigger": {
+        "nodeId": "unavailable-back",
+        "event": "click-action"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set-country",
+      "type": "set",
+      "binding": "ui.countryIndex",
+      "purpose": "Swap the five carousel items to the chosen country with the countrySwitch fade/scale; reset ui.itemIndex to 0; platter stays",
+      "payload": {
+        "from": "event.detail.index",
+        "alsoSet": {
+          "ui.itemIndex": 0
+        }
+      }
+    },
+    {
+      "id": "rotate-to-item",
+      "type": "set",
+      "binding": "ui.itemIndex",
+      "purpose": "Rotate the ring so the tapped (or pager-selected) item comes to the front, easing per ring snap",
+      "payload": {
+        "from": "event.detail.index"
+      }
+    },
+    {
+      "id": "drag-carousel",
+      "type": "custom",
+      "binding": "ui.itemIndex",
+      "purpose": "Horizontal drag rotates the ring continuously (dpPerItem); on release snap to the nearest item and set ui.itemIndex",
+      "payload": {
+        "from": "event.detail.index"
+      }
+    },
+    {
+      "id": "explore",
+      "type": "custom",
+      "purpose": "Open the front item's hike. Only enabled when selectedHike.hasTerrain. If the landscape model loads (onLoaded) go to landscape, if it errors (onError) go to landscape-unavailable",
+      "payload": {
+        "guard": "selectedHike.hasTerrain",
+        "onLoaded": "t-explore",
+        "onLoadedFromFrontTap": "t-explore-front",
+        "onError": "t-explore-failed",
+        "statusPath": "selectedHike.landscapeStatus"
+      }
+    },
+    {
+      "id": "enter-landscape",
+      "type": "set",
+      "purpose": "Reset per-hike view state when a landscape opens",
+      "payload": {
+        "set": {
+          "ui.progress": 0,
+          "ui.styleIndex": 0,
+          "ui.selectedWaypointId": null
+        }
+      }
+    },
+    {
+      "id": "back",
+      "type": "transition",
+      "transitionId": "t-back",
+      "purpose": "Return to the carousel with the same country and front item"
+    },
+    {
+      "id": "back-from-unavailable",
+      "type": "transition",
+      "transitionId": "t-unavailable-back",
+      "purpose": "Return to the carousel after a load failure, selection kept"
+    },
+    {
+      "id": "set-progress",
+      "type": "set",
+      "binding": "ui.progress",
+      "purpose": "Move the hiker marker along the trail and update the position readout",
+      "payload": {
+        "from": "event.detail.value"
+      }
+    },
+    {
+      "id": "set-style",
+      "type": "set",
+      "binding": "ui.styleIndex",
+      "purpose": "Switch the landscape between Terrain and Aerial surfaces (same geometry)",
+      "payload": {
+        "from": "event.detail.index"
+      }
+    },
+    {
+      "id": "select-waypoint",
+      "type": "set",
+      "binding": "ui.selectedWaypointId",
+      "purpose": "Show the detail popover for the tapped waypoint marker",
+      "payload": {
+        "from": "event.detail.id"
+      }
+    },
+    {
+      "id": "dismiss-waypoint",
+      "type": "dismiss",
+      "binding": "ui.selectedWaypointId",
+      "purpose": "Close the waypoint popover (outside tap or Escape)",
+      "value": null
+    }
+  ],
+  "dataCases": {
+    "normal": {
+      "description": "All five Swiss hikes with real pucks and landscapes (terrain + aerial styles); China shows five honest placeholders (terrain in preparation, Explore disabled).",
+      "mountains": {
+        "switzerland": [
+          {
+            "id": "matterhorn",
+            "name": {
+              "en": "Matterhorn",
+              "zh-Hans": "马特洪峰"
+            },
+            "region": {
+              "en": "Valais, Switzerland",
+              "zh-Hans": "瑞士 · 瓦莱州"
+            },
+            "summitM": 4478,
+            "country": "switzerland",
+            "hike": {
+              "id": "matterhorn-hoernliweg",
+              "name": {
+                "en": "Hörnliweg",
+                "zh-Hans": "霍恩利小径"
+              },
+              "hasRouteData": true,
+              "km": 4.32,
+              "ascentM": 788,
+              "descentM": 114,
+              "walkMinutes": 95,
+              "attribution": "© swisstopo",
+              "puckModel": "model-matterhorn-puck",
+              "landscapeModels": {
+                "aerial": "model-matterhorn-landscape",
+                "terrain": "model-matterhorn-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "ready",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Schwarzsee",
+                    "zh-Hans": "Schwarzsee"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2587
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 2672
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 2843
+                },
+                {
+                  "id": "distance-3000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "3 km",
+                    "zh-Hans": "3 公里"
+                  },
+                  "km": 3.0,
+                  "elevationM": 2938
+                },
+                {
+                  "id": "finish-4316",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Hörnlihütte",
+                    "zh-Hans": "Hörnlihütte"
+                  },
+                  "km": 4.32,
+                  "elevationM": 3263
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2586
+                ],
+                [
+                  0.11,
+                  2581
+                ],
+                [
+                  0.22,
+                  2575
+                ],
+                [
+                  0.32,
+                  2573
+                ],
+                [
+                  0.43,
+                  2582
+                ],
+                [
+                  0.54,
+                  2603
+                ],
+                [
+                  0.65,
+                  2634
+                ],
+                [
+                  0.76,
+                  2646
+                ],
+                [
+                  0.86,
+                  2643
+                ],
+                [
+                  0.97,
+                  2659
+                ],
+                [
+                  1.08,
+                  2683
+                ],
+                [
+                  1.19,
+                  2707
+                ],
+                [
+                  1.3,
+                  2734
+                ],
+                [
+                  1.4,
+                  2755
+                ],
+                [
+                  1.51,
+                  2760
+                ],
+                [
+                  1.62,
+                  2778
+                ],
+                [
+                  1.73,
+                  2795
+                ],
+                [
+                  1.84,
+                  2820
+                ],
+                [
+                  1.94,
+                  2833
+                ],
+                [
+                  2.05,
+                  2857
+                ],
+                [
+                  2.16,
+                  2870
+                ],
+                [
+                  2.27,
+                  2887
+                ],
+                [
+                  2.38,
+                  2905
+                ],
+                [
+                  2.48,
+                  2914
+                ],
+                [
+                  2.59,
+                  2923
+                ],
+                [
+                  2.7,
+                  2926
+                ],
+                [
+                  2.81,
+                  2929
+                ],
+                [
+                  2.92,
+                  2935
+                ],
+                [
+                  3.02,
+                  2938
+                ],
+                [
+                  3.13,
+                  2943
+                ],
+                [
+                  3.24,
+                  2968
+                ],
+                [
+                  3.35,
+                  3001
+                ],
+                [
+                  3.46,
+                  3033
+                ],
+                [
+                  3.56,
+                  3060
+                ],
+                [
+                  3.67,
+                  3095
+                ],
+                [
+                  3.78,
+                  3126
+                ],
+                [
+                  3.89,
+                  3147
+                ],
+                [
+                  4.0,
+                  3178
+                ],
+                [
+                  4.1,
+                  3204
+                ],
+                [
+                  4.21,
+                  3235
+                ],
+                [
+                  4.32,
+                  3261
+                ]
+              ]
+            }
+          },
+          {
+            "id": "eiger",
+            "name": {
+              "en": "Eiger",
+              "zh-Hans": "艾格峰"
+            },
+            "region": {
+              "en": "Bernese Oberland, Switzerland",
+              "zh-Hans": "瑞士 · 伯尔尼高地"
+            },
+            "summitM": 3967,
+            "country": "switzerland",
+            "hike": {
+              "id": "eiger-trail",
+              "name": {
+                "en": "Eiger Trail",
+                "zh-Hans": "艾格步道"
+              },
+              "hasRouteData": true,
+              "km": 5.73,
+              "ascentM": 118,
+              "descentM": 808,
+              "walkMinutes": 85,
+              "attribution": "© swisstopo",
+              "puckModel": "model-eiger-puck",
+              "landscapeModels": {
+                "aerial": "model-eiger-landscape",
+                "terrain": "model-eiger-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "ready",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Eigergletscher",
+                    "zh-Hans": "Eigergletscher"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2320
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 2273
+                },
+                {
+                  "id": "place-2241",
+                  "kind": "place",
+                  "name": {
+                    "en": "Eiger north face trail",
+                    "zh-Hans": "Eiger north face trail"
+                  },
+                  "km": 2.24,
+                  "elevationM": 2060
+                },
+                {
+                  "id": "distance-3000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "3 km",
+                    "zh-Hans": "3 公里"
+                  },
+                  "km": 3.0,
+                  "elevationM": 2013
+                },
+                {
+                  "id": "distance-4000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "4 km",
+                    "zh-Hans": "4 公里"
+                  },
+                  "km": 4.0,
+                  "elevationM": 1896
+                },
+                {
+                  "id": "place-4401",
+                  "kind": "place",
+                  "name": {
+                    "en": "Eigertrail junction",
+                    "zh-Hans": "Eigertrail junction"
+                  },
+                  "km": 4.4,
+                  "elevationM": 1822
+                },
+                {
+                  "id": "distance-5000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "5 km",
+                    "zh-Hans": "5 公里"
+                  },
+                  "km": 5.0,
+                  "elevationM": 1706
+                },
+                {
+                  "id": "finish-5731",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Alpiglen",
+                    "zh-Hans": "Alpiglen"
+                  },
+                  "km": 5.73,
+                  "elevationM": 1630
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2320
+                ],
+                [
+                  0.14,
+                  2312
+                ],
+                [
+                  0.29,
+                  2284
+                ],
+                [
+                  0.43,
+                  2251
+                ],
+                [
+                  0.57,
+                  2238
+                ],
+                [
+                  0.72,
+                  2248
+                ],
+                [
+                  0.86,
+                  2283
+                ],
+                [
+                  1.0,
+                  2273
+                ],
+                [
+                  1.15,
+                  2258
+                ],
+                [
+                  1.29,
+                  2230
+                ],
+                [
+                  1.43,
+                  2200
+                ],
+                [
+                  1.58,
+                  2173
+                ],
+                [
+                  1.72,
+                  2131
+                ],
+                [
+                  1.86,
+                  2096
+                ],
+                [
+                  2.01,
+                  2072
+                ],
+                [
+                  2.15,
+                  2064
+                ],
+                [
+                  2.29,
+                  2058
+                ],
+                [
+                  2.44,
+                  2053
+                ],
+                [
+                  2.58,
+                  2046
+                ],
+                [
+                  2.72,
+                  2033
+                ],
+                [
+                  2.86,
+                  2015
+                ],
+                [
+                  3.01,
+                  2013
+                ],
+                [
+                  3.15,
+                  2015
+                ],
+                [
+                  3.29,
+                  2001
+                ],
+                [
+                  3.44,
+                  1983
+                ],
+                [
+                  3.58,
+                  1970
+                ],
+                [
+                  3.72,
+                  1941
+                ],
+                [
+                  3.87,
+                  1926
+                ],
+                [
+                  4.01,
+                  1892
+                ],
+                [
+                  4.15,
+                  1872
+                ],
+                [
+                  4.3,
+                  1839
+                ],
+                [
+                  4.44,
+                  1816
+                ],
+                [
+                  4.58,
+                  1781
+                ],
+                [
+                  4.73,
+                  1756
+                ],
+                [
+                  4.87,
+                  1735
+                ],
+                [
+                  5.01,
+                  1702
+                ],
+                [
+                  5.16,
+                  1674
+                ],
+                [
+                  5.3,
+                  1648
+                ],
+                [
+                  5.44,
+                  1628
+                ],
+                [
+                  5.59,
+                  1619
+                ],
+                [
+                  5.73,
+                  1630
+                ]
+              ]
+            }
+          },
+          {
+            "id": "pilatus",
+            "name": {
+              "en": "Pilatus",
+              "zh-Hans": "皮拉图斯山"
+            },
+            "region": {
+              "en": "Central Switzerland",
+              "zh-Hans": "瑞士中部"
+            },
+            "summitM": 2128,
+            "country": "switzerland",
+            "hike": {
+              "id": "pilatus-tomlishorn",
+              "name": {
+                "en": "Tomlishorn",
+                "zh-Hans": "通利斯霍恩步道"
+              },
+              "hasRouteData": true,
+              "km": 1.36,
+              "ascentM": 214,
+              "descentM": 187,
+              "walkMinutes": 20,
+              "attribution": "© swisstopo",
+              "puckModel": "model-pilatus-puck",
+              "landscapeModels": {
+                "aerial": "model-pilatus-landscape",
+                "terrain": "model-pilatus-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "ready",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Pilatus Kulm",
+                    "zh-Hans": "Pilatus Kulm"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2062
+                },
+                {
+                  "id": "finish-1363",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Tomlishorn",
+                    "zh-Hans": "Tomlishorn"
+                  },
+                  "km": 1.36,
+                  "elevationM": 2090
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2062
+                ],
+                [
+                  0.03,
+                  2061
+                ],
+                [
+                  0.07,
+                  2066
+                ],
+                [
+                  0.1,
+                  2063
+                ],
+                [
+                  0.14,
+                  2064
+                ],
+                [
+                  0.17,
+                  2059
+                ],
+                [
+                  0.2,
+                  2066
+                ],
+                [
+                  0.24,
+                  2064
+                ],
+                [
+                  0.27,
+                  2062
+                ],
+                [
+                  0.31,
+                  2062
+                ],
+                [
+                  0.34,
+                  2058
+                ],
+                [
+                  0.37,
+                  2058
+                ],
+                [
+                  0.41,
+                  2056
+                ],
+                [
+                  0.44,
+                  2057
+                ],
+                [
+                  0.48,
+                  2059
+                ],
+                [
+                  0.51,
+                  2066
+                ],
+                [
+                  0.54,
+                  2059
+                ],
+                [
+                  0.58,
+                  2059
+                ],
+                [
+                  0.61,
+                  2058
+                ],
+                [
+                  0.65,
+                  2056
+                ],
+                [
+                  0.68,
+                  2053
+                ],
+                [
+                  0.71,
+                  2050
+                ],
+                [
+                  0.75,
+                  2047
+                ],
+                [
+                  0.78,
+                  2045
+                ],
+                [
+                  0.82,
+                  2041
+                ],
+                [
+                  0.85,
+                  2039
+                ],
+                [
+                  0.88,
+                  2040
+                ],
+                [
+                  0.92,
+                  2040
+                ],
+                [
+                  0.95,
+                  2043
+                ],
+                [
+                  0.99,
+                  2043
+                ],
+                [
+                  1.02,
+                  2051
+                ],
+                [
+                  1.05,
+                  2059
+                ],
+                [
+                  1.09,
+                  2057
+                ],
+                [
+                  1.12,
+                  2057
+                ],
+                [
+                  1.16,
+                  2059
+                ],
+                [
+                  1.19,
+                  2066
+                ],
+                [
+                  1.22,
+                  2071
+                ],
+                [
+                  1.26,
+                  2075
+                ],
+                [
+                  1.29,
+                  2079
+                ],
+                [
+                  1.33,
+                  2084
+                ],
+                [
+                  1.36,
+                  2090
+                ]
+              ]
+            }
+          },
+          {
+            "id": "rigi",
+            "name": {
+              "en": "Rigi",
+              "zh-Hans": "瑞吉山"
+            },
+            "region": {
+              "en": "Central Switzerland",
+              "zh-Hans": "瑞士中部"
+            },
+            "summitM": 1798,
+            "country": "switzerland",
+            "hike": {
+              "id": "rigi-kulm-kaltbad",
+              "name": {
+                "en": "Kulm – Kaltbad",
+                "zh-Hans": "瑞吉山顶 – 卡尔特巴德"
+              },
+              "hasRouteData": true,
+              "km": 4.49,
+              "ascentM": 35,
+              "descentM": 397,
+              "walkMinutes": 55,
+              "attribution": "© swisstopo",
+              "puckModel": "model-rigi-puck",
+              "landscapeModels": {
+                "aerial": "model-rigi-landscape",
+                "terrain": "model-rigi-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "ready",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Rigi Kulm",
+                    "zh-Hans": "Rigi Kulm"
+                  },
+                  "km": 0.0,
+                  "elevationM": 1797
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 1639
+                },
+                {
+                  "id": "place-1431",
+                  "kind": "place",
+                  "name": {
+                    "en": "Rigi Staffel",
+                    "zh-Hans": "Rigi Staffel"
+                  },
+                  "km": 1.43,
+                  "elevationM": 1599
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 1586
+                },
+                {
+                  "id": "place-2750",
+                  "kind": "place",
+                  "name": {
+                    "en": "Staffelhöhe",
+                    "zh-Hans": "Staffelhöhe"
+                  },
+                  "km": 2.75,
+                  "elevationM": 1566
+                },
+                {
+                  "id": "place-3648",
+                  "kind": "place",
+                  "name": {
+                    "en": "Känzeli",
+                    "zh-Hans": "Känzeli"
+                  },
+                  "km": 3.65,
+                  "elevationM": 1464
+                },
+                {
+                  "id": "finish-4493",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Rigi Kaltbad",
+                    "zh-Hans": "Rigi Kaltbad"
+                  },
+                  "km": 4.49,
+                  "elevationM": 1436
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  1797
+                ],
+                [
+                  0.11,
+                  1776
+                ],
+                [
+                  0.22,
+                  1761
+                ],
+                [
+                  0.34,
+                  1738
+                ],
+                [
+                  0.45,
+                  1720
+                ],
+                [
+                  0.56,
+                  1714
+                ],
+                [
+                  0.67,
+                  1696
+                ],
+                [
+                  0.79,
+                  1678
+                ],
+                [
+                  0.9,
+                  1660
+                ],
+                [
+                  1.01,
+                  1637
+                ],
+                [
+                  1.12,
+                  1622
+                ],
+                [
+                  1.23,
+                  1605
+                ],
+                [
+                  1.35,
+                  1607
+                ],
+                [
+                  1.46,
+                  1602
+                ],
+                [
+                  1.57,
+                  1609
+                ],
+                [
+                  1.68,
+                  1600
+                ],
+                [
+                  1.8,
+                  1594
+                ],
+                [
+                  1.91,
+                  1588
+                ],
+                [
+                  2.02,
+                  1586
+                ],
+                [
+                  2.13,
+                  1584
+                ],
+                [
+                  2.24,
+                  1578
+                ],
+                [
+                  2.36,
+                  1571
+                ],
+                [
+                  2.47,
+                  1562
+                ],
+                [
+                  2.58,
+                  1556
+                ],
+                [
+                  2.69,
+                  1564
+                ],
+                [
+                  2.81,
+                  1568
+                ],
+                [
+                  2.92,
+                  1565
+                ],
+                [
+                  3.03,
+                  1555
+                ],
+                [
+                  3.14,
+                  1536
+                ],
+                [
+                  3.26,
+                  1517
+                ],
+                [
+                  3.37,
+                  1500
+                ],
+                [
+                  3.48,
+                  1487
+                ],
+                [
+                  3.59,
+                  1470
+                ],
+                [
+                  3.7,
+                  1461
+                ],
+                [
+                  3.82,
+                  1455
+                ],
+                [
+                  3.93,
+                  1454
+                ],
+                [
+                  4.04,
+                  1454
+                ],
+                [
+                  4.15,
+                  1452
+                ],
+                [
+                  4.27,
+                  1444
+                ],
+                [
+                  4.38,
+                  1438
+                ],
+                [
+                  4.49,
+                  1436
+                ]
+              ]
+            }
+          },
+          {
+            "id": "saentis",
+            "name": {
+              "en": "Säntis",
+              "zh-Hans": "森蒂斯山"
+            },
+            "region": {
+              "en": "Appenzell Alps, Switzerland",
+              "zh-Hans": "瑞士 · 阿彭策尔阿尔卑斯"
+            },
+            "summitM": 2502,
+            "country": "switzerland",
+            "hike": {
+              "id": "saentis-tierwis",
+              "name": {
+                "en": "Tierwis",
+                "zh-Hans": "经蒂尔维斯"
+              },
+              "hasRouteData": true,
+              "km": 4.77,
+              "ascentM": 1261,
+              "descentM": 124,
+              "walkMinutes": 145,
+              "attribution": "© swisstopo",
+              "puckModel": "model-saentis-puck",
+              "landscapeModels": {
+                "aerial": "model-saentis-landscape",
+                "terrain": "model-saentis-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "ready",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Schwägalp",
+                    "zh-Hans": "Schwägalp"
+                  },
+                  "km": 0.0,
+                  "elevationM": 1350
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 1492
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 1813
+                },
+                {
+                  "id": "place-3062",
+                  "kind": "place",
+                  "name": {
+                    "en": "Tierwis",
+                    "zh-Hans": "Tierwis"
+                  },
+                  "km": 3.06,
+                  "elevationM": 2085
+                },
+                {
+                  "id": "distance-4000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "4 km",
+                    "zh-Hans": "4 公里"
+                  },
+                  "km": 4.0,
+                  "elevationM": 2244
+                },
+                {
+                  "id": "finish-4767",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Säntis",
+                    "zh-Hans": "Säntis"
+                  },
+                  "km": 4.77,
+                  "elevationM": 2487
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  1350
+                ],
+                [
+                  0.12,
+                  1344
+                ],
+                [
+                  0.24,
+                  1348
+                ],
+                [
+                  0.36,
+                  1357
+                ],
+                [
+                  0.48,
+                  1354
+                ],
+                [
+                  0.6,
+                  1382
+                ],
+                [
+                  0.72,
+                  1411
+                ],
+                [
+                  0.83,
+                  1445
+                ],
+                [
+                  0.95,
+                  1482
+                ],
+                [
+                  1.07,
+                  1513
+                ],
+                [
+                  1.19,
+                  1562
+                ],
+                [
+                  1.31,
+                  1598
+                ],
+                [
+                  1.43,
+                  1620
+                ],
+                [
+                  1.55,
+                  1659
+                ],
+                [
+                  1.67,
+                  1711
+                ],
+                [
+                  1.79,
+                  1755
+                ],
+                [
+                  1.91,
+                  1789
+                ],
+                [
+                  2.03,
+                  1822
+                ],
+                [
+                  2.15,
+                  1856
+                ],
+                [
+                  2.27,
+                  1888
+                ],
+                [
+                  2.38,
+                  1916
+                ],
+                [
+                  2.5,
+                  1923
+                ],
+                [
+                  2.62,
+                  1943
+                ],
+                [
+                  2.74,
+                  1986
+                ],
+                [
+                  2.86,
+                  2020
+                ],
+                [
+                  2.98,
+                  2061
+                ],
+                [
+                  3.1,
+                  2086
+                ],
+                [
+                  3.22,
+                  2127
+                ],
+                [
+                  3.34,
+                  2151
+                ],
+                [
+                  3.46,
+                  2151
+                ],
+                [
+                  3.58,
+                  2158
+                ],
+                [
+                  3.7,
+                  2157
+                ],
+                [
+                  3.82,
+                  2192
+                ],
+                [
+                  3.94,
+                  2225
+                ],
+                [
+                  4.05,
+                  2258
+                ],
+                [
+                  4.17,
+                  2297
+                ],
+                [
+                  4.29,
+                  2344
+                ],
+                [
+                  4.41,
+                  2386
+                ],
+                [
+                  4.53,
+                  2408
+                ],
+                [
+                  4.65,
+                  2416
+                ],
+                [
+                  4.77,
+                  2487
+                ]
+              ]
+            }
+          }
+        ],
+        "china": [
+          {
+            "id": "huangshan",
+            "name": {
+              "en": "Huangshan",
+              "zh-Hans": "黄山"
+            },
+            "region": {
+              "en": "Anhui, China",
+              "zh-Hans": "中国 · 安徽"
+            },
+            "summitM": 1864,
+            "country": "china",
+            "hike": {
+              "id": "huangshan-featured",
+              "name": {
+                "en": "Front-mountain route: Yungu → Bright Summit → Yuping",
+                "zh-Hans": "前山线路：云谷 → 光明顶 → 玉屏"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "taishan",
+            "name": {
+              "en": "Taishan",
+              "zh-Hans": "泰山"
+            },
+            "region": {
+              "en": "Shandong, China",
+              "zh-Hans": "中国 · 山东"
+            },
+            "summitM": 1545,
+            "country": "china",
+            "hike": {
+              "id": "taishan-featured",
+              "name": {
+                "en": "Red Gate → South Gate to Heaven → Jade Emperor Peak",
+                "zh-Hans": "红门 → 南天门 → 玉皇顶"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "huashan",
+            "name": {
+              "en": "Huashan",
+              "zh-Hans": "华山"
+            },
+            "region": {
+              "en": "Shaanxi, China",
+              "zh-Hans": "中国 · 陕西"
+            },
+            "summitM": 2155,
+            "country": "china",
+            "hike": {
+              "id": "huashan-featured",
+              "name": {
+                "en": "North Peak → Green Dragon Ridge → South Peak",
+                "zh-Hans": "北峰 → 苍龙岭 → 南峰"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "emeishan",
+            "name": {
+              "en": "Emeishan",
+              "zh-Hans": "峨眉山"
+            },
+            "region": {
+              "en": "Sichuan, China",
+              "zh-Hans": "中国 · 四川"
+            },
+            "summitM": 3099,
+            "country": "china",
+            "hike": {
+              "id": "emeishan-featured",
+              "name": {
+                "en": "Leidongping → Jinding (Golden Summit)",
+                "zh-Hans": "雷洞坪 → 金顶"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "yulong-xueshan",
+            "name": {
+              "en": "Yulong Xueshan",
+              "zh-Hans": "玉龙雪山"
+            },
+            "region": {
+              "en": "Yunnan, China",
+              "zh-Hans": "中国 · 云南"
+            },
+            "summitM": 5596,
+            "country": "china",
+            "hike": {
+              "id": "yulong-xueshan-featured",
+              "name": {
+                "en": "Spruce Meadow / Yak Meadow trail",
+                "zh-Hans": "云杉坪 / 牦牛坪步道"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          }
+        ]
+      }
+    },
+    "fallback": {
+      "description": "V1 reality: only Matterhorn has a puck and an aerial-only landscape (style toggle hidden); the other four Swiss pucks are pending and render as placeholder pucks with Explore disabled; China placeholders as in normal.",
+      "mountains": {
+        "switzerland": [
+          {
+            "id": "matterhorn",
+            "name": {
+              "en": "Matterhorn",
+              "zh-Hans": "马特洪峰"
+            },
+            "region": {
+              "en": "Valais, Switzerland",
+              "zh-Hans": "瑞士 · 瓦莱州"
+            },
+            "summitM": 4478,
+            "country": "switzerland",
+            "hike": {
+              "id": "matterhorn-hoernliweg",
+              "name": {
+                "en": "Hörnliweg",
+                "zh-Hans": "霍恩利小径"
+              },
+              "hasRouteData": true,
+              "km": 4.32,
+              "ascentM": 788,
+              "descentM": 114,
+              "walkMinutes": 95,
+              "attribution": "© swisstopo",
+              "puckModel": "model-matterhorn-puck",
+              "landscapeModels": {
+                "aerial": "model-matterhorn-landscape",
+                "terrain": "model-matterhorn-landscape-terrain"
+              },
+              "styles": [
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "ready",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Schwarzsee",
+                    "zh-Hans": "Schwarzsee"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2587
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 2672
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 2843
+                },
+                {
+                  "id": "distance-3000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "3 km",
+                    "zh-Hans": "3 公里"
+                  },
+                  "km": 3.0,
+                  "elevationM": 2938
+                },
+                {
+                  "id": "finish-4316",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Hörnlihütte",
+                    "zh-Hans": "Hörnlihütte"
+                  },
+                  "km": 4.32,
+                  "elevationM": 3263
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2586
+                ],
+                [
+                  0.11,
+                  2581
+                ],
+                [
+                  0.22,
+                  2575
+                ],
+                [
+                  0.32,
+                  2573
+                ],
+                [
+                  0.43,
+                  2582
+                ],
+                [
+                  0.54,
+                  2603
+                ],
+                [
+                  0.65,
+                  2634
+                ],
+                [
+                  0.76,
+                  2646
+                ],
+                [
+                  0.86,
+                  2643
+                ],
+                [
+                  0.97,
+                  2659
+                ],
+                [
+                  1.08,
+                  2683
+                ],
+                [
+                  1.19,
+                  2707
+                ],
+                [
+                  1.3,
+                  2734
+                ],
+                [
+                  1.4,
+                  2755
+                ],
+                [
+                  1.51,
+                  2760
+                ],
+                [
+                  1.62,
+                  2778
+                ],
+                [
+                  1.73,
+                  2795
+                ],
+                [
+                  1.84,
+                  2820
+                ],
+                [
+                  1.94,
+                  2833
+                ],
+                [
+                  2.05,
+                  2857
+                ],
+                [
+                  2.16,
+                  2870
+                ],
+                [
+                  2.27,
+                  2887
+                ],
+                [
+                  2.38,
+                  2905
+                ],
+                [
+                  2.48,
+                  2914
+                ],
+                [
+                  2.59,
+                  2923
+                ],
+                [
+                  2.7,
+                  2926
+                ],
+                [
+                  2.81,
+                  2929
+                ],
+                [
+                  2.92,
+                  2935
+                ],
+                [
+                  3.02,
+                  2938
+                ],
+                [
+                  3.13,
+                  2943
+                ],
+                [
+                  3.24,
+                  2968
+                ],
+                [
+                  3.35,
+                  3001
+                ],
+                [
+                  3.46,
+                  3033
+                ],
+                [
+                  3.56,
+                  3060
+                ],
+                [
+                  3.67,
+                  3095
+                ],
+                [
+                  3.78,
+                  3126
+                ],
+                [
+                  3.89,
+                  3147
+                ],
+                [
+                  4.0,
+                  3178
+                ],
+                [
+                  4.1,
+                  3204
+                ],
+                [
+                  4.21,
+                  3235
+                ],
+                [
+                  4.32,
+                  3261
+                ]
+              ]
+            }
+          },
+          {
+            "id": "eiger",
+            "name": {
+              "en": "Eiger",
+              "zh-Hans": "艾格峰"
+            },
+            "region": {
+              "en": "Bernese Oberland, Switzerland",
+              "zh-Hans": "瑞士 · 伯尔尼高地"
+            },
+            "summitM": 3967,
+            "country": "switzerland",
+            "hike": {
+              "id": "eiger-trail",
+              "name": {
+                "en": "Eiger Trail",
+                "zh-Hans": "艾格步道"
+              },
+              "hasRouteData": true,
+              "km": 5.73,
+              "ascentM": 118,
+              "descentM": 808,
+              "walkMinutes": 85,
+              "attribution": "© swisstopo",
+              "puckModel": "model-eiger-puck",
+              "landscapeModels": {
+                "aerial": "model-eiger-landscape",
+                "terrain": "model-eiger-landscape-terrain"
+              },
+              "styles": [],
+              "puckStatus": "pending",
+              "landscapeStatus": "pending",
+              "hasTerrain": false,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Eigergletscher",
+                    "zh-Hans": "Eigergletscher"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2320
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 2273
+                },
+                {
+                  "id": "place-2241",
+                  "kind": "place",
+                  "name": {
+                    "en": "Eiger north face trail",
+                    "zh-Hans": "Eiger north face trail"
+                  },
+                  "km": 2.24,
+                  "elevationM": 2060
+                },
+                {
+                  "id": "distance-3000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "3 km",
+                    "zh-Hans": "3 公里"
+                  },
+                  "km": 3.0,
+                  "elevationM": 2013
+                },
+                {
+                  "id": "distance-4000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "4 km",
+                    "zh-Hans": "4 公里"
+                  },
+                  "km": 4.0,
+                  "elevationM": 1896
+                },
+                {
+                  "id": "place-4401",
+                  "kind": "place",
+                  "name": {
+                    "en": "Eigertrail junction",
+                    "zh-Hans": "Eigertrail junction"
+                  },
+                  "km": 4.4,
+                  "elevationM": 1822
+                },
+                {
+                  "id": "distance-5000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "5 km",
+                    "zh-Hans": "5 公里"
+                  },
+                  "km": 5.0,
+                  "elevationM": 1706
+                },
+                {
+                  "id": "finish-5731",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Alpiglen",
+                    "zh-Hans": "Alpiglen"
+                  },
+                  "km": 5.73,
+                  "elevationM": 1630
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2320
+                ],
+                [
+                  0.14,
+                  2312
+                ],
+                [
+                  0.29,
+                  2284
+                ],
+                [
+                  0.43,
+                  2251
+                ],
+                [
+                  0.57,
+                  2238
+                ],
+                [
+                  0.72,
+                  2248
+                ],
+                [
+                  0.86,
+                  2283
+                ],
+                [
+                  1.0,
+                  2273
+                ],
+                [
+                  1.15,
+                  2258
+                ],
+                [
+                  1.29,
+                  2230
+                ],
+                [
+                  1.43,
+                  2200
+                ],
+                [
+                  1.58,
+                  2173
+                ],
+                [
+                  1.72,
+                  2131
+                ],
+                [
+                  1.86,
+                  2096
+                ],
+                [
+                  2.01,
+                  2072
+                ],
+                [
+                  2.15,
+                  2064
+                ],
+                [
+                  2.29,
+                  2058
+                ],
+                [
+                  2.44,
+                  2053
+                ],
+                [
+                  2.58,
+                  2046
+                ],
+                [
+                  2.72,
+                  2033
+                ],
+                [
+                  2.86,
+                  2015
+                ],
+                [
+                  3.01,
+                  2013
+                ],
+                [
+                  3.15,
+                  2015
+                ],
+                [
+                  3.29,
+                  2001
+                ],
+                [
+                  3.44,
+                  1983
+                ],
+                [
+                  3.58,
+                  1970
+                ],
+                [
+                  3.72,
+                  1941
+                ],
+                [
+                  3.87,
+                  1926
+                ],
+                [
+                  4.01,
+                  1892
+                ],
+                [
+                  4.15,
+                  1872
+                ],
+                [
+                  4.3,
+                  1839
+                ],
+                [
+                  4.44,
+                  1816
+                ],
+                [
+                  4.58,
+                  1781
+                ],
+                [
+                  4.73,
+                  1756
+                ],
+                [
+                  4.87,
+                  1735
+                ],
+                [
+                  5.01,
+                  1702
+                ],
+                [
+                  5.16,
+                  1674
+                ],
+                [
+                  5.3,
+                  1648
+                ],
+                [
+                  5.44,
+                  1628
+                ],
+                [
+                  5.59,
+                  1619
+                ],
+                [
+                  5.73,
+                  1630
+                ]
+              ]
+            }
+          },
+          {
+            "id": "pilatus",
+            "name": {
+              "en": "Pilatus",
+              "zh-Hans": "皮拉图斯山"
+            },
+            "region": {
+              "en": "Central Switzerland",
+              "zh-Hans": "瑞士中部"
+            },
+            "summitM": 2128,
+            "country": "switzerland",
+            "hike": {
+              "id": "pilatus-tomlishorn",
+              "name": {
+                "en": "Tomlishorn",
+                "zh-Hans": "通利斯霍恩步道"
+              },
+              "hasRouteData": true,
+              "km": 1.36,
+              "ascentM": 214,
+              "descentM": 187,
+              "walkMinutes": 20,
+              "attribution": "© swisstopo",
+              "puckModel": "model-pilatus-puck",
+              "landscapeModels": {
+                "aerial": "model-pilatus-landscape",
+                "terrain": "model-pilatus-landscape-terrain"
+              },
+              "styles": [],
+              "puckStatus": "pending",
+              "landscapeStatus": "pending",
+              "hasTerrain": false,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Pilatus Kulm",
+                    "zh-Hans": "Pilatus Kulm"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2062
+                },
+                {
+                  "id": "finish-1363",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Tomlishorn",
+                    "zh-Hans": "Tomlishorn"
+                  },
+                  "km": 1.36,
+                  "elevationM": 2090
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2062
+                ],
+                [
+                  0.03,
+                  2061
+                ],
+                [
+                  0.07,
+                  2066
+                ],
+                [
+                  0.1,
+                  2063
+                ],
+                [
+                  0.14,
+                  2064
+                ],
+                [
+                  0.17,
+                  2059
+                ],
+                [
+                  0.2,
+                  2066
+                ],
+                [
+                  0.24,
+                  2064
+                ],
+                [
+                  0.27,
+                  2062
+                ],
+                [
+                  0.31,
+                  2062
+                ],
+                [
+                  0.34,
+                  2058
+                ],
+                [
+                  0.37,
+                  2058
+                ],
+                [
+                  0.41,
+                  2056
+                ],
+                [
+                  0.44,
+                  2057
+                ],
+                [
+                  0.48,
+                  2059
+                ],
+                [
+                  0.51,
+                  2066
+                ],
+                [
+                  0.54,
+                  2059
+                ],
+                [
+                  0.58,
+                  2059
+                ],
+                [
+                  0.61,
+                  2058
+                ],
+                [
+                  0.65,
+                  2056
+                ],
+                [
+                  0.68,
+                  2053
+                ],
+                [
+                  0.71,
+                  2050
+                ],
+                [
+                  0.75,
+                  2047
+                ],
+                [
+                  0.78,
+                  2045
+                ],
+                [
+                  0.82,
+                  2041
+                ],
+                [
+                  0.85,
+                  2039
+                ],
+                [
+                  0.88,
+                  2040
+                ],
+                [
+                  0.92,
+                  2040
+                ],
+                [
+                  0.95,
+                  2043
+                ],
+                [
+                  0.99,
+                  2043
+                ],
+                [
+                  1.02,
+                  2051
+                ],
+                [
+                  1.05,
+                  2059
+                ],
+                [
+                  1.09,
+                  2057
+                ],
+                [
+                  1.12,
+                  2057
+                ],
+                [
+                  1.16,
+                  2059
+                ],
+                [
+                  1.19,
+                  2066
+                ],
+                [
+                  1.22,
+                  2071
+                ],
+                [
+                  1.26,
+                  2075
+                ],
+                [
+                  1.29,
+                  2079
+                ],
+                [
+                  1.33,
+                  2084
+                ],
+                [
+                  1.36,
+                  2090
+                ]
+              ]
+            }
+          },
+          {
+            "id": "rigi",
+            "name": {
+              "en": "Rigi",
+              "zh-Hans": "瑞吉山"
+            },
+            "region": {
+              "en": "Central Switzerland",
+              "zh-Hans": "瑞士中部"
+            },
+            "summitM": 1798,
+            "country": "switzerland",
+            "hike": {
+              "id": "rigi-kulm-kaltbad",
+              "name": {
+                "en": "Kulm – Kaltbad",
+                "zh-Hans": "瑞吉山顶 – 卡尔特巴德"
+              },
+              "hasRouteData": true,
+              "km": 4.49,
+              "ascentM": 35,
+              "descentM": 397,
+              "walkMinutes": 55,
+              "attribution": "© swisstopo",
+              "puckModel": "model-rigi-puck",
+              "landscapeModels": {
+                "aerial": "model-rigi-landscape",
+                "terrain": "model-rigi-landscape-terrain"
+              },
+              "styles": [],
+              "puckStatus": "pending",
+              "landscapeStatus": "pending",
+              "hasTerrain": false,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Rigi Kulm",
+                    "zh-Hans": "Rigi Kulm"
+                  },
+                  "km": 0.0,
+                  "elevationM": 1797
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 1639
+                },
+                {
+                  "id": "place-1431",
+                  "kind": "place",
+                  "name": {
+                    "en": "Rigi Staffel",
+                    "zh-Hans": "Rigi Staffel"
+                  },
+                  "km": 1.43,
+                  "elevationM": 1599
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 1586
+                },
+                {
+                  "id": "place-2750",
+                  "kind": "place",
+                  "name": {
+                    "en": "Staffelhöhe",
+                    "zh-Hans": "Staffelhöhe"
+                  },
+                  "km": 2.75,
+                  "elevationM": 1566
+                },
+                {
+                  "id": "place-3648",
+                  "kind": "place",
+                  "name": {
+                    "en": "Känzeli",
+                    "zh-Hans": "Känzeli"
+                  },
+                  "km": 3.65,
+                  "elevationM": 1464
+                },
+                {
+                  "id": "finish-4493",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Rigi Kaltbad",
+                    "zh-Hans": "Rigi Kaltbad"
+                  },
+                  "km": 4.49,
+                  "elevationM": 1436
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  1797
+                ],
+                [
+                  0.11,
+                  1776
+                ],
+                [
+                  0.22,
+                  1761
+                ],
+                [
+                  0.34,
+                  1738
+                ],
+                [
+                  0.45,
+                  1720
+                ],
+                [
+                  0.56,
+                  1714
+                ],
+                [
+                  0.67,
+                  1696
+                ],
+                [
+                  0.79,
+                  1678
+                ],
+                [
+                  0.9,
+                  1660
+                ],
+                [
+                  1.01,
+                  1637
+                ],
+                [
+                  1.12,
+                  1622
+                ],
+                [
+                  1.23,
+                  1605
+                ],
+                [
+                  1.35,
+                  1607
+                ],
+                [
+                  1.46,
+                  1602
+                ],
+                [
+                  1.57,
+                  1609
+                ],
+                [
+                  1.68,
+                  1600
+                ],
+                [
+                  1.8,
+                  1594
+                ],
+                [
+                  1.91,
+                  1588
+                ],
+                [
+                  2.02,
+                  1586
+                ],
+                [
+                  2.13,
+                  1584
+                ],
+                [
+                  2.24,
+                  1578
+                ],
+                [
+                  2.36,
+                  1571
+                ],
+                [
+                  2.47,
+                  1562
+                ],
+                [
+                  2.58,
+                  1556
+                ],
+                [
+                  2.69,
+                  1564
+                ],
+                [
+                  2.81,
+                  1568
+                ],
+                [
+                  2.92,
+                  1565
+                ],
+                [
+                  3.03,
+                  1555
+                ],
+                [
+                  3.14,
+                  1536
+                ],
+                [
+                  3.26,
+                  1517
+                ],
+                [
+                  3.37,
+                  1500
+                ],
+                [
+                  3.48,
+                  1487
+                ],
+                [
+                  3.59,
+                  1470
+                ],
+                [
+                  3.7,
+                  1461
+                ],
+                [
+                  3.82,
+                  1455
+                ],
+                [
+                  3.93,
+                  1454
+                ],
+                [
+                  4.04,
+                  1454
+                ],
+                [
+                  4.15,
+                  1452
+                ],
+                [
+                  4.27,
+                  1444
+                ],
+                [
+                  4.38,
+                  1438
+                ],
+                [
+                  4.49,
+                  1436
+                ]
+              ]
+            }
+          },
+          {
+            "id": "saentis",
+            "name": {
+              "en": "Säntis",
+              "zh-Hans": "森蒂斯山"
+            },
+            "region": {
+              "en": "Appenzell Alps, Switzerland",
+              "zh-Hans": "瑞士 · 阿彭策尔阿尔卑斯"
+            },
+            "summitM": 2502,
+            "country": "switzerland",
+            "hike": {
+              "id": "saentis-tierwis",
+              "name": {
+                "en": "Tierwis",
+                "zh-Hans": "经蒂尔维斯"
+              },
+              "hasRouteData": true,
+              "km": 4.77,
+              "ascentM": 1261,
+              "descentM": 124,
+              "walkMinutes": 145,
+              "attribution": "© swisstopo",
+              "puckModel": "model-saentis-puck",
+              "landscapeModels": {
+                "aerial": "model-saentis-landscape",
+                "terrain": "model-saentis-landscape-terrain"
+              },
+              "styles": [],
+              "puckStatus": "pending",
+              "landscapeStatus": "pending",
+              "hasTerrain": false,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Schwägalp",
+                    "zh-Hans": "Schwägalp"
+                  },
+                  "km": 0.0,
+                  "elevationM": 1350
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 1492
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 1813
+                },
+                {
+                  "id": "place-3062",
+                  "kind": "place",
+                  "name": {
+                    "en": "Tierwis",
+                    "zh-Hans": "Tierwis"
+                  },
+                  "km": 3.06,
+                  "elevationM": 2085
+                },
+                {
+                  "id": "distance-4000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "4 km",
+                    "zh-Hans": "4 公里"
+                  },
+                  "km": 4.0,
+                  "elevationM": 2244
+                },
+                {
+                  "id": "finish-4767",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Säntis",
+                    "zh-Hans": "Säntis"
+                  },
+                  "km": 4.77,
+                  "elevationM": 2487
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  1350
+                ],
+                [
+                  0.12,
+                  1344
+                ],
+                [
+                  0.24,
+                  1348
+                ],
+                [
+                  0.36,
+                  1357
+                ],
+                [
+                  0.48,
+                  1354
+                ],
+                [
+                  0.6,
+                  1382
+                ],
+                [
+                  0.72,
+                  1411
+                ],
+                [
+                  0.83,
+                  1445
+                ],
+                [
+                  0.95,
+                  1482
+                ],
+                [
+                  1.07,
+                  1513
+                ],
+                [
+                  1.19,
+                  1562
+                ],
+                [
+                  1.31,
+                  1598
+                ],
+                [
+                  1.43,
+                  1620
+                ],
+                [
+                  1.55,
+                  1659
+                ],
+                [
+                  1.67,
+                  1711
+                ],
+                [
+                  1.79,
+                  1755
+                ],
+                [
+                  1.91,
+                  1789
+                ],
+                [
+                  2.03,
+                  1822
+                ],
+                [
+                  2.15,
+                  1856
+                ],
+                [
+                  2.27,
+                  1888
+                ],
+                [
+                  2.38,
+                  1916
+                ],
+                [
+                  2.5,
+                  1923
+                ],
+                [
+                  2.62,
+                  1943
+                ],
+                [
+                  2.74,
+                  1986
+                ],
+                [
+                  2.86,
+                  2020
+                ],
+                [
+                  2.98,
+                  2061
+                ],
+                [
+                  3.1,
+                  2086
+                ],
+                [
+                  3.22,
+                  2127
+                ],
+                [
+                  3.34,
+                  2151
+                ],
+                [
+                  3.46,
+                  2151
+                ],
+                [
+                  3.58,
+                  2158
+                ],
+                [
+                  3.7,
+                  2157
+                ],
+                [
+                  3.82,
+                  2192
+                ],
+                [
+                  3.94,
+                  2225
+                ],
+                [
+                  4.05,
+                  2258
+                ],
+                [
+                  4.17,
+                  2297
+                ],
+                [
+                  4.29,
+                  2344
+                ],
+                [
+                  4.41,
+                  2386
+                ],
+                [
+                  4.53,
+                  2408
+                ],
+                [
+                  4.65,
+                  2416
+                ],
+                [
+                  4.77,
+                  2487
+                ]
+              ]
+            }
+          }
+        ],
+        "china": [
+          {
+            "id": "huangshan",
+            "name": {
+              "en": "Huangshan",
+              "zh-Hans": "黄山"
+            },
+            "region": {
+              "en": "Anhui, China",
+              "zh-Hans": "中国 · 安徽"
+            },
+            "summitM": 1864,
+            "country": "china",
+            "hike": {
+              "id": "huangshan-featured",
+              "name": {
+                "en": "Front-mountain route: Yungu → Bright Summit → Yuping",
+                "zh-Hans": "前山线路：云谷 → 光明顶 → 玉屏"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "taishan",
+            "name": {
+              "en": "Taishan",
+              "zh-Hans": "泰山"
+            },
+            "region": {
+              "en": "Shandong, China",
+              "zh-Hans": "中国 · 山东"
+            },
+            "summitM": 1545,
+            "country": "china",
+            "hike": {
+              "id": "taishan-featured",
+              "name": {
+                "en": "Red Gate → South Gate to Heaven → Jade Emperor Peak",
+                "zh-Hans": "红门 → 南天门 → 玉皇顶"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "huashan",
+            "name": {
+              "en": "Huashan",
+              "zh-Hans": "华山"
+            },
+            "region": {
+              "en": "Shaanxi, China",
+              "zh-Hans": "中国 · 陕西"
+            },
+            "summitM": 2155,
+            "country": "china",
+            "hike": {
+              "id": "huashan-featured",
+              "name": {
+                "en": "North Peak → Green Dragon Ridge → South Peak",
+                "zh-Hans": "北峰 → 苍龙岭 → 南峰"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "emeishan",
+            "name": {
+              "en": "Emeishan",
+              "zh-Hans": "峨眉山"
+            },
+            "region": {
+              "en": "Sichuan, China",
+              "zh-Hans": "中国 · 四川"
+            },
+            "summitM": 3099,
+            "country": "china",
+            "hike": {
+              "id": "emeishan-featured",
+              "name": {
+                "en": "Leidongping → Jinding (Golden Summit)",
+                "zh-Hans": "雷洞坪 → 金顶"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "yulong-xueshan",
+            "name": {
+              "en": "Yulong Xueshan",
+              "zh-Hans": "玉龙雪山"
+            },
+            "region": {
+              "en": "Yunnan, China",
+              "zh-Hans": "中国 · 云南"
+            },
+            "summitM": 5596,
+            "country": "china",
+            "hike": {
+              "id": "yulong-xueshan-featured",
+              "name": {
+                "en": "Spruce Meadow / Yak Meadow trail",
+                "zh-Hans": "云杉坪 / 牦牛坪步道"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          }
+        ]
+      }
+    },
+    "error": {
+      "description": "Catalogue loads but every landscape model fails to load (onError); Explore leads to the 'landscape unavailable' state with a way back.",
+      "mountains": {
+        "switzerland": [
+          {
+            "id": "matterhorn",
+            "name": {
+              "en": "Matterhorn",
+              "zh-Hans": "马特洪峰"
+            },
+            "region": {
+              "en": "Valais, Switzerland",
+              "zh-Hans": "瑞士 · 瓦莱州"
+            },
+            "summitM": 4478,
+            "country": "switzerland",
+            "hike": {
+              "id": "matterhorn-hoernliweg",
+              "name": {
+                "en": "Hörnliweg",
+                "zh-Hans": "霍恩利小径"
+              },
+              "hasRouteData": true,
+              "km": 4.32,
+              "ascentM": 788,
+              "descentM": 114,
+              "walkMinutes": 95,
+              "attribution": "© swisstopo",
+              "puckModel": "model-matterhorn-puck",
+              "landscapeModels": {
+                "aerial": "model-matterhorn-landscape",
+                "terrain": "model-matterhorn-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "failed",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Schwarzsee",
+                    "zh-Hans": "Schwarzsee"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2587
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 2672
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 2843
+                },
+                {
+                  "id": "distance-3000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "3 km",
+                    "zh-Hans": "3 公里"
+                  },
+                  "km": 3.0,
+                  "elevationM": 2938
+                },
+                {
+                  "id": "finish-4316",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Hörnlihütte",
+                    "zh-Hans": "Hörnlihütte"
+                  },
+                  "km": 4.32,
+                  "elevationM": 3263
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2586
+                ],
+                [
+                  0.11,
+                  2581
+                ],
+                [
+                  0.22,
+                  2575
+                ],
+                [
+                  0.32,
+                  2573
+                ],
+                [
+                  0.43,
+                  2582
+                ],
+                [
+                  0.54,
+                  2603
+                ],
+                [
+                  0.65,
+                  2634
+                ],
+                [
+                  0.76,
+                  2646
+                ],
+                [
+                  0.86,
+                  2643
+                ],
+                [
+                  0.97,
+                  2659
+                ],
+                [
+                  1.08,
+                  2683
+                ],
+                [
+                  1.19,
+                  2707
+                ],
+                [
+                  1.3,
+                  2734
+                ],
+                [
+                  1.4,
+                  2755
+                ],
+                [
+                  1.51,
+                  2760
+                ],
+                [
+                  1.62,
+                  2778
+                ],
+                [
+                  1.73,
+                  2795
+                ],
+                [
+                  1.84,
+                  2820
+                ],
+                [
+                  1.94,
+                  2833
+                ],
+                [
+                  2.05,
+                  2857
+                ],
+                [
+                  2.16,
+                  2870
+                ],
+                [
+                  2.27,
+                  2887
+                ],
+                [
+                  2.38,
+                  2905
+                ],
+                [
+                  2.48,
+                  2914
+                ],
+                [
+                  2.59,
+                  2923
+                ],
+                [
+                  2.7,
+                  2926
+                ],
+                [
+                  2.81,
+                  2929
+                ],
+                [
+                  2.92,
+                  2935
+                ],
+                [
+                  3.02,
+                  2938
+                ],
+                [
+                  3.13,
+                  2943
+                ],
+                [
+                  3.24,
+                  2968
+                ],
+                [
+                  3.35,
+                  3001
+                ],
+                [
+                  3.46,
+                  3033
+                ],
+                [
+                  3.56,
+                  3060
+                ],
+                [
+                  3.67,
+                  3095
+                ],
+                [
+                  3.78,
+                  3126
+                ],
+                [
+                  3.89,
+                  3147
+                ],
+                [
+                  4.0,
+                  3178
+                ],
+                [
+                  4.1,
+                  3204
+                ],
+                [
+                  4.21,
+                  3235
+                ],
+                [
+                  4.32,
+                  3261
+                ]
+              ]
+            }
+          },
+          {
+            "id": "eiger",
+            "name": {
+              "en": "Eiger",
+              "zh-Hans": "艾格峰"
+            },
+            "region": {
+              "en": "Bernese Oberland, Switzerland",
+              "zh-Hans": "瑞士 · 伯尔尼高地"
+            },
+            "summitM": 3967,
+            "country": "switzerland",
+            "hike": {
+              "id": "eiger-trail",
+              "name": {
+                "en": "Eiger Trail",
+                "zh-Hans": "艾格步道"
+              },
+              "hasRouteData": true,
+              "km": 5.73,
+              "ascentM": 118,
+              "descentM": 808,
+              "walkMinutes": 85,
+              "attribution": "© swisstopo",
+              "puckModel": "model-eiger-puck",
+              "landscapeModels": {
+                "aerial": "model-eiger-landscape",
+                "terrain": "model-eiger-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "failed",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Eigergletscher",
+                    "zh-Hans": "Eigergletscher"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2320
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 2273
+                },
+                {
+                  "id": "place-2241",
+                  "kind": "place",
+                  "name": {
+                    "en": "Eiger north face trail",
+                    "zh-Hans": "Eiger north face trail"
+                  },
+                  "km": 2.24,
+                  "elevationM": 2060
+                },
+                {
+                  "id": "distance-3000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "3 km",
+                    "zh-Hans": "3 公里"
+                  },
+                  "km": 3.0,
+                  "elevationM": 2013
+                },
+                {
+                  "id": "distance-4000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "4 km",
+                    "zh-Hans": "4 公里"
+                  },
+                  "km": 4.0,
+                  "elevationM": 1896
+                },
+                {
+                  "id": "place-4401",
+                  "kind": "place",
+                  "name": {
+                    "en": "Eigertrail junction",
+                    "zh-Hans": "Eigertrail junction"
+                  },
+                  "km": 4.4,
+                  "elevationM": 1822
+                },
+                {
+                  "id": "distance-5000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "5 km",
+                    "zh-Hans": "5 公里"
+                  },
+                  "km": 5.0,
+                  "elevationM": 1706
+                },
+                {
+                  "id": "finish-5731",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Alpiglen",
+                    "zh-Hans": "Alpiglen"
+                  },
+                  "km": 5.73,
+                  "elevationM": 1630
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2320
+                ],
+                [
+                  0.14,
+                  2312
+                ],
+                [
+                  0.29,
+                  2284
+                ],
+                [
+                  0.43,
+                  2251
+                ],
+                [
+                  0.57,
+                  2238
+                ],
+                [
+                  0.72,
+                  2248
+                ],
+                [
+                  0.86,
+                  2283
+                ],
+                [
+                  1.0,
+                  2273
+                ],
+                [
+                  1.15,
+                  2258
+                ],
+                [
+                  1.29,
+                  2230
+                ],
+                [
+                  1.43,
+                  2200
+                ],
+                [
+                  1.58,
+                  2173
+                ],
+                [
+                  1.72,
+                  2131
+                ],
+                [
+                  1.86,
+                  2096
+                ],
+                [
+                  2.01,
+                  2072
+                ],
+                [
+                  2.15,
+                  2064
+                ],
+                [
+                  2.29,
+                  2058
+                ],
+                [
+                  2.44,
+                  2053
+                ],
+                [
+                  2.58,
+                  2046
+                ],
+                [
+                  2.72,
+                  2033
+                ],
+                [
+                  2.86,
+                  2015
+                ],
+                [
+                  3.01,
+                  2013
+                ],
+                [
+                  3.15,
+                  2015
+                ],
+                [
+                  3.29,
+                  2001
+                ],
+                [
+                  3.44,
+                  1983
+                ],
+                [
+                  3.58,
+                  1970
+                ],
+                [
+                  3.72,
+                  1941
+                ],
+                [
+                  3.87,
+                  1926
+                ],
+                [
+                  4.01,
+                  1892
+                ],
+                [
+                  4.15,
+                  1872
+                ],
+                [
+                  4.3,
+                  1839
+                ],
+                [
+                  4.44,
+                  1816
+                ],
+                [
+                  4.58,
+                  1781
+                ],
+                [
+                  4.73,
+                  1756
+                ],
+                [
+                  4.87,
+                  1735
+                ],
+                [
+                  5.01,
+                  1702
+                ],
+                [
+                  5.16,
+                  1674
+                ],
+                [
+                  5.3,
+                  1648
+                ],
+                [
+                  5.44,
+                  1628
+                ],
+                [
+                  5.59,
+                  1619
+                ],
+                [
+                  5.73,
+                  1630
+                ]
+              ]
+            }
+          },
+          {
+            "id": "pilatus",
+            "name": {
+              "en": "Pilatus",
+              "zh-Hans": "皮拉图斯山"
+            },
+            "region": {
+              "en": "Central Switzerland",
+              "zh-Hans": "瑞士中部"
+            },
+            "summitM": 2128,
+            "country": "switzerland",
+            "hike": {
+              "id": "pilatus-tomlishorn",
+              "name": {
+                "en": "Tomlishorn",
+                "zh-Hans": "通利斯霍恩步道"
+              },
+              "hasRouteData": true,
+              "km": 1.36,
+              "ascentM": 214,
+              "descentM": 187,
+              "walkMinutes": 20,
+              "attribution": "© swisstopo",
+              "puckModel": "model-pilatus-puck",
+              "landscapeModels": {
+                "aerial": "model-pilatus-landscape",
+                "terrain": "model-pilatus-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "failed",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Pilatus Kulm",
+                    "zh-Hans": "Pilatus Kulm"
+                  },
+                  "km": 0.0,
+                  "elevationM": 2062
+                },
+                {
+                  "id": "finish-1363",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Tomlishorn",
+                    "zh-Hans": "Tomlishorn"
+                  },
+                  "km": 1.36,
+                  "elevationM": 2090
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  2062
+                ],
+                [
+                  0.03,
+                  2061
+                ],
+                [
+                  0.07,
+                  2066
+                ],
+                [
+                  0.1,
+                  2063
+                ],
+                [
+                  0.14,
+                  2064
+                ],
+                [
+                  0.17,
+                  2059
+                ],
+                [
+                  0.2,
+                  2066
+                ],
+                [
+                  0.24,
+                  2064
+                ],
+                [
+                  0.27,
+                  2062
+                ],
+                [
+                  0.31,
+                  2062
+                ],
+                [
+                  0.34,
+                  2058
+                ],
+                [
+                  0.37,
+                  2058
+                ],
+                [
+                  0.41,
+                  2056
+                ],
+                [
+                  0.44,
+                  2057
+                ],
+                [
+                  0.48,
+                  2059
+                ],
+                [
+                  0.51,
+                  2066
+                ],
+                [
+                  0.54,
+                  2059
+                ],
+                [
+                  0.58,
+                  2059
+                ],
+                [
+                  0.61,
+                  2058
+                ],
+                [
+                  0.65,
+                  2056
+                ],
+                [
+                  0.68,
+                  2053
+                ],
+                [
+                  0.71,
+                  2050
+                ],
+                [
+                  0.75,
+                  2047
+                ],
+                [
+                  0.78,
+                  2045
+                ],
+                [
+                  0.82,
+                  2041
+                ],
+                [
+                  0.85,
+                  2039
+                ],
+                [
+                  0.88,
+                  2040
+                ],
+                [
+                  0.92,
+                  2040
+                ],
+                [
+                  0.95,
+                  2043
+                ],
+                [
+                  0.99,
+                  2043
+                ],
+                [
+                  1.02,
+                  2051
+                ],
+                [
+                  1.05,
+                  2059
+                ],
+                [
+                  1.09,
+                  2057
+                ],
+                [
+                  1.12,
+                  2057
+                ],
+                [
+                  1.16,
+                  2059
+                ],
+                [
+                  1.19,
+                  2066
+                ],
+                [
+                  1.22,
+                  2071
+                ],
+                [
+                  1.26,
+                  2075
+                ],
+                [
+                  1.29,
+                  2079
+                ],
+                [
+                  1.33,
+                  2084
+                ],
+                [
+                  1.36,
+                  2090
+                ]
+              ]
+            }
+          },
+          {
+            "id": "rigi",
+            "name": {
+              "en": "Rigi",
+              "zh-Hans": "瑞吉山"
+            },
+            "region": {
+              "en": "Central Switzerland",
+              "zh-Hans": "瑞士中部"
+            },
+            "summitM": 1798,
+            "country": "switzerland",
+            "hike": {
+              "id": "rigi-kulm-kaltbad",
+              "name": {
+                "en": "Kulm – Kaltbad",
+                "zh-Hans": "瑞吉山顶 – 卡尔特巴德"
+              },
+              "hasRouteData": true,
+              "km": 4.49,
+              "ascentM": 35,
+              "descentM": 397,
+              "walkMinutes": 55,
+              "attribution": "© swisstopo",
+              "puckModel": "model-rigi-puck",
+              "landscapeModels": {
+                "aerial": "model-rigi-landscape",
+                "terrain": "model-rigi-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "failed",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Rigi Kulm",
+                    "zh-Hans": "Rigi Kulm"
+                  },
+                  "km": 0.0,
+                  "elevationM": 1797
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 1639
+                },
+                {
+                  "id": "place-1431",
+                  "kind": "place",
+                  "name": {
+                    "en": "Rigi Staffel",
+                    "zh-Hans": "Rigi Staffel"
+                  },
+                  "km": 1.43,
+                  "elevationM": 1599
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 1586
+                },
+                {
+                  "id": "place-2750",
+                  "kind": "place",
+                  "name": {
+                    "en": "Staffelhöhe",
+                    "zh-Hans": "Staffelhöhe"
+                  },
+                  "km": 2.75,
+                  "elevationM": 1566
+                },
+                {
+                  "id": "place-3648",
+                  "kind": "place",
+                  "name": {
+                    "en": "Känzeli",
+                    "zh-Hans": "Känzeli"
+                  },
+                  "km": 3.65,
+                  "elevationM": 1464
+                },
+                {
+                  "id": "finish-4493",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Rigi Kaltbad",
+                    "zh-Hans": "Rigi Kaltbad"
+                  },
+                  "km": 4.49,
+                  "elevationM": 1436
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  1797
+                ],
+                [
+                  0.11,
+                  1776
+                ],
+                [
+                  0.22,
+                  1761
+                ],
+                [
+                  0.34,
+                  1738
+                ],
+                [
+                  0.45,
+                  1720
+                ],
+                [
+                  0.56,
+                  1714
+                ],
+                [
+                  0.67,
+                  1696
+                ],
+                [
+                  0.79,
+                  1678
+                ],
+                [
+                  0.9,
+                  1660
+                ],
+                [
+                  1.01,
+                  1637
+                ],
+                [
+                  1.12,
+                  1622
+                ],
+                [
+                  1.23,
+                  1605
+                ],
+                [
+                  1.35,
+                  1607
+                ],
+                [
+                  1.46,
+                  1602
+                ],
+                [
+                  1.57,
+                  1609
+                ],
+                [
+                  1.68,
+                  1600
+                ],
+                [
+                  1.8,
+                  1594
+                ],
+                [
+                  1.91,
+                  1588
+                ],
+                [
+                  2.02,
+                  1586
+                ],
+                [
+                  2.13,
+                  1584
+                ],
+                [
+                  2.24,
+                  1578
+                ],
+                [
+                  2.36,
+                  1571
+                ],
+                [
+                  2.47,
+                  1562
+                ],
+                [
+                  2.58,
+                  1556
+                ],
+                [
+                  2.69,
+                  1564
+                ],
+                [
+                  2.81,
+                  1568
+                ],
+                [
+                  2.92,
+                  1565
+                ],
+                [
+                  3.03,
+                  1555
+                ],
+                [
+                  3.14,
+                  1536
+                ],
+                [
+                  3.26,
+                  1517
+                ],
+                [
+                  3.37,
+                  1500
+                ],
+                [
+                  3.48,
+                  1487
+                ],
+                [
+                  3.59,
+                  1470
+                ],
+                [
+                  3.7,
+                  1461
+                ],
+                [
+                  3.82,
+                  1455
+                ],
+                [
+                  3.93,
+                  1454
+                ],
+                [
+                  4.04,
+                  1454
+                ],
+                [
+                  4.15,
+                  1452
+                ],
+                [
+                  4.27,
+                  1444
+                ],
+                [
+                  4.38,
+                  1438
+                ],
+                [
+                  4.49,
+                  1436
+                ]
+              ]
+            }
+          },
+          {
+            "id": "saentis",
+            "name": {
+              "en": "Säntis",
+              "zh-Hans": "森蒂斯山"
+            },
+            "region": {
+              "en": "Appenzell Alps, Switzerland",
+              "zh-Hans": "瑞士 · 阿彭策尔阿尔卑斯"
+            },
+            "summitM": 2502,
+            "country": "switzerland",
+            "hike": {
+              "id": "saentis-tierwis",
+              "name": {
+                "en": "Tierwis",
+                "zh-Hans": "经蒂尔维斯"
+              },
+              "hasRouteData": true,
+              "km": 4.77,
+              "ascentM": 1261,
+              "descentM": 124,
+              "walkMinutes": 145,
+              "attribution": "© swisstopo",
+              "puckModel": "model-saentis-puck",
+              "landscapeModels": {
+                "aerial": "model-saentis-landscape",
+                "terrain": "model-saentis-landscape-terrain"
+              },
+              "styles": [
+                "terrain",
+                "aerial"
+              ],
+              "puckStatus": "ready",
+              "landscapeStatus": "failed",
+              "hasTerrain": true,
+              "milestones": [
+                {
+                  "id": "start-0",
+                  "kind": "start",
+                  "name": {
+                    "en": "Schwägalp",
+                    "zh-Hans": "Schwägalp"
+                  },
+                  "km": 0.0,
+                  "elevationM": 1350
+                },
+                {
+                  "id": "distance-1000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "1 km",
+                    "zh-Hans": "1 公里"
+                  },
+                  "km": 1.0,
+                  "elevationM": 1492
+                },
+                {
+                  "id": "distance-2000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "2 km",
+                    "zh-Hans": "2 公里"
+                  },
+                  "km": 2.0,
+                  "elevationM": 1813
+                },
+                {
+                  "id": "place-3062",
+                  "kind": "place",
+                  "name": {
+                    "en": "Tierwis",
+                    "zh-Hans": "Tierwis"
+                  },
+                  "km": 3.06,
+                  "elevationM": 2085
+                },
+                {
+                  "id": "distance-4000",
+                  "kind": "distance",
+                  "name": {
+                    "en": "4 km",
+                    "zh-Hans": "4 公里"
+                  },
+                  "km": 4.0,
+                  "elevationM": 2244
+                },
+                {
+                  "id": "finish-4767",
+                  "kind": "finish",
+                  "name": {
+                    "en": "Säntis",
+                    "zh-Hans": "Säntis"
+                  },
+                  "km": 4.77,
+                  "elevationM": 2487
+                }
+              ],
+              "profile": [
+                [
+                  0.0,
+                  1350
+                ],
+                [
+                  0.12,
+                  1344
+                ],
+                [
+                  0.24,
+                  1348
+                ],
+                [
+                  0.36,
+                  1357
+                ],
+                [
+                  0.48,
+                  1354
+                ],
+                [
+                  0.6,
+                  1382
+                ],
+                [
+                  0.72,
+                  1411
+                ],
+                [
+                  0.83,
+                  1445
+                ],
+                [
+                  0.95,
+                  1482
+                ],
+                [
+                  1.07,
+                  1513
+                ],
+                [
+                  1.19,
+                  1562
+                ],
+                [
+                  1.31,
+                  1598
+                ],
+                [
+                  1.43,
+                  1620
+                ],
+                [
+                  1.55,
+                  1659
+                ],
+                [
+                  1.67,
+                  1711
+                ],
+                [
+                  1.79,
+                  1755
+                ],
+                [
+                  1.91,
+                  1789
+                ],
+                [
+                  2.03,
+                  1822
+                ],
+                [
+                  2.15,
+                  1856
+                ],
+                [
+                  2.27,
+                  1888
+                ],
+                [
+                  2.38,
+                  1916
+                ],
+                [
+                  2.5,
+                  1923
+                ],
+                [
+                  2.62,
+                  1943
+                ],
+                [
+                  2.74,
+                  1986
+                ],
+                [
+                  2.86,
+                  2020
+                ],
+                [
+                  2.98,
+                  2061
+                ],
+                [
+                  3.1,
+                  2086
+                ],
+                [
+                  3.22,
+                  2127
+                ],
+                [
+                  3.34,
+                  2151
+                ],
+                [
+                  3.46,
+                  2151
+                ],
+                [
+                  3.58,
+                  2158
+                ],
+                [
+                  3.7,
+                  2157
+                ],
+                [
+                  3.82,
+                  2192
+                ],
+                [
+                  3.94,
+                  2225
+                ],
+                [
+                  4.05,
+                  2258
+                ],
+                [
+                  4.17,
+                  2297
+                ],
+                [
+                  4.29,
+                  2344
+                ],
+                [
+                  4.41,
+                  2386
+                ],
+                [
+                  4.53,
+                  2408
+                ],
+                [
+                  4.65,
+                  2416
+                ],
+                [
+                  4.77,
+                  2487
+                ]
+              ]
+            }
+          }
+        ],
+        "china": [
+          {
+            "id": "huangshan",
+            "name": {
+              "en": "Huangshan",
+              "zh-Hans": "黄山"
+            },
+            "region": {
+              "en": "Anhui, China",
+              "zh-Hans": "中国 · 安徽"
+            },
+            "summitM": 1864,
+            "country": "china",
+            "hike": {
+              "id": "huangshan-featured",
+              "name": {
+                "en": "Front-mountain route: Yungu → Bright Summit → Yuping",
+                "zh-Hans": "前山线路：云谷 → 光明顶 → 玉屏"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "taishan",
+            "name": {
+              "en": "Taishan",
+              "zh-Hans": "泰山"
+            },
+            "region": {
+              "en": "Shandong, China",
+              "zh-Hans": "中国 · 山东"
+            },
+            "summitM": 1545,
+            "country": "china",
+            "hike": {
+              "id": "taishan-featured",
+              "name": {
+                "en": "Red Gate → South Gate to Heaven → Jade Emperor Peak",
+                "zh-Hans": "红门 → 南天门 → 玉皇顶"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "huashan",
+            "name": {
+              "en": "Huashan",
+              "zh-Hans": "华山"
+            },
+            "region": {
+              "en": "Shaanxi, China",
+              "zh-Hans": "中国 · 陕西"
+            },
+            "summitM": 2155,
+            "country": "china",
+            "hike": {
+              "id": "huashan-featured",
+              "name": {
+                "en": "North Peak → Green Dragon Ridge → South Peak",
+                "zh-Hans": "北峰 → 苍龙岭 → 南峰"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "emeishan",
+            "name": {
+              "en": "Emeishan",
+              "zh-Hans": "峨眉山"
+            },
+            "region": {
+              "en": "Sichuan, China",
+              "zh-Hans": "中国 · 四川"
+            },
+            "summitM": 3099,
+            "country": "china",
+            "hike": {
+              "id": "emeishan-featured",
+              "name": {
+                "en": "Leidongping → Jinding (Golden Summit)",
+                "zh-Hans": "雷洞坪 → 金顶"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          },
+          {
+            "id": "yulong-xueshan",
+            "name": {
+              "en": "Yulong Xueshan",
+              "zh-Hans": "玉龙雪山"
+            },
+            "region": {
+              "en": "Yunnan, China",
+              "zh-Hans": "中国 · 云南"
+            },
+            "summitM": 5596,
+            "country": "china",
+            "hike": {
+              "id": "yulong-xueshan-featured",
+              "name": {
+                "en": "Spruce Meadow / Yak Meadow trail",
+                "zh-Hans": "云杉坪 / 牦牛坪步道"
+              },
+              "hasRouteData": false,
+              "km": null,
+              "ascentM": null,
+              "descentM": null,
+              "walkMinutes": null,
+              "attribution": null,
+              "puckModel": null,
+              "landscapeModels": {},
+              "styles": [],
+              "puckStatus": "none",
+              "landscapeStatus": "none",
+              "hasTerrain": false,
+              "milestones": [],
+              "profile": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "hike-volume",
+      "kind": "layout",
+      "purpose": "Volumetric WindowContainer root. Holds one state root at a time; app-wide formats, derived bindings and initial UI state live here.",
+      "layout": {
+        "mode": "stack"
+      },
+      "children": [
+        "carousel-root",
+        "landscape-root",
+        "unavailable-root"
+      ],
+      "props": {
+        "supportedLocales": [
+          "en",
+          "zh-Hans"
+        ],
+        "localeSource": "system locale; zh-Hans when the system language is Simplified Chinese, otherwise en",
+        "uiState": {
+          "countryIndex": 0,
+          "itemIndex": 0,
+          "progress": 0,
+          "styleIndex": 0,
+          "selectedWaypointId": null
+        },
+        "countries": [
+          "switzerland",
+          "china"
+        ],
+        "derived": {
+          "countryMountains": "mountains[countries[ui.countryIndex]]",
+          "selectedMountain": "countryMountains[ui.itemIndex]",
+          "selectedHike": "selectedMountain.hike",
+          "hasStyleChoice": "selectedHike.styles.length > 1",
+          "activeStyle": "selectedHike.styles[ui.styleIndex] (falls back to styles[0])",
+          "position": "linear interpolation of selectedHike.profile [km, elevationM] at ui.progress * selectedHike.km",
+          "selectedWaypoint": "selectedHike.milestones where id == ui.selectedWaypointId, plus badge (A / B / ordinal) and kindLabel"
+        },
+        "templateSyntax": "{path} interpolates a binding; {path|format} applies a format from 'formats'; localized {en, zh-Hans} values resolve to the active locale",
+        "formats": {
+          "km": {
+            "decimals": 1,
+            "en": "{v} km",
+            "zh-Hans": "{v} 公里"
+          },
+          "m": {
+            "decimals": 0,
+            "grouping": true,
+            "en": "{v} m",
+            "zh-Hans": "{v} 米"
+          },
+          "duration": {
+            "en": "{h} h {mm} min",
+            "enUnderHour": "{mm} min",
+            "zh-Hans": "{h} 小时 {mm} 分钟",
+            "zh-HansUnderHour": "{mm} 分钟",
+            "roundToMinutes": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "carousel-root",
+      "kind": "layout",
+      "visibleInStates": [
+        "carousel"
+      ],
+      "purpose": "Launch: overlay of the 3D carousel (full volume) with the country toggle on top and the front-aligned caption at the bottom front",
+      "layout": {
+        "mode": "overlay"
+      },
+      "children": [
+        "mountain-carousel",
+        "carousel-header",
+        "carousel-caption"
+      ]
+    },
+    {
+      "id": "mountain-carousel",
+      "kind": "domain_visual",
+      "rendererKey": "mountain-carousel",
+      "purpose": "Canyon Crosser-style radial carousel: five SpatialModelView pucks on a horizontal ring resting on a round platter near the bottom of the volume; front item opaque, others fade with depth",
+      "accessibilityLabel": "Mountain carousel. Swipe or tap a mountain to bring it to the front.",
+      "layout": {
+        "mode": "stack"
+      },
+      "bindings": {
+        "items": "countryMountains",
+        "selectedIndex": "ui.itemIndex",
+        "itemModel": "item.hike.puckModel",
+        "itemStatus": "item.hike.puckStatus"
+      },
+      "events": {
+        "item-tap": "rotate-to-item",
+        "front-item-tap": "explore",
+        "drag-end": "drag-carousel"
+      },
+      "props": {
+        "implementation": "Compose layout inside the Volumetric WindowContainer: one SpatialModelView per item (Source.assets, Resizability.FitInside) positioned with Modifier.offset{x}, Modifier.zOffset{z}, rotate3D and alpha. No ECS entities.",
+        "scalesWithSurface": "ring, item and platter dimensions are specified at the 960 dp default and scale with surface width (volumes resize uniformly)",
+        "ring": {
+          "plane": "xz",
+          "radiusDp": 300,
+          "itemCount": 5,
+          "angleStepDeg": 72,
+          "xRule": "radiusDp * sin(theta)",
+          "zOffsetRule": "radiusDp * cos(theta)  (+Z toward the user; front item theta = 0)"
+        },
+        "item": {
+          "sizeDp": 220,
+          "tiltXDeg": 24,
+          "tiltRule": "rotate3D about X, top edge toward the viewer, so terrain tops read from a seated/standing eye line",
+          "scaleRule": "none (perspective comes from true depth)"
+        },
+        "verticalPosition": {
+          "platterCenterYFraction": 0.56,
+          "note": "fraction of volume height from the top; puck bases rest on the platter plane, clear of the caption at the bottom front"
+        },
+        "platter": {
+          "diameterDp": 720,
+          "thicknessDp": 16,
+          "implementation": "flat circular Box rotated 90 degrees about X (or a small platter mesh), centred under the ring",
+          "persistsAcrossCountrySwitch": true
+        },
+        "depthFade": {
+          "normalizedDepth": "(1 - cos(theta)) / 2",
+          "opacity": "1 - normalizedDepth",
+          "frontOpacity": 1
+        },
+        "frontItem": "the item with theta = 0 is the selection; its caption is shown below the platter",
+        "snap": {
+          "durationMs": 450,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "rule": "drag rotates the ring continuously; release eases to the nearest item"
+        },
+        "drag": {
+          "dpPerItem": 200,
+          "axis": "horizontal"
+        },
+        "countrySwitch": {
+          "durationMs": 320,
+          "outScale": 0.85,
+          "fade": true,
+          "rule": "items fade/scale out, the five new items fade/scale in at theta = k * 72 deg, selection resets to index 0; platter stays"
+        },
+        "reducedMotion": "rotate and switch without easing (120 ms crossfade)",
+        "placeholderPuck": {
+          "label": "Terrain in preparation",
+          "l10n": {
+            "zh-Hans": "地形制作中"
+          },
+          "stringKey": "carousel_placeholder_puck",
+          "rule": "items whose puckStatus is not 'ready' show a flat placeholder disc of the same footprint with a dashed rim; never a fake terrain"
+        },
+        "previewPosterFor": {
+          "model-matterhorn-puck": "poster-matterhorn-puck",
+          "model-matterhorn-landscape": "poster-matterhorn-landscape-aerial",
+          "model-matterhorn-landscape-terrain": "poster-matterhorn-landscape-terrain",
+          "model-eiger-puck": "poster-eiger-puck",
+          "model-eiger-landscape": "poster-eiger-landscape-aerial",
+          "model-eiger-landscape-terrain": "poster-eiger-landscape-terrain",
+          "model-pilatus-puck": "poster-pilatus-puck",
+          "model-pilatus-landscape": "poster-pilatus-landscape-aerial",
+          "model-pilatus-landscape-terrain": "poster-pilatus-landscape-terrain",
+          "model-rigi-puck": "poster-rigi-puck",
+          "model-rigi-landscape": "poster-rigi-landscape-aerial",
+          "model-rigi-landscape-terrain": "poster-rigi-landscape-terrain",
+          "model-saentis-puck": "poster-saentis-puck",
+          "model-saentis-landscape": "poster-saentis-landscape-aerial",
+          "model-saentis-landscape-terrain": "poster-saentis-landscape-terrain"
+        }
+      },
+      "parts": {
+        "platter": {
+          "appearance": {
+            "fill": "platterSlate",
+            "opacity": 1
+          }
+        },
+        "puck": {
+          "appearance": {
+            "opacity": 1
+          },
+          "states": {
+            "receding": {
+              "opacity": 0.1
+            }
+          }
+        },
+        "placeholderPuck": {
+          "appearance": {
+            "fill": "placeholderStone",
+            "foreground": "labelSecondary",
+            "opacity": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "carousel-header",
+      "kind": "layout",
+      "purpose": "Top layer: country scope selector",
+      "layout": {
+        "mode": "column",
+        "align": "center",
+        "justify": "start",
+        "paddingDp": {
+          "top": 32,
+          "right": 32,
+          "bottom": 0,
+          "left": 32
+        }
+      },
+      "children": [
+        "country-toggle"
+      ]
+    },
+    {
+      "id": "country-toggle",
+      "kind": "spatialui",
+      "component": "sui-segment-control",
+      "accessibilityLabel": "Country",
+      "props": {
+        "options": [
+          "Switzerland",
+          "China"
+        ],
+        "l10n": {
+          "zh-Hans": [
+            "瑞士",
+            "中国"
+          ]
+        },
+        "stringKeys": [
+          "country_switzerland",
+          "country_china"
+        ],
+        "size": "regular"
+      },
+      "bindings": {
+        "selected-index": "ui.countryIndex"
+      },
+      "events": {
+        "select": "set-country"
+      }
+    },
+    {
+      "id": "carousel-caption",
+      "kind": "layout",
+      "purpose": "Front-aligned label below the platter for the front item, plus the primary action",
+      "layout": {
+        "mode": "column",
+        "align": "center",
+        "justify": "end",
+        "gapDp": 8,
+        "paddingDp": {
+          "top": 0,
+          "right": 32,
+          "bottom": 32,
+          "left": 32
+        }
+      },
+      "children": [
+        "mountain-name",
+        "mountain-meta",
+        "hike-row",
+        "terrain-note",
+        "carousel-pager",
+        "explore-button"
+      ]
+    },
+    {
+      "id": "mountain-name",
+      "kind": "text",
+      "content": "{selectedMountain.name}",
+      "textStyle": {
+        "typography": "display",
+        "color": "labelPrimary",
+        "align": "center",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "carousel_mountain_name",
+        "l10n": {
+          "zh-Hans": "{selectedMountain.name}"
+        }
+      }
+    },
+    {
+      "id": "mountain-meta",
+      "kind": "text",
+      "content": "{selectedMountain.region} · Summit {selectedMountain.summitM|m}",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary",
+        "align": "center",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "carousel_mountain_meta",
+        "l10n": {
+          "zh-Hans": "{selectedMountain.region} · 海拔 {selectedMountain.summitM|m}"
+        }
+      }
+    },
+    {
+      "id": "hike-row",
+      "kind": "layout",
+      "purpose": "Featured hike name with distance and ascent",
+      "layout": {
+        "mode": "row",
+        "gapDp": 16,
+        "align": "center",
+        "justify": "center"
+      },
+      "bindings": {
+        "hidden": "!selectedHike.hasRouteData"
+      },
+      "children": [
+        "hike-name",
+        "hike-distance",
+        "hike-ascent"
+      ]
+    },
+    {
+      "id": "hike-name",
+      "kind": "text",
+      "content": "{selectedHike.name}",
+      "textStyle": {
+        "typography": "title",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "carousel_hike_name",
+        "l10n": {
+          "zh-Hans": "{selectedHike.name}"
+        }
+      }
+    },
+    {
+      "id": "hike-distance",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 4,
+        "align": "center"
+      },
+      "children": [
+        "hike-distance-icon",
+        "hike-distance-value"
+      ]
+    },
+    {
+      "id": "hike-distance-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-distance",
+      "accessibilityLabel": "Distance",
+      "props": {
+        "size": 20,
+        "tint": "labelSecondary"
+      }
+    },
+    {
+      "id": "hike-distance-value",
+      "kind": "text",
+      "content": "{selectedHike.km|km}",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary"
+      },
+      "props": {
+        "stringKey": "carousel_hike_distance",
+        "l10n": {
+          "zh-Hans": "{selectedHike.km|km}"
+        }
+      }
+    },
+    {
+      "id": "hike-ascent",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 4,
+        "align": "center"
+      },
+      "children": [
+        "hike-ascent-icon",
+        "hike-ascent-value"
+      ]
+    },
+    {
+      "id": "hike-ascent-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-ascent",
+      "accessibilityLabel": "Ascent",
+      "props": {
+        "size": 20,
+        "tint": "labelSecondary"
+      }
+    },
+    {
+      "id": "hike-ascent-value",
+      "kind": "text",
+      "content": "{selectedHike.ascentM|m}",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary"
+      },
+      "props": {
+        "stringKey": "carousel_hike_ascent",
+        "l10n": {
+          "zh-Hans": "{selectedHike.ascentM|m}"
+        }
+      }
+    },
+    {
+      "id": "terrain-note",
+      "kind": "layout",
+      "purpose": "Honest placeholder explanation for items without terrain",
+      "layout": {
+        "mode": "column",
+        "gapDp": 2,
+        "align": "center"
+      },
+      "bindings": {
+        "hidden": "selectedHike.hasTerrain"
+      },
+      "children": [
+        "terrain-note-hike",
+        "terrain-note-text"
+      ]
+    },
+    {
+      "id": "terrain-note-hike",
+      "kind": "text",
+      "content": "Featured hike: {selectedHike.name}",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary",
+        "align": "center",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "carousel_featured_hike",
+        "l10n": {
+          "zh-Hans": "推荐路线：{selectedHike.name}"
+        }
+      },
+      "bindings": {
+        "hidden": "selectedHike.hasRouteData"
+      }
+    },
+    {
+      "id": "terrain-note-text",
+      "kind": "text",
+      "content": "Terrain in preparation — this landscape arrives in a later update.",
+      "textStyle": {
+        "typography": "label",
+        "color": "labelTertiary",
+        "align": "center",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "carousel_terrain_pending",
+        "l10n": {
+          "zh-Hans": "地形制作中 — 该路线地形将在后续更新中推出。"
+        }
+      }
+    },
+    {
+      "id": "carousel-pager",
+      "kind": "spatialui",
+      "component": "sui-page-control",
+      "accessibilityLabel": "Mountain {ui.itemIndex+1} of 5",
+      "props": {
+        "count": 5
+      },
+      "bindings": {
+        "index": "ui.itemIndex"
+      },
+      "events": {
+        "select": "rotate-to-item"
+      }
+    },
+    {
+      "id": "explore-button",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "text": "Explore hike",
+        "l10n": {
+          "zh-Hans": "探索路线"
+        },
+        "stringKey": "carousel_explore_hike",
+        "size": "max"
+      },
+      "bindings": {
+        "disabled": "!selectedHike.hasTerrain"
+      },
+      "events": {
+        "click-action": "explore"
+      }
+    },
+    {
+      "id": "landscape-root",
+      "kind": "layout",
+      "visibleInStates": [
+        "landscape"
+      ],
+      "purpose": "Hike landscape replaces the carousel in the same volume; control strip is a Toolbar attached to the volume's bottom front",
+      "layout": {
+        "mode": "overlay"
+      },
+      "children": [
+        "trail-landscape",
+        "waypoint-popover",
+        "control-strip"
+      ]
+    },
+    {
+      "id": "trail-landscape",
+      "kind": "domain_visual",
+      "rendererKey": "trail-landscape",
+      "purpose": "Real-terrain landscape block (SpatialModelView) with billboarded start/finish/waypoint markers and a hiker marker driven by the progress slider",
+      "accessibilityLabel": "{selectedMountain.name} {selectedHike.name} landscape",
+      "layout": {
+        "mode": "stack"
+      },
+      "bindings": {
+        "model": "selectedHike.landscapeModels[activeStyle]",
+        "milestones": "selectedHike.milestones",
+        "progress": "ui.progress",
+        "selectedWaypointId": "ui.selectedWaypointId",
+        "position": "position"
+      },
+      "events": {
+        "waypoint-tap": "select-waypoint"
+      },
+      "props": {
+        "implementation": "SpatialModelView (Resizability.FitInside) of the 0.50 m landscape GLB; markers are Compose nodes placed with offset/zOffset from the model frame in assets-src/models/manifest.json and kept facing the viewer",
+        "scalesWithSurface": "block, marker offsets and headroom are specified at the 960 dp default and scale with surface width",
+        "block": {
+          "footprintDp": 720,
+          "baseYFraction": 0.92,
+          "labelHeadroomDp": 140,
+          "enterTransition": {
+            "durationMs": 500,
+            "fromScale": 0.3,
+            "rule": "the front puck grows into the landscape while the carousel fades"
+          }
+        },
+        "markers": {
+          "badgeDiameterDp": 32,
+          "hitTargetDp": 56,
+          "stemHeightDp": 40,
+          "kinds": {
+            "start": {
+              "badge": "A",
+              "kindLabel": {
+                "en": "Start · A",
+                "zh-Hans": "起点 · A"
+              },
+              "alwaysLabelled": true
+            },
+            "finish": {
+              "badge": "B",
+              "kindLabel": {
+                "en": "Finish · B",
+                "zh-Hans": "终点 · B"
+              },
+              "alwaysLabelled": true
+            },
+            "distance": {
+              "badge": "ordinal",
+              "kindLabel": {
+                "en": "Waypoint {n}",
+                "zh-Hans": "途经点 {n}"
+              },
+              "alwaysLabelled": false
+            },
+            "place": {
+              "badge": "ordinal",
+              "kindLabel": {
+                "en": "Waypoint {n}",
+                "zh-Hans": "途经点 {n}"
+              },
+              "alwaysLabelled": false
+            }
+          },
+          "labelTemplate": {
+            "en": "{name} · {km|km} · {elevationM|m}",
+            "zh-Hans": "{name} · {km|km} · {elevationM|m}"
+          },
+          "billboard": true,
+          "selectedRule": "a selected waypoint lifts its badge 12 dp toward the viewer and shows its label"
+        },
+        "hiker": {
+          "diameterDp": 20,
+          "rule": "position along the trail at ui.progress (0 = start, 1 = finish), on the terrain surface"
+        },
+        "trailStyle": {
+          "note": "the trail is baked into each landscape texture (blue trailBlue line with trailOutline edge); not drawn at runtime"
+        },
+        "previewPosterFor": {
+          "model-matterhorn-puck": "poster-matterhorn-puck",
+          "model-matterhorn-landscape": "poster-matterhorn-landscape-aerial",
+          "model-matterhorn-landscape-terrain": "poster-matterhorn-landscape-terrain",
+          "model-eiger-puck": "poster-eiger-puck",
+          "model-eiger-landscape": "poster-eiger-landscape-aerial",
+          "model-eiger-landscape-terrain": "poster-eiger-landscape-terrain",
+          "model-pilatus-puck": "poster-pilatus-puck",
+          "model-pilatus-landscape": "poster-pilatus-landscape-aerial",
+          "model-pilatus-landscape-terrain": "poster-pilatus-landscape-terrain",
+          "model-rigi-puck": "poster-rigi-puck",
+          "model-rigi-landscape": "poster-rigi-landscape-aerial",
+          "model-rigi-landscape-terrain": "poster-rigi-landscape-terrain",
+          "model-saentis-puck": "poster-saentis-puck",
+          "model-saentis-landscape": "poster-saentis-landscape-aerial",
+          "model-saentis-landscape-terrain": "poster-saentis-landscape-terrain"
+        }
+      },
+      "parts": {
+        "waypointBadge": {
+          "appearance": {
+            "fill": "waypointPeach",
+            "foreground": "waypointInk",
+            "radiusDp": 16
+          },
+          "states": {
+            "selected": {
+              "depthDp": 12
+            }
+          }
+        },
+        "waypointStem": {
+          "appearance": {
+            "fill": "trailOutline",
+            "opacity": 0.85
+          }
+        },
+        "waypointLabel": {
+          "appearance": {
+            "fill": "fillPrimary",
+            "foreground": "labelPrimary",
+            "radiusDp": 12
+          }
+        },
+        "hikerMarker": {
+          "appearance": {
+            "fill": "trailBlue",
+            "foreground": "trailOutline",
+            "radiusDp": 10,
+            "depthDp": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "waypoint-popover",
+      "kind": "spatialui",
+      "component": "sui-spatial-popup",
+      "purpose": "Detail popover for a tapped waypoint: name, elevation, distance from start",
+      "props": {
+        "anchor": "marker of ui.selectedWaypointId",
+        "vertical-placement": "above",
+        "horizontal-placement": "center",
+        "offset-y": -8
+      },
+      "bindings": {
+        "hidden": "!ui.selectedWaypointId"
+      },
+      "events": {
+        "dismiss-request": "dismiss-waypoint"
+      },
+      "children": [
+        "popover-body"
+      ]
+    },
+    {
+      "id": "popover-body",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 4,
+        "paddingDp": 24
+      },
+      "children": [
+        "popover-kind",
+        "popover-name",
+        "popover-elevation",
+        "popover-distance"
+      ]
+    },
+    {
+      "id": "popover-kind",
+      "kind": "text",
+      "content": "{selectedWaypoint.kindLabel}",
+      "textStyle": {
+        "typography": "caption",
+        "color": "labelTertiary"
+      },
+      "props": {
+        "stringKey": "waypoint_kind",
+        "l10n": {
+          "zh-Hans": "{selectedWaypoint.kindLabel}"
+        }
+      }
+    },
+    {
+      "id": "popover-name",
+      "kind": "text",
+      "content": "{selectedWaypoint.name}",
+      "textStyle": {
+        "typography": "title",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "waypoint_name",
+        "l10n": {
+          "zh-Hans": "{selectedWaypoint.name}"
+        }
+      }
+    },
+    {
+      "id": "popover-elevation",
+      "kind": "text",
+      "content": "Elevation {selectedWaypoint.elevationM|m}",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary"
+      },
+      "props": {
+        "stringKey": "waypoint_elevation",
+        "l10n": {
+          "zh-Hans": "海拔 {selectedWaypoint.elevationM|m}"
+        }
+      }
+    },
+    {
+      "id": "popover-distance",
+      "kind": "text",
+      "content": "{selectedWaypoint.km|km} from start",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary"
+      },
+      "props": {
+        "stringKey": "waypoint_distance",
+        "l10n": {
+          "zh-Hans": "距起点 {selectedWaypoint.km|km}"
+        }
+      }
+    },
+    {
+      "id": "control-strip",
+      "kind": "spatialui",
+      "component": "sui-toolbar",
+      "purpose": "Ornament-like control strip attached to the bottom front of the volume, at the terrain base",
+      "props": {
+        "corner-radius": 32,
+        "anchor": "hike-volume bottom-front",
+        "offset-y": 24
+      },
+      "children": [
+        "strip-content"
+      ]
+    },
+    {
+      "id": "strip-content",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 8,
+        "paddingDp": {
+          "top": 8,
+          "right": 16,
+          "bottom": 8,
+          "left": 8
+        },
+        "widthDp": 880
+      },
+      "children": [
+        "strip-top-row",
+        "strip-bottom-row"
+      ]
+    },
+    {
+      "id": "strip-top-row",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 16,
+        "align": "center"
+      },
+      "children": [
+        "back-button",
+        "strip-title",
+        "strip-stats"
+      ]
+    },
+    {
+      "id": "back-button",
+      "kind": "spatialui",
+      "component": "sui-icon-button",
+      "assetId": "icon-back",
+      "accessibilityLabel": "Back to mountains",
+      "props": {
+        "size": "regular",
+        "l10nAccessibility": {
+          "zh-Hans": "返回山峰列表"
+        }
+      },
+      "events": {
+        "click-action": "back"
+      }
+    },
+    {
+      "id": "strip-title",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 2,
+        "grow": 1
+      },
+      "children": [
+        "strip-hike-name",
+        "strip-subtitle"
+      ]
+    },
+    {
+      "id": "strip-hike-name",
+      "kind": "text",
+      "content": "{selectedMountain.name} · {selectedHike.name}",
+      "textStyle": {
+        "typography": "title",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_hike_name",
+        "l10n": {
+          "zh-Hans": "{selectedMountain.name} · {selectedHike.name}"
+        }
+      }
+    },
+    {
+      "id": "strip-subtitle",
+      "kind": "text",
+      "content": "{selectedMountain.region} · {selectedHike.attribution}",
+      "textStyle": {
+        "typography": "caption",
+        "color": "labelSecondary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_region_attribution",
+        "l10n": {
+          "zh-Hans": "{selectedMountain.region} · {selectedHike.attribution}"
+        }
+      }
+    },
+    {
+      "id": "strip-stats",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 20,
+        "align": "center"
+      },
+      "children": [
+        "stat-distance",
+        "stat-time",
+        "stat-ascent",
+        "stat-descent"
+      ]
+    },
+    {
+      "id": "stat-distance",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 0,
+        "align": "start"
+      },
+      "children": [
+        "stat-distance-line",
+        "stat-distance-caption"
+      ]
+    },
+    {
+      "id": "stat-distance-line",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 4,
+        "align": "center"
+      },
+      "children": [
+        "stat-distance-icon",
+        "stat-distance-value"
+      ]
+    },
+    {
+      "id": "stat-distance-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-distance",
+      "accessibilityLabel": "Distance",
+      "props": {
+        "size": 16,
+        "tint": "labelPrimary"
+      }
+    },
+    {
+      "id": "stat-distance-value",
+      "kind": "text",
+      "content": "{selectedHike.km|km}",
+      "textStyle": {
+        "typography": "label",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_distance_value",
+        "l10n": {
+          "zh-Hans": "{selectedHike.km|km}"
+        }
+      }
+    },
+    {
+      "id": "stat-distance-caption",
+      "kind": "text",
+      "content": "Distance",
+      "textStyle": {
+        "typography": "caption",
+        "color": "labelTertiary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_distance_caption",
+        "l10n": {
+          "zh-Hans": "距离"
+        }
+      }
+    },
+    {
+      "id": "stat-time",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 0,
+        "align": "start"
+      },
+      "children": [
+        "stat-time-line",
+        "stat-time-caption"
+      ]
+    },
+    {
+      "id": "stat-time-line",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 4,
+        "align": "center"
+      },
+      "children": [
+        "stat-time-icon",
+        "stat-time-value"
+      ]
+    },
+    {
+      "id": "stat-time-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-time",
+      "accessibilityLabel": "Est. walking",
+      "props": {
+        "size": 16,
+        "tint": "labelPrimary"
+      }
+    },
+    {
+      "id": "stat-time-value",
+      "kind": "text",
+      "content": "{selectedHike.walkMinutes|duration}",
+      "textStyle": {
+        "typography": "label",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_time_value",
+        "l10n": {
+          "zh-Hans": "{selectedHike.walkMinutes|duration}"
+        }
+      }
+    },
+    {
+      "id": "stat-time-caption",
+      "kind": "text",
+      "content": "Est. walking",
+      "textStyle": {
+        "typography": "caption",
+        "color": "labelTertiary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_time_caption",
+        "l10n": {
+          "zh-Hans": "预计步行"
+        }
+      }
+    },
+    {
+      "id": "stat-ascent",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 0,
+        "align": "start"
+      },
+      "children": [
+        "stat-ascent-line",
+        "stat-ascent-caption"
+      ]
+    },
+    {
+      "id": "stat-ascent-line",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 4,
+        "align": "center"
+      },
+      "children": [
+        "stat-ascent-icon",
+        "stat-ascent-value"
+      ]
+    },
+    {
+      "id": "stat-ascent-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-ascent",
+      "accessibilityLabel": "Ascent",
+      "props": {
+        "size": 16,
+        "tint": "labelPrimary"
+      }
+    },
+    {
+      "id": "stat-ascent-value",
+      "kind": "text",
+      "content": "{selectedHike.ascentM|m}",
+      "textStyle": {
+        "typography": "label",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_ascent_value",
+        "l10n": {
+          "zh-Hans": "{selectedHike.ascentM|m}"
+        }
+      }
+    },
+    {
+      "id": "stat-ascent-caption",
+      "kind": "text",
+      "content": "Ascent",
+      "textStyle": {
+        "typography": "caption",
+        "color": "labelTertiary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_ascent_caption",
+        "l10n": {
+          "zh-Hans": "爬升"
+        }
+      }
+    },
+    {
+      "id": "stat-descent",
+      "kind": "layout",
+      "layout": {
+        "mode": "column",
+        "gapDp": 0,
+        "align": "start"
+      },
+      "children": [
+        "stat-descent-line",
+        "stat-descent-caption"
+      ]
+    },
+    {
+      "id": "stat-descent-line",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 4,
+        "align": "center"
+      },
+      "children": [
+        "stat-descent-icon",
+        "stat-descent-value"
+      ]
+    },
+    {
+      "id": "stat-descent-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-descent",
+      "accessibilityLabel": "Descent",
+      "props": {
+        "size": 16,
+        "tint": "labelPrimary"
+      }
+    },
+    {
+      "id": "stat-descent-value",
+      "kind": "text",
+      "content": "{selectedHike.descentM|m}",
+      "textStyle": {
+        "typography": "label",
+        "color": "labelPrimary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_descent_value",
+        "l10n": {
+          "zh-Hans": "{selectedHike.descentM|m}"
+        }
+      }
+    },
+    {
+      "id": "stat-descent-caption",
+      "kind": "text",
+      "content": "Descent",
+      "textStyle": {
+        "typography": "caption",
+        "color": "labelTertiary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_stat_descent_caption",
+        "l10n": {
+          "zh-Hans": "下降"
+        }
+      }
+    },
+    {
+      "id": "strip-bottom-row",
+      "kind": "layout",
+      "layout": {
+        "mode": "row",
+        "gapDp": 16,
+        "align": "center"
+      },
+      "children": [
+        "progress-slider",
+        "position-readout",
+        "style-toggle"
+      ]
+    },
+    {
+      "id": "progress-slider",
+      "kind": "spatialui",
+      "component": "sui-slider",
+      "accessibilityLabel": "Position along the trail",
+      "props": {
+        "size": "regular",
+        "min": 0,
+        "max": 1,
+        "width": "100%",
+        "progress-color-brand": "trailBlue"
+      },
+      "layout": {
+        "mode": "row",
+        "grow": 1
+      },
+      "bindings": {
+        "value": "ui.progress"
+      },
+      "events": {
+        "value-change": "set-progress"
+      }
+    },
+    {
+      "id": "position-readout",
+      "kind": "text",
+      "content": "{position.km|km} · {position.elevationM|m}",
+      "textStyle": {
+        "typography": "label",
+        "color": "labelSecondary",
+        "maxLines": 1
+      },
+      "props": {
+        "stringKey": "strip_position",
+        "l10n": {
+          "zh-Hans": "{position.km|km} · {position.elevationM|m}"
+        }
+      }
+    },
+    {
+      "id": "style-toggle",
+      "kind": "spatialui",
+      "component": "sui-segment-control",
+      "accessibilityLabel": "Surface style",
+      "props": {
+        "options": [
+          "Terrain",
+          "Aerial"
+        ],
+        "l10n": {
+          "zh-Hans": [
+            "地形",
+            "航拍"
+          ]
+        },
+        "stringKeys": [
+          "style_terrain",
+          "style_aerial"
+        ],
+        "values": [
+          "terrain",
+          "aerial"
+        ],
+        "size": "small"
+      },
+      "bindings": {
+        "selected-index": "ui.styleIndex",
+        "hidden": "!hasStyleChoice"
+      },
+      "events": {
+        "select": "set-style"
+      }
+    },
+    {
+      "id": "unavailable-root",
+      "kind": "layout",
+      "visibleInStates": [
+        "landscape-unavailable"
+      ],
+      "purpose": "The selected landscape failed to load; explain and return",
+      "layout": {
+        "mode": "column",
+        "align": "center",
+        "justify": "center",
+        "gapDp": 16,
+        "paddingDp": 32
+      },
+      "children": [
+        "unavailable-icon",
+        "unavailable-title",
+        "unavailable-body",
+        "unavailable-back"
+      ]
+    },
+    {
+      "id": "unavailable-icon",
+      "kind": "spatialui",
+      "component": "sui-icon",
+      "assetId": "icon-alert",
+      "accessibilityLabel": "Warning",
+      "props": {
+        "size": 40,
+        "tint": "alert"
+      }
+    },
+    {
+      "id": "unavailable-title",
+      "kind": "text",
+      "content": "Couldn't open this landscape",
+      "textStyle": {
+        "typography": "headline",
+        "color": "labelPrimary",
+        "align": "center"
+      },
+      "props": {
+        "stringKey": "unavailable_title",
+        "l10n": {
+          "zh-Hans": "无法打开该地形"
+        }
+      }
+    },
+    {
+      "id": "unavailable-body",
+      "kind": "text",
+      "content": "The terrain for {selectedMountain.name} · {selectedHike.name} didn't load. Your place in the carousel is kept.",
+      "textStyle": {
+        "typography": "body",
+        "color": "labelSecondary",
+        "align": "center",
+        "maxLines": 2
+      },
+      "props": {
+        "stringKey": "unavailable_body",
+        "l10n": {
+          "zh-Hans": "{selectedMountain.name} · {selectedHike.name} 的地形未能加载。轮播中的位置已保留。"
+        }
+      }
+    },
+    {
+      "id": "unavailable-back",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "text": "Back to mountains",
+        "l10n": {
+          "zh-Hans": "返回山峰列表"
+        },
+        "stringKey": "unavailable_back",
+        "size": "regular"
+      },
+      "events": {
+        "click-action": "back-from-unavailable"
+      }
+    }
+  ],
+  "responsiveRules": [
+    {
+      "id": "compact-volume",
+      "surfaceId": "hike-volume",
+      "when": {
+        "maxWidthDp": 880
+      },
+      "overrides": [
+        {
+          "nodeId": "strip-stats",
+          "layout": {
+            "mode": "row",
+            "gapDp": 12,
+            "align": "center"
+          }
+        },
+        {
+          "nodeId": "stat-distance-caption",
+          "hidden": true
+        },
+        {
+          "nodeId": "stat-time-caption",
+          "hidden": true
+        },
+        {
+          "nodeId": "stat-ascent-caption",
+          "hidden": true
+        },
+        {
+          "nodeId": "stat-descent-caption",
+          "hidden": true
+        },
+        {
+          "nodeId": "strip-content",
+          "layout": {
+            "mode": "column",
+            "gapDp": 8,
+            "paddingDp": {
+              "top": 8,
+              "right": 16,
+              "bottom": 8,
+              "left": 8
+            },
+            "widthDp": 760
+          }
+        },
+        {
+          "nodeId": "hike-row",
+          "layout": {
+            "mode": "row",
+            "gapDp": 12,
+            "align": "center",
+            "justify": "center"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "icon-back",
+      "kind": "icon",
+      "src": "icon70://7.0/ic_arrow_left",
+      "purpose": "Return from the hike landscape to the mountain carousel",
+      "alt": "Back"
+    },
+    {
+      "id": "icon-distance",
+      "kind": "icon",
+      "src": "design-assets/icons/ic_route.svg",
+      "purpose": "Route distance (A-to-B trail glyph); no catalog icon depicts a route between two endpoints",
+      "alt": "Distance"
+    },
+    {
+      "id": "icon-time",
+      "kind": "icon",
+      "src": "icon70://7.0/ic_clock",
+      "purpose": "Estimated walking time",
+      "alt": "Estimated walking time"
+    },
+    {
+      "id": "icon-ascent",
+      "kind": "icon",
+      "src": "icon70://7.0/ic_arrow_long_up",
+      "purpose": "Total ascent (metres gained)",
+      "alt": "Ascent"
+    },
+    {
+      "id": "icon-descent",
+      "kind": "icon",
+      "src": "icon70://7.0/ic_arrow_long_down",
+      "purpose": "Total descent (metres lost)",
+      "alt": "Descent"
+    },
+    {
+      "id": "icon-alert",
+      "kind": "icon",
+      "src": "icon70://7.0/ic_exclamation_mark",
+      "purpose": "Landscape failed to load",
+      "alt": "Warning"
+    },
+    {
+      "id": "model-matterhorn-puck",
+      "kind": "model",
+      "src": "assets-src/models/matterhorn-hoernliweg-puck.glb",
+      "purpose": "Matterhorn carousel puck: 0.16 m round real-terrain disc (1.5x relief), shown with SpatialModelView in the carousel",
+      "alt": "Matterhorn terrain puck"
+    },
+    {
+      "id": "model-matterhorn-landscape",
+      "kind": "model",
+      "src": "assets-src/models/matterhorn-hoernliweg-landscape.glb",
+      "purpose": "Matterhorn hike landscape, Aerial style: 0.50 m square SWISSIMAGE-textured terrain block with the trail baked into the texture (© swisstopo)",
+      "alt": "Matterhorn hike landscape, aerial"
+    },
+    {
+      "id": "model-matterhorn-landscape-terrain",
+      "kind": "model",
+      "src": "assets-src/models/matterhorn-hoernliweg-landscape-terrain.glb",
+      "purpose": "Matterhorn hike landscape, Terrain style (shaded elevation palette, same mesh and baked trail). NOT YET PRODUCED: while absent, the hike's styles list omits 'terrain' and the Terrain | Aerial control is hidden",
+      "alt": "Matterhorn hike landscape, terrain"
+    },
+    {
+      "id": "poster-matterhorn-puck",
+      "kind": "image",
+      "src": "design/preview-assets/matterhorn-hoernliweg-puck.webp",
+      "purpose": "Web-preview stand-in cut from assets-src/previews/matterhorn-hoernliweg-puck.png (a render of the real puck GLB); preview only, never shipped",
+      "alt": "Matterhorn puck preview"
+    },
+    {
+      "id": "poster-matterhorn-landscape-aerial",
+      "kind": "image",
+      "src": "design/preview-assets/matterhorn-hoernliweg-landscape-aerial.webp",
+      "purpose": "Web-preview stand-in rendered from the same Olymp elevation grid and SWISSIMAGE texture as the landscape GLB, with projected marker positions; preview only, never shipped",
+      "alt": "Matterhorn landscape-aerial preview"
+    },
+    {
+      "id": "poster-matterhorn-landscape-terrain",
+      "kind": "image",
+      "src": "design/preview-assets/matterhorn-hoernliweg-landscape-terrain.webp",
+      "purpose": "Web-preview stand-in for the not-yet-produced Terrain-style landscape (shaded elevation palette); preview only, never shipped",
+      "alt": "Matterhorn landscape-terrain preview"
+    },
+    {
+      "id": "model-eiger-puck",
+      "kind": "model",
+      "src": "assets-src/models/eiger-trail-puck.glb",
+      "purpose": "Eiger carousel puck: 0.16 m round real-terrain disc (1.5x relief), shown with SpatialModelView in the carousel",
+      "alt": "Eiger terrain puck"
+    },
+    {
+      "id": "model-eiger-landscape",
+      "kind": "model",
+      "src": "assets-src/models/eiger-trail-landscape.glb",
+      "purpose": "Eiger hike landscape, Aerial style: 0.50 m square SWISSIMAGE-textured terrain block with the trail baked into the texture (© swisstopo)",
+      "alt": "Eiger hike landscape, aerial"
+    },
+    {
+      "id": "model-eiger-landscape-terrain",
+      "kind": "model",
+      "src": "assets-src/models/eiger-trail-landscape-terrain.glb",
+      "purpose": "Eiger hike landscape, Terrain style (shaded elevation palette, same mesh and baked trail). NOT YET PRODUCED: while absent, the hike's styles list omits 'terrain' and the Terrain | Aerial control is hidden",
+      "alt": "Eiger hike landscape, terrain"
+    },
+    {
+      "id": "poster-eiger-puck",
+      "kind": "image",
+      "src": "design/preview-assets/eiger-trail-puck.webp",
+      "purpose": "Web-preview stand-in cut from assets-src/previews/eiger-trail-puck.png (a render of the real puck GLB); preview only, never shipped",
+      "alt": "Eiger puck preview"
+    },
+    {
+      "id": "poster-eiger-landscape-aerial",
+      "kind": "image",
+      "src": "design/preview-assets/eiger-trail-landscape-aerial.webp",
+      "purpose": "Web-preview stand-in rendered from the same Olymp elevation grid and SWISSIMAGE texture as the landscape GLB, with projected marker positions; preview only, never shipped",
+      "alt": "Eiger landscape-aerial preview"
+    },
+    {
+      "id": "poster-eiger-landscape-terrain",
+      "kind": "image",
+      "src": "design/preview-assets/eiger-trail-landscape-terrain.webp",
+      "purpose": "Web-preview stand-in for the not-yet-produced Terrain-style landscape (shaded elevation palette); preview only, never shipped",
+      "alt": "Eiger landscape-terrain preview"
+    },
+    {
+      "id": "model-pilatus-puck",
+      "kind": "model",
+      "src": "assets-src/models/pilatus-tomlishorn-puck.glb",
+      "purpose": "Pilatus carousel puck: 0.16 m round real-terrain disc (1.5x relief), shown with SpatialModelView in the carousel",
+      "alt": "Pilatus terrain puck"
+    },
+    {
+      "id": "model-pilatus-landscape",
+      "kind": "model",
+      "src": "assets-src/models/pilatus-tomlishorn-landscape.glb",
+      "purpose": "Pilatus hike landscape, Aerial style: 0.50 m square SWISSIMAGE-textured terrain block with the trail baked into the texture (© swisstopo)",
+      "alt": "Pilatus hike landscape, aerial"
+    },
+    {
+      "id": "model-pilatus-landscape-terrain",
+      "kind": "model",
+      "src": "assets-src/models/pilatus-tomlishorn-landscape-terrain.glb",
+      "purpose": "Pilatus hike landscape, Terrain style (shaded elevation palette, same mesh and baked trail). NOT YET PRODUCED: while absent, the hike's styles list omits 'terrain' and the Terrain | Aerial control is hidden",
+      "alt": "Pilatus hike landscape, terrain"
+    },
+    {
+      "id": "poster-pilatus-puck",
+      "kind": "image",
+      "src": "design/preview-assets/pilatus-tomlishorn-puck.webp",
+      "purpose": "Web-preview stand-in cut from assets-src/previews/pilatus-tomlishorn-puck.png (a render of the real puck GLB); preview only, never shipped",
+      "alt": "Pilatus puck preview"
+    },
+    {
+      "id": "poster-pilatus-landscape-aerial",
+      "kind": "image",
+      "src": "design/preview-assets/pilatus-tomlishorn-landscape-aerial.webp",
+      "purpose": "Web-preview stand-in rendered from the same Olymp elevation grid and SWISSIMAGE texture as the landscape GLB, with projected marker positions; preview only, never shipped",
+      "alt": "Pilatus landscape-aerial preview"
+    },
+    {
+      "id": "poster-pilatus-landscape-terrain",
+      "kind": "image",
+      "src": "design/preview-assets/pilatus-tomlishorn-landscape-terrain.webp",
+      "purpose": "Web-preview stand-in for the not-yet-produced Terrain-style landscape (shaded elevation palette); preview only, never shipped",
+      "alt": "Pilatus landscape-terrain preview"
+    },
+    {
+      "id": "model-rigi-puck",
+      "kind": "model",
+      "src": "assets-src/models/rigi-kulm-kaltbad-puck.glb",
+      "purpose": "Rigi carousel puck: 0.16 m round real-terrain disc (1.5x relief), shown with SpatialModelView in the carousel",
+      "alt": "Rigi terrain puck"
+    },
+    {
+      "id": "model-rigi-landscape",
+      "kind": "model",
+      "src": "assets-src/models/rigi-kulm-kaltbad-landscape.glb",
+      "purpose": "Rigi hike landscape, Aerial style: 0.50 m square SWISSIMAGE-textured terrain block with the trail baked into the texture (© swisstopo)",
+      "alt": "Rigi hike landscape, aerial"
+    },
+    {
+      "id": "model-rigi-landscape-terrain",
+      "kind": "model",
+      "src": "assets-src/models/rigi-kulm-kaltbad-landscape-terrain.glb",
+      "purpose": "Rigi hike landscape, Terrain style (shaded elevation palette, same mesh and baked trail). NOT YET PRODUCED: while absent, the hike's styles list omits 'terrain' and the Terrain | Aerial control is hidden",
+      "alt": "Rigi hike landscape, terrain"
+    },
+    {
+      "id": "poster-rigi-puck",
+      "kind": "image",
+      "src": "design/preview-assets/rigi-kulm-kaltbad-puck.webp",
+      "purpose": "Web-preview stand-in cut from assets-src/previews/rigi-kulm-kaltbad-puck.png (a render of the real puck GLB); preview only, never shipped",
+      "alt": "Rigi puck preview"
+    },
+    {
+      "id": "poster-rigi-landscape-aerial",
+      "kind": "image",
+      "src": "design/preview-assets/rigi-kulm-kaltbad-landscape-aerial.webp",
+      "purpose": "Web-preview stand-in rendered from the same Olymp elevation grid and SWISSIMAGE texture as the landscape GLB, with projected marker positions; preview only, never shipped",
+      "alt": "Rigi landscape-aerial preview"
+    },
+    {
+      "id": "poster-rigi-landscape-terrain",
+      "kind": "image",
+      "src": "design/preview-assets/rigi-kulm-kaltbad-landscape-terrain.webp",
+      "purpose": "Web-preview stand-in for the not-yet-produced Terrain-style landscape (shaded elevation palette); preview only, never shipped",
+      "alt": "Rigi landscape-terrain preview"
+    },
+    {
+      "id": "model-saentis-puck",
+      "kind": "model",
+      "src": "assets-src/models/saentis-tierwis-puck.glb",
+      "purpose": "Säntis carousel puck: 0.16 m round real-terrain disc (1.5x relief), shown with SpatialModelView in the carousel",
+      "alt": "Säntis terrain puck"
+    },
+    {
+      "id": "model-saentis-landscape",
+      "kind": "model",
+      "src": "assets-src/models/saentis-tierwis-landscape.glb",
+      "purpose": "Säntis hike landscape, Aerial style: 0.50 m square SWISSIMAGE-textured terrain block with the trail baked into the texture (© swisstopo)",
+      "alt": "Säntis hike landscape, aerial"
+    },
+    {
+      "id": "model-saentis-landscape-terrain",
+      "kind": "model",
+      "src": "assets-src/models/saentis-tierwis-landscape-terrain.glb",
+      "purpose": "Säntis hike landscape, Terrain style (shaded elevation palette, same mesh and baked trail). NOT YET PRODUCED: while absent, the hike's styles list omits 'terrain' and the Terrain | Aerial control is hidden",
+      "alt": "Säntis hike landscape, terrain"
+    },
+    {
+      "id": "poster-saentis-puck",
+      "kind": "image",
+      "src": "design/preview-assets/saentis-tierwis-puck.webp",
+      "purpose": "Web-preview stand-in cut from assets-src/previews/saentis-tierwis-puck.png (a render of the real puck GLB); preview only, never shipped",
+      "alt": "Säntis puck preview"
+    },
+    {
+      "id": "poster-saentis-landscape-aerial",
+      "kind": "image",
+      "src": "design/preview-assets/saentis-tierwis-landscape-aerial.webp",
+      "purpose": "Web-preview stand-in rendered from the same Olymp elevation grid and SWISSIMAGE texture as the landscape GLB, with projected marker positions; preview only, never shipped",
+      "alt": "Säntis landscape-aerial preview"
+    },
+    {
+      "id": "poster-saentis-landscape-terrain",
+      "kind": "image",
+      "src": "design/preview-assets/saentis-tierwis-landscape-terrain.webp",
+      "purpose": "Web-preview stand-in for the not-yet-produced Terrain-style landscape (shaded elevation palette); preview only, never shipped",
+      "alt": "Säntis landscape-terrain preview"
+    }
+  ]
+}
