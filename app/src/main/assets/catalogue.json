@@ -39,12 +39,12 @@
       ],
       "landscapeSizeM": [
        0.5,
-       0.25985,
+       0.20244,
        0.5
       ],
       "puckSizeM": [
        0.16,
-       0.12556,
+       0.09737,
        0.16
       ],
       "milestones": [
@@ -54,9 +54,9 @@
         "distanceKm": 0.0,
         "elevationM": 2587,
         "model": [
-         0.0563,
-         0.2469,
-         0.4935
+         0.0538,
+         0.2829,
+         0.5046
         ]
        },
        {
@@ -65,12 +65,38 @@
         "distanceKm": 4.32,
         "elevationM": 3263,
         "model": [
-         0.6187,
-         0.5171,
-         0.4935
+         0.4696,
+         0.5392,
+         0.5046
         ]
        }
       ],
+      "startLatLon": [
+       45.99196,
+       7.70906
+      ],
+      "timeZone": "Europe/Zurich",
+      "facts": {
+       "difficulty": "T4",
+       "bestMonths": [
+        7,
+        8,
+        9
+       ],
+       "accessEn": "Matterhorn Express gondola Zermatt → Furi → Schwarzsee",
+       "accessZh": "从采尔马特乘马特洪峰快线缆车，经富里至黑湖站",
+       "liftEn": "Gondola Schwarzsee → Furi → Zermatt for the return",
+       "liftZh": "返程可从黑湖站乘缆车经富里回采尔马特",
+       "stopsEn": "Restaurant at Schwarzsee; Hörnlihütte at the end (summer only)",
+       "stopsZh": "起点黑湖有餐厅；终点霍恩利小屋（仅夏季营业）",
+       "noteEn": "Exposed rock, chains and metal stairs; sure-footed hikers without vertigo only",
+       "noteZh": "有暴露岩段、铁链和金属阶梯，需脚步稳健、不恐高",
+       "sources": [
+        "https://zermatt.swiss/en/p/hoernliweg-no-27-01tVj000005EwSkIAK",
+        "https://zermatt.swiss/en/p/hike-to-the-hoernli-hut-01tVj000004sJoIIAU",
+        "https://www.komoot.com/highlight/204780"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -78,7 +104,7 @@
        ],
        [
         0.069,
-        2583
+        2582
        ],
        [
         0.137,
@@ -106,7 +132,7 @@
        ],
        [
         0.549,
-        2607
+        2608
        ],
        [
         0.617,
@@ -126,15 +152,15 @@
        ],
        [
         0.891,
-        2648
+        2649
        ],
        [
         0.96,
-        2659
+        2660
        ],
        [
         1.029,
-        2673
+        2674
        ],
        [
         1.097,
@@ -142,15 +168,15 @@
        ],
        [
         1.166,
-        2703
+        2701
        ],
        [
         1.234,
-        2720
+        2719
        ],
        [
         1.303,
-        2736
+        2735
        ],
        [
         1.371,
@@ -158,7 +184,7 @@
        ],
        [
         1.44,
-        2758
+        2757
        ],
        [
         1.509,
@@ -186,19 +212,19 @@
        ],
        [
         1.92,
-        2832
+        2833
        ],
        [
         1.989,
-        2842
+        2843
        ],
        [
         2.057,
-        2854
+        2856
        ],
        [
         2.126,
-        2866
+        2867
        ],
        [
         2.194,
@@ -230,7 +256,7 @@
        ],
        [
         2.674,
-        2925
+        2924
        ],
        [
         2.743,
@@ -262,51 +288,51 @@
        ],
        [
         3.223,
-        2963
+        2964
        ],
        [
         3.291,
-        2983
+        2984
        ],
        [
         3.36,
-        3004
+        3005
        ],
        [
         3.429,
-        3026
+        3024
        ],
        [
         3.497,
-        3045
+        3042
        ],
        [
         3.566,
-        3066
+        3064
        ],
        [
         3.634,
-        3086
+        3084
        ],
        [
         3.703,
-        3106
+        3104
        ],
        [
         3.771,
-        3123
+        3122
        ],
        [
         3.84,
-        3139
+        3140
        ],
        [
         3.909,
-        3155
+        3156
        ],
        [
         3.977,
-        3172
+        3173
        ],
        [
         4.046,
@@ -314,341 +340,341 @@
        ],
        [
         4.114,
-        3207
+        3206
        ],
        [
         4.183,
-        3225
+        3224
        ],
        [
         4.251,
-        3245
+        3244
        ],
        [
         4.32,
-        3261
+        3260
        ]
       ],
       "routeModel": [
        [
-        0.0563,
-        0.2469,
-        0.4935
+        0.0538,
+        0.2829,
+        0.5046
        ],
        [
-        0.0568,
-        0.2451,
-        0.4793
+        0.0542,
+        0.2814,
+        0.4941
        ],
        [
-        0.0572,
-        0.2443,
-        0.4689
+        0.0545,
+        0.2808,
+        0.4864
        ],
        [
-        0.0706,
-        0.2421,
-        0.4702
+        0.0644,
+        0.2782,
+        0.4874
+       ],
+       [
+        0.0745,
+        0.2789,
+        0.4848
        ],
        [
         0.0843,
-        0.243,
-        0.4667
+        0.2773,
+        0.4819
        ],
        [
-        0.0976,
-        0.2405,
-        0.4628
+        0.0939,
+        0.28,
+        0.4841
        ],
        [
-        0.1105,
-        0.2436,
-        0.4657
+        0.1028,
+        0.2838,
+        0.4891
        ],
        [
-        0.1225,
-        0.2479,
-        0.4725
-       ],
-       [
-        0.1312,
-        0.255,
-        0.4751
-       ],
-       [
-        0.1392,
-        0.2645,
-        0.4755
-       ],
-       [
-        0.1409,
-        0.2698,
-        0.4793
-       ],
-       [
-        0.1543,
-        0.271,
-        0.4791
-       ],
-       [
-        0.1676,
-        0.2693,
-        0.4752
-       ],
-       [
-        0.1793,
-        0.2706,
-        0.4758
-       ],
-       [
-        0.1912,
-        0.2754,
-        0.4787
-       ],
-       [
-        0.1862,
-        0.2819,
-        0.4892
-       ],
-       [
-        0.1863,
-        0.2867,
-        0.4992
-       ],
-       [
-        0.1924,
-        0.2939,
-        0.5005
-       ],
-       [
-        0.1973,
-        0.3013,
-        0.5008
-       ],
-       [
-        0.2038,
-        0.307,
-        0.5024
-       ],
-       [
-        0.213,
-        0.313,
-        0.5004
-       ],
-       [
-        0.2255,
-        0.3166,
-        0.5062
-       ],
-       [
-        0.2375,
-        0.3169,
-        0.5128
-       ],
-       [
-        0.2509,
-        0.3205,
-        0.5146
-       ],
-       [
-        0.2648,
-        0.3256,
-        0.5134
-       ],
-       [
-        0.2781,
-        0.3294,
-        0.509
-       ],
-       [
-        0.292,
-        0.3365,
-        0.5076
-       ],
-       [
-        0.3056,
-        0.3434,
-        0.5086
-       ],
-       [
-        0.3192,
-        0.345,
-        0.5118
-       ],
-       [
-        0.3313,
-        0.3492,
-        0.5165
-       ],
-       [
-        0.3229,
-        0.3546,
-        0.5175
-       ],
-       [
-        0.3178,
-        0.3597,
-        0.5185
-       ],
-       [
-        0.3279,
-        0.3622,
-        0.5281
-       ],
-       [
-        0.333,
-        0.3674,
-        0.5253
-       ],
-       [
-        0.3409,
-        0.3727,
-        0.5358
-       ],
-       [
-        0.3541,
-        0.3751,
-        0.5372
-       ],
-       [
-        0.3682,
-        0.378,
-        0.5373
-       ],
-       [
-        0.3824,
-        0.3797,
-        0.5371
-       ],
-       [
-        0.3963,
-        0.3823,
-        0.5369
-       ],
-       [
-        0.4093,
-        0.3826,
-        0.5311
-       ],
-       [
-        0.4232,
-        0.3837,
-        0.5278
-       ],
-       [
-        0.4373,
-        0.3841,
-        0.5258
-       ],
-       [
-        0.4507,
-        0.3854,
-        0.5272
-       ],
-       [
-        0.4642,
-        0.3876,
-        0.5236
-       ],
-       [
-        0.4753,
-        0.3878,
-        0.5148
-       ],
-       [
-        0.4864,
-        0.3889,
-        0.5061
-       ],
-       [
-        0.4983,
-        0.3906,
-        0.4983
-       ],
-       [
-        0.5094,
-        0.3981,
-        0.5045
-       ],
-       [
-        0.5212,
-        0.4047,
-        0.5025
-       ],
-       [
-        0.5239,
-        0.4143,
-        0.4968
-       ],
-       [
-        0.5304,
-        0.4238,
-        0.4925
-       ],
-       [
-        0.5351,
-        0.4309,
-        0.4939
-       ],
-       [
-        0.5427,
-        0.4372,
-        0.491
-       ],
-       [
-        0.5563,
-        0.4489,
-        0.4924
-       ],
-       [
-        0.562,
-        0.4554,
-        0.4899
-       ],
-       [
-        0.5709,
-        0.4621,
+        0.1092,
+        0.2906,
         0.4911
        ],
        [
-        0.5737,
-        0.4682,
-        0.4888
+        0.1151,
+        0.3011,
+        0.4913
        ],
        [
-        0.579,
-        0.4755,
-        0.4831
+        0.1163,
+        0.305,
+        0.4942
        ],
        [
-        0.5842,
-        0.4825,
-        0.4829
+        0.1263,
+        0.3059,
+        0.494
        ],
        [
-        0.5888,
-        0.4883,
-        0.4857
+        0.1361,
+        0.3042,
+        0.4911
        ],
        [
-        0.5969,
-        0.4948,
-        0.4856
+        0.1447,
+        0.3056,
+        0.4915
        ],
        [
-        0.604,
-        0.5042,
-        0.4883
+        0.1535,
+        0.3113,
+        0.4937
        ],
        [
-        0.6093,
-        0.5098,
-        0.4888
+        0.1498,
+        0.3159,
+        0.5014
        ],
        [
-        0.6187,
-        0.5171,
-        0.4935
+        0.1499,
+        0.3209,
+        0.5089
+       ],
+       [
+        0.1544,
+        0.3267,
+        0.5098
+       ],
+       [
+        0.1581,
+        0.3333,
+        0.51
+       ],
+       [
+        0.1629,
+        0.3398,
+        0.5112
+       ],
+       [
+        0.1697,
+        0.3455,
+        0.5097
+       ],
+       [
+        0.1789,
+        0.349,
+        0.514
+       ],
+       [
+        0.1878,
+        0.3492,
+        0.5189
+       ],
+       [
+        0.1976,
+        0.3527,
+        0.5202
+       ],
+       [
+        0.208,
+        0.3577,
+        0.5193
+       ],
+       [
+        0.2178,
+        0.3615,
+        0.5161
+       ],
+       [
+        0.228,
+        0.3686,
+        0.515
+       ],
+       [
+        0.2381,
+        0.374,
+        0.5158
+       ],
+       [
+        0.2482,
+        0.3772,
+        0.5182
+       ],
+       [
+        0.2571,
+        0.3826,
+        0.5216
+       ],
+       [
+        0.2509,
+        0.3847,
+        0.5223
+       ],
+       [
+        0.2471,
+        0.3907,
+        0.5231
+       ],
+       [
+        0.2546,
+        0.3929,
+        0.5302
+       ],
+       [
+        0.2584,
+        0.3966,
+        0.5282
+       ],
+       [
+        0.2642,
+        0.4027,
+        0.5359
+       ],
+       [
+        0.274,
+        0.4046,
+        0.5369
+       ],
+       [
+        0.2844,
+        0.4073,
+        0.537
+       ],
+       [
+        0.2949,
+        0.4091,
+        0.5369
+       ],
+       [
+        0.3052,
+        0.4114,
+        0.5367
+       ],
+       [
+        0.3148,
+        0.4112,
+        0.5324
+       ],
+       [
+        0.325,
+        0.4125,
+        0.5299
+       ],
+       [
+        0.3354,
+        0.4135,
+        0.5285
+       ],
+       [
+        0.3454,
+        0.4134,
+        0.5295
+       ],
+       [
+        0.3554,
+        0.4165,
+        0.5269
+       ],
+       [
+        0.3635,
+        0.4167,
+        0.5203
+       ],
+       [
+        0.3718,
+        0.4176,
+        0.5139
+       ],
+       [
+        0.3805,
+        0.4197,
+        0.5082
+       ],
+       [
+        0.3888,
+        0.4261,
+        0.5127
+       ],
+       [
+        0.3975,
+        0.4335,
+        0.5113
+       ],
+       [
+        0.3995,
+        0.4419,
+        0.5071
+       ],
+       [
+        0.4043,
+        0.4513,
+        0.5039
+       ],
+       [
+        0.4078,
+        0.4555,
+        0.5049
+       ],
+       [
+        0.4134,
+        0.4625,
+        0.5028
+       ],
+       [
+        0.4235,
+        0.474,
+        0.5038
+       ],
+       [
+        0.4276,
+        0.48,
+        0.5019
+       ],
+       [
+        0.4343,
+        0.4869,
+        0.5028
+       ],
+       [
+        0.4363,
+        0.4929,
+        0.5011
+       ],
+       [
+        0.4402,
+        0.5002,
+        0.4969
+       ],
+       [
+        0.4441,
+        0.5062,
+        0.4968
+       ],
+       [
+        0.4474,
+        0.512,
+        0.4989
+       ],
+       [
+        0.4534,
+        0.518,
+        0.4988
+       ],
+       [
+        0.4587,
+        0.5259,
+        0.5008
+       ],
+       [
+        0.4626,
+        0.5317,
+        0.5012
+       ],
+       [
+        0.4696,
+        0.5392,
+        0.5046
        ]
       ],
       "northXZ": [
@@ -744,6 +770,33 @@
         ]
        }
       ],
+      "startLatLon": [
+       46.57566,
+       7.97593
+      ],
+      "timeZone": "Europe/Zurich",
+      "facts": {
+       "difficulty": "T2",
+       "bestMonths": [
+        7,
+        8,
+        9,
+        10
+       ],
+       "accessEn": "Eiger Express from Grindelwald or Jungfrau Railway to Eigergletscher",
+       "accessZh": "自格林德瓦乘艾格快线，或乘少女峰铁路至艾格冰川站",
+       "liftEn": "Wengernalp Railway from Alpiglen to Grindelwald or Kleine Scheidegg",
+       "liftZh": "在阿尔皮格伦乘齿轨铁路至格林德瓦或小沙伊德格",
+       "stopsEn": "Restaurant at Eigergletscher; mountain inn at Alpiglen",
+       "stopsZh": "艾格冰川站有餐厅；阿尔皮格伦有山间旅馆",
+       "noteEn": "Scree and streams below the north face; snow patches possible early in the season",
+       "noteZh": "北壁下方有碎石坡和溪流；初夏可能残留积雪",
+       "sources": [
+        "https://www.jungfrau.ch/en-gb/eiger-trail/",
+        "https://www.myswitzerland.com/en-us/experiences/route/eiger-trail-the-swiss-alpine-experience-trail/",
+        "https://www.interlaken.ch/en/experiences/tour/eiger-trail-eigergletscher-alpiglen"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -1395,6 +1448,34 @@
         ]
        }
       ],
+      "startLatLon": [
+       46.97958,
+       8.25537
+      ],
+      "timeZone": "Europe/Zurich",
+      "facts": {
+       "difficulty": "T2",
+       "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "accessEn": "Cogwheel railway from Alpnachstad (May–Nov) or cable cars from Kriens",
+       "accessZh": "5至11月可从阿尔卑纳赫施塔德乘齿轨铁路，或从克林斯乘缆车",
+       "liftEn": null,
+       "liftZh": null,
+       "stopsEn": "Hotels and restaurants at Pilatus Kulm; nothing on the trail",
+       "stopsZh": "起点皮拉图斯山顶有酒店和餐厅；途中无补给",
+       "noteEn": "Cliff-side path with railings and short tunnels; alpine flowers are protected",
+       "noteZh": "崖边步道设护栏，有短隧道；高山花卉受保护，请勿采摘",
+       "sources": [
+        "https://www.luzern.com/de/tour/vom-pilatus-kulm-ueber-den-blumenpfad-auf-das-tomlishorn",
+        "https://wegwandern.ch/wanderung/pilatus-kulm-tomlishorn-pilatus-kulm-blumenpfad-wandern/",
+        "https://www.myswitzerland.com/en-ch/experiences/mount-pilatus-cogwheel-railway-and-cable-car/"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -2079,6 +2160,35 @@
         ]
        }
       ],
+      "startLatLon": [
+       47.05672,
+       8.48537
+      ],
+      "timeZone": "Europe/Zurich",
+      "facts": {
+       "difficulty": "T1",
+       "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "accessEn": "Cogwheel railway from Vitznau or Arth-Goldau to Rigi Kulm (all year)",
+       "accessZh": "全年可从菲茨瑙或阿尔特-戈尔道乘齿轨铁路至瑞吉山顶",
+       "liftEn": "Railway stations along the way; cable car Rigi Kaltbad → Weggis",
+       "liftZh": "沿途设有铁路车站；可从瑞吉卡尔特巴德乘缆车下至韦吉斯",
+       "stopsEn": "Restaurants at Rigi Kulm, Staffel, Staffelhöhe and Kaltbad",
+       "stopsZh": "瑞吉山顶、施塔菲尔、施塔菲尔赫厄和卡尔特巴德均有餐厅",
+       "noteEn": "Easy downhill walk, partly on asphalt; also kept open as a winter trail",
+       "noteZh": "平缓下坡，部分为柏油路；冬季也作为雪地步道开放",
+       "sources": [
+        "https://www.luzern.com/de/tour/rigi-lake-view-walk-1",
+        "https://www.myswitzerland.com/en/experiences/mountain-railway-trips-up-mt-rigi",
+        "https://www.myswitzerland.com/en/experiences/route/rigi-klassiker-winterwanderweg/"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -2741,6 +2851,34 @@
         ]
        }
       ],
+      "startLatLon": [
+       47.25627,
+       9.3192
+      ],
+      "timeZone": "Europe/Zurich",
+      "facts": {
+       "difficulty": "T3",
+       "bestMonths": [
+        7,
+        8,
+        9,
+        10
+       ],
+       "accessEn": "PostBus from Urnäsch or Nesslau to Schwägalp",
+       "accessZh": "从乌尔奈施或内斯劳乘邮政巴士至施韦格阿尔普",
+       "liftEn": "Säntis cable car down to Schwägalp (closed for rebuild from May 2026)",
+       "liftZh": "可乘森蒂斯缆车下至施韦格阿尔普（2026年5月起改建停运）",
+       "stopsEn": "Berggasthaus Tierwis (summer); Alter Säntis inn at the summit",
+       "stopsZh": "蒂尔维斯山屋（夏季）；山顶有老森蒂斯客栈",
+       "noteEn": "Steep rock below Tierwis; the Himmelsleiter is exposed, with fixed cables",
+       "noteZh": "蒂尔维斯下方岩段陡峭；“天梯”段暴露，设有钢缆",
+       "sources": [
+        "https://www.appenzell.ch/en/alpstein/mountain-inns/mountain-inn-tierwis.html",
+        "https://www.freizeit.ch/aktuell/25651/santis-schwebebahn-2026-nur-zu-fuss-auf-den-gipfel",
+        "https://www.iamexpat.ch/lifestyle/lifestyle-news/santis-cable-car-close-6-months-may",
+        "https://summitpost.org/saentis-by-the-tierwis-route/911537"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -3415,6 +3553,38 @@
         ]
        }
       ],
+      "startLatLon": [
+       30.10803,
+       118.16762
+      ],
+      "timeZone": "Asia/Shanghai",
+      "facts": {
+       "difficulty": "T2",
+       "bestMonths": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "accessEn": "Scenic-area bus from the Tangkou transfer centre to Ciguang Pavilion",
+       "accessZh": "从汤口换乘中心乘景区班车至慈光阁",
+       "liftEn": "Yuping cableway: Ciguang Pavilion ↔ Yuping Tower",
+       "liftZh": "玉屏索道：慈光阁↔玉屏楼",
+       "stopsEn": "Shops and hotels at Yuping Tower and Bright Summit",
+       "stopsZh": "玉屏楼和光明顶有商店和宾馆",
+       "noteEn": "Lotus Peak summit closed since Dec 2023; long steep steps, icy in winter",
+       "noteZh": "莲花峰自2023年12月起封闭轮休；台阶陡长，冬季易结冰",
+       "sources": [
+        "https://cn.chinadaily.com.cn/a/202411/27/WS67468376a310b59111da5b7d.html",
+        "https://www.news.cn/photo/20250509/61fe9cafffae4a368e0520992afff166/c.html?page=1",
+        "https://travel.sina.cn/2026-08-28/detail-inipvfec4898771.d.html"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -4082,6 +4252,37 @@
         ]
        }
       ],
+      "startLatLon": [
+       36.21081,
+       117.1217
+      ],
+      "timeZone": "Asia/Shanghai",
+      "facts": {
+       "difficulty": "T2",
+       "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "accessEn": "Red Gate is in Tai'an city: taxi or city bus from Tai'an station",
+       "accessZh": "红门位于泰安市区，可从泰安站打车或乘公交前往",
+       "liftEn": "Zhongtianmen cableway to South Gate; buses Zhongtianmen ↔ Tianwaicun",
+       "liftZh": "中天门索道可达南天门；中天门至天外村有景区班车",
+       "stopsEn": "Stalls along the steps; food at Zhongtianmen and on Tianjie street",
+       "stopsZh": "沿途有摊点；中天门和天街有餐饮",
+       "noteEn": "The Eighteen Bends are very steep; very crowded at night and on holidays",
+       "noteZh": "十八盘极陡；夜间登山和节假日人流拥挤",
+       "sources": [
+        "https://m.gmw.cn/2023-10/02/content_1303530294.htm",
+        "https://m.gmw.cn/2026-05/07/content_1304446762.htm",
+        "https://travel.sina.cn/2026-08-18/detail-ininttrk8637517.d.html"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -4760,6 +4961,37 @@
         ]
        }
       ],
+      "startLatLon": [
+       34.49343,
+       110.08131
+      ],
+      "timeZone": "Asia/Shanghai",
+      "facts": {
+       "difficulty": "T3",
+       "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "accessEn": "Shuttle bus from the visitor centre, then North Peak cableway",
+       "accessZh": "从游客中心乘接驳车，再乘北峰索道上山",
+       "liftEn": "West Peak cableway down, then shuttle bus to the visitor centre",
+       "liftZh": "可乘西峰索道下山，再乘接驳车回游客中心",
+       "stopsEn": "Kiosks and inns near the peaks; water and food are expensive",
+       "stopsZh": "各峰附近有小卖部和客栈；饮水和食物较贵",
+       "noteEn": "Very steep cliff stairs with chains; avoid in rain, ice or strong wind",
+       "noteZh": "崖壁台阶极陡，设有铁链；雨天、结冰或大风时勿行",
+       "sources": [
+        "https://gs.ctrip.com/html5/you/sight/Weinan908/142318.html",
+        "https://sina.cn/detail/nikuwea8929178",
+        "https://sspai.com/post/67768"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -5427,6 +5659,35 @@
         ]
        }
       ],
+      "startLatLon": [
+       29.54182,
+       103.33166
+      ],
+      "timeZone": "Asia/Shanghai",
+      "facts": {
+       "difficulty": "T2",
+       "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "accessEn": "Scenic-area bus from Baoguo Temple visitor centre to Leidongping",
+       "accessZh": "从报国寺游客中心乘景区观光车至雷洞坪",
+       "liftEn": "Jinding cableway: Jieyin Hall ↔ Golden Summit",
+       "liftZh": "金顶索道：接引殿↔金顶",
+       "stopsEn": "Food at Leidongping and Jieyin Hall; hotels at the Golden Summit",
+       "stopsZh": "雷洞坪和接引殿有餐饮；金顶有宾馆",
+       "noteEn": "Near 3,000 m: go slowly; steps are icy Dec–Apr (crampons for rent)",
+       "noteZh": "海拔近3000米，宜慢行；12至4月台阶结冰，可租冰爪",
+       "sources": [
+        "https://you.ctrip.com/sight/emeishan24/4326.html",
+        "https://you.ctrip.com/sight/emeishan24/1508924.html",
+        "https://sina.cn/detail/nikquqc1211522"
+       ]
+      },
       "profile": [
        [
         0.0,
@@ -6083,6 +6344,37 @@
         ]
        }
       ],
+      "startLatLon": [
+       27.13797,
+       100.23836
+      ],
+      "timeZone": "Asia/Shanghai",
+      "facts": {
+       "difficulty": "T1",
+       "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "accessEn": "Scenic-area bus to the Spruce Meadow ropeway, then ride up; book ahead",
+       "accessZh": "乘景区环保车至云杉坪索道，再乘索道上山；需提前预约",
+       "liftEn": "Spruce Meadow ropeway, up and back down",
+       "liftZh": "上下山均乘云杉坪索道",
+       "stopsEn": null,
+       "stopsZh": null,
+       "noteEn": "About 3,200 m: walk slowly; Yak Meadow ropeway closed for rebuilding",
+       "noteZh": "海拔约3200米，宜慢行；牦牛坪索道改建停运",
+       "sources": [
+        "https://m.gmw.cn/2025-03/19/content_1303995430.htm",
+        "https://www.dahepiao.com/lvyounews1/20250312506393.html",
+        "https://wap.stockstar.com/detail/IG2026081100001912"
+       ]
+      },
       "profile": [
        [
         0.0,

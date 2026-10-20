@@ -7,6 +7,7 @@ import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -135,5 +136,38 @@ class ExploreViewModelTest {
         vm.onEvent(ExploreEvent.BackToCarousel)
         vm.onEvent(ExploreEvent.ExploreFront)
         assertEquals(0f, vm.state.value.mapRotationDeg)
+    }
+
+    @Test
+    fun `play walks the hiker to the finish, follows with the map and opens the finish waypoint`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.TogglePlay)
+        assertEquals(true, vm.state.value.playing)
+
+        advanceTimeBy(5_000)
+        val midway = vm.state.value.progress!!.fraction
+        assertEquals(true, midway > 0f && midway < 1f)
+
+        advanceUntilIdle()
+        val s = vm.state.value
+        assertFalse(s.playing)
+        assertEquals(1f, s.progress?.fraction)
+        assertEquals(s.activeMountain!!.hike!!.milestones.lastIndex, s.selectedWaypoint)
+        assertEquals(true, s.mapRotationDeg != 0f)
+    }
+
+    @Test
+    fun `scrubbing pauses playback`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.TogglePlay)
+        advanceTimeBy(1_000)
+        vm.onEvent(ExploreEvent.SetProgress(0.2f))
+        advanceTimeBy(5_000)
+        assertFalse(vm.state.value.playing)
+        assertEquals(0.2f, vm.state.value.progress?.fraction)
     }
 }

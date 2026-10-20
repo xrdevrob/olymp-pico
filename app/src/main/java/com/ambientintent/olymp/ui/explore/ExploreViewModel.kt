@@ -3,17 +3,25 @@ package com.ambientintent.olymp.ui.explore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambientintent.olymp.domain.usecase.CarouselLayoutUseCase
+import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+private const val FRAME_MS = 16L
+// Fraction of the remaining turn applied per frame while following the hiker.
+private const val FOLLOW_EASE = 0.035f
+
 class ExploreViewModel(
     private val loadCatalogue: LoadCatalogueUseCase,
     private val hikeProgress: HikeProgressUseCase,
+    private val playback: HikePlaybackUseCase = HikePlaybackUseCase(),
     /** Events replayed once the catalogue has loaded (debug launch scripts). */
     private val startupEvents: List<ExploreEvent> = emptyList(),
 ) : ViewModel() {
@@ -25,7 +33,17 @@ class ExploreViewModel(
         load()
     }
 
+    private var playJob: Job? = null
+    private var followMap = true
+
     fun onEvent(event: ExploreEvent) {
+        // Anything that takes over the hike view stops playback; the user's own scrub pauses it.
+        when (event) {
+            is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
+            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry -> stopPlayback()
+            is ExploreEvent.RotateMap, ExploreEvent.ResetMapNorth -> followMap = false
+            else -> Unit
+        }
         when (event) {
             is ExploreEvent.SelectCountry -> _state.update {
                 if (it.country == event.country) it
@@ -99,8 +117,44 @@ class ExploreViewModel(
                 it.copy(progress = hikeProgress(hike, hikeProgress.fractionOf(hike, milestone)))
             }
 
+            ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
+
             ExploreEvent.Retry -> load()
         }
+    }
+
+    private fun startPlayback() {
+        val start = _state.value
+        val hike = start.activeMountain?.hike ?: return
+        if (start.mode !is ExploreMode.Hike) return
+        val from = start.progress?.fraction?.takeIf { it < 1f } ?: 0f
+        val durationMs = playback.durationMs(hikeProgress(hike, 0f).totalMinutes)
+        followMap = true
+        _state.update { it.copy(playing = true, selectedWaypoint = null) }
+        playJob = viewModelScope.launch {
+            var fraction = from
+            while (fraction < 1f) {
+                delay(FRAME_MS)
+                fraction = (fraction + FRAME_MS.toFloat() / durationMs).coerceAtMost(1f)
+                val progress = hikeProgress(hike, fraction)
+                _state.update { s ->
+                    val target = progress.position?.takeIf { followMap }
+                        ?.let { playback.followRotationDeg(it, hike.northX, hike.northZ, s.mapRotationDeg) }
+                    s.copy(
+                        progress = progress,
+                        mapRotationDeg = target?.let { s.mapRotationDeg + (it - s.mapRotationDeg) * FOLLOW_EASE } ?: s.mapRotationDeg,
+                    )
+                }
+            }
+            // Arrival: open the finish waypoint.
+            _state.update { it.copy(playing = false, selectedWaypoint = hike.milestones.lastIndex.takeIf { i -> i >= 0 }) }
+        }
+    }
+
+    private fun stopPlayback() {
+        playJob?.cancel()
+        playJob = null
+        if (_state.value.playing) _state.update { it.copy(playing = false) }
     }
 
     private fun load() {

@@ -28,6 +28,8 @@ data class ExploreUiState(
     val mapStyle: MapStyleId? = null,
     /** Map rotation about the vertical axis in degrees, clockwise seen from above; 0 = north away from the viewer. */
     val mapRotationDeg: Float = 0f,
+    /** "Play the hike" is running. */
+    val playing: Boolean = false,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -67,5 +69,6 @@ sealed interface ExploreEvent {
     data class SelectMapStyle(val style: MapStyleId) : ExploreEvent
     data class RotateMap(val deltaDeg: Float) : ExploreEvent
     data object ResetMapNorth : ExploreEvent
+    data object TogglePlay : ExploreEvent
     data object Retry : ExploreEvent
 }

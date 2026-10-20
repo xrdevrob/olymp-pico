@@ -50,6 +50,8 @@ internal fun ControlStrip(
     mapRotationDeg: Float,
     onRotateMap: (Float) -> Unit,
     onResetNorth: () -> Unit,
+    playing: Boolean,
+    onTogglePlay: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -85,6 +87,13 @@ internal fun ControlStrip(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
+            val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
+            IconButton(onClick = onTogglePlay, modifier = Modifier.semantics { contentDescription = playLabel }) {
+                Icon(
+                    painter = painterResource(if (playing) R.drawable.ic_player_pause else R.drawable.ic_player_play),
+                    contentDescription = playLabel,
+                )
+            }
             val sliderLabel = stringResource(R.string.strip_progress)
             // The profile shows where the climbs are; the slider below stays the precise control.
             Column(Modifier.weight(1f)) {

@@ -229,6 +229,8 @@ private fun AnimatedContentScope.LandscapeState(
                 mapRotationDeg = state.mapRotationDeg,
                 onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
                 onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
+                playing = state.playing,
+                onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
             )
         }
     }
