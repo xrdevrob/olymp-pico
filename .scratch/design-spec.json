@@ -3,7 +3,7 @@
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 8
+  "revision": 9
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -17849,48 +17849,45 @@
    "id": "place-view",
    "kind": "domain_visual",
    "rendererKey": "place-view",
-   "purpose": "Photoreal 3D view of a place on the route (Gaussian splat made from a photo) standing above the map, with its credit and a way back",
+   "purpose": "Photoreal 3D scene of a place on the route (Gaussian splat made from a photo), shown around the viewer at life size in its own immersive Stage, with its credit and a way back",
    "accessibilityLabel": "{revealedPlace.name} in 3D",
    "bindings": {
     "place": "revealedPlace",
     "hidden": "!ui.revealedPlaceId"
    },
    "props": {
-    "implementation": "GaussianSplattingComponent entity (GaussianSplattingResource.load from assets, off the main thread) under a holder that is a child of the view, so it does not turn with the map; the credit panel is an AttachmentPanel under it",
-    "heightM": 0.38,
-    "baseAbovePlateM": 0.08,
-    "baseRule": "max(baseAbovePlateM, landscape height + gapM): stands clear of the map's highest point, so the peaks never hide it",
-    "gapM": 0.02,
-    "forwardM": 0.06,
-    "orientation": "the SDK reads SPZ y-down/z-forward; the splat entity turns 180 degrees about X so it stands upright and faces the wearer",
-    "preload": "the finish milestone's splat loads into the hidden holder as soon as the landscape is ready, so arrival reveals it at once; hiding fades it out and keeps it loaded",
-    "reveal": {
-     "durationMs": 1600,
-     "progress": "linear; the rise, growth and map dim use ease-out cubic",
-     "riseM": 0.04,
-     "fromScale": 0.85,
-     "style": "bloom: 8 lighter shells around the scene's ground point fade in as a wave, inner first (RevealWaveUseCase, smoothstep, softness 0.38); at the end the full scene replaces them in one frame",
-     "whyNotAShader": "PICO SDK 6.1.9 exposes no material or shader on GaussianSplattingComponent",
-     "sdkConstraints": "a splat entity occludes even at opacity 0, takes seconds to appear once attached, and renders black when scaled towards zero; hidden splats stay attached at full size, parked far out of view"
+    "container": "Stage 'place' (StageStyle.Mixed), opened with SpatialNavigator.openStage from 'View in 3D' in the waypoint popover; the hike volume minimises itself while it is open and is restored on the way out",
+    "implementation": "one GaussianSplattingComponent entity (loaded off the main thread) under a life-size root that puts the photo's camera at the viewer's eyes (1.6 m), under a pivot 2.4 m ahead at 1.1 m whose scale drives the entrance",
+    "lifeSize": "metresPerUnit and camera pose from the catalogue (generator estimate)",
+    "entrance": {
+     "form": {
+      "durationMs": 900,
+      "style": "diorama at 4% fades in where it stands"
+     },
+     "hold": "3 x load time, 1.2-9 s: a newly added splat is drawn only after a while, and the growth must be seen",
+     "grow": {
+      "durationMs": 2800,
+      "easing": "EaseInOutCubic",
+      "style": "scales about the pivot from the diorama to life size, until the viewer stands where the photo was taken"
+     }
     },
-    "hide": {
-     "durationMs": 750,
-     "style": "the same wave in reverse: the full scene gives way to the bands, which dissolve from the outside in"
+    "exit": {
+     "shrink": {
+      "durationMs": 1500,
+      "easing": "EaseInOutCubic"
+     },
+     "unform": {
+      "durationMs": 500
+     },
+     "then": "closeStage, restore the hike volume"
     },
-    "mapDim": "trail-landscape fades to placeViewDimOpacity while the view is shown",
-    "facing": "the wearer",
+    "panel": "AttachmentPanel 1.1 m ahead at 1.0 m: place name, photo credit, Back to map",
     "closesOn": [
-     "set-progress",
-     "back",
-     "landscape-failed",
-     "set-country",
-     "toggle-play",
-     "hide-place"
+     "back-to-map",
+     "hide-place (e.g. leaving the hike)",
+     "system close"
     ],
-    "preview": {
-     "assumedVolumeWidthM": 0.9,
-     "note": "physical size is unverified; the Web preview draws a neutral point-cloud stand-in at this assumed scale (no splat rendering)"
-    },
+    "whyThisApproach": "PICO SDK 6.1.9 offers no material or shader on splats, and overlapping splat entities do not blend reliably, so the transition is one splat animated by transform and opacity",
     "fallbackReason": "A Gaussian splat is 3D content; no SpatialUI component renders it."
    },
    "parts": {
@@ -17900,10 +17897,7 @@
       "opacity": 0.9
      }
     }
-   },
-   "children": [
-    "place-credit"
-   ]
+   }
   },
   {
    "id": "place-credit",

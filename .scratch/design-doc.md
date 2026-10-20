@@ -514,3 +514,10 @@ Place view, as built and checked in the emulator:
 Place view reveal, as built and checked in the emulator: the SDK's splat component has no material
 or shader, so the reveal blooms through 8 lighter shells around the scene's ground point (1.6 s,
 inner first), then the full scene takes over in one frame; hiding runs the wave in reverse (0.75 s).
+
+## Revision 9
+
+The place view is immersive: "View in 3D" opens the place Stage, the hike volume steps aside, and
+the photo's scene forms as a small diorama ahead of the viewer, then grows until they stand where
+the photo was taken (life size). "Back to map" shrinks it back into the room and returns to the
+hike. Arrival in Play the hike opens the finish popover; the scene opens only on request.

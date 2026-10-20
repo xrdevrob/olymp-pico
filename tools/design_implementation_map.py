@@ -76,7 +76,7 @@ add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectWaypoint -> _st
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }"], ["action:dismiss-waypoint"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }"], ["action:rotate-map"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ResetMapNorth -> _state.update", "((it.mapRotationDeg % 360f) + 540f) % 360f - 180f"], ["action:reset-map-north"])
-add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "revealedPlace = finish.takeIf { hasView }"], ["action:toggle-play"])
+add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "_state.update { it.copy(playing = false, selectedWaypoint = finish) }"], ["action:toggle-play"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.StepDeparture -> _state.update", "HikePlanUseCase.DEPARTURE_STEP_MIN", "coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)"], ["action:step-departure"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.ShowPlace -> _state.update", "it.copy(revealedPlace = event.index, selectedWaypoint = null)"], ["action:show-place"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }"], ["action:hide-place"])
@@ -123,14 +123,15 @@ add(MC, ["MountainCarousel"], ["onDragEnd = {", "onRotateBy(target - rotation)"]
 add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, modifier: Modifier)", "R.string.carousel_placeholder_puck"], ["data-case:fallback"])
 
 TL = C + "TrailLandscape.kt"
+PL = UI.replace("ui/explore/", "ui/place/") + "PlaceStage.kt"
 add(TL, ["TrailLandscape"], ["SpatialView(", "onLoadFailed()", "detectHorizontalDragGestures { _, amount -> onRotateMap(amount.toDp().value * MAP_DRAG_DEG_PER_DP) }",
     "AttachmentPanel(id = HIKER_ID) { HikerMarker() }", "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
-add(TL, ["TrailLandscape"], ["GaussianSplattingResource.load(it, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource }",
-    "AttachmentPanel(id = PLACE_CREDIT_ID)"], ["node:place-view"])
-add(TL, ["PlaceCredit"], ["Modifier.padding(horizontal = 16.dp, vertical = 10.dp)", "horizontalArrangement = Arrangement.spacedBy(14.dp)"], ["node:place-credit", "node:place-credit-text"])
-add(TL, ["PlaceCredit"], ["Text(name, style = PicoTheme.typography.titleSmall"], ["node:place-name"])
-add(TL, ["PlaceCredit"], ["R.string.place_credit, credit.author, credit.license"], ["node:place-photo-credit"])
-add(TL, ["PlaceCredit"], ["Button(onClick = onClose) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
+add(PL, ["PlaceStageScreen"], ["GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource",
+    "AttachmentPanel(id = PANEL_ID)"], ["node:place-view"])
+add(PL, ["PlacePanel"], ["Modifier.padding(horizontal = 20.dp, vertical = 14.dp)", "horizontalArrangement = Arrangement.spacedBy(16.dp)"], ["node:place-credit", "node:place-credit-text"])
+add(PL, ["PlacePanel"], ["Text(args.name, style = PicoTheme.typography.titleMedium"], ["node:place-name"])
+add(PL, ["PlacePanel"], ["R.string.place_credit, args.creditAuthor, args.creditLicense"], ["node:place-photo-credit"])
+add(PL, ["PlacePanel"], ["Button(onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
 add(TL, ["WaypointPopover"], ["SpatialPopup(", "VerticalPlacement.above(offset = (-8).dp)", "defaultMinWidth = 220.dp"], ["node:waypoint-popover"])
 add(TL, ["WaypointPopover"], ["Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp))"], ["node:popover-body"])
 add(TL, ["WaypointPopover"], ["Text(kindLabel, style = PicoTheme.typography.labelSmall"], ["node:popover-kind"])
