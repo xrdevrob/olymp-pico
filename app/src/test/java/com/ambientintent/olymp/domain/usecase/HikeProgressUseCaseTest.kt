@@ -26,6 +26,7 @@ class HikeProgressUseCaseTest {
         descentM = 0,
         styles = listOf(MapStyle(MapStyleId.Terrain, puckAsset = "", landscapeAsset = "", attribution = "")),
         landscapeSizeM = listOf(0.5f, 0.2f, 0.5f),
+        puckSizeM = listOf(0.16f, 0.1f, 0.16f),
         milestones = listOf(
             Milestone(MilestoneKind.Start, "A", 0.0, 1000, ModelPoint(0f, 0f, 0f)),
             Milestone(MilestoneKind.Waypoint, "Hut", 4.0, 1000, ModelPoint(0f, 0f, 0f)),

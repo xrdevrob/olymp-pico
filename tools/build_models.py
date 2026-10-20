@@ -81,7 +81,7 @@ WHITE = (255, 255, 255, 255)
 DARK = (28, 28, 30, 255)
 START_GREEN = (52, 199, 89, 255)
 FINISH_RED = (255, 59, 48, 255)
-SIDE_COLOR_LINEAR = [0.030, 0.032, 0.036, 1.0]  # ~#303235 sRGB, dark neutral
+SIDE_COLOR_LINEAR = [0.105, 0.112, 0.124, 1.0]  # ~#5A5D62 sRGB: soft slate, reads as a model base rather than a void
 
 
 # ---------------------------------------------------------------- data

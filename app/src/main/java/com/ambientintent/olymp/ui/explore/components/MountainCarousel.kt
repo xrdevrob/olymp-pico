@@ -1,8 +1,8 @@
 package com.ambientintent.olymp.ui.explore.components
 
-import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,11 +26,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
@@ -43,25 +45,31 @@ import com.pico.spatial.ui.foundation.content.Resizability
 import com.pico.spatial.ui.foundation.content.SpatialModelView
 import com.pico.spatial.ui.foundation.content.Source
 import com.pico.spatial.ui.foundation.effect3d.rotate3D
+import com.pico.spatial.ui.foundation.effect3d.scale3D
+import com.pico.spatial.ui.foundation.geometry.NormalizedPoint3D
 import com.pico.spatial.ui.foundation.geometry.RotationAxis3D
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import com.pico.spatial.ui.foundation.layout.zOffset
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-// Dimensions from design-spec.json `mountain-carousel.props`, at the 960 dp default volume width.
-private const val DESIGN_WIDTH_DP = 960f
-private const val RING_RADIUS_DP = 300f
-private const val ITEM_SIZE_DP = 220f
-// Negative about X tips the top edge toward the viewer (verified in the PICO Emulator).
-private const val ITEM_TILT_DEG = -24f
-private const val PLATTER_DIAMETER_DP = 820f
-private const val PLATTER_CENTER_Y_FRACTION = 0.52f
-private const val DRAG_DP_PER_ITEM = 200f
-private val SnapEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
+// Fractions of the volume's base plate (the volume width; volumes resize uniformly).
+private const val PLATE_FILL = 0.98f
+private const val PUCK_FRACTION = 0.32f
+private const val RIM_MARGIN_DP = 8f
+private const val DRAG_DP_PER_ITEM = 220f
+// How far a flick carries: seconds of release velocity added to the drag.
+private const val FLING_SECONDS = 0.18f
+private const val MIN_OPACITY = 0.35f
+private val SettleSpring = spring<Float>(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow)
 
 /**
- * Canyon Crosser–style carousel: one [SpatialModelView] per mountain on a horizontal ring
- * resting on a round platter. The front item is opaque; the others fade with depth.
+ * Canyon Crosser–style carousel standing on the volume's base plate: one [SpatialModelView]
+ * per mountain on a ring sized to the plate. The front item is opaque; the others fade with
+ * depth. Rotation follows a spring that carries drag momentum and settles on the nearest item.
+ *
+ * [explore] (0..1) morphs the front puck into the landscape: it glides to the centre and grows
+ * to plate size while the rest fade, so the hike view can take over seamlessly.
  */
 @Composable
 internal fun MountainCarousel(
@@ -70,65 +78,85 @@ internal fun MountainCarousel(
     mapStyle: MapStyleId?,
     /** 0..1 visibility for enter/exit and country-switch fades (3D views ignore parent alpha). */
     fade: Float,
+    explore: Float,
     onTapItem: (Int) -> Unit,
     onRotateBy: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val layout = remember { CarouselLayoutUseCase() }
-    var dragDp by remember { mutableFloatStateOf(0f) }
-    val animated by animateFloatAsState(
-        targetValue = rotation.toFloat(),
-        animationSpec = tween(durationMillis = 450, easing = SnapEasing),
-        label = "carousel-rotation",
-    )
+    val layout = remember { CarouselLayoutUseCase(minOpacity = MIN_OPACITY) }
+    val visual = remember { Animatable(rotation.toFloat()) }
+    var releaseVelocity by remember { mutableFloatStateOf(0f) }
+    val scope = rememberCoroutineScope()
     val description = stringResource(R.string.carousel_accessibility)
+
+    // Settle on the target with the momentum the drag left behind.
+    LaunchedEffect(rotation) {
+        visual.animateTo(rotation.toFloat(), SettleSpring, initialVelocity = releaseVelocity)
+        releaseVelocity = 0f
+    }
 
     BoxWithConstraints(
         modifier
             .fillMaxSize()
             .semantics { contentDescription = description }
-            .pointerInput(Unit) {
+            .pointerInput(rotation) {
+                val tracker = VelocityTracker()
                 detectHorizontalDragGestures(
+                    onDragStart = { tracker.resetTracking() },
                     onDragEnd = {
-                        val steps = CarouselLayoutUseCase.snap(-dragDp / DRAG_DP_PER_ITEM)
-                        dragDp = 0f
-                        if (steps != 0) onRotateBy(steps)
+                        val itemsPerSecond = -tracker.calculateVelocity().x.toDp().value / DRAG_DP_PER_ITEM
+                        val target = (visual.value + itemsPerSecond * FLING_SECONDS).roundToInt()
+                        releaseVelocity = itemsPerSecond
+                        if (target != rotation) {
+                            onRotateBy(target - rotation)
+                        } else {
+                            scope.launch { visual.animateTo(rotation.toFloat(), SettleSpring, itemsPerSecond) }
+                        }
                     },
-                    onDragCancel = { dragDp = 0f },
-                ) { _, amount -> dragDp += amount.toDp().value }
+                ) { change, amount ->
+                    tracker.addPosition(change.uptimeMillis, change.position)
+                    scope.launch { visual.snapTo(visual.value - amount.toDp().value / DRAG_DP_PER_ITEM) }
+                }
             },
     ) {
-        // Volumes resize uniformly, so every dimension scales with the surface width.
-        val scale = maxWidth.value / DESIGN_WIDTH_DP
-        fun d(v: Float): Dp = (v * scale).dp
-        val platterCenterY = maxHeight * PLATTER_CENTER_Y_FRACTION - maxHeight / 2
+        val plate = maxWidth * PLATE_FILL
+        val puck = plate * PUCK_FRACTION
+        val ring = plate / 2 - puck / 2 - RIM_MARGIN_DP.dp
+        val floor = maxHeight / 2 // children are centre-aligned, so +floor reaches the base plate
 
         Platter(
             Modifier
                 .align(Alignment.Center)
-                .alpha(fade)
-                .offset(y = platterCenterY)
-                .size(d(PLATTER_DIAMETER_DP)),
+                .offset(y = floor)
+                .size(plate)
+                .alpha(fade * (1f - explore)),
         )
 
-        val slots = layout(mountains.size, animated - dragDp / DRAG_DP_PER_ITEM)
+        val slots = layout(mountains.size, visual.value)
+        val front = Math.floorMod(rotation, mountains.size.coerceAtLeast(1))
         slots.sortedBy { it.z }.forEach { slot ->
             val mountain = mountains[slot.index]
+            val isFront = slot.index == front
+            // The front puck glides to the centre and grows to plate size; the others fade out.
+            val glide = if (isFront) 1f - explore else 1f
+            val grow = if (isFront) 1f + (plate / puck - 1f) * explore else 1f
+            val alpha = slot.opacity * fade * (if (isFront) 1f else 1f - explore)
+            val hike = mountain.hike
+            val aspect = hike?.let { it.puckSizeM[1] / it.puckSizeM[0] } ?: 0.42f
+            val boxHeight = puck * aspect
             val itemModifier = Modifier
                 .align(Alignment.Center)
-                // Puck bases rest on the platter plane.
-                .offset { IntOffset((slot.x * d(RING_RADIUS_DP).toPx()).roundToInt(), (platterCenterY - d(ITEM_SIZE_DP) / 2).roundToPx()) }
-                .zOffset { slot.z * d(RING_RADIUS_DP).toPx() }
-                .alpha(slot.opacity * fade)
-                .size(d(ITEM_SIZE_DP))
-            val hike = mountain.hike
+                .offset { IntOffset((slot.x * glide * ring.toPx()).roundToInt(), (floor - boxHeight / 2).roundToPx()) }
+                .zOffset { slot.z * glide * ring.toPx() }
+                .alpha(alpha)
+                .size(width = puck, height = boxHeight)
             if (hike != null) {
                 SpatialModelView(
                     Source.assets(hike.style(mapStyle).puckAsset),
                     modifier = itemModifier
-                        .rotate3D(ITEM_TILT_DEG, RotationAxis3D.X)
+                        .scale3D(grow, NormalizedPoint3D.Bottom)
                         .spatialHoverEffect()
-                        .clickable { onTapItem(slot.index) },
+                        .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
                     resizability = Resizability.FitInside,
                 )
             } else {
@@ -136,18 +164,19 @@ internal fun MountainCarousel(
                     mountain = mountain,
                     modifier = itemModifier
                         .spatialHoverEffect()
-                        .clickable { onTapItem(slot.index) },
+                        .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
                 )
             }
         }
     }
 }
 
+/** The ring's footprint on the base plate: a soft disc with a fine rim. */
 @Composable
 private fun Platter(modifier: Modifier) {
-    // A flat disc lying in the ring plane.
     Canvas(modifier.rotate3D(90f, RotationAxis3D.X)) {
         drawCircle(color = OlympColors.platterSlate)
+        drawCircle(color = OlympColors.trailOutline, alpha = 0.25f, style = Stroke(width = 1.5.dp.toPx()))
     }
 }
 
@@ -156,7 +185,6 @@ private fun Platter(modifier: Modifier) {
 private fun PlaceholderPuck(mountain: Mountain, modifier: Modifier) {
     val label = stringResource(R.string.carousel_placeholder_puck)
     Box(modifier.semantics { contentDescription = label }, contentAlignment = Alignment.BottomCenter) {
-        // A disc seen from above at the puck tilt, drawn as an ellipse in the item's plane.
         Canvas(Modifier.fillMaxSize()) {
             val discSize = Size(size.width * 0.92f, size.width * 0.92f * 0.42f)
             val topLeft = Offset((size.width - discSize.width) / 2f, size.height - discSize.height)

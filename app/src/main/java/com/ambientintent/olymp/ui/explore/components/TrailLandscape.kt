@@ -66,7 +66,9 @@ private const val PLATE_FILL = 0.98f
 // Lift above the plate so the block's base does not z-fight with it (metres, before scaling).
 private const val PLATE_CLEARANCE_M = 0.002f
 
-private const val ENTER_MS = 550
+private const val ENTER_MS = 420
+private const val ENTER_FROM_SCALE = 0.94f
+private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
 private const val STYLE_FADE_MS = 400
 
@@ -82,6 +84,8 @@ private class LandscapeScene {
     val markers = mutableListOf<Entity>()
     var fit = 1f
     var appear = 0f
+    /** Scale at appear = 0: near full size when entering (the carousel puck has grown into it), smaller on exit. */
+    var fromScale = ENTER_FROM_SCALE
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
     var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
@@ -194,6 +198,7 @@ internal fun TrailLandscape(
     // Grow in when ready; shrink away during the exit transition.
     LaunchedEffect(ready, visible) {
         if (!ready) return@LaunchedEffect
+        scene.fromScale = if (visible) ENTER_FROM_SCALE else EXIT_TO_SCALE
         appear.animateTo(
             targetValue = if (visible) 1f else 0f,
             animationSpec = if (visible) tween(ENTER_MS, easing = EaseOutCubic) else tween(EXIT_MS, easing = EaseInCubic),
@@ -248,11 +253,11 @@ internal fun TrailLandscape(
     }
 }
 
-/** Scale (growing from 60%), opacity and yaw of the map; markers counter-rotate to keep facing the viewer. */
+/** Scale (growing from [LandscapeScene.fromScale]), opacity and yaw of the map; markers counter-rotate to keep facing the viewer. */
 private fun applyTransform(scene: LandscapeScene) {
     val root = scene.root ?: return
     val a = scene.appear
-    val s = scene.fit * (0.6f + 0.4f * a)
+    val s = scene.fit * (scene.fromScale + (1f - scene.fromScale) * a)
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, s, s))
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))

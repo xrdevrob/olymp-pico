@@ -38,6 +38,8 @@ data class Hike(
     val styles: List<MapStyle>,
     /** Landscape model bounding box in metres: x (width), y (height), z (depth). */
     val landscapeSizeM: List<Float>,
+    /** Carousel puck bounding box in metres: x (diameter), y (height), z (diameter). */
+    val puckSizeM: List<Float>,
     val milestones: List<Milestone>,
     val profile: List<ProfilePoint>,
     /** Trail samples inside the landscape model, normalized to its bounding box. */

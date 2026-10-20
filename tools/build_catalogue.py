@@ -144,6 +144,7 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
             for st in entry["styles"]
         ],
         "landscapeSizeM": size,
+        "puckSizeM": entry["puckSizeMeters"],
         "milestones": milestones,
         "profile": elevation_profile(data),
         "routeModel": route_model_points(data, entry["frame"], size),
