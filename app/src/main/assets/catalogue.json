@@ -68,7 +68,17 @@
          0.4696,
          0.5392,
          0.5046
-        ]
+        ],
+        "splat": {
+         "asset": "splats/matterhorn-hoernliweg-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:Hörnli Hut - Matterhorn.jpg",
+          "author": "Tiia Monto",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnli_Hut_-_Matterhorn.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -767,7 +777,17 @@
          0.8726,
          0.1076,
          0.3068
-        ]
+        ],
+        "splat": {
+         "asset": "splats/eiger-trail-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:141008Jungfrau, Bern, Switzerland31.jpg",
+          "author": "최광모",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:141008Jungfrau,_Bern,_Switzerland31.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -1445,7 +1465,17 @@
          0.8529,
          0.9568,
          0.4984
-        ]
+        ],
+        "splat": {
+         "asset": "splats/pilatus-tomlishorn-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:Pilatus Tomlishorn.jpg",
+          "author": "Paradise Chronicle",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -2157,7 +2187,17 @@
          0.7761,
          0.585,
          0.4025
-        ]
+        ],
+        "splat": {
+         "asset": "splats/rigi-kulm-kaltbad-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:Rigi Kaltbad-03ASD.jpg",
+          "author": "Asurnipal",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad-03ASD.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -2848,7 +2888,17 @@
          0.8979,
          0.9892,
          0.3987
-        ]
+        ],
+        "splat": {
+         "asset": "splats/saentis-tierwis-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
+          "author": "Uwelino",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -3550,7 +3600,17 @@
          0.4531,
          0.9971,
          0.2375
-        ]
+        ],
+        "splat": {
+         "asset": "splats/huangshan-front-mountain-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:光明顶风光 - panoramio.jpg",
+          "author": "江上清风1961",
+          "license": "CC BY 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -4249,7 +4309,17 @@
          0.4138,
          0.9978,
          0.1335
-        ]
+        ],
+        "splat": {
+         "asset": "splats/taishan-red-gate-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:泰山玉皇顶 - Jade Emperor Peak - 2012.07 - panoramio.jpg",
+          "author": "rheins",
+          "license": "CC BY 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6_-_Jade_Emperor_Peak_-_2012.07_-_panoramio.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -4958,7 +5028,17 @@
          0.4505,
          0.9331,
          0.5855
-        ]
+        ],
+        "splat": {
+         "asset": "splats/huashan-north-to-west-peak-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:West Peak seen from South Peak, Mount Hua.jpg",
+          "author": "H2v5o68z",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:West_Peak_seen_from_South_Peak,_Mount_Hua.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -5656,7 +5736,17 @@
          0.5975,
          0.9861,
          0.5764
-        ]
+        ],
+        "splat": {
+         "asset": "splats/emeishan-golden-summit-finish.spz",
+         "format": "spz",
+         "credit": {
+          "title": "File:Golden Summit (Jinding) (17264931860).jpg",
+          "author": "Min Zhou",
+          "license": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg"
+         }
+        }
        }
       ],
       "startLatLon": [

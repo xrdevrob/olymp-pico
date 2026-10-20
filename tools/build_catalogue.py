@@ -2,7 +2,9 @@
 
 Hike data (Olymp schema v3) comes from Olymp's bundled Swiss files (read-only) and from
 assets-src/terrain (China, written by build_china.py); model files and placement frames from the
-manifest written by build_models.py. Each hike lists its map styles (first = default).
+manifest written by build_models.py. Each hike lists its map styles (first = default). The finish
+milestone gets a "splat" (asset + photo credit) when tools/splats/splats.py has built one
+(sidecars in assets-src/splats/).
 
 Run from the project root:
     uv run --project tools python tools/build_catalogue.py
@@ -20,6 +22,8 @@ from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "assets-src/models/manifest.json"
+SPLAT_SIDECARS = ROOT / "assets-src/splats"   # written by tools/splats/splats.py (process)
+APP_ASSETS = ROOT / "app/src/main/assets"
 OUT = ROOT / "app/src/main/assets/catalogue.json"
 PROFILE_SAMPLES = 64
 
@@ -129,6 +133,10 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         for m in route["milestones"]
         if m["kind"] != "distance"
     ]
+    splat = finish_splat(entry["id"])
+    if splat:
+        assert milestones[-1]["kind"] == "finish", entry["id"]
+        milestones[-1]["splat"] = splat
     return {
         "id": entry["id"],
         "nameEn": route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
@@ -155,6 +163,22 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "routeModel": route_model_points(data, entry["frame"], size),
         # Geographic north as a unit vector in the landscape model's x/z plane (for the compass).
         "northXZ": entry["frame"]["northXZ"],
+    }
+
+
+def finish_splat(hike_id: str) -> dict | None:
+    """Destination splat for the finish milestone (tools/splats/splats.py), if one was built."""
+    side_path = SPLAT_SIDECARS / f"{hike_id}-finish.json"
+    if not side_path.exists():
+        return None
+    side = json.loads(side_path.read_text())
+    assert (APP_ASSETS / side["asset"]).exists(), side["asset"]
+    credit = side["credit"]
+    assert all(credit.get(k) for k in ("title", "author", "license", "url")), hike_id
+    assert credit["url"].startswith("https://commons.wikimedia.org/"), hike_id
+    return {
+        "asset": side["asset"], "format": side["format"],
+        "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
     }
 
 
