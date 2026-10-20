@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -75,7 +76,7 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
             state.loading -> Unit // The catalogue is bundled and parses in milliseconds; show nothing rather than flash a label.
 
             state.error != null -> Column(
-                Modifier.align(Alignment.Center),
+                Modifier.align(Alignment.Center).padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -83,6 +84,7 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                     stringResource(R.string.carousel_load_failed),
                     style = PicoTheme.typography.titleMedium,
                     color = PicoTheme.colorScheme.labelPrimary,
+                    textAlign = TextAlign.Center,
                 )
                 Button(onClick = { onEvent(ExploreEvent.Retry) }) { Text(stringResource(R.string.carousel_retry)) }
             }

@@ -64,7 +64,7 @@ internal fun ControlStrip(
             IconButton(onClick = onBack, modifier = Modifier.semantics { contentDescription = backLabel }) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = backLabel)
             }
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = stringResource(R.string.strip_hike_name, mountain.name.text(), hike.name.text()),
                     style = PicoTheme.typography.titleMedium,

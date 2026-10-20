@@ -2,6 +2,7 @@ package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
@@ -22,7 +23,7 @@ import com.pico.spatial.ui.design.Text
 @Composable
 internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifier: Modifier = Modifier) {
     Column(
-        modifier.widthIn(max = 560.dp),
+        modifier.widthIn(max = 560.dp).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
