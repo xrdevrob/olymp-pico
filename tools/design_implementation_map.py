@@ -108,7 +108,7 @@ add(CC, ["CarouselBar"], ["PageControl(currentIndex = index, onClickAction = onS
 
 CS = C + "CreditsSheet.kt"
 add(CS, ["CreditsSheet"], ["Sheet(", "leadingAction = null", "onDismissRequest = onDismiss", "R.string.credits_title"], ["node:credits-sheet"])
-add(CS, ["CreditsSheet"], ["Column(Modifier.width(560.dp), verticalArrangement = Arrangement.spacedBy(16.dp))"], ["node:credits-body"])
+add(CS, ["CreditsSheet"], ["Modifier.width(560.dp).heightIn(max = 640.dp).verticalScroll(rememberScrollState())", "verticalArrangement = Arrangement.spacedBy(16.dp)"], ["node:credits-body"])
 add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_swiss_heading, R.string.credits_swiss_body)", "Column(verticalArrangement = Arrangement.spacedBy(4.dp))"],
     ["node:credits-swiss", "node:credits-swiss-heading", "node:credits-swiss-body"])
 add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_copernicus_heading, R.string.credits_copernicus_body)"],
