@@ -42,6 +42,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.pico.spatial.ui.platform.containers.minimizeWindowContainer
 import com.pico.spatial.ui.platform.containers.restoreWindowContainer
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -52,19 +53,19 @@ import kotlin.math.sin
 // Life-size: the photo's camera sits at the viewer's eyes. Stage space has its origin on the
 // floor under the headset, y up and -z ahead.
 private const val EYE_HEIGHT_M = 1.6f
-// Stepping into the photo: the scene forms as a small diorama a few metres ahead, then grows
-// about that point until it surrounds the viewer; leaving shrinks it back and fades it away.
-private const val FORM_MS = 900
-private const val GROW_MS = 2800
-private const val SHRINK_MS = 1500
-private const val UNFORM_MS = 500
-private const val DIORAMA_SCALE = 0.04f
-private val GrowFrom = Vector3(0f, 1.1f, -2.4f)
+// Stepping into the photo: the place's surround (its sky and ground) dissolves the room away
+// around the viewer, then the 3D scene settles in at life size. Leaving runs it back.
+private const val SURROUND_IN_MS = 2400
+private const val SCENE_IN_MS = 1800
+private const val SCENE_OUT_MS = 700
+private const val SURROUND_OUT_MS = 1600
+// The scene settles from slightly larger (about the viewer's eye) as it fades in.
+private const val SETTLE_FROM_SCALE = 1.08f
 // The SDK reads SPZ with y down and z forward (measured in the emulator); the files are y up.
 private const val SPLAT_FLIP_X_DEG = 180f
 private const val PANEL_ID = "place-panel"
-// The diorama holds before growing: a splat added to the scene is drawn only after a while (about
-// as long as loading took, several times that in the emulator), and the growth should be seen.
+// The scene waits before fading in: a splat added to the scene is drawn only after a while (about
+// as long as loading took, several times that in the emulator), and its entrance should be seen.
 private const val HOLD_PER_LOAD = 3.0f
 private const val HOLD_MIN_MS = 1200L
 private const val HOLD_MAX_MS = 9000L
@@ -73,19 +74,23 @@ private const val PERFORMANCE_MODE = true
 private val PanelPosition = Vector3(0f, 1.0f, -1.1f)
 
 private class PlaceScene {
-    /** Pivot at [GrowFrom]: its scale grows the scene from a diorama to life size. */
-    var pivot: Entity? = null
+    /** Life-size root (the photo's camera at the viewer's eyes). */
+    var root: Entity? = null
+    var surround: Entity? = null
+    var splat: Entity? = null
+    /** The photo's camera in asset units: the scene settles about it. */
+    var eye = Vector3(0f, 0f, 0f)
 }
 
 /**
- * The place Stage: the photo's scene around the viewer at life size. It grows from a small
- * diorama in front of them until they stand where the photo was taken, and shrinks back into the
- * room when they leave. The hike volume is minimised meanwhile (windows always render in front of
- * a Stage) and restored on the way out.
+ * The place Stage: the photo's scene around the viewer at life size. The place's surround (its sky
+ * and ground, continued from the photo) dissolves the room away, then the 3D scene settles in, so
+ * the viewer stands where the photo was taken; leaving runs it back into the room. The hike
+ * volume is minimised meanwhile (windows always render in front of a Stage) and restored after.
  *
  * One splat entity, animated by transform and opacity only: on PICO SDK 6.1.9 overlapping splat
  * entities do not blend reliably (a transparent one still hides others), and splats offer no
- * material or shader for a per-splat dissolve.
+ * material or shader for a per-splat dissolve. The surround is an ordinary textured mesh.
  */
 @Composable
 fun PlaceStageScreen(args: PlaceStageArgs?) {
@@ -93,8 +98,8 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val scene = remember { PlaceScene() }
-    val form = remember { Animatable(0f) }
-    val grow = remember { Animatable(0f) }
+    val surround = remember { Animatable(0f) }
+    val place = remember { Animatable(0f) }
     var ready by remember { mutableStateOf(false) }
     var loadMs by remember { mutableStateOf(0L) }
     var leaving by remember { mutableStateOf(false) }
@@ -103,8 +108,8 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
         if (!leaving) {
             leaving = true
             scope.launch {
-                grow.animateTo(0f, tween(SHRINK_MS, easing = EaseInOutCubic)) { apply(scene, form.value, value) }
-                form.animateTo(0f, tween(UNFORM_MS, easing = EaseInOutCubic)) { apply(scene, value, grow.value) }
+                place.animateTo(0f, tween(SCENE_OUT_MS, easing = EaseInOutCubic)) { apply(scene, surround.value, value) }
+                surround.animateTo(0f, tween(SURROUND_OUT_MS, easing = EaseInOutCubic)) { apply(scene, value, place.value) }
                 returnToVolume(context)
                 navigator.closeStage()
             }
@@ -125,11 +130,14 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         val hold = (loadMs * HOLD_PER_LOAD).toLong().coerceIn(HOLD_MIN_MS, HOLD_MAX_MS)
-        form.animateTo(1f, tween(FORM_MS, easing = EaseInOutCubic)) { apply(scene, value, grow.value) }
-        delay((hold - FORM_MS).coerceAtLeast(0))
-        if (leaving) return@LaunchedEffect
-        Log.i(TAG, "growth starts")
-        grow.animateTo(1f, tween(GROW_MS, easing = EaseInOutCubic)) { apply(scene, form.value, value) }
+        coroutineScope {
+            launch { surround.animateTo(1f, tween(SURROUND_IN_MS, easing = EaseInOutCubic)) { apply(scene, value, place.value) } }
+            delay(maxOf(hold, SURROUND_IN_MS / 2L))
+            if (!leaving) {
+                Log.i(TAG, "scene fades in")
+                place.animateTo(1f, tween(SCENE_IN_MS, easing = EaseInOutCubic)) { apply(scene, surround.value, value) }
+            }
+        }
     }
     args ?: return
 
@@ -143,20 +151,33 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
                 leave()
                 return@SpatialView
             }
-            // pivot (at GrowFrom, scaled by the entrance) > root (life size) > splat
-            val pivot = Entity().apply { components.set(OpacityControllerComponent(0f)) }
-            pivot.components[TransformComponent::class.java]?.setPosition(GrowFrom)
-            content.addEntity(pivot)
+            // root (life size) > surround dome and splat, each faded on its own
             val root = Entity()
             placeAtLifeSize(root, args)
-            pivot.addChild(root)
-            root.addChild(
-                Entity().apply {
-                    components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource; enablePerformanceMode = PERFORMANCE_MODE })
-                    components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
-                },
-            )
-            scene.pivot = pivot
+            content.addEntity(root)
+            scene.eye = args.cameraPosition.let { Vector3(it[0], it[1], it[2]) }
+            args.dome?.let { dome ->
+                runCatching { Entity.loadSuspend(uriString = "asset://$dome") }
+                    .onFailure { Log.w(TAG, "surround failed to load: $dome", it) }
+                    .getOrNull()?.let { surroundEntity ->
+                    surroundEntity.components.set(OpacityControllerComponent(0f))
+                    surroundEntity.components[TransformComponent::class.java]?.setPosition(scene.eye)
+                    root.addChild(surroundEntity)
+                    scene.surround = surroundEntity
+                }
+            }
+            val splat = Entity().apply {
+                components.set(OpacityControllerComponent(0f))
+                root.addChild(this)
+                addChild(
+                    Entity().apply {
+                        components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource; enablePerformanceMode = PERFORMANCE_MODE })
+                        components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
+                    },
+                )
+            }
+            scene.root = root
+            scene.splat = splat
             apply(scene, 0f, 0f)
             attachments.entity(PANEL_ID)?.let { panel ->
                 panel.components[TransformComponent::class.java]?.setPosition(PanelPosition)
@@ -184,23 +205,28 @@ private fun placeAtLifeSize(root: Entity, args: PlaceStageArgs) {
     val (cx, cy, cz) = args.cameraPosition
     val rx = cx * cos(yaw) + cz * sin(yaw)
     val rz = -cx * sin(yaw) + cz * cos(yaw)
-    // Relative to the pivot at GrowFrom, so that at full growth the camera lands at the eyes.
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(k, k, k))
         setEulerAngles(EulerAngles(0f, Math.toDegrees(yaw.toDouble()).toFloat(), 0f))
-        setPosition(Vector3(-k * rx - GrowFrom.x, EYE_HEIGHT_M - k * cy - GrowFrom.y, -k * rz - GrowFrom.z))
+        setPosition(Vector3(-k * rx, EYE_HEIGHT_M - k * cy, -k * rz))
     }
 }
 
 /**
- * [formed] (0..1) fades the diorama in where it stands; [grown] (0..1, eased) scales it about
- * [GrowFrom] from the diorama to life size, until the photo's camera reaches the viewer's eyes.
+ * [surroundShown] (0..1, eased) fades the place's sky and ground in around the viewer, replacing the
+ * room; [sceneShown] (0..1, eased) fades the 3D scene in while it settles from slightly larger about
+ * the viewer's eye, which keeps what they look at in place.
  */
-private fun apply(scene: PlaceScene, formed: Float, grown: Float) {
-    val pivot = scene.pivot ?: return
-    val g = DIORAMA_SCALE + (1f - DIORAMA_SCALE) * grown
-    pivot.components[TransformComponent::class.java]?.setScaleVector(Vector3(g, g, g))
-    pivot.components[OpacityControllerComponent::class.java]?.opacity = formed
+private fun apply(scene: PlaceScene, surroundShown: Float, sceneShown: Float) {
+    scene.surround?.components[OpacityControllerComponent::class.java]?.opacity = surroundShown
+    val splat = scene.splat ?: return
+    splat.components[OpacityControllerComponent::class.java]?.opacity = sceneShown
+    val s = SETTLE_FROM_SCALE + (1f - SETTLE_FROM_SCALE) * sceneShown
+    val e = scene.eye
+    splat.components[TransformComponent::class.java]?.apply {
+        setScaleVector(Vector3(s, s, s))
+        setPosition(Vector3(e.x * (1f - s), e.y * (1f - s), e.z * (1f - s)))
+    }
 }
 
 private fun returnToVolume(context: Context) {
