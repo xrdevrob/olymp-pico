@@ -301,6 +301,13 @@ internal fun TrailLandscape(
         old.destroy(true)
     }
 
+    // Preload the finish scene once the map is up, so arriving there reveals it without a wait.
+    val finishSplat = hike.milestones.lastOrNull()?.splat?.asset
+    LaunchedEffect(ready, finishSplat) {
+        val holder = scene.placeHolder
+        if (ready && holder != null && finishSplat != null && revealedPlace == null) loadPlace(scene, holder, finishSplat)
+    }
+
     // Place view: load the splat off the main thread, then rise and fade it in while the map dims.
     val placeReveal = remember(hike.id) { Animatable(0f) }
     LaunchedEffect(ready, revealedPlace?.splat?.asset) {
@@ -308,27 +315,11 @@ internal fun TrailLandscape(
         val holder = scene.placeHolder ?: return@LaunchedEffect
         val asset = revealedPlace?.splat?.asset
         if (asset == null) {
+            // Fade out but keep it loaded: it is usually the preloaded finish, shown again on the next arrival.
             placeReveal.animateTo(0f, tween(PLACE_OUT_MS, easing = EaseInCubic)) { applyPlace(scene, value) }
-            scene.place?.let { holder.removeChild(it); it.destroy(true) }
-            scene.place = null
-            scene.placeAsset = null
             return@LaunchedEffect
         }
-        if (scene.placeAsset != asset) {
-            val resource = runCatching {
-                withContext(Dispatchers.IO) { GaussianSplattingResource.load(asset, LoadType.FROM_ASSETS) }
-            }.getOrNull() ?: return@LaunchedEffect
-            scene.place?.let { holder.removeChild(it); it.destroy(true) }
-            val entity = Entity().apply {
-                components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource })
-                // The SDK reads SPZ with y down and z forward (measured in the emulator); the
-                // files are y up, so turn them half a turn about X to stand upright and face the viewer.
-                components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
-            }
-            holder.addChild(entity)
-            scene.place = entity
-            scene.placeAsset = asset
-        }
+        if (!loadPlace(scene, holder, asset)) return@LaunchedEffect
         placeReveal.snapTo(0f)
         placeReveal.animateTo(1f, tween(PLACE_IN_MS, easing = EaseOutCubic)) { applyPlace(scene, value) }
     }
@@ -342,6 +333,29 @@ internal fun TrailLandscape(
     DisposableEffect(scene) {
         onDispose { scene.root?.destroy(true) }
     }
+}
+
+/**
+ * Loads [asset] off the main thread into the (hidden) place holder unless it is already there.
+ * Returns false when the splat cannot be loaded.
+ */
+private suspend fun loadPlace(scene: LandscapeScene, holder: Entity, asset: String): Boolean {
+    if (scene.placeAsset == asset) return true
+    val resource = runCatching {
+        withContext(Dispatchers.IO) { GaussianSplattingResource.load(asset, LoadType.FROM_ASSETS) }
+    }.getOrNull() ?: return false
+    if (scene.placeAsset == asset) return true // loaded meanwhile by the other caller
+    scene.place?.let { holder.removeChild(it); it.destroy(true) }
+    val entity = Entity().apply {
+        components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource })
+        // The SDK reads SPZ with y down and z forward (measured in the emulator); the
+        // files are y up, so turn them half a turn about X to stand upright and face the viewer.
+        components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
+    }
+    holder.addChild(entity)
+    scene.place = entity
+    scene.placeAsset = asset
+    return true
 }
 
 /** Scale (growing from [LandscapeScene.fromScale]), opacity and yaw of the map; markers counter-rotate to keep facing the viewer. */
