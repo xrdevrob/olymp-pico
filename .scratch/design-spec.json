@@ -3,7 +3,7 @@
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 5
+  "revision": 6
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -88,9 +88,6 @@
    "waypointPeach": "#F6C4A0",
    "waypointInk": "#3A2414",
    "placeholderStone": "#FFFFFF2E",
-   "ringGlass": "#FFFFFF24",
-   "pedestalGlass": "#FFFFFF52",
-   "pedestalRim": "#FFFFFF73",
    "gradeGentle": "#34C759",
    "gradeModerate": "#FFCC00",
    "gradeSteep": "#FF3B30"
@@ -16967,6 +16964,7 @@
      "centreRadiusRule": "= ring radius",
      "widthRule": "bandFractionOfPedestal x pedestal diameter",
      "bandFractionOfPedestal": 0.55,
+     "thicknessFractionOfDiameter": 0.006,
      "level": "floor",
      "implementation": "glass annulus mesh, inner radius 0.518 x outer, white at 42% (BLEND)",
      "persistsAcrossCountrySwitch": true
@@ -16977,6 +16975,27 @@
      "level": "on the band",
      "implementation": "glass disc mesh, white at 55% (BLEND); the lit wall reads as the rim",
      "rule": "a glass disc under each item, centred on the ring; scales and fades with its item"
+    },
+    "meshMaterials": {
+     "source": "tools/build_stage.py",
+     "rule": "the ring band and pedestals are glTF meshes with their own PBR materials, not app colour tokens; the Web preview draws them with these values",
+     "ringBand": {
+      "mesh": "app/src/main/assets/models/stage-ring.glb",
+      "baseColor": "#FFFFFF",
+      "alpha": 0.42,
+      "alphaMode": "BLEND",
+      "metallic": 0.0,
+      "roughness": 0.5
+     },
+     "pedestal": {
+      "mesh": "app/src/main/assets/models/stage-pedestal.glb",
+      "baseColor": "#FFFFFF",
+      "alpha": 0.55,
+      "alphaMode": "BLEND",
+      "metallic": 0.0,
+      "roughness": 0.3
+     },
+     "rim": "none: there is no separate rim mesh; the pedestal's lit wall reads as its rim"
     },
     "depthFade": {
      "normalizedDepth": "(1 - cos(theta)) / 2",
@@ -17059,26 +17078,20 @@
    },
    "parts": {
     "ringBand": {
+     "material": "meshMaterials.ringBand",
      "appearance": {
-      "foreground": "ringGlass",
       "opacity": 1
      }
     },
     "pedestal": {
+     "material": "meshMaterials.pedestal",
      "appearance": {
-      "fill": "pedestalGlass",
       "opacity": 1
      },
      "states": {
       "receding": {
        "opacity": 0.8
       }
-     }
-    },
-    "pedestalRim": {
-     "appearance": {
-      "foreground": "pedestalRim",
-      "opacity": 1
      }
     },
     "puck": {

@@ -475,3 +475,29 @@ preview posters for all 10 hikes.
   AttachmentPanel, so its legibility over the dimmed map needs a device check.
 - The vibrant white-label contrast risk on the light preview environment (§6)
   remains.
+
+## 9 · Revision 6 — glass is a mesh material, not a brand colour
+
+**Why.** The ring band and pedestals are glTF meshes built by
+`tools/build_stage.py`, with their own PBR materials. No Kotlin code uses
+`ringGlass`, `pedestalGlass` or `pedestalRim`, so PICO's design-style check
+(custom brand colours must exist in app code) failed on them. The tokens were
+also stale: the meshes use different alphas and have no separate rim.
+
+**What changed in `design-spec.json` (revision 5 → 6).**
+
+1. `ringGlass`, `pedestalGlass` and `pedestalRim` are removed from
+   `theme.brandColors`.
+2. `mountain-carousel.props.meshMaterials` records the real materials, with
+   `tools/build_stage.py` as their source:
+   - ring band: white, alpha 0.42, BLEND, roughness 0.5
+   - pedestal: white, alpha 0.55, BLEND, roughness 0.3
+   - no separate rim mesh; the pedestal's lit wall reads as its rim
+3. `parts.ringBand` and `parts.pedestal` point at those materials, and
+   `parts.pedestalRim` is gone. `props.ringBand.thicknessFractionOfDiameter`
+   (0.006) joins the pedestal's 0.035.
+4. The preview now embeds the current spec. Before this revision its embedded
+   copy still had pre-revision-5 carousel values. The renderer draws the band
+   and pedestals from `meshMaterials`. It stands each item on band plus
+   pedestal thickness in place of the removed `liftDp`, and draws a hairline
+   in place of the rim stroke.
