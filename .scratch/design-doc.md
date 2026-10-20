@@ -181,6 +181,7 @@ Localization: every static string has `props.stringKey` + EN `content` + `props.
 | Stat / status icons | `sui-icon` + inline SVG | `js/icon.js` | — | n/a |
 | Ring of models | — (`domain_visual`) | — | `item-tap`, `front-item-tap`, `drag-end` | 3D model ring; no SpatialUI equivalent |
 | Terrain block + markers | — (`domain_visual`) | — | `waypoint-tap` | 3D terrain with billboarded markers; no SpatialUI equivalent |
+| Map compass (rev 4) | — (`domain_visual` `map-compass`) | `COMPONENT_PARITY.md` (no compass/rotary control) | `rotate` {deltaDeg}, `reset`; `ui.mapRotationDeg` | Continuous 360° heading with a north needle; a slider or segment control would misrepresent direction |
 
 **Icons** (source priority applied after the component map): `ic_arrow_left` (back), `ic_clock` (walking time), `ic_arrow_long_up` / `ic_arrow_long_down` (ascent / descent: elevation gained or lost, so vertical arrows are the exact meaning), `ic_exclamation_mark_fill` (the line `ic_exclamation_mark` in this catalog actually draws a question mark). **Custom:** `design-assets/icons/ic_route.svg`, an A-to-B route glyph (two endpoint dots joined by an S-path, 2 dp butt-cap stroke, 18 × 18 footprint). No catalog icon depicts a route distance. It was reviewed at 24 dp in the rendered preview.
 
@@ -276,3 +277,45 @@ The renderer is generic. It reads the embedded spec; the only renderer-specific 
 **Device validation** — `not_performed` (the Web preview validates logic and layout only). The emulator spike evidence quoted for the 960³ default and for SpatialModelView ring rendering comes from the orchestrator, not from this package.
 
 **Verdict** — **pass**. The quality bar is met. There is no active blocking finding. One device-side legibility risk is recorded above.
+
+## 7 · Revision 4 — round map and compass
+
+**Why.** On device the trail is often hidden behind a ridge from one side of the
+map (Hörnliweg behind the Hörnli shoulder, Taishan inside its valley). The
+2D counterfactual is a flat top-down map with a north arrow; in a volume the
+honest equivalent is letting the wearer turn the terrain itself. A square
+block's corners swing outside the round base plate when it turns, so the
+landscape becomes a disc. All ten routes fit inside the inscribed disc (largest
+route radius 0.478 of 0.5, Eiger Trail), so no trail is cropped.
+
+**What changed in `design-spec.json` (revision 3 → 4).**
+- `trail-landscape.props.block`: disc, 98% of the volume's base plate, resting
+  on it (2 mm clearance), level (tilt 0), north away from the wearer at start,
+  rotatable about the vertical axis; enter 550 ms from 60% scale with fade,
+  exit 320 ms, style crossfade 400 ms (values observed in the build).
+- New `map-compass` `domain_visual` as the first child of `strip-bottom-row`:
+  56 dp hit target, 40 dp dial, north half of the needle in the `error` role,
+  south half `labelTertiary`, ring `labelSecondary` (no new brand colours).
+  Horizontal drag turns the map at 0.75°/dp; a tap returns to north-up along
+  the shorter way; motion follows a no-bounce, low-stiffness spring.
+- `ui.mapRotationDeg` (degrees, clockwise seen from above, unbounded so the
+  animation keeps the turning direction), reset by `enter-landscape`.
+- Actions `rotate-map` (increment) and `reset-map-north` (custom: nearest
+  multiple of 360°).
+- Markers counter-rotate against the map's yaw so badges stay upright and
+  facing the wearer.
+
+**Critique.** The compass is the only custom control; it adds no surface
+(parts only) and no app-owned colour. It sits in the strip, not on the plate,
+so it never occludes the terrain and stays reachable in every orientation.
+Risk: horizontal drag on a small dial with a controller ray may feel coarse;
+if so, also allow dragging the map itself (same `rotate-map` action).
+
+**Preview.** `preview.html` renders the compass from the spec (needle follows
+`ui.mapRotationDeg`; drag, arrow keys and tap/Enter are wired to the two
+actions). The landscape poster is a static 3/4 render, so the preview does not
+spin the terrain — rotation is validated in the PICO Emulator build (north-up
+and 90° checked against geography). Hook: `#state=landscape&rotation=60`.
+Checks: schema valid, surface discipline PASS (0/67 surfaces), embedded spec ==
+`design-spec.json`, no native form controls.
+

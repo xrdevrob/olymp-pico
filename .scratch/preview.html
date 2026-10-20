@@ -17,7 +17,7 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
   "metadata": {
     "projectName": "Olymp for PICO",
     "sourceMode": "product_doc",
-    "revision": 3
+    "revision": 4
   },
   "experience": {
     "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -299,7 +299,8 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
         "set": {
           "ui.progress": 0,
           "ui.styleIndex": 0,
-          "ui.selectedWaypointId": null
+          "ui.selectedWaypointId": null,
+          "ui.mapRotationDeg": 0
         }
       }
     },
@@ -348,6 +349,24 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
       "binding": "ui.selectedWaypointId",
       "purpose": "Close the waypoint popover (outside tap or Escape)",
       "value": null
+    },
+    {
+      "id": "rotate-map",
+      "type": "increment",
+      "binding": "ui.mapRotationDeg",
+      "purpose": "Turn the round landscape (and the compass needle) by the dragged angle; markers counter-rotate so they keep facing the wearer",
+      "payload": {
+        "from": "event.detail.deltaDeg"
+      }
+    },
+    {
+      "id": "reset-map-north",
+      "type": "custom",
+      "binding": "ui.mapRotationDeg",
+      "purpose": "Turn the landscape back to north-up the shorter way round",
+      "payload": {
+        "rule": "value - (((value % 360) + 540) % 360 - 180)"
+      }
     }
   ],
   "dataCases": {
@@ -4830,7 +4849,8 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
           "itemIndex": 0,
           "progress": 0,
           "styleIndex": 0,
-          "selectedWaypointId": null
+          "selectedWaypointId": null,
+          "mapRotationDeg": 0
         },
         "countries": [
           "switzerland",
@@ -5350,17 +5370,30 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
         "waypoint-tap": "select-waypoint"
       },
       "props": {
-        "implementation": "SpatialModelView (Resizability.FitInside) of the 0.50 m landscape GLB; markers are Compose nodes placed with offset/zOffset from the model frame in assets-src/models/manifest.json and kept facing the viewer",
+        "implementation": "SpatialView filling the volume: the landscape GLB is an ECS entity under a root scaled to the base plate and standing on it; waypoint and hiker markers are AttachmentPanel entities parented to the root at model-local positions (manifest frame), counter-rotated to stay upright and facing the wearer",
         "scalesWithSurface": "block, marker offsets and headroom are specified at the 960 dp default and scale with surface width",
         "block": {
-          "footprintDp": 800,
-          "baseYFraction": 0.8,
-          "labelHeadroomDp": 120,
+          "shape": "disc",
+          "diameterRule": "98% of the volume's base plate (true horizontal and vertical scale)",
+          "placementRule": "bottom face rests on the base plate (2 mm clearance); grows up from the plate on enter",
+          "rotation": {
+            "binding": "ui.mapRotationDeg",
+            "initial": "north away from the wearer (from the hike's model north vector)",
+            "axis": "vertical"
+          },
+          "tiltDeg": 0,
           "enterTransition": {
-            "durationMs": 500,
-            "fromScale": 0.3,
-            "rule": "the front puck grows into the landscape while the carousel fades"
-          }
+            "durationMs": 550,
+            "fromScale": 0.6,
+            "fade": true,
+            "rule": "starts once the model is loaded (preloaded while it is the carousel's front item)"
+          },
+          "exitTransition": {
+            "durationMs": 320,
+            "toScale": 0.6,
+            "fade": true
+          },
+          "styleCrossfadeMs": 400
         },
         "markers": {
           "badgeDiameterDp": 32,
@@ -5404,7 +5437,7 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
             "en": "{name} · {km|km} · {elevationM|m}",
             "zh-Hans": "{name} · {km|km} · {elevationM|m}"
           },
-          "billboard": true,
+          "billboard": "counter-rotated against the map's yaw so badges stay upright and facing the wearer",
           "selectedRule": "a selected waypoint lifts its badge 12 dp toward the viewer; its details appear in waypoint-popover (no duplicate label)"
         },
         "hiker": {
@@ -5975,10 +6008,76 @@ body { background-color: #DAD6D3; background-image: none; font-family: -apple-sy
         "align": "center"
       },
       "children": [
+        "map-compass",
         "progress-slider",
         "position-readout",
         "style-toggle"
       ]
+    },
+    {
+      "id": "map-compass",
+      "kind": "domain_visual",
+      "rendererKey": "map-compass",
+      "purpose": "Show where geographic north lies on the round landscape and let the wearer turn the map to see the trail from any side",
+      "accessibilityLabel": "Compass. Drag to turn the map; tap to face north.",
+      "layout": {
+        "mode": "stack",
+        "widthDp": 56,
+        "heightDp": 56
+      },
+      "bindings": {
+        "rotationDeg": "ui.mapRotationDeg"
+      },
+      "events": {
+        "rotate": "rotate-map",
+        "reset": "reset-map-north"
+      },
+      "props": {
+        "stringKey": "compass_accessibility",
+        "l10nAccessibility": {
+          "zh-Hans": "指南针。拖动以旋转地图，点按以朝向正北。"
+        },
+        "hitTargetDp": 56,
+        "dialDiameterDp": 40,
+        "ringStrokeDp": 1.5,
+        "needle": {
+          "halfWidthFraction": 0.28,
+          "lengthFraction": 0.8,
+          "rule": "needle angle = ui.mapRotationDeg, clockwise; north half points to geographic north on the map"
+        },
+        "drag": {
+          "axis": "horizontal",
+          "degreesPerDp": 0.75,
+          "event": "rotate",
+          "detail": "deltaDeg"
+        },
+        "tap": {
+          "event": "reset",
+          "rule": "turn back to north-up along the shorter way round"
+        },
+        "motion": {
+          "follow": "spring, no bounce, low stiffness: drags stay fluid, resets ease rather than snap"
+        },
+        "fallbackReason": "No SpatialUI compass or rotary control exists in the vendored catalogue (checked COMPONENT_PARITY.md); a slider would misrepresent a continuous 360° heading.",
+        "hover": "spatialHoverEffect on the circular hit target"
+      },
+      "parts": {
+        "ring": {
+          "appearance": {
+            "foreground": "labelSecondary"
+          }
+        },
+        "needleNorth": {
+          "appearance": {
+            "fill": "error"
+          }
+        },
+        "needleSouth": {
+          "appearance": {
+            "fill": "labelTertiary"
+          }
+        }
+      }
     },
     {
       "id": "progress-slider",
@@ -10403,6 +10502,9 @@ window.SUI_COMPONENTS = ["sui-text","sui-icon","sui-button","sui-icon-button","s
   }
 
   // ---------- actions / transitions ----------
+  function getPath(path) {
+    return path.replace(/^ui\./, "").split(".").reduce((o, k) => (o == null ? o : o[k]), ui);
+  }
   function setPath(path, v) {
     const parts = path.split(".");
     if (parts[0] !== "ui") throw new Error("only ui.* is mutable: " + path);
@@ -10420,6 +10522,11 @@ window.SUI_COMPONENTS = ["sui-text","sui-icon","sui-button","sui-icon-button","s
       if (a.binding) setPath(a.binding, fromEvent(p.from, e));
       for (const [k, v] of Object.entries(p.alsoSet || {})) setPath(k, v);
       for (const [k, v] of Object.entries(p.set || {})) setPath(k, v);
+    } else if (a.type === "increment") {
+      setPath(a.binding, (getPath(a.binding) || 0) + (fromEvent(p.from, e) || 0));
+    } else if (a.type === "custom" && a.id === "reset-map-north") {
+      const v = getPath(a.binding) || 0;
+      setPath(a.binding, v - ((((v % 360) + 540) % 360) - 180));
     } else if (a.type === "dismiss") {
       setPath(a.binding, a.value);
     } else if (a.type === "transition") {
@@ -10599,6 +10706,48 @@ window.SUI_COMPONENTS = ["sui-text","sui-icon","sui-button","sui-icon-button","s
     }
   };
 
+  DOMAIN["map-compass"] = {
+    create(node) {
+      const P = node.props, k = scaleNow(), parts = node.parts;
+      const el = document.createElement("div");
+      el.className = "dv-compass";
+      el.setAttribute("role", "slider");
+      el.tabIndex = 0;
+      const hit = P.hitTargetDp * k, dial = P.dialDiameterDp * k;
+      el.style.cssText = `position:relative;width:${hit}px;height:${hit}px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;flex:none;`;
+      const r = 50, w = r * P.needle.halfWidthFraction, tip = r * P.needle.lengthFraction;
+      el.innerHTML = `<svg width="${dial}" height="${dial}" viewBox="-50 -50 100 100" aria-hidden="true">
+        <circle r="${r - 3}" fill="none" stroke="${color(parts.ring.appearance.foreground)}" stroke-width="${P.ringStrokeDp * 100 / P.dialDiameterDp}"/>
+        <g class="dv-needle">
+          <path d="M0 ${-tip} L${w} 0 L${-w} 0 Z" fill="${color(parts.needleNorth.appearance.fill)}"/>
+          <path d="M0 ${tip} L${w} 0 L${-w} 0 Z" fill="${color(parts.needleSouth.appearance.fill)}"/>
+          <circle r="4" fill="${color(parts.ring.appearance.foreground)}"/>
+        </g></svg>`;
+      let dragX = null, moved = false;
+      el.addEventListener("pointerdown", (e) => { dragX = e.clientX; moved = false; el.setPointerCapture(e.pointerId); });
+      el.addEventListener("pointermove", (e) => {
+        if (dragX === null) return;
+        const dx = (e.clientX - dragX) / k;
+        if (Math.abs(dx) < 1) return;
+        moved = true; dragX = e.clientX;
+        el.dispatchEvent(new CustomEvent("rotate", { detail: { deltaDeg: dx * P.drag.degreesPerDp } }));
+      });
+      el.addEventListener("pointerup", () => { if (!moved) el.dispatchEvent(new CustomEvent("reset")); dragX = null; });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") el.dispatchEvent(new CustomEvent("rotate", { detail: { deltaDeg: e.key === "ArrowLeft" ? -15 : 15 } }));
+        if (e.key === "Enter" || e.key === " ") el.dispatchEvent(new CustomEvent("reset"));
+      });
+      return el;
+    },
+    update(el, node) {
+      const deg = ui.mapRotationDeg || 0;
+      el.setAttribute("aria-valuenow", String(Math.round(((deg % 360) + 360) % 360)));
+      const needle = el.querySelector(".dv-needle");
+      needle.style.transition = reducedMotion ? "none" : "transform .45s cubic-bezier(0.2,0.8,0.2,1)";
+      needle.style.transform = `rotate(${deg}deg)`;
+    }
+  };
+
   DOMAIN["trail-landscape"] = {
     create(node) {
       const el = document.createElement("div");
@@ -10717,6 +10866,7 @@ window.SUI_COMPONENTS = ["sui-text","sui-icon","sui-button","sui-icon-button","s
     if (t) { stateId = t.to; const st = STATES[stateId]; if (st.entryAction) for (const [k, v] of Object.entries(ACTIONS[st.entryAction].payload.set || {})) setPath(k, v); }
   }
   if (hook.progress) ui.progress = +hook.progress;
+  if (hook.rotation) ui.mapRotationDeg = +hook.rotation;
   if (hook.waypoint) ui.selectedWaypointId = hook.waypoint;
   if (hook.style) ui.styleIndex = +hook.style;
   let rt;
