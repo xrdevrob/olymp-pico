@@ -60,17 +60,17 @@ private const val EXPLORE_MORPH_MS = 480
 private const val PRELOAD_DELAY_MS = 350L
 
 @Composable
-fun ExploreScreen() {
+fun ExploreScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val vm: ExploreViewModel = viewModel(factory = ExploreViewModelFactory(context))
     val state by vm.state.collectAsStateWithLifecycle()
-    ExploreContent(state = state, onEvent = vm::onEvent)
+    ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier)
 }
 
 @Composable
-internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit) {
+internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit, modifier: Modifier = Modifier) {
     val preloader = rememberLandscapePreloader()
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
         val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP
         when {
             state.loading -> Unit // The catalogue is bundled and parses in milliseconds; show nothing rather than flash a label.
