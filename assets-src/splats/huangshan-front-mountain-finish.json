@@ -4,13 +4,13 @@
   "asset": "splats/huangshan-front-mountain-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 1376300,
+  "bytes": 3983928,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1138886,
-    "final": 101392
+    "final": 322989
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -33,27 +33,27 @@
         -1.0
       ]
     ],
-    "scale": 0.016826,
+    "scale": 0.006221,
     "translation": [
-      0.00207,
-      -0.29839,
-      0.81491
+      -0.00325,
+      -0.45081,
+      0.85538
     ],
     "depthRemap": {
       "nearM": 26.29,
-      "power": 0.5,
-      "capM": 157.75,
+      "power": 1.0,
+      "capM": 1051.64,
       "farthestBeforeM": 349.0,
-      "farthestAfterM": 95.8,
+      "farthestAfterM": 349.0,
       "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
     },
     "skyCutM": null
   },
   "camera": {
     "position": [
-      0.0021,
-      -0.2984,
-      0.8149
+      -0.0033,
+      -0.4508,
+      0.8554
     ],
     "forward": [
       0.0,
@@ -70,45 +70,45 @@
   },
   "contentBounds": {
     "min": [
-      -1.0051,
+      -1.2641,
       -0.5,
-      -0.4311
+      -0.5078
     ],
     "max": [
-      1.0051,
+      1.2641,
       0.5,
-      0.4311
+      0.5078
     ],
     "note": "opacity-weighted 1-99 % extent"
   },
   "fullBounds": {
     "min": [
-      -1.0503000020980835,
-      -0.593500018119812,
-      -0.4429999887943268
+      -1.3393000364303589,
+      -0.6384000182151794,
+      -0.539900004863739
     ],
     "max": [
-      1.0496000051498413,
-      0.5297999978065491,
-      0.7541000247001648
+      1.346500039100647,
+      0.5422000288963318,
+      0.8328999876976013
     ]
   },
   "merge": {
-    "cellRad": 0.009348,
-    "nearRefM": 45.52
+    "cellRad": 0.004194,
+    "nearRefM": 78.82
   },
   "params": {
     "alphaMin": 0.04,
     "nearQuantile": 0.05,
-    "depthPower": 0.5,
-    "farMaxFactor": 6.0,
+    "depthPower": 1.0,
+    "farMaxFactor": 40.0,
     "nearCropQuantile": 0.0,
     "hiddenVisibility": 0.0,
     "sky": "keep",
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 1400,
+    "budgetKB": 4000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
@@ -117,7 +117,8 @@
     "alphaGain": 1.5,
     "maxCellFactor": 4.0,
     "radialKeep": 0.3,
-    "frameMargin": 0.02
+    "frameMargin": 0.02,
+    "edgeFeather": 0.07
   },
   "generator": {
     "generator": "sharp",
@@ -133,5 +134,9 @@
     "author": "江上清风1961",
     "license": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
+  },
+  "dome": {
+    "asset": "models/huangshan-front-mountain-dome.glb",
+    "radiusM": 600.0
   }
 }

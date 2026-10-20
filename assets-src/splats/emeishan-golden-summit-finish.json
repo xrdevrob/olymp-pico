@@ -4,13 +4,13 @@
   "asset": "splats/emeishan-golden-summit-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 1382141,
+  "bytes": 3986273,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1134052,
-    "final": 101434
+    "final": 369434
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -33,27 +33,27 @@
         -1.0
       ]
     ],
-    "scale": 0.031805,
+    "scale": 0.00482,
     "translation": [
-      -0.01941,
-      -0.0694,
-      0.74592
+      -0.016,
+      -0.06641,
+      0.77719
     ],
     "depthRemap": {
       "nearM": 7.05,
-      "power": 0.5,
-      "capM": 42.32,
+      "power": 1.0,
+      "capM": 282.13,
       "farthestBeforeM": 371.5,
-      "farthestAfterM": 40.7,
+      "farthestAfterM": 272.3,
       "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
     },
     "skyCutM": null
   },
   "camera": {
     "position": [
-      -0.0194,
-      -0.0694,
-      0.7459
+      -0.016,
+      -0.0664,
+      0.7772
     ],
     "forward": [
       0.0,
@@ -70,45 +70,45 @@
   },
   "contentBounds": {
     "min": [
-      -0.7594,
+      -0.7743,
       -0.5,
-      -0.4738
+      -0.3881
     ],
     "max": [
-      0.7594,
+      0.7743,
       0.5,
-      0.4738
+      0.3881
     ],
     "note": "opacity-weighted 1-99 % extent"
   },
   "fullBounds": {
     "min": [
-      -0.8155999779701233,
-      -0.5655999779701233,
-      -0.48350000381469727
+      -0.8166999816894531,
+      -0.5626000165939331,
+      -0.40709999203681946
     ],
     "max": [
-      0.7832000255584717,
-      0.5234000086784363,
-      0.6510000228881836
+      0.7953000068664551,
+      0.5256999731063843,
+      0.7627999782562256
     ]
   },
   "merge": {
-    "cellRad": 0.009338,
-    "nearRefM": 28.1
+    "cellRad": 0.003094,
+    "nearRefM": 112.29
   },
   "params": {
     "alphaMin": 0.04,
     "nearQuantile": 0.05,
-    "depthPower": 0.5,
-    "farMaxFactor": 6.0,
+    "depthPower": 1.0,
+    "farMaxFactor": 40.0,
     "nearCropQuantile": 0.0,
     "hiddenVisibility": 0.0,
     "sky": "keep",
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 1400,
+    "budgetKB": 4000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
@@ -117,7 +117,8 @@
     "alphaGain": 1.5,
     "maxCellFactor": 4.0,
     "radialKeep": 0.3,
-    "frameMargin": 0.02
+    "frameMargin": 0.02,
+    "edgeFeather": 0.07
   },
   "generator": {
     "generator": "sharp",
@@ -133,5 +134,9 @@
     "author": "Min Zhou",
     "license": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg"
+  },
+  "dome": {
+    "asset": "models/emeishan-golden-summit-dome.glb",
+    "radiusM": 600.0
   }
 }

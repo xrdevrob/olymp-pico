@@ -4,13 +4,13 @@
   "asset": "splats/rigi-kulm-kaltbad-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 1403485,
+  "bytes": 3900253,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1134457,
-    "final": 101898
+    "final": 338658
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -33,27 +33,27 @@
         -1.0
       ]
     ],
-    "scale": 0.098808,
+    "scale": 0.016089,
     "translation": [
-      0.02474,
-      -0.38868,
-      1.84955
+      0.02605,
+      -0.47479,
+      2.29875
     ],
     "depthRemap": {
       "nearM": 5.34,
-      "power": 0.5,
-      "capM": 32.03,
+      "power": 1.0,
+      "capM": 213.5,
       "farthestBeforeM": 475.1,
-      "farthestAfterM": 31.8,
+      "farthestAfterM": 213.3,
       "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
     },
     "skyCutM": null
   },
   "camera": {
     "position": [
-      0.0247,
-      -0.3887,
-      1.8496
+      0.0261,
+      -0.4748,
+      2.2988
     ],
     "forward": [
       0.0,
@@ -70,45 +70,45 @@
   },
   "contentBounds": {
     "min": [
-      -1.0682,
+      -1.1725,
       -0.5,
-      -1.2646
+      -1.114
     ],
     "max": [
-      1.0682,
+      1.1725,
       0.5,
-      1.2646
+      1.114
     ],
     "note": "opacity-weighted 1-99 % extent"
   },
   "fullBounds": {
     "min": [
-      -1.1125999689102173,
-      -0.5907999873161316,
-      -1.274999976158142
+      -1.2206000089645386,
+      -0.5976999998092651,
+      -1.1241999864578247
     ],
     "max": [
-      1.148900032043457,
-      0.532800018787384,
-      1.4291000366210938
+      1.2555999755859375,
+      0.541100025177002,
+      2.230299949645996
     ]
   },
   "merge": {
-    "cellRad": 0.003981,
-    "nearRefM": 12.08
+    "cellRad": 0.001569,
+    "nearRefM": 27.36
   },
   "params": {
     "alphaMin": 0.04,
     "nearQuantile": 0.05,
-    "depthPower": 0.5,
-    "farMaxFactor": 6.0,
+    "depthPower": 1.0,
+    "farMaxFactor": 40.0,
     "nearCropQuantile": 0.0,
     "hiddenVisibility": 0.0,
     "sky": "keep",
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 1400,
+    "budgetKB": 4000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
@@ -117,7 +117,8 @@
     "alphaGain": 1.5,
     "maxCellFactor": 4.0,
     "radialKeep": 0.3,
-    "frameMargin": 0.02
+    "frameMargin": 0.02,
+    "edgeFeather": 0.07
   },
   "generator": {
     "generator": "sharp",
@@ -133,5 +134,9 @@
     "author": "Asurnipal",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad-03ASD.jpg"
+  },
+  "dome": {
+    "asset": "models/rigi-kulm-kaltbad-dome.glb",
+    "radiusM": 600.0
   }
 }

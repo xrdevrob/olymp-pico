@@ -25,7 +25,6 @@ PHOTOS: dict[str, dict] = {
         "title": "File:Pilatus Tomlishorn.jpg",
         # close cliff on the right, hazy ranges behind: flatten the relief harder. (Also tried
         # "File:Tomlishorn.jpg" by FkMohr: rock 2-3 m from the camera, much worse off-axis.)
-        "process": {"depthPower": 0.3, "farMaxFactor": 3.0},
     },
     "rigi-kulm-kaltbad": {
         "place": "Rigi Kaltbad",

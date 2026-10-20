@@ -4,13 +4,13 @@
   "asset": "splats/eiger-trail-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 1385675,
+  "bytes": 3973228,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1150057,
-    "final": 95582
+    "final": 308595
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -33,27 +33,27 @@
         -1.0
       ]
     ],
-    "scale": 0.109931,
+    "scale": 0.017561,
     "translation": [
-      0.03559,
-      -0.36568,
-      1.26428
+      0.068,
+      -0.43655,
+      1.32209
     ],
     "depthRemap": {
       "nearM": 3.5,
-      "power": 0.5,
-      "capM": 21.0,
+      "power": 1.0,
+      "capM": 140.01,
       "farthestBeforeM": 293.0,
-      "farthestAfterM": 20.8,
+      "farthestAfterM": 139.8,
       "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
     },
     "skyCutM": null
   },
   "camera": {
     "position": [
-      0.0356,
-      -0.3657,
-      1.2643
+      0.068,
+      -0.4365,
+      1.3221
     ],
     "forward": [
       0.0,
@@ -70,45 +70,45 @@
   },
   "contentBounds": {
     "min": [
-      -1.0426,
+      -1.1068,
       -0.5,
-      -0.8728
+      -0.9749
     ],
     "max": [
-      1.0426,
+      1.1068,
       0.5,
-      0.8728
+      0.9749
     ],
     "note": "opacity-weighted 1-99 % extent"
   },
   "fullBounds": {
     "min": [
-      -1.1425000429153442,
-      -0.5824000239372253,
-      -0.9401999711990356
+      -1.1971999406814575,
+      -0.5895000100135803,
+      -1.0515999794006348
     ],
     "max": [
-      1.1607999801635742,
-      0.5394999980926514,
-      0.9800999760627747
+      1.2700999975204468,
+      0.5382999777793884,
+      1.2767000198364258
     ]
   },
   "merge": {
-    "cellRad": 0.004916,
-    "nearRefM": 8.72
+    "cellRad": 0.002067,
+    "nearRefM": 21.75
   },
   "params": {
     "alphaMin": 0.04,
     "nearQuantile": 0.05,
-    "depthPower": 0.5,
-    "farMaxFactor": 6.0,
+    "depthPower": 1.0,
+    "farMaxFactor": 40.0,
     "nearCropQuantile": 0.0,
     "hiddenVisibility": 0.0,
     "sky": "keep",
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 1400,
+    "budgetKB": 4000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
@@ -117,7 +117,8 @@
     "alphaGain": 1.5,
     "maxCellFactor": 4.0,
     "radialKeep": 0.3,
-    "frameMargin": 0.02
+    "frameMargin": 0.02,
+    "edgeFeather": 0.07
   },
   "generator": {
     "generator": "sharp",
@@ -133,5 +134,9 @@
     "author": "최광모",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:141008Jungfrau,_Bern,_Switzerland31.jpg"
+  },
+  "dome": {
+    "asset": "models/eiger-trail-dome.glb",
+    "radiusM": 600.0
   }
 }

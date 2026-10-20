@@ -4,13 +4,13 @@
   "asset": "splats/taishan-red-gate-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 1389646,
+  "bytes": 3924560,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1140913,
-    "final": 101312
+    "final": 350456
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -33,27 +33,27 @@
         -1.0
       ]
     ],
-    "scale": 0.043383,
+    "scale": 0.0065,
     "translation": [
-      0.002,
-      -0.26087,
-      0.65671
+      0.00149,
+      -0.26864,
+      0.73069
     ],
     "depthRemap": {
       "nearM": 4.6,
-      "power": 0.5,
-      "capM": 27.59,
+      "power": 1.0,
+      "capM": 183.94,
       "farthestBeforeM": 335.4,
-      "farthestAfterM": 27.2,
+      "farthestAfterM": 183.1,
       "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
     },
     "skyCutM": null
   },
   "camera": {
     "position": [
-      0.002,
-      -0.2609,
-      0.6567
+      0.0015,
+      -0.2686,
+      0.7307
     ],
     "forward": [
       0.0,
@@ -70,45 +70,45 @@
   },
   "contentBounds": {
     "min": [
-      -0.8892,
+      -0.9019,
       -0.5,
-      -0.4197
+      -0.3047
     ],
     "max": [
-      0.8892,
+      0.9019,
       0.5,
-      0.4197
+      0.3047
     ],
     "note": "opacity-weighted 1-99 % extent"
   },
   "fullBounds": {
     "min": [
-      -0.9161999821662903,
-      -0.5644999742507935,
-      -0.4368000030517578
+      -0.9277999997138977,
+      -0.5759999752044678,
+      -0.3181999921798706
     ],
     "max": [
-      0.9229000210762024,
-      0.541100025177002,
-      0.5473999977111816
+      0.9336000084877014,
+      0.5375000238418579,
+      0.7139000296592712
     ]
   },
   "merge": {
-    "cellRad": 0.013481,
-    "nearRefM": 18.21
+    "cellRad": 0.005607,
+    "nearRefM": 72.33
   },
   "params": {
     "alphaMin": 0.04,
     "nearQuantile": 0.05,
-    "depthPower": 0.5,
-    "farMaxFactor": 6.0,
+    "depthPower": 1.0,
+    "farMaxFactor": 40.0,
     "nearCropQuantile": 0.0,
     "hiddenVisibility": 0.0,
     "sky": "keep",
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 1400,
+    "budgetKB": 4000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
@@ -117,7 +117,8 @@
     "alphaGain": 1.5,
     "maxCellFactor": 4.0,
     "radialKeep": 0.3,
-    "frameMargin": 0.02
+    "frameMargin": 0.02,
+    "edgeFeather": 0.07
   },
   "generator": {
     "generator": "sharp",
@@ -133,5 +134,9 @@
     "author": "rheins",
     "license": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6_-_Jade_Emperor_Peak_-_2012.07_-_panoramio.jpg"
+  },
+  "dome": {
+    "asset": "models/taishan-red-gate-dome.glb",
+    "radiusM": 600.0
   }
 }

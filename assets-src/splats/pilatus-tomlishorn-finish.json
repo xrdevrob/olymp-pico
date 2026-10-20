@@ -4,13 +4,13 @@
   "asset": "splats/pilatus-tomlishorn-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 1392444,
+  "bytes": 3957937,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1137298,
-    "final": 101342
+    "final": 316051
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -33,27 +33,27 @@
         -1.0
       ]
     ],
-    "scale": 0.094608,
+    "scale": 0.008128,
     "translation": [
-      0.00268,
-      -0.12633,
-      1.84177
+      0.00331,
+      -0.20865,
+      2.08278
     ],
     "depthRemap": {
       "nearM": 10.22,
-      "power": 0.3,
-      "capM": 30.67,
+      "power": 1.0,
+      "capM": 408.9,
       "farthestBeforeM": 496.9,
-      "farthestAfterM": 29.0,
+      "farthestAfterM": 387.8,
       "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
     },
     "skyCutM": null
   },
   "camera": {
     "position": [
-      0.0027,
-      -0.1263,
-      1.8418
+      0.0033,
+      -0.2087,
+      2.0828
     ],
     "forward": [
       0.0,
@@ -70,45 +70,45 @@
   },
   "contentBounds": {
     "min": [
-      -0.9154,
+      -1.0476,
       -0.5,
-      -0.8666
+      -0.9744
     ],
     "max": [
-      0.9154,
+      1.0476,
       0.5,
-      0.8666
+      0.9744
     ],
     "note": "opacity-weighted 1-99 % extent"
   },
   "fullBounds": {
     "min": [
-      -0.9498999714851379,
-      -0.6851999759674072,
-      -0.8766999840736389
+      -1.0839999914169312,
+      -0.8417999744415283,
+      -0.9984999895095825
     ],
     "max": [
-      0.9577000141143799,
-      0.5372999906539917,
-      1.253600001335144
+      1.090499997138977,
+      0.5320000052452087,
+      2.0322999954223633
     ]
   },
   "merge": {
-    "cellRad": 0.004269,
-    "nearRefM": 24.02
+    "cellRad": 0.002111,
+    "nearRefM": 180.24
   },
   "params": {
     "alphaMin": 0.04,
     "nearQuantile": 0.05,
-    "depthPower": 0.3,
-    "farMaxFactor": 3.0,
+    "depthPower": 1.0,
+    "farMaxFactor": 40.0,
     "nearCropQuantile": 0.0,
     "hiddenVisibility": 0.0,
     "sky": "keep",
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 1400,
+    "budgetKB": 4000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
@@ -117,7 +117,8 @@
     "alphaGain": 1.5,
     "maxCellFactor": 4.0,
     "radialKeep": 0.3,
-    "frameMargin": 0.02
+    "frameMargin": 0.02,
+    "edgeFeather": 0.07
   },
   "generator": {
     "generator": "sharp",
@@ -133,5 +134,9 @@
     "author": "Paradise Chronicle",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
+  },
+  "dome": {
+    "asset": "models/pilatus-tomlishorn-dome.glb",
+    "radiusM": 600.0
   }
 }

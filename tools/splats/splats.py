@@ -87,15 +87,16 @@ def predict(hike: str, generator: str) -> dict:
 DEFAULTS = {
     "alphaMin": 0.04,        # drop near-transparent Gaussians (opacity below this)
     "nearQuantile": 0.05,    # d_near = opacity-weighted distance quantile of the nearest content
-    "depthPower": 0.5,       # bas-relief: distances beyond d_near -> d_near * (d/d_near)^power
-    "farMaxFactor": 6.0,     # ... soft-capped below d_near * farMaxFactor (sky/far backdrop)
+    # Life-size (the viewer stands at the photo's camera): true depth, far backdrop well out.
+    "depthPower": 1.0,       # distances beyond d_near -> d_near * (d/d_near)^power (1 = true depth)
+    "farMaxFactor": 40.0,    # ... soft-capped below d_near * farMaxFactor (sky/far backdrop)
     "nearCropQuantile": 0.0,  # optionally drop this opacity-weighted fraction of the nearest content
     "hiddenVisibility": 0.0, # >0: drop Gaussians beyond the median distance seen less than this in the original view
     "sky": "keep",           # "keep" or "drop" (drop = remove Gaussians beyond skyQuantile distance)
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,         # camera pitch to undo (positive = camera looked up), for a level horizon
     "rollDeg": 0.0,
-    "budgetKB": 1400,        # SPZ size budget per splat
+    "budgetKB": 4000,        # SPZ size budget per splat (about 340k Gaussians)
     "spzVersion": 3,         # 3 = classic gzip SPZ (widest support); 4 = SPZ4 (zstd)
     "nearGamma": 0.5,        # merge-cell growth with distance beyond the median (favours near content)
     "detailPower": 0.5,      # merge-cell shrink where the photo has detail (smooth sky merges more)
@@ -105,10 +106,24 @@ DEFAULTS = {
     "maxCellFactor": 4.0,    # largest merge cell relative to the base cell (sky, far backdrop)
     "radialKeep": 0.3,       # fraction of along-ray scatter kept (thin merged Gaussians, fewer streaks)
     "frameMargin": 0.02,     # drop Gaussians whose centre projects this far (x image width) outside the photo
+    "edgeFeather": 0.07,     # fade opacity towards the photo's border (x shorter side), so the scene blends into its dome
 }
 
 
 OVERRIDES: dict = {}  # --set key=value (experiments)
+
+
+def feather_edges(s, f: float, w: int, h: int, feather: float):
+    """Fade opacity towards the photo's border (camera frame: x right, y down, z forward)."""
+    import splat_ops as so
+
+    if feather <= 0:
+        return s
+    z = np.maximum(s.pos[:, 2], 1e-6)
+    u, v = f * s.pos[:, 0] / z + w / 2, f * s.pos[:, 1] / z + h / 2
+    edge = np.clip(np.minimum.reduce([u, w - u, v, h - v]) / (feather * min(w, h)), 0, 1)
+    k = edge * edge * (3 - 2 * edge)
+    return so.Splats(s.pos, s.cov, (s.alpha * k).astype(np.float32), s.dc)
 
 
 def params_for(hike: str) -> dict:
@@ -211,6 +226,7 @@ def process(hike: str) -> dict:
         merged, cell = so.merge_to_count(s, target, prm["depthStep"], mult, cell0,
                                          prm["spreadBoost"], prm["radialKeep"], prm["alphaGain"])
         merged = merged.subset(merged.alpha >= prm["alphaMin"] * 0.5)
+        merged = feather_edges(merged, f, w_img, h_img, prm["edgeFeather"])
         final = to_asset(merged)
         size = so.spz_bytes(final, prm["spzVersion"])
         logging.info("  target %d -> %d Gaussians, %.0f KB", target, len(final), size / 1024)
