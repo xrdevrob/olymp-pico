@@ -194,16 +194,10 @@ class ExploreViewModel(
                     )
                 }
             }
-            // Arrival: reveal the destination in 3D when there is a view of it, otherwise open its waypoint.
+            // Arrival: open the finish waypoint. Its scene surrounds the viewer, so it opens only
+            // when they choose "View in 3D" there.
             val finish = hike.milestones.lastIndex.takeIf { it >= 0 }
-            val hasView = finish != null && hike.milestones[finish].splat != null
-            _state.update {
-                it.copy(
-                    playing = false,
-                    selectedWaypoint = finish.takeIf { !hasView },
-                    revealedPlace = finish.takeIf { hasView },
-                )
-            }
+            _state.update { it.copy(playing = false, selectedWaypoint = finish) }
         }
     }
 

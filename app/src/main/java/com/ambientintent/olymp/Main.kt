@@ -3,9 +3,13 @@ package com.ambientintent.olymp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.ui.explore.ExploreScreen
+import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
+import com.ambientintent.olymp.ui.place.PlaceStageArgs
+import com.ambientintent.olymp.ui.place.PlaceStageScreen
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.foundation.dsl.DefaultWindowContainer
 import com.pico.spatial.ui.foundation.dsl.SpatialAppScope
+import com.pico.spatial.ui.foundation.dsl.Stage
 
 fun mainApp(scope: SpatialAppScope) =
     with(scope) {
@@ -22,6 +26,13 @@ fun mainApp(scope: SpatialAppScope) =
                         maxDepth = 1440.dp,
                     ),
                 )
+            }
+        }
+        // A place's scene around the viewer at life size; opened from the hike view (Mixed: the
+        // room stays visible until the scene covers it).
+        Stage(id = PLACE_STAGE_ID) {
+            PicoTheme {
+                PlaceStageScreen(PlaceStageArgs.from(bundle))
             }
         }
     }

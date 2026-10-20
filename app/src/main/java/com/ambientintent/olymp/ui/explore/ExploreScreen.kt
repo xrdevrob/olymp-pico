@@ -51,6 +51,16 @@ import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.collectAsState
+import com.pico.spatial.ui.platform.containers.StageStyle
+import com.pico.spatial.ui.platform.containers.OpenStageResult
+import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
+import com.ambientintent.olymp.ui.place.PlaceStageSession
+import com.ambientintent.olymp.ui.place.PlaceStageArgs
+import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
+import com.ambientintent.olymp.domain.model.Milestone
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 // design-spec.json responsiveRules `compact-volume`.
 private const val COMPACT_MAX_WIDTH_DP = 880
@@ -66,6 +76,11 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val vm: ExploreViewModel = viewModel(factory = ExploreViewModelFactory(context))
     val state by vm.state.collectAsStateWithLifecycle()
+    // While the place Stage is open this volume is minimised and stops recomposing, so follow the
+    // place directly: when it is dismissed (e.g. leaving the hike), the Stage dissolves and closes.
+    LaunchedEffect(vm) {
+        vm.state.map { it.revealedPlace }.distinctUntilChanged().collect { if (it == null) PlaceStageSession.requestClose() }
+    }
     ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier)
 }
 
@@ -258,10 +273,9 @@ private fun AnimatedContentScope.LandscapeState(
         onReady = onReady,
         onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) },
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
-        revealedPlace = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible },
         onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
-        onHidePlace = { onEvent(ExploreEvent.HidePlace) },
     )
+    PlaceStageLauncher(place = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible }, onEvent = onEvent)
     if (visible) {
         VolumeBar {
             ControlStrip(
@@ -294,3 +308,28 @@ private fun AnimatedContentScope.LandscapeState(
         )
     }
 }
+
+/**
+ * Opens [place]'s scene around the viewer in the place Stage (which minimises this volume); when
+ * the Stage closes, the place view ends here too.
+ */
+@Composable
+private fun PlaceStageLauncher(place: Milestone?, onEvent: (ExploreEvent) -> Unit) {
+    val navigator = LocalSpatialNavigator.current
+    LaunchedEffect(place) {
+        val args = place?.let { PlaceStageArgs.of(it) } ?: return@LaunchedEffect
+        val result = navigator.openStage(PLACE_STAGE_ID, StageStyle.Mixed, args.toBundle())
+        if (result !is OpenStageResult.Allowed) onEvent(ExploreEvent.HidePlace)
+    }
+    val stageOpen by PlaceStageSession.isOpen.collectAsState()
+    var wasOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(stageOpen) {
+        if (stageOpen) {
+            wasOpen = true
+        } else if (wasOpen) {
+            wasOpen = false
+            onEvent(ExploreEvent.HidePlace)
+        }
+    }
+}
+

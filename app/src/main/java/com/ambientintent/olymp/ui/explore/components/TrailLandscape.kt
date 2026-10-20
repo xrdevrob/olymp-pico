@@ -3,7 +3,6 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInCubic
 import androidx.compose.animation.core.EaseOutCubic
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
@@ -39,19 +38,10 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
-import com.ambientintent.olymp.domain.model.Milestone
-import com.ambientintent.olymp.domain.model.PhotoCredit
-import com.ambientintent.olymp.domain.model.PlaceSplat
-import com.ambientintent.olymp.domain.usecase.RevealWaveUseCase
-import com.pico.spatial.core.ecs.GaussianSplattingComponent
 import com.pico.spatial.core.ecs.LoadType
-import com.pico.spatial.core.ecs.resource.GaussianSplattingResource
 import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.core.ecs.Entity
@@ -88,25 +78,12 @@ private const val ENTER_FROM_SCALE = 0.94f
 private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
 private const val MIN_MARKER_SCALE = 0.001f
-private const val SPLAT_FLIP_X_DEG = 180f
-// In place-holder units (the scene is 1 unit tall), far above the volume.
-private const val HIDDEN_SPLAT_OFFSET = 500f
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
 
-// The reveal is a wave through the scene's bands (see RevealWaveUseCase): long enough to read as a bloom.
-private const val PLACE_IN_MS = 1600
-private const val PLACE_OUT_MS = 750
-// Place view: about 38 cm tall, standing 8 cm above the plate, slightly towards the viewer.
-private const val PLACE_HEIGHT_M = 0.38f
-private const val PLACE_BASE_M = 0.08f
-private const val PLACE_GAP_M = 0.02f
-private const val PLACE_FORWARD_M = 0.06f
-private const val MAP_DIM = 0.3f
 
 private const val HIKER_ID = "hiker"
-private const val PLACE_CREDIT_ID = "place-credit"
 private fun waypointId(index: Int) = "waypoint-$index"
 
 /** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
@@ -116,15 +93,6 @@ private class LandscapeScene {
     var modelAsset: String? = null
     var hiker: Entity? = null
     val markers = mutableListOf<Entity>()
-    /** Holds the place splat; a child of the view, so it does not turn with the map. */
-    var placeHolder: Entity? = null
-    var placeCredit: Entity? = null
-    /** The shown place: its full scene, and the reveal bands (inner to outer) it blooms in from. */
-    var placeFull: Entity? = null
-    var placeBands: List<Entity> = emptyList()
-    var placeKey: String? = null
-    /** 1 = map fully visible; dimmed while a place view is shown. */
-    var mapDim = 1f
     var fit = 1f
     var appear = 0f
     /** Scale at appear = 0: near full size when entering (the carousel puck has grown into it), smaller on exit. */
@@ -161,10 +129,8 @@ internal fun TrailLandscape(
     onReady: () -> Unit,
     onLoadFailed: () -> Unit,
     onRotateMap: (Float) -> Unit,
-    /** Photoreal view of a place to reveal above the map, or null. */
-    revealedPlace: Milestone?,
+    /** Opens a milestone's place scene (immersive, see PlaceStage). */
     onShowPlace: (Int) -> Unit,
-    onHidePlace: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -210,13 +176,6 @@ internal fun TrailLandscape(
                     scene.markers += hiker
                     scene.hiker = hiker
                 }
-                val holder = Entity().apply { components.set(OpacityControllerComponent(0f)) }
-                content.addEntity(holder)
-                scene.placeHolder = holder
-                attachments.entity(PLACE_CREDIT_ID)?.let { credit ->
-                    holder.addChild(credit)
-                    scene.placeCredit = credit
-                }
                 scene.root = root
                 scene.model = model
                 scene.modelAsset = landscapeAsset
@@ -258,9 +217,6 @@ internal fun TrailLandscape(
                     }
                 }
                 AttachmentPanel(id = HIKER_ID) { HikerMarker() }
-                AttachmentPanel(id = PLACE_CREDIT_ID) {
-                    revealedPlace?.splat?.let { PlaceCredit(name = revealedPlace.name, credit = it.credit, onClose = onHidePlace) }
-                }
             },
         )
     }
@@ -312,31 +268,6 @@ internal fun TrailLandscape(
         old.destroy(true)
     }
 
-    // Preload the finish scene once the map is up, so arriving there reveals it without a wait.
-    val finishSplat = hike.milestones.lastOrNull()?.splat
-    LaunchedEffect(ready, finishSplat) {
-        val holder = scene.placeHolder
-        if (ready && holder != null && finishSplat != null && revealedPlace == null) loadPlace(scene, holder, finishSplat)
-    }
-
-    // Place view: load the splat bands off the main thread, then reveal them as a wave that
-    // blooms outward from the scene's base while it rises and the map dims.
-    val placeReveal = remember(hike.id) { Animatable(0f) }
-    val wave = remember { RevealWaveUseCase() }
-    LaunchedEffect(ready, revealedPlace?.splat) {
-        if (!ready) return@LaunchedEffect
-        val holder = scene.placeHolder ?: return@LaunchedEffect
-        val splat = revealedPlace?.splat
-        if (splat == null) {
-            // Dissolve from the outside in, but keep it loaded: it is usually the preloaded finish.
-            placeReveal.animateTo(0f, tween(PLACE_OUT_MS, easing = LinearEasing)) { applyPlace(scene, value, wave) }
-            return@LaunchedEffect
-        }
-        if (!loadPlace(scene, holder, splat)) return@LaunchedEffect
-        placeReveal.snapTo(0f)
-        placeReveal.animateTo(1f, tween(PLACE_IN_MS, easing = LinearEasing)) { applyPlace(scene, value, wave) }
-    }
-
     // Move the hiker along the trail as the slider changes.
     LaunchedEffect(ready, position) {
         val hiker = scene.hiker ?: return@LaunchedEffect
@@ -346,57 +277,6 @@ internal fun TrailLandscape(
     DisposableEffect(scene) {
         onDispose { scene.root?.destroy(true) }
     }
-}
-
-/**
- * Loads a place's full scene and its reveal bands off the main thread into the hidden place
- * holder, one entity each, unless they are already there. Returns false when any of them cannot
- * be loaded.
- *
- * The SDK's splat component takes no material or shader, so the reveal is built from separately
- * faded shells (tools/splats/bands.py). The SDK blends each entity on its own, which leaves faint
- * seams between shells, so the reveal finishes on the full scene.
- */
-private suspend fun loadPlace(scene: LandscapeScene, holder: Entity, splat: PlaceSplat): Boolean {
-    if (scene.placeKey == splat.asset) return true
-    val resources = runCatching {
-        withContext(Dispatchers.IO) {
-            coroutineScope {
-                (listOf(splat.asset) + splat.bands)
-                    .map { async { GaussianSplattingResource.load(it, LoadType.FROM_ASSETS) } }
-                    .awaitAll()
-            }
-        }
-    }.getOrNull() ?: return false
-    if (scene.placeKey == splat.asset) return true // loaded meanwhile by the other caller
-    (listOfNotNull(scene.placeFull) + scene.placeBands).forEach { holder.removeChild(it); it.destroy(true) }
-    // Attached now, so the renderer has them ready long before the reveal; hidden until then.
-    val entities = resources.map { resource ->
-        Entity().apply {
-            components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource })
-            components.set(OpacityControllerComponent(0f))
-            // The SDK reads SPZ with y down and z forward (measured in the emulator); the
-            // files are y up, so turn them half a turn about X to stand upright and face the viewer.
-            components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
-            holder.addChild(this)
-            setPlaceOpacity(this, 0f)
-        }
-    }
-    scene.placeFull = entities.first()
-    scene.placeBands = entities.drop(1)
-    scene.placeKey = splat.asset
-    return true
-}
-
-/**
- * Sets a place entity's opacity. On this SDK a splat entity hides what is behind it even at
- * opacity 0, one added to the scene takes seconds to appear, and one scaled towards zero renders
- * as a black disc; so a hidden one stays attached at full size, parked far out of view.
- */
-private fun setPlaceOpacity(entity: Entity, opacity: Float) {
-    entity.components[OpacityControllerComponent::class.java]?.opacity = opacity
-    val y = if (opacity > 0f) 0f else HIDDEN_SPLAT_OFFSET
-    entity.components[TransformComponent::class.java]?.setPosition(Vector3(0f, y, 0f))
 }
 
 /** Scale (growing from [LandscapeScene.fromScale]), opacity and yaw of the map; markers counter-rotate to keep facing the viewer. */
@@ -409,7 +289,7 @@ private fun applyTransform(scene: LandscapeScene) {
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))
         setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
-    root.components[OpacityControllerComponent::class.java]?.opacity = a * scene.mapDim
+    root.components[OpacityControllerComponent::class.java]?.opacity = a
     // Markers keep a constant size on the map, but grow in and shrink away with it: attachment
     // panels don't follow the map's opacity, so on exit they would otherwise linger.
     val inverse = a.coerceAtLeast(MIN_MARKER_SCALE) / s
@@ -419,37 +299,6 @@ private fun applyTransform(scene: LandscapeScene) {
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
         }
     }
-}
-
-/**
- * Place view at reveal progress [t] (0..1, linear): the bands bloom in from the scene's base
- * ([wave]) while it rises 4 cm and grows from 85%, standing just above the map's highest point
- * and facing the viewer; the map dims behind it.
- */
-private fun applyPlace(scene: LandscapeScene, t: Float, wave: RevealWaveUseCase) {
-    val holder = scene.placeHolder ?: return
-    val e = 1f - (1f - t) * (1f - t) * (1f - t) // ease-out cubic for the motion
-    val s = PLACE_HEIGHT_M * (0.85f + 0.15f * e)
-    holder.components[TransformComponent::class.java]?.apply {
-        setScaleVector(Vector3(s, s, s))
-        // Stand clear of the terrain: a 3D view inside the dimmed map would be hidden by its peaks.
-        val base = maxOf(PLACE_BASE_M, scene.size.y * scene.fit + PLACE_GAP_M)
-        setPosition(Vector3(0f, -scene.floorY + base + 0.04f * e + PLACE_HEIGHT_M / 2, PLACE_FORWARD_M))
-    }
-    holder.components[OpacityControllerComponent::class.java]?.opacity = if (t > 0f) 1f else 0f
-    // The bands carry the wave; once it completes, the full scene takes their place in the same
-    // frame (and the other way round when hiding).
-    val bands = scene.placeBands
-    val showFull = bands.isEmpty() || t >= 1f
-    scene.placeFull?.let { setPlaceOpacity(it, if (!showFull) 0f else if (bands.isEmpty()) t else 1f) }
-    bands.forEachIndexed { i, band -> setPlaceOpacity(band, if (showFull) 0f else wave(t, i, bands.size)) }
-    // The credit panel sits under the view at normal size.
-    scene.placeCredit?.components[TransformComponent::class.java]?.apply {
-        setPosition(Vector3(0f, -0.62f, 0.05f))
-        setScaleVector(Vector3(1f / s, 1f / s, 1f / s))
-    }
-    scene.mapDim = 1f - (1f - MAP_DIM) * e
-    applyTransform(scene)
 }
 
 /**
@@ -535,23 +384,3 @@ private fun WaypointPopover(
     }
 }
 
-/** Under the place view: what it shows, the photo credit, and a way out. */
-@Composable
-private fun PlaceCredit(name: String, credit: PhotoCredit, onClose: () -> Unit) {
-    Row(
-        Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        Column {
-            Text(name, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
-            Text(
-                stringResource(R.string.place_credit, credit.author, credit.license),
-                style = PicoTheme.typography.labelSmall,
-                color = PicoTheme.colorScheme.labelSecondary,
-                maxLines = 1,
-            )
-        }
-        Button(onClick = onClose) { Text(stringResource(R.string.place_back_to_map)) }
-    }
-}

@@ -139,7 +139,7 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `play walks the hiker to the finish, follows with the map and reveals the finish place`() = runTest {
+    fun `play walks the hiker to the finish, follows with the map and opens the finish waypoint`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onEvent(ExploreEvent.ExploreFront)
@@ -154,28 +154,24 @@ class ExploreViewModelTest {
         val s = vm.state.value
         assertFalse(s.playing)
         assertEquals(1f, s.progress?.fraction)
-        // The Hörnlihütte has a destination splat, so arrival reveals it instead of the popover.
-        val finish = s.activeMountain!!.hike!!.milestones.lastIndex
-        assertEquals(finish, s.revealedPlace)
-        assertNull(s.selectedWaypoint)
+        // The Hörnlihütte has a scene, but it surrounds the viewer: it opens only on request.
+        assertEquals(s.activeMountain!!.hike!!.milestones.lastIndex, s.selectedWaypoint)
+        assertNull(s.revealedPlace)
         assertEquals(true, s.mapRotationDeg != 0f)
     }
 
     @Test
-    fun `play opens the finish waypoint when the finish has no place scene`() = runTest {
-        val noSplats = com.ambientintent.olymp.bundledCatalogue.map { country ->
-            country.copy(mountains = country.mountains.map { m ->
-                m.copy(hike = m.hike?.let { h -> h.copy(milestones = h.milestones.map { it.copy(splat = null) }) })
-            })
-        }
-        val vm = viewModel(FakeCatalogueRepository { noSplats })
+    fun `view in 3D opens the place scene and closes the popover`() = runTest {
+        val vm = viewModel()
         advanceUntilIdle()
         vm.onEvent(ExploreEvent.ExploreFront)
-        vm.onEvent(ExploreEvent.TogglePlay)
-        advanceUntilIdle()
-        val s = vm.state.value
-        assertEquals(s.activeMountain!!.hike!!.milestones.lastIndex, s.selectedWaypoint)
-        assertNull(s.revealedPlace)
+        val finish = vm.state.value.activeMountain!!.hike!!.milestones.lastIndex
+        vm.onEvent(ExploreEvent.SelectWaypoint(finish))
+        vm.onEvent(ExploreEvent.ShowPlace(finish))
+        assertEquals(finish, vm.state.value.revealedPlace)
+        assertNull(vm.state.value.selectedWaypoint)
+        vm.onEvent(ExploreEvent.HidePlace)
+        assertNull(vm.state.value.revealedPlace)
     }
 
     @Test
