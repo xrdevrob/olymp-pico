@@ -47,3 +47,6 @@ __pycache__/
 
 # Milestone packages (APK, video): shared directly, not versioned
 release/
+
+# PICO validator: the app module sees the shared receipts through this symlink (tools/validate.sh)
+/app/.scratch

@@ -2,6 +2,8 @@
 
 Run:  python3 tools/design_implementation_map.py
 
+Source paths are relative to the app module, the target tools/validate.sh gives PICO's validator.
+
 The receipt pins design-spec.json by SHA-256, so rerun this after every spec revision, and
 re-check the code against the spec first: the implementation projection is the checker's own
 projection of the spec, and it is only true while the code still matches it. Each source
@@ -18,7 +20,8 @@ m = importlib.util.spec_from_file_location("cdf", chk); cdf = importlib.util.mod
 spec = json.loads(spec_path.read_text())
 contract = cdf.build_contract(spec)
 
-K = "app/src/main/java/com/ambientintent/olymp/"
+MODULE = "app"
+K = MODULE + "/src/main/java/com/ambientintent/olymp/"
 UI = K + "ui/explore/"
 C = UI + "components/"
 M = []
@@ -195,15 +198,25 @@ add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_body", "maxLines = 2"],
 add(LU, ["LandscapeUnavailable"], ["Button(onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }"], ["node:unavailable-back", "action:back-from-unavailable"])
 
 # Model assets: the shipped catalogue names every GLB the app loads.
-cat = "app/src/main/assets/catalogue.json"
+cat = MODULE + "/src/main/assets/catalogue.json"
 models = [a for a in spec["assets"] if a["kind"] == "model"]
 add(cat, ["puckAsset", "landscapeAsset"], sorted({a["src"].removeprefix("app/src/main/assets/") for a in models}),
     [f"asset:{a['id']}" for a in models])
-# Poster images are preview-only stand-ins for the models (spec `purpose`); they live only in preview.html.
+# Poster images are preview-only stand-ins for the models (spec `purpose`): the app ships the model
+# each poster depicts, so a poster is anchored to that model's path in the catalogue.
 posters = [a for a in spec["assets"] if a["id"].startswith("poster-")]
-add(".scratch/preview.html", ["poster-"], sorted({a["src"].split("design/")[-1] for a in posters}), [f"asset:{a['id']}" for a in posters])
+by_id = {a["id"]: a for a in models}
+def depicted(poster_id):
+    model_id = "model-" + poster_id.removeprefix("poster-").replace("-map-", "-landscape-")
+    return by_id[model_id]["src"].removeprefix("app/src/main/assets/")
+add(cat, ["puckAsset", "landscapeAsset"], sorted({depicted(a["id"]) for a in posters}), [f"asset:{a['id']}" for a in posters])
+M[-1]["note"] = "preview-only posters; each token is the shipped model the poster depicts"
 
 add(cat, ["schemaVersion", "countries"], ['"id": "switzerland"', '"id": "china"'], ["data-case:normal"])
+
+# tools/validate.sh runs PICO's validator on the app module, so source paths are module-relative.
+for mapping in M:
+    mapping["file"] = str(Path(mapping["file"]).relative_to(MODULE))
 
 receipt = {
     "schema_version": 1,

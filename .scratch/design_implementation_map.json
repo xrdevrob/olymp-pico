@@ -6,7 +6,7 @@
   },
   "source_mappings": [
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/Main.kt",
+      "file": "src/main/java/com/ambientintent/olymp/Main.kt",
       "symbols": [
         "mainApp",
         "DefaultWindowContainer"
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreUiState.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreUiState.kt",
       "symbols": [
         "ExploreUiState",
         "ExploreMode"
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "ExploreContent"
       ],
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "COMPACT_MAX_WIDTH_DP",
         "ExploreContent"
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "CarouselState"
       ],
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "LandscapeState"
       ],
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "ExploreContent",
         "LandscapeUnavailable"
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "ExploreContent"
       ],
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "CarouselState",
         "MountainCarousel"
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "CarouselState",
         "CreditsSheet"
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "LandscapeState",
         "VolumeBar",
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "LandscapeState",
         "PlanSheet"
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
         "LandscapeState"
       ],
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "load"
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "load"
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -320,7 +320,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -347,7 +347,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -373,7 +373,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "startPlayback",
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -419,7 +419,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
         "onEvent"
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/VolumeBar.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/VolumeBar.kt",
       "symbols": [
         "VolumeBar"
       ],
@@ -462,7 +462,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -475,7 +475,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -489,7 +489,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CountryToggle"
       ],
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -516,7 +516,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -554,7 +554,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar",
         "Stat"
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar",
         "Stat"
@@ -600,7 +600,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar",
         "Stat"
@@ -616,7 +616,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -641,7 +641,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -653,7 +653,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar"
       ],
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
       "symbols": [
         "CreditsSheet"
       ],
@@ -693,7 +693,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
       "symbols": [
         "CreditsSheet"
       ],
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
       "symbols": [
         "CreditsSheet",
         "Credit"
@@ -721,7 +721,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
       "symbols": [
         "CreditsSheet",
         "Credit"
@@ -736,7 +736,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
       "symbols": [
         "CreditsSheet",
         "Credit"
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CreditsSheet.kt",
       "symbols": [
         "CreditsSheet"
       ],
@@ -764,7 +764,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
       "symbols": [
         "MountainCarousel"
       ],
@@ -778,7 +778,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
       "symbols": [
         "MountainCarousel"
       ],
@@ -791,7 +791,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
       "symbols": [
         "PlaceholderPuck"
       ],
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "TrailLandscape"
       ],
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "TrailLandscape"
       ],
@@ -834,7 +834,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "PlaceCredit"
       ],
@@ -848,7 +848,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "PlaceCredit"
       ],
@@ -860,7 +860,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "PlaceCredit"
       ],
@@ -872,7 +872,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "PlaceCredit"
       ],
@@ -884,7 +884,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -898,7 +898,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -910,7 +910,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -922,7 +922,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -934,7 +934,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -946,7 +946,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailLandscape.kt",
       "symbols": [
         "WaypointPopover"
       ],
@@ -970,7 +970,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -983,7 +983,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -997,7 +997,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1009,7 +1009,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1021,7 +1021,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1045,7 +1045,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1058,7 +1058,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip",
         "StripStat"
@@ -1076,7 +1076,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip",
         "StripStat"
@@ -1094,7 +1094,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip",
         "StripStat"
@@ -1111,7 +1111,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip",
         "StripStat"
@@ -1129,7 +1129,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1141,7 +1141,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1158,7 +1158,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1171,7 +1171,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1185,7 +1185,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "ControlStrip"
       ],
@@ -1197,7 +1197,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
       "symbols": [
         "StyleToggle"
       ],
@@ -1211,7 +1211,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/Compass.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/Compass.kt",
       "symbols": [
         "Compass"
       ],
@@ -1226,7 +1226,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/ElevationProfile.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ElevationProfile.kt",
       "symbols": [
         "ElevationProfile"
       ],
@@ -1239,7 +1239,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1252,7 +1252,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1264,7 +1264,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1283,7 +1283,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1298,7 +1298,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Warning"
@@ -1316,7 +1316,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1331,7 +1331,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1346,7 +1346,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1361,7 +1361,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Warning"
@@ -1376,7 +1376,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1388,7 +1388,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1403,7 +1403,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1418,7 +1418,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet",
         "Fact"
@@ -1433,7 +1433,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1445,7 +1445,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1457,7 +1457,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1469,7 +1469,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
         "PlanSheet"
       ],
@@ -1481,7 +1481,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
       "symbols": [
         "LandscapeUnavailable"
       ],
@@ -1494,7 +1494,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
       "symbols": [
         "LandscapeUnavailable"
       ],
@@ -1507,7 +1507,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
       "symbols": [
         "LandscapeUnavailable"
       ],
@@ -1519,7 +1519,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
       "symbols": [
         "LandscapeUnavailable"
       ],
@@ -1532,7 +1532,7 @@
       ]
     },
     {
-      "file": "app/src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/LandscapeUnavailable.kt",
       "symbols": [
         "LandscapeUnavailable"
       ],
@@ -1545,7 +1545,7 @@
       ]
     },
     {
-      "file": "app/src/main/assets/catalogue.json",
+      "file": "src/main/assets/catalogue.json",
       "symbols": [
         "puckAsset",
         "landscapeAsset"
@@ -1616,41 +1616,42 @@
       ]
     },
     {
-      "file": ".scratch/preview.html",
+      "file": "src/main/assets/catalogue.json",
       "symbols": [
-        "poster-"
+        "puckAsset",
+        "landscapeAsset"
       ],
       "evidence": [
-        "preview-assets/eiger-trail-map-aerial.webp",
-        "preview-assets/eiger-trail-map-terrain.webp",
-        "preview-assets/eiger-trail-puck-aerial.webp",
-        "preview-assets/eiger-trail-puck-terrain.webp",
-        "preview-assets/emeishan-golden-summit-map-terrain.webp",
-        "preview-assets/emeishan-golden-summit-puck-terrain.webp",
-        "preview-assets/huangshan-front-mountain-map-terrain.webp",
-        "preview-assets/huangshan-front-mountain-puck-terrain.webp",
-        "preview-assets/huashan-north-to-west-peak-map-terrain.webp",
-        "preview-assets/huashan-north-to-west-peak-puck-terrain.webp",
-        "preview-assets/matterhorn-hoernliweg-map-aerial.webp",
-        "preview-assets/matterhorn-hoernliweg-map-terrain.webp",
-        "preview-assets/matterhorn-hoernliweg-puck-aerial.webp",
-        "preview-assets/matterhorn-hoernliweg-puck-terrain.webp",
-        "preview-assets/pilatus-tomlishorn-map-aerial.webp",
-        "preview-assets/pilatus-tomlishorn-map-terrain.webp",
-        "preview-assets/pilatus-tomlishorn-puck-aerial.webp",
-        "preview-assets/pilatus-tomlishorn-puck-terrain.webp",
-        "preview-assets/rigi-kulm-kaltbad-map-aerial.webp",
-        "preview-assets/rigi-kulm-kaltbad-map-terrain.webp",
-        "preview-assets/rigi-kulm-kaltbad-puck-aerial.webp",
-        "preview-assets/rigi-kulm-kaltbad-puck-terrain.webp",
-        "preview-assets/saentis-tierwis-map-aerial.webp",
-        "preview-assets/saentis-tierwis-map-terrain.webp",
-        "preview-assets/saentis-tierwis-puck-aerial.webp",
-        "preview-assets/saentis-tierwis-puck-terrain.webp",
-        "preview-assets/taishan-red-gate-map-terrain.webp",
-        "preview-assets/taishan-red-gate-puck-terrain.webp",
-        "preview-assets/yulong-xueshan-spruce-meadow-map-terrain.webp",
-        "preview-assets/yulong-xueshan-spruce-meadow-puck-terrain.webp"
+        "models/eiger-trail-landscape-terrain.glb",
+        "models/eiger-trail-landscape.glb",
+        "models/eiger-trail-puck-terrain.glb",
+        "models/eiger-trail-puck.glb",
+        "models/emeishan-golden-summit-landscape-terrain.glb",
+        "models/emeishan-golden-summit-puck-terrain.glb",
+        "models/huangshan-front-mountain-landscape-terrain.glb",
+        "models/huangshan-front-mountain-puck-terrain.glb",
+        "models/huashan-north-to-west-peak-landscape-terrain.glb",
+        "models/huashan-north-to-west-peak-puck-terrain.glb",
+        "models/matterhorn-hoernliweg-landscape-terrain.glb",
+        "models/matterhorn-hoernliweg-landscape.glb",
+        "models/matterhorn-hoernliweg-puck-terrain.glb",
+        "models/matterhorn-hoernliweg-puck.glb",
+        "models/pilatus-tomlishorn-landscape-terrain.glb",
+        "models/pilatus-tomlishorn-landscape.glb",
+        "models/pilatus-tomlishorn-puck-terrain.glb",
+        "models/pilatus-tomlishorn-puck.glb",
+        "models/rigi-kulm-kaltbad-landscape-terrain.glb",
+        "models/rigi-kulm-kaltbad-landscape.glb",
+        "models/rigi-kulm-kaltbad-puck-terrain.glb",
+        "models/rigi-kulm-kaltbad-puck.glb",
+        "models/saentis-tierwis-landscape-terrain.glb",
+        "models/saentis-tierwis-landscape.glb",
+        "models/saentis-tierwis-puck-terrain.glb",
+        "models/saentis-tierwis-puck.glb",
+        "models/taishan-red-gate-landscape-terrain.glb",
+        "models/taishan-red-gate-puck-terrain.glb",
+        "models/yulong-xueshan-spruce-meadow-landscape-terrain.glb",
+        "models/yulong-xueshan-spruce-meadow-puck-terrain.glb"
       ],
       "design_refs": [
         "asset:poster-matterhorn-hoernliweg-puck-aerial",
@@ -1683,10 +1684,11 @@
         "asset:poster-emeishan-golden-summit-map-terrain",
         "asset:poster-yulong-xueshan-spruce-meadow-puck-terrain",
         "asset:poster-yulong-xueshan-spruce-meadow-map-terrain"
-      ]
+      ],
+      "note": "preview-only posters; each token is the shipped model the poster depicts"
     },
     {
-      "file": "app/src/main/assets/catalogue.json",
+      "file": "src/main/assets/catalogue.json",
       "symbols": [
         "schemaVersion",
         "countries"
