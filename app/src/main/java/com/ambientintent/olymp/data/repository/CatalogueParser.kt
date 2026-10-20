@@ -190,6 +190,7 @@ object CatalogueParser {
                     cameraPosition = it.camera.position,
                     cameraForward = it.camera.forward,
                     metresPerUnit = it.metresPerUnit,
+                    dome = it.dome,
                 )
             },
         )
@@ -202,6 +203,7 @@ object CatalogueParser {
         val credit: CreditDto,
         val camera: CameraDto,
         val metresPerUnit: Float,
+        val dome: String? = null,
     )
 
     @Serializable

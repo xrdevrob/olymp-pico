@@ -105,6 +105,8 @@ data class PlaceSplat(
     val cameraPosition: List<Float>,
     val cameraForward: List<Float>,
     val metresPerUnit: Float,
+    /** Sphere around the photo's camera continuing the photo into sky and ground; replaces the room. */
+    val dome: String? = null,
 )
 
 data class PhotoCredit(val title: String, val author: String, val license: String, val url: String)

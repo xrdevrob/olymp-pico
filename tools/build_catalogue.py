@@ -182,6 +182,8 @@ def finish_splat(hike_id: str) -> dict | None:
         # scale back to metres, as estimated by the generator.
         "camera": {"position": side["camera"]["position"], "forward": side["camera"]["forward"]},
         "metresPerUnit": round(1.0 / side["transform"]["scale"], 3),
+        # Surround dome (tools/splats/dome.py): the photo continued into sky and ground.
+        **({"dome": side["dome"]["asset"]} if "dome" in side else {}),
         "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
     }
 
