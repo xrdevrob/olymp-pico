@@ -9,7 +9,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,16 +51,16 @@ import kotlin.math.abs
 import kotlin.math.min
 
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
-private const val DESIGN_WIDTH_DP = 960f
-private const val FOOTPRINT_DP = 800f
 private const val BADGE_DP = 32f
 private const val HIT_TARGET_DP = 56f
 private const val STEM_DP = 40f
 private const val HIKER_DP = 20f
 // Degrees about X. 0 keeps the map level, resting flat in the volume like a table model.
 private const val LANDSCAPE_TILT_DEG = 0f
-// Leave a margin inside the view for the tilted block and the marker stems.
-private const val FIT_MARGIN = 0.85f
+// The block spans the volume's base plate; a hair under full size avoids clipping at its edges.
+private const val PLATE_FILL = 0.98f
+// Lift above the plate so the block's base does not z-fight with it (metres, before scaling).
+private const val PLATE_CLEARANCE_M = 0.002f
 
 private const val ENTER_MS = 550
 private const val EXIT_MS = 320
@@ -77,6 +76,8 @@ private class LandscapeScene {
     var modelAsset: String? = null
     var hiker: Entity? = null
     var fit = 1f
+    /** Half the view's height in metres: the base plate sits at y = -floorY. */
+    var floorY = 0f
     var size: Vector3 = Vector3.ZERO
 }
 
@@ -108,10 +109,10 @@ internal fun TrailLandscape(
     val appear = remember(hike.id) { Animatable(0f) }
     var ready by remember(hike.id) { mutableStateOf(false) }
 
-    BoxWithConstraints(modifier.fillMaxSize().semantics { contentDescription = description }) {
-        val scale = maxWidth.value / DESIGN_WIDTH_DP
+    Box(modifier.fillMaxSize().semantics { contentDescription = description }) {
+        // The view fills the whole volume, so its bottom face is the volume's base plate.
         SpatialView(
-            modifier = Modifier.align(Alignment.Center).size((FOOTPRINT_DP * scale).dp),
+            modifier = Modifier.fillMaxSize(),
             initial = { content, attachments ->
                 val model = runCatching { preloader.take(landscapeAsset) }.getOrElse {
                     onLoadFailed()
@@ -119,7 +120,7 @@ internal fun TrailLandscape(
                 }
                 // The view's local spatial origin is its centre, so its top-left-back corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
-                val fit = FIT_MARGIN * min(2f * abs(corner.x) / size.x, 2f * abs(corner.z) / size.z)
+                val fit = PLATE_FILL * min(2f * abs(corner.x) / size.x, 2f * abs(corner.z) / size.z)
 
                 // root: scaled and positioned; model and markers share its frame (model base centred at the origin).
                 val root = Entity()
@@ -137,6 +138,7 @@ internal fun TrailLandscape(
                 scene.model = model
                 scene.modelAsset = landscapeAsset
                 scene.fit = fit
+                scene.floorY = abs(corner.y)
                 scene.size = size
                 applyAppear(scene, 0f)
                 ready = true
@@ -216,14 +218,14 @@ internal fun TrailLandscape(
     }
 }
 
-/** Grow from 60% and fade in; the block stays centred on its base. */
+/** Grow from 60% and fade in, standing on the base plate throughout. */
 private fun applyAppear(scene: LandscapeScene, a: Float) {
     val root = scene.root ?: return
     val s = scene.fit * (0.6f + 0.4f * a)
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, s, s))
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, 0f, 0f))
-        setPosition(Vector3(0f, -scene.size.y * s / 2f, 0f))
+        setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
     root.components[OpacityControllerComponent::class.java]?.opacity = a
 }
