@@ -1,0 +1,137 @@
+{
+ "hike": "eiger-trail",
+ "place": "Alpiglen",
+ "asset": "splats/eiger-trail-finish.spz",
+ "format": "spz",
+ "spzVersion": 3,
+ "bytes": 1385675,
+ "shDegree": 0,
+ "antialiased": false,
+ "gaussians": {
+  "raw": 1179648,
+  "afterPrune": 1150057,
+  "final": 95582
+ },
+ "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+ "transform": {
+  "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
+  "formula": "p_asset = scale * (rotation @ p_cam) + translation",
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "scale": 0.109931,
+  "translation": [
+   0.03559,
+   -0.36568,
+   1.26428
+  ],
+  "depthRemap": {
+   "nearM": 3.5,
+   "power": 0.5,
+   "capM": 21.0,
+   "farthestBeforeM": 293.0,
+   "farthestAfterM": 20.8,
+   "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
+  },
+  "skyCutM": null
+ },
+ "camera": {
+  "position": [
+   0.0356,
+   -0.3657,
+   1.2643
+  ],
+  "forward": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "up": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "verticalFovDeg": 44.96,
+  "horizontalFovDeg": 63.65
+ },
+ "contentBounds": {
+  "min": [
+   -1.0426,
+   -0.5,
+   -0.8728
+  ],
+  "max": [
+   1.0426,
+   0.5,
+   0.8728
+  ],
+  "note": "opacity-weighted 1-99 % extent"
+ },
+ "fullBounds": {
+  "min": [
+   -1.1425000429153442,
+   -0.5824000239372253,
+   -0.9401999711990356
+  ],
+  "max": [
+   1.1607999801635742,
+   0.5394999980926514,
+   0.9800999760627747
+  ]
+ },
+ "merge": {
+  "cellRad": 0.004916,
+  "nearRefM": 8.72
+ },
+ "params": {
+  "alphaMin": 0.04,
+  "nearQuantile": 0.05,
+  "depthPower": 0.5,
+  "farMaxFactor": 6.0,
+  "nearCropQuantile": 0.0,
+  "hiddenVisibility": 0.0,
+  "sky": "keep",
+  "skyQuantile": 0.97,
+  "pitchDeg": 0.0,
+  "rollDeg": 0.0,
+  "budgetKB": 1400,
+  "spzVersion": 3,
+  "nearGamma": 0.5,
+  "detailPower": 0.5,
+  "depthStep": 0.06,
+  "spreadBoost": 4.0,
+  "alphaGain": 1.5,
+  "maxCellFactor": 4.0,
+  "radialKeep": 0.3,
+  "frameMargin": 0.02
+ },
+ "generator": {
+  "generator": "sharp",
+  "checkpoint": "sharp_2572gikvuh.pt",
+  "focalPx": 4408.0,
+  "imageSize": [
+   5472,
+   3648
+  ]
+ },
+ "credit": {
+  "title": "File:141008Jungfrau, Bern, Switzerland31.jpg",
+  "author": "최광모",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:141008Jungfrau,_Bern,_Switzerland31.jpg"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "hike": "matterhorn-hoernliweg",
+ "place": "Hörnlihütte",
+ "asset": "splats/matterhorn-hoernliweg-finish.spz",
+ "format": "spz",
+ "spzVersion": 3,
+ "bytes": 1388803,
+ "shDegree": 0,
+ "antialiased": false,
+ "gaussians": {
+  "raw": 1179648,
+  "afterPrune": 1140655,
+  "final": 101252
+ },
+ "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+ "transform": {
+  "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
+  "formula": "p_asset = scale * (rotation @ p_cam) + translation",
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.961262,
+    0.275637
+   ],
+   [
+    0.0,
+    -0.275637,
+    -0.961262
+   ]
+  ],
+  "scale": 0.030152,
+  "translation": [
+   -0.01032,
+   -0.4823,
+   0.94676
+  ],
+  "depthRemap": {
+   "nearM": 9.64,
+   "power": 0.5,
+   "capM": 57.85,
+   "farthestBeforeM": 450.8,
+   "farthestAfterM": 54.7,
+   "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
+  },
+  "skyCutM": null
+ },
+ "camera": {
+  "position": [
+   -0.0103,
+   -0.4823,
+   0.9468
+  ],
+  "forward": [
+   0.0,
+   0.2756,
+   -0.9613
+  ],
+  "up": [
+   0.0,
+   0.9613,
+   0.2756
+  ],
+  "verticalFovDeg": 46.26,
+  "horizontalFovDeg": 65.54
+ },
+ "contentBounds": {
+  "min": [
+   -0.8603,
+   -0.5,
+   -0.5308
+  ],
+  "max": [
+   0.8603,
+   0.5,
+   0.5308
+  ],
+  "note": "opacity-weighted 1-99 % extent"
+ },
+ "fullBounds": {
+  "min": [
+   -0.9089000225067139,
+   -0.5619999766349792,
+   -0.5543000102043152
+  ],
+  "max": [
+   0.8924999833106995,
+   0.5442000031471252,
+   0.7480999827384949
+  ]
+ },
+ "merge": {
+  "cellRad": 0.006966,
+  "nearRefM": 41.8
+ },
+ "params": {
+  "alphaMin": 0.04,
+  "nearQuantile": 0.05,
+  "depthPower": 0.5,
+  "farMaxFactor": 6.0,
+  "nearCropQuantile": 0.0,
+  "hiddenVisibility": 0.0,
+  "sky": "keep",
+  "skyQuantile": 0.97,
+  "pitchDeg": 16,
+  "rollDeg": 0.0,
+  "budgetKB": 1400,
+  "spzVersion": 3,
+  "nearGamma": 0.5,
+  "detailPower": 0.5,
+  "depthStep": 0.06,
+  "spreadBoost": 4.0,
+  "alphaGain": 1.5,
+  "maxCellFactor": 4.0,
+  "radialKeep": 0.3,
+  "frameMargin": 0.02
+ },
+ "generator": {
+  "generator": "sharp",
+  "checkpoint": "sharp_2572gikvuh.pt",
+  "focalPx": 2791.3908995062216,
+  "imageSize": [
+   3594,
+   2385
+  ]
+ },
+ "credit": {
+  "title": "File:Hörnli Hut - Matterhorn.jpg",
+  "author": "Tiia Monto",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnli_Hut_-_Matterhorn.jpg"
+ }
+}

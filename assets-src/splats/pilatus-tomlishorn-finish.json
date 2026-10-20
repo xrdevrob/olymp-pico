@@ -1,0 +1,137 @@
+{
+ "hike": "pilatus-tomlishorn",
+ "place": "Tomlishorn",
+ "asset": "splats/pilatus-tomlishorn-finish.spz",
+ "format": "spz",
+ "spzVersion": 3,
+ "bytes": 1392444,
+ "shDegree": 0,
+ "antialiased": false,
+ "gaussians": {
+  "raw": 1179648,
+  "afterPrune": 1137298,
+  "final": 101342
+ },
+ "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+ "transform": {
+  "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
+  "formula": "p_asset = scale * (rotation @ p_cam) + translation",
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "scale": 0.094608,
+  "translation": [
+   0.00268,
+   -0.12633,
+   1.84177
+  ],
+  "depthRemap": {
+   "nearM": 10.22,
+   "power": 0.3,
+   "capM": 30.67,
+   "farthestBeforeM": 496.9,
+   "farthestAfterM": 29.0,
+   "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
+  },
+  "skyCutM": null
+ },
+ "camera": {
+  "position": [
+   0.0027,
+   -0.1263,
+   1.8418
+  ],
+  "forward": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "up": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "verticalFovDeg": 26.99,
+  "horizontalFovDeg": 39.6
+ },
+ "contentBounds": {
+  "min": [
+   -0.9154,
+   -0.5,
+   -0.8666
+  ],
+  "max": [
+   0.9154,
+   0.5,
+   0.8666
+  ],
+  "note": "opacity-weighted 1-99 % extent"
+ },
+ "fullBounds": {
+  "min": [
+   -0.9498999714851379,
+   -0.6851999759674072,
+   -0.8766999840736389
+  ],
+  "max": [
+   0.9577000141143799,
+   0.5372999906539917,
+   1.253600001335144
+  ]
+ },
+ "merge": {
+  "cellRad": 0.004269,
+  "nearRefM": 24.02
+ },
+ "params": {
+  "alphaMin": 0.04,
+  "nearQuantile": 0.05,
+  "depthPower": 0.3,
+  "farMaxFactor": 3.0,
+  "nearCropQuantile": 0.0,
+  "hiddenVisibility": 0.0,
+  "sky": "keep",
+  "skyQuantile": 0.97,
+  "pitchDeg": 0.0,
+  "rollDeg": 0.0,
+  "budgetKB": 1400,
+  "spzVersion": 3,
+  "nearGamma": 0.5,
+  "detailPower": 0.5,
+  "depthStep": 0.06,
+  "spreadBoost": 4.0,
+  "alphaGain": 1.5,
+  "maxCellFactor": 4.0,
+  "radialKeep": 0.3,
+  "frameMargin": 0.02
+ },
+ "generator": {
+  "generator": "sharp",
+  "checkpoint": "sharp_2572gikvuh.pt",
+  "focalPx": 8000.0,
+  "imageSize": [
+   5760,
+   3840
+  ]
+ },
+ "credit": {
+  "title": "File:Pilatus Tomlishorn.jpg",
+  "author": "Paradise Chronicle",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
+ }
+}

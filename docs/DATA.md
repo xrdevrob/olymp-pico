@@ -251,3 +251,136 @@ Uncertainties and things to re-check:
 - China facts come mostly from Chinese news/travel sites (GMW, China Daily, Xinhua, Sina, Ctrip);
   park websites and WeChat mini-programs could not be checked. Shuttle/bus routings, Taishan cableway
   hours, and named inns/kiosks were not verified individually.
+
+## Destination splats (finish milestones)
+
+When the hiker reaches a hike's finish, the app can reveal a photoreal 3D Gaussian splat of the
+place: `app/src/main/assets/splats/<hike-id>-finish.spz`, referenced from the finish milestone in
+`catalogue.json` as `"splat": {"asset", "format": "spz", "credit": {title, author, license, url}}`.
+Each splat is made offline from **one Wikimedia Commons photo**.
+
+> **Licence warning — SHARP.** The image→splat step currently uses Apple's SHARP
+> (github.com/apple/ml-sharp, commit `aed6527`). Its code is under Apple's sample-code `LICENSE`, but
+> the **model weights (`LICENSE_MODEL`) are licensed for non-commercial research only**; "Research
+> Purposes" explicitly excludes product development and use in a commercial product, and outputs
+> of the model may count as "Model Derivatives" that must stay research-only and carry Apple's
+> attribution notice. **Shipping SHARP-made splats in Olymp for PICO (store build, VibeLab Launch Pad
+> showcase) needs legal clearance or a different generator.** The generator is swappable (below);
+> the photos themselves are all licensed for commercial use and derivatives.
+
+### Pipeline (`tools/splats/`, own uv environment)
+
+```sh
+uv run --project tools/splats python tools/splats/commons.py search "Hörnlihütte"   # curation aid: candidates + thumbnails
+uv run --project tools/splats python tools/splats/splats.py fetch     [hike-id ...]  # Commons API: original + credit -> assets-src/raw/splats/photos/
+uv run --project tools/splats python tools/splats/splats.py predict   [--generator sharp] [hike-id ...]  # -> assets-src/raw/splats/ply/
+uv run --project tools/splats python tools/splats/splats.py process   [hike-id ...]  # -> app/src/main/assets/splats/*.spz + assets-src/splats/*.json
+uv run --project tools/splats python tools/splats/splats.py render    [--raw] [hike-id ...]  # -> assets-src/previews/splats/
+uv run --project tools python tools/build_catalogue.py                              # attaches "splat" to finish milestones
+```
+
+- **Photos** are pinned by Commons file title in `tools/splats/photos.py` (with per-photo processing
+  overrides); author/licence/URL are re-read from the Commons API (`extmetadata`) on every fetch.
+  Only CC0 / public domain / CC BY / CC BY-SA are accepted (`commons.licence_ok`). Downloads,
+  candidates, the 2.8 GB checkpoint and raw PLYs live in the gitignored `assets-src/raw/splats/`.
+- **Generator** (`tools/splats/generators.py`): `GENERATORS = {"sharp": generate_sharp}`; select with
+  `predict --generator`. Contract: write a standard 3DGS PLY in the photo's OpenCV camera frame
+  (x right, y down, z forward, camera at the origin), SH-0 colours of sRGB, and return
+  `{generator, imageSize, focalPx}`. Any other single-image or multi-view generator that meets this
+  contract can replace SHARP without touching the post-processing.
+- **SHARP setup**: checkpoint `sharp_2572gikvuh.pt` (sha256 `94211a75…f073d`) from
+  `https://ml-site.cdn-apple.com/models/sharp/` into `assets-src/raw/splats/checkpoints/`. Runs on
+  MPS (Apple Silicon) with the model built on the meta device and the weights mmap-ed (peak RSS
+  < 1 GB); 100–900 s per photo on an M2 Pro under heavy memory pressure (SHARP's own CLI loading
+  path needed > 6 GB and thrashed). Output: 1,179,648 Gaussians (2 layers × 768²), ~66 MB PLY.
+  Focal length comes from EXIF; where Commons files have none, SHARP's 30 mm default / crude EXIF
+  fallback is used (Pilatus, Säntis, Taishan, Huangshan, Emeishan: FOV is approximate).
+- **Niantic spz** (`github.com/nianticlabs/spz` @ `affd0ec`, built from source via its nanobind
+  bindings; the PyPI package called `spz` is an unrelated Rust port whose import is broken).
+
+### Post-processing (`splats.py process`, `splat_ops.py`)
+
+1. Drop near-transparent Gaussians (opacity < 0.04) and Gaussians whose centre projects > 2 % of the
+   width outside the photo (SHARP's hallucinated border band was the main source of dark floaters).
+2. **Bas-relief depth remap** around the camera: beyond `d_near` (5 % opacity-weighted distance
+   quantile) distances become `d_near·(d/d_near)^0.5` (Pilatus 0.3), soft-capped below
+   6 × `d_near` (Pilatus 3 ×). Points move along their camera rays and covariances scale alike, so the
+   original view is unchanged; sky/far mountains become a bounded backdrop and off-axis views stay
+   coherent. The sky is kept (it looked fine everywhere; `sky: "drop"` exists).
+3. **Merge to budget**: Gaussians are binned in camera-ray space (angular cell × log-distance slab)
+   and each bin is moment-matched into one Gaussian (weights opacity × area). Cells are smaller
+   where the photo has detail and near the camera, larger in smooth/far regions (sky). Merged
+   covariances are thin along the view ray and widened across it, and merged opacity is boosted,
+   which removes the see-through grid that plain moment matching leaves in skies. Cell size is
+   binary-searched until the real SPZ encoder output is 95–100 % of 1,400 KB.
+4. **Frame**: OpenCV → RUB (x right, **y up**, z back; SPZ's native frame), original camera looking
+   along −Z, optional pitch/roll correction (Matterhorn: camera looked up 16°, levelled). Centred on
+   the opacity-weighted 1–99 % content box and scaled to **1 unit tall**. The sidecar
+   `assets-src/splats/<hike>-finish.json` records `p_asset = scale·(R·p_cam) + t`, the remap
+   parameters, the original camera pose/FOV in asset coordinates, bounds, counts and credit.
+5. SPZ **version 3** (gzip, SH degree 0, not antialiased — SHARP renders in gsplat "classic" mode).
+   SPZ4 (zstd) was the same size (±1 %) here, so the classic format was kept for compatibility.
+
+### Verification
+
+`render` loads the written SPZ back (round trip through Niantic's loader) and renders it with a
+small numpy EWA rasteriser (`tools/splats/render.py`, exact front-to-back blending) from the original
+camera and orbiting ±15° yaw about the asset origin (as when the app turns the model). Sheets:
+`assets-src/previews/splats/<hike>-sheet.jpg` (photo, 0°, −15°, +15°).
+
+Size vs quality (Hörnlihütte, PSNR of the 0° render vs the photo): 0.36 MB 21.0 dB, 0.67 MB
+22.3 dB, **1.34 MB 23.8 dB**, 2.6 MB 24.2 dB — 1.4 MB is past the knee.
+
+### Results (2026-10-20)
+
+Total **11.9 MB** for 9 splats (budget 15 MB); each 1.31–1.35 MB, ~95–102 k Gaussians
+(from 1,179,648 raw).
+
+| Hike (finish) | Gaussians | SPZ | Off-axis (±15°) notes |
+|---|---|---|---|
+| Matterhorn · Hörnlihütte | 101,252 | 1.32 MB | hut + Matterhorn hold up; rock foreground smears at the frame edge |
+| Eiger Trail · Alpiglen | 95,582 | 1.32 MB | Berghaus Alpiglen sign stays legible; dark specks on the Eiger face; two visitors mid-frame |
+| Pilatus · Tomlishorn | 101,342 | 1.33 MB | weakest: dark disocclusion smear beside the ridge at −15° |
+| Rigi · Kaltbad | 101,898 | 1.34 MB | Botta bath crystals OK; near ground leaves the frustum (dark corners) |
+| Säntis · summit | 101,837 | 1.33 MB | transmitter mast bends off-axis (SHARP depth error, also in the raw output) |
+| Huangshan · Bright Summit | 101,392 | 1.31 MB | clean; weather-station dome stable |
+| Taishan · Jade Emperor Peak | 101,312 | 1.33 MB | clean; antenna bends slightly |
+| Huashan · West Peak | 101,102 | 1.35 MB | good; small crowd at the bottom-left edge of the photo |
+| Emeishan · Golden Summit | 101,434 | 1.32 MB | statue + hall good; a few dark sky blobs off-axis |
+| Yulong Xueshan · Spruce Meadow | — | — | **skipped**: no Commons photo that verifiably shows Spruce Meadow (Yunshanping) |
+
+All splats look like the photo from the original camera (slightly softer). Off-axis views show the
+usual single-image limits: frustum edges (dark background where the photo saw nothing), stretched
+depth discontinuities, and thin structures (masts) following wrong depth. Rejected attempts: Huashan
+first photo with bare branches 2 m from the lens (smeared everywhere), a close-up Tomlishorn rock photo
+(worse than the ridge view).
+
+### Photo credits
+
+| Hike | Photo (Wikimedia Commons) | Author | Licence |
+|---|---|---|---|
+| Matterhorn · Hörnlihütte | [Hörnli Hut - Matterhorn.jpg](https://commons.wikimedia.org/wiki/File:H%C3%B6rnli_Hut_-_Matterhorn.jpg) | Tiia Monto | CC BY-SA 3.0 |
+| Eiger Trail · Alpiglen | [141008Jungfrau, Bern, Switzerland31.jpg](https://commons.wikimedia.org/wiki/File:141008Jungfrau,_Bern,_Switzerland31.jpg) | 최광모 | CC BY-SA 4.0 |
+| Pilatus · Tomlishorn | [Pilatus Tomlishorn.jpg](https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg) | Paradise Chronicle | CC BY-SA 4.0 |
+| Rigi · Kaltbad | [Rigi Kaltbad-03ASD.jpg](https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad-03ASD.jpg) | Asurnipal | CC BY-SA 4.0 |
+| Säntis · summit | [Der Gipfel des Säntis vom Lisengrat.jpg](https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg) | Uwelino | CC BY-SA 4.0 |
+| Huangshan · Bright Summit | [光明顶风光 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg) | 江上清风1961 | CC BY 3.0 |
+| Taishan · Jade Emperor Peak | [泰山玉皇顶 - Jade Emperor Peak - 2012.07 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6_-_Jade_Emperor_Peak_-_2012.07_-_panoramio.jpg) | rheins | CC BY 3.0 |
+| Huashan · West Peak | [West Peak seen from South Peak, Mount Hua.jpg](https://commons.wikimedia.org/wiki/File:West_Peak_seen_from_South_Peak,_Mount_Hua.jpg) | H2v5o68z | CC0 |
+| Emeishan · Golden Summit | [Golden Summit (Jinding) (17264931860).jpg](https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg) | Min Zhou | CC BY 2.0 |
+
+The splats are adaptations of these photos. CC BY / CC BY-SA require the credit (author, licence
+with link, source, "modified: converted to a 3D Gaussian splat") wherever the splat is shown — the
+catalogue `credit` carries it for the app, and the About/credits screen and store listing must list
+it too. **CC BY-SA** splats (Hörnlihütte, Alpiglen, Tomlishorn, Rigi Kaltbad, Säntis) are
+derivative works that must themselves be offered under CC BY-SA; check that this is acceptable for
+shipping them inside the app (the CC0/CC BY ones have no share-alike condition).
+
+### Not verified
+
+- **On-device appearance** on PICO OS 6: loading, orientation (we assume the SDK honours SPZ's RUB
+  frame), colour (SH-0 sRGB as public renderers expect), sorting/overdraw cost of ~100 k
+  Gaussians, and `enablePerformanceMode` artefacts. PICO recommends ≤ 1–2 complex splats loaded at
+  once — load the finish splat on demand and release it.
+- Our previews come from our own CPU rasteriser, not gsplat or the PICO renderer.
+- Photo focal lengths where EXIF is missing (see above), so metric depth/FOV are approximate.
