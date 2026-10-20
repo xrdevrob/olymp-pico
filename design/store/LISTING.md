@@ -13,7 +13,7 @@ Olymp puts five classic hikes from Switzerland and five from China on your table
 3D models. Turn the carousel, then explore a hike on a round map built from swisstopo and
 Copernicus elevation data.
 
-- Canyon Crosser-style carousel: Matterhorn, Eiger, Pilatus, Rigi and Säntis; Huangshan, Huashan, Emeishan, Yulong Xueshan and more
+- Canyon Crosser-style carousel: Matterhorn, Eiger, Pilatus, Rigi and Säntis; Huangshan, Taishan, Huashan, Emeishan and Yulong Xueshan
 - Aerial and terrain map styles, with a compass to turn the map
 - Play the hike: watch the route walk itself, milestone by milestone
 - Elevation profile coloured by steepness, plus distance, ascent, descent and SAC grade
