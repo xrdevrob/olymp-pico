@@ -264,9 +264,9 @@ Each splat is made offline from **one Wikimedia Commons photo**.
 > the **model weights (`LICENSE_MODEL`) are licensed for non-commercial research only**; "Research
 > Purposes" explicitly excludes product development and use in a commercial product, and outputs
 > of the model may count as "Model Derivatives" that must stay research-only and carry Apple's
-> attribution notice. **Shipping SHARP-made splats in Olymp for PICO (store build, VibeLab Launch Pad
-> showcase) needs legal clearance or a different generator.** The generator is swappable (below);
-> the photos themselves are all licensed for commercial use and derivatives.
+> attribution notice. **Status (2026-10-20): permission obtained to use the model while
+> prototyping.** Confirm the scope still covers the store release before shipping; otherwise the
+> generator is swappable (below). The photos themselves are all licensed for commercial use and derivatives.
 
 ### Pipeline (`tools/splats/`, own uv environment)
 
