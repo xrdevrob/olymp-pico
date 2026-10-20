@@ -10,4 +10,8 @@ object OlympColors {
     val waypointInk = Color(0xFF3A2414) // design-style: fixed-figma-color design-spec brandColors.waypointInk
     val platterSlate = Color(0x662F343A) // design-style: fixed-figma-color design-spec brandColors.platterSlate (#2F343A at 40%)
     val placeholderStone = Color(0x2EFFFFFF) // design-style: fixed-figma-color design-spec brandColors.placeholderStone (white at 18%)
+    // Profile steepness, as in Olymp: green < 10%, yellow < 20%, red from 20% (climb or descent).
+    val gradeGentle = Color(0xFF34C759) // design-style: fixed-figma-color design-spec brandColors.gradeGentle
+    val gradeModerate = Color(0xFFFFCC00) // design-style: fixed-figma-color design-spec brandColors.gradeModerate
+    val gradeSteep = Color(0xFFFF3B30) // design-style: fixed-figma-color design-spec brandColors.gradeSteep
 }

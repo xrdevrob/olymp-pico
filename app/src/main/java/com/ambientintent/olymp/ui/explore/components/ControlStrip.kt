@@ -3,6 +3,7 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -85,12 +86,16 @@ internal fun ControlStrip(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
             val sliderLabel = stringResource(R.string.strip_progress)
-            Slider(
-                value = progress.fraction,
-                onValueChange = onProgress,
-                modifier = Modifier.weight(1f).semantics { contentDescription = sliderLabel },
-                colors = SliderDefaults.sliderColors(progressColor = OlympColors.trailBlue),
-            )
+            // The profile shows where the climbs are; the slider below stays the precise control.
+            Column(Modifier.weight(1f)) {
+                ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress)
+                Slider(
+                    value = progress.fraction,
+                    onValueChange = onProgress,
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = sliderLabel },
+                    colors = SliderDefaults.sliderColors(progressColor = OlympColors.trailBlue),
+                )
+            }
             Text(
                 text = stringResource(R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)),
                 style = PicoTheme.typography.labelLarge,

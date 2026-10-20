@@ -39,6 +39,7 @@
     <string name="style_terrain">Terrain</string>
     <string name="style_aerial">Aerial</string>
     <string name="compass_accessibility">Compass. Drag to turn the map; tap to face north.</string>
+    <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
     <string name="strip_progress">Position along the trail</string>
 
     <!-- Landscape unavailable -->
