@@ -3,57 +3,29 @@
   "place": "Säntis summit",
   "asset": "splats/saentis-tierwis-finish.spz",
   "format": "spz",
-  "spzVersion": 3,
-  "bytes": 3925773,
-  "shDegree": 0,
-  "antialiased": false,
+  "bytes": 7681156,
   "gaussians": {
-    "raw": 1179648,
-    "afterPrune": 1129936,
-    "final": 325038
+    "input": 5730699,
+    "final": 499239
   },
-  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
+  "source": {
+    "file": "world.spz",
+    "inputFrame": "opencv",
+    "metresPerUnit": 0.85,
+    "variant": "sharp360"
+  },
   "transform": {
-    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-    "rotation": [
-      [
-        1.0,
-        0.0,
-        0.0
-      ],
-      [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      [
-        0.0,
-        0.0,
-        -1.0
-      ]
-    ],
-    "scale": 0.005473,
-    "translation": [
-      0.0021,
-      -0.20172,
-      0.79118
-    ],
+    "scale": 1.0,
     "depthRemap": {
-      "nearM": 6.8,
-      "power": 1.0,
-      "capM": 271.86,
-      "farthestBeforeM": 342.9,
-      "farthestAfterM": 260.1,
-      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-    },
-    "skyCutM": null
+      "farthestAfterM": 166.7
+    }
   },
   "camera": {
     "position": [
-      0.0021,
-      -0.2017,
-      0.7912
+      0.0,
+      0.0,
+      0.0
     ],
     "forward": [
       0.0,
@@ -64,79 +36,12 @@
       0.0,
       1.0,
       0.0
-    ],
-    "verticalFovDeg": 67.38,
-    "horizontalFovDeg": 90.0
-  },
-  "contentBounds": {
-    "min": [
-      -0.965,
-      -0.5,
-      -0.3656
-    ],
-    "max": [
-      0.965,
-      0.5,
-      0.3656
-    ],
-    "note": "opacity-weighted 1-99 % extent"
-  },
-  "fullBounds": {
-    "min": [
-      -0.9980999827384949,
-      -0.6083999872207642,
-      -0.38199999928474426
-    ],
-    "max": [
-      1.0023000240325928,
-      0.5346999764442444,
-      0.7634000182151794
-    ]
-  },
-  "merge": {
-    "cellRad": 0.006069,
-    "nearRefM": 97.79
-  },
-  "params": {
-    "alphaMin": 0.04,
-    "nearQuantile": 0.05,
-    "depthPower": 1.0,
-    "farMaxFactor": 40.0,
-    "nearCropQuantile": 0.0,
-    "hiddenVisibility": 0.0,
-    "sky": "keep",
-    "skyQuantile": 0.97,
-    "pitchDeg": 0.0,
-    "rollDeg": 0.0,
-    "budgetKB": 4000,
-    "spzVersion": 3,
-    "nearGamma": 0.5,
-    "detailPower": 0.5,
-    "depthStep": 0.06,
-    "spreadBoost": 4.0,
-    "alphaGain": 1.5,
-    "maxCellFactor": 4.0,
-    "radialKeep": 0.3,
-    "frameMargin": 0.02,
-    "edgeFeather": 0.07
-  },
-  "generator": {
-    "generator": "sharp",
-    "checkpoint": "sharp_2572gikvuh.pt",
-    "focalPx": 1727.9999999999998,
-    "imageSize": [
-      3456,
-      2304
     ]
   },
   "credit": {
-    "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
-    "author": "Uwelino",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
-  },
-  "dome": {
-    "asset": "models/saentis-tierwis-dome.glb",
-    "radiusM": 600.0
+    "title": "File:Säntis panosphere 20210812.jpg",
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_panosphere_20210812.jpg"
   }
 }

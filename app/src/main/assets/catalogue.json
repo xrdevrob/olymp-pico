@@ -2950,9 +2950,9 @@
          "format": "spz",
          "camera": {
           "position": [
-           0.0021,
-           -0.2017,
-           0.7912
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -2960,13 +2960,12 @@
            -1.0
           ]
          },
-         "metresPerUnit": 182.715,
-         "dome": "models/saentis-tierwis-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
-          "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
-          "author": "Uwelino",
-          "license": "CC BY-SA 4.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
+          "title": "File:Säntis panosphere 20210812.jpg",
+          "author": "Daniel Kraft",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_panosphere_20210812.jpg"
          }
         }
        }
