@@ -81,6 +81,7 @@ private const val ENTER_MS = 420
 private const val ENTER_FROM_SCALE = 0.94f
 private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
+private const val MIN_MARKER_SCALE = 0.001f
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
@@ -143,6 +144,8 @@ internal fun TrailLandscape(
     selectedWaypoint: Int?,
     onSelectWaypoint: (Int) -> Unit,
     onDismissWaypoint: () -> Unit,
+    /** The landscape model is loaded and starting to appear. */
+    onReady: () -> Unit,
     onLoadFailed: () -> Unit,
     onRotateMap: (Float) -> Unit,
     /** Photoreal view of a place to reveal above the map, or null. */
@@ -210,6 +213,7 @@ internal fun TrailLandscape(
                 scene.yawDeg = northUpYawDeg(hike) - rotationDeg
                 applyTransform(scene)
                 ready = true
+                onReady()
             },
             attachments = {
                 var waypointNumber = 0
@@ -346,7 +350,9 @@ private fun applyTransform(scene: LandscapeScene) {
         setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
     root.components[OpacityControllerComponent::class.java]?.opacity = a * scene.mapDim
-    val inverse = 1f / s
+    // Markers keep a constant size on the map, but grow in and shrink away with it: attachment
+    // panels don't follow the map's opacity, so on exit they would otherwise linger.
+    val inverse = a.coerceAtLeast(MIN_MARKER_SCALE) / s
     scene.markers.forEach { marker ->
         marker.components[TransformComponent::class.java]?.apply {
             setScaleVector(Vector3(inverse, inverse, inverse))
