@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -147,7 +148,8 @@ internal fun MountainCarousel(
 
         val slots = layout(mountains.size, visual.value)
         val front = Math.floorMod(rotation, mountains.size.coerceAtLeast(1))
-        slots.sortedBy { it.z }.forEach { slot ->
+        // Drawn back to front; keyed so a rotation moves each model instead of reloading it.
+        slots.sortedBy { it.z }.forEach { slot -> key(mountains[slot.index].id) {
             val mountain = mountains[slot.index]
             val isFront = slot.index == front
             // The front puck glides to the centre and grows to plate size; the others fade out.
@@ -200,7 +202,7 @@ internal fun MountainCarousel(
                         .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
                 )
             }
-        }
+        } }
     }
 }
 
