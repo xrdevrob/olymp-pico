@@ -50,6 +50,10 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+    // PICO loads splats through AssetFileDescriptor / mmap, which needs them stored uncompressed.
+    androidResources {
+        noCompress += listOf("spz", "ply")
+    }
     buildFeatures {
         compose = true
         buildConfig = true

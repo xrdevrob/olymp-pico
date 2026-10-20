@@ -225,6 +225,9 @@ private fun AnimatedContentScope.LandscapeState(
         onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
         onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) },
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
+        revealedPlace = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible },
+        onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
+        onHidePlace = { onEvent(ExploreEvent.HidePlace) },
     )
     if (visible) {
         VolumeBar {

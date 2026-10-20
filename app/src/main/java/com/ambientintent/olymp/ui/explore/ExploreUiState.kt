@@ -35,6 +35,8 @@ data class ExploreUiState(
     val departureMinutes: Int = HikePlanUseCase.DEFAULT_DEPARTURE_MIN,
     val plan: HikePlanUseCase.Plan? = null,
     val planOpen: Boolean = false,
+    /** Milestone index whose photoreal 3D place view is shown over the map. */
+    val revealedPlace: Int? = null,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -78,5 +80,7 @@ sealed interface ExploreEvent {
     /** Move the planned departure by whole steps of [HikePlanUseCase.DEPARTURE_STEP_MIN]. */
     data class StepDeparture(val steps: Int) : ExploreEvent
     data class ShowPlan(val open: Boolean) : ExploreEvent
+    data class ShowPlace(val index: Int) : ExploreEvent
+    data object HidePlace : ExploreEvent
     data object Retry : ExploreEvent
 }

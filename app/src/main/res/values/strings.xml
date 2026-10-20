@@ -80,4 +80,7 @@
     <string name="sac_t4">Alpine hike</string>
     <string name="sac_t5">Demanding alpine hike</string>
     <string name="sac_t6">Difficult alpine hike</string>
+    <string name="place_view">View in 3D</string>
+    <string name="place_credit">Photo: %1$s · %2$s</string>
+    <string name="place_back_to_map">Back to map</string>
 </resources>

@@ -76,4 +76,7 @@
     <string name="sac_t4">高山徒步</string>
     <string name="sac_t5">高难度高山徒步</string>
     <string name="sac_t6">艰难高山徒步</string>
+    <string name="place_view">查看 3D 实景</string>
+    <string name="place_credit">照片：%1$s · %2$s</string>
+    <string name="place_back_to_map">返回地图</string>
 </resources>

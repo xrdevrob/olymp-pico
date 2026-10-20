@@ -38,6 +38,15 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.Milestone
+import com.ambientintent.olymp.domain.model.PhotoCredit
+import com.pico.spatial.core.ecs.GaussianSplattingComponent
+import com.pico.spatial.core.ecs.LoadType
+import com.pico.spatial.core.ecs.resource.GaussianSplattingResource
+import com.pico.spatial.ui.design.Button
+import androidx.compose.foundation.layout.Row
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
@@ -76,7 +85,16 @@ private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
 
+private const val PLACE_IN_MS = 700
+private const val PLACE_OUT_MS = 380
+// Place view: about 38 cm tall, standing 8 cm above the plate, slightly towards the viewer.
+private const val PLACE_HEIGHT_M = 0.38f
+private const val PLACE_BASE_M = 0.08f
+private const val PLACE_FORWARD_M = 0.06f
+private const val MAP_DIM = 0.3f
+
 private const val HIKER_ID = "hiker"
+private const val PLACE_CREDIT_ID = "place-credit"
 private fun waypointId(index: Int) = "waypoint-$index"
 
 /** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
@@ -86,6 +104,13 @@ private class LandscapeScene {
     var modelAsset: String? = null
     var hiker: Entity? = null
     val markers = mutableListOf<Entity>()
+    /** Holds the place splat; a child of the view, so it does not turn with the map. */
+    var placeHolder: Entity? = null
+    var placeCredit: Entity? = null
+    var place: Entity? = null
+    var placeAsset: String? = null
+    /** 1 = map fully visible; dimmed while a place view is shown. */
+    var mapDim = 1f
     var fit = 1f
     var appear = 0f
     /** Scale at appear = 0: near full size when entering (the carousel puck has grown into it), smaller on exit. */
@@ -120,6 +145,10 @@ internal fun TrailLandscape(
     onDismissWaypoint: () -> Unit,
     onLoadFailed: () -> Unit,
     onRotateMap: (Float) -> Unit,
+    /** Photoreal view of a place to reveal above the map, or null. */
+    revealedPlace: Milestone?,
+    onShowPlace: (Int) -> Unit,
+    onHidePlace: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -165,6 +194,13 @@ internal fun TrailLandscape(
                     scene.markers += hiker
                     scene.hiker = hiker
                 }
+                val holder = Entity().apply { components.set(OpacityControllerComponent(0f)) }
+                content.addEntity(holder)
+                scene.placeHolder = holder
+                attachments.entity(PLACE_CREDIT_ID)?.let { credit ->
+                    holder.addChild(credit)
+                    scene.placeCredit = credit
+                }
                 scene.root = root
                 scene.model = model
                 scene.modelAsset = landscapeAsset
@@ -198,12 +234,16 @@ internal fun TrailLandscape(
                                     elevationM = milestone.elevationM,
                                     distanceKm = milestone.distanceKm,
                                     onDismiss = onDismissWaypoint,
+                                    onViewPlace = if (milestone.splat != null) ({ onShowPlace(index) }) else null,
                                 )
                             }
                         }
                     }
                 }
                 AttachmentPanel(id = HIKER_ID) { HikerMarker() }
+                AttachmentPanel(id = PLACE_CREDIT_ID) {
+                    revealedPlace?.splat?.let { PlaceCredit(name = revealedPlace.name, credit = it.credit, onClose = onHidePlace) }
+                }
             },
         )
     }
@@ -255,6 +295,35 @@ internal fun TrailLandscape(
         old.destroy(true)
     }
 
+    // Place view: load the splat off the main thread, then rise and fade it in while the map dims.
+    val placeReveal = remember(hike.id) { Animatable(0f) }
+    LaunchedEffect(ready, revealedPlace?.splat?.asset) {
+        if (!ready) return@LaunchedEffect
+        val holder = scene.placeHolder ?: return@LaunchedEffect
+        val asset = revealedPlace?.splat?.asset
+        if (asset == null) {
+            placeReveal.animateTo(0f, tween(PLACE_OUT_MS, easing = EaseInCubic)) { applyPlace(scene, value) }
+            scene.place?.let { holder.removeChild(it); it.destroy(true) }
+            scene.place = null
+            scene.placeAsset = null
+            return@LaunchedEffect
+        }
+        if (scene.placeAsset != asset) {
+            val resource = runCatching {
+                withContext(Dispatchers.IO) { GaussianSplattingResource.load(asset, LoadType.FROM_ASSETS) }
+            }.getOrNull() ?: return@LaunchedEffect
+            scene.place?.let { holder.removeChild(it); it.destroy(true) }
+            val entity = Entity().apply {
+                components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource })
+            }
+            holder.addChild(entity)
+            scene.place = entity
+            scene.placeAsset = asset
+        }
+        placeReveal.snapTo(0f)
+        placeReveal.animateTo(1f, tween(PLACE_IN_MS, easing = EaseOutCubic)) { applyPlace(scene, value) }
+    }
+
     // Move the hiker along the trail as the slider changes.
     LaunchedEffect(ready, position) {
         val hiker = scene.hiker ?: return@LaunchedEffect
@@ -276,7 +345,7 @@ private fun applyTransform(scene: LandscapeScene) {
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))
         setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
-    root.components[OpacityControllerComponent::class.java]?.opacity = a
+    root.components[OpacityControllerComponent::class.java]?.opacity = a * scene.mapDim
     val inverse = 1f / s
     scene.markers.forEach { marker ->
         marker.components[TransformComponent::class.java]?.apply {
@@ -284,6 +353,27 @@ private fun applyTransform(scene: LandscapeScene) {
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
         }
     }
+}
+
+/**
+ * Place view at [t] (0..1): the splat rises 4 cm and grows from 85% while fading in, standing
+ * above the middle of the map and facing the viewer; the map dims behind it.
+ */
+private fun applyPlace(scene: LandscapeScene, t: Float) {
+    val holder = scene.placeHolder ?: return
+    val s = PLACE_HEIGHT_M * (0.85f + 0.15f * t)
+    holder.components[TransformComponent::class.java]?.apply {
+        setScaleVector(Vector3(s, s, s))
+        setPosition(Vector3(0f, -scene.floorY + PLACE_BASE_M + 0.04f * t + PLACE_HEIGHT_M / 2, PLACE_FORWARD_M))
+    }
+    holder.components[OpacityControllerComponent::class.java]?.opacity = t
+    // The credit panel sits under the view at normal size.
+    scene.placeCredit?.components[TransformComponent::class.java]?.apply {
+        setPosition(Vector3(0f, -0.62f, 0.05f))
+        setScaleVector(Vector3(1f / s, 1f / s, 1f / s))
+    }
+    scene.mapDim = 1f - (1f - MAP_DIM) * t
+    applyTransform(scene)
 }
 
 /**
@@ -340,6 +430,7 @@ private fun WaypointPopover(
     elevationM: Int?,
     distanceKm: Double,
     onDismiss: () -> Unit,
+    onViewPlace: (() -> Unit)?,
 ) {
     SpatialPopup(
         onDismissRequest = onDismiss,
@@ -363,6 +454,28 @@ private fun WaypointPopover(
                 style = PicoTheme.typography.bodyLarge,
                 color = PicoTheme.colorScheme.labelSecondary,
             )
+            onViewPlace?.let { Button(onClick = it) { Text(stringResource(R.string.place_view)) } }
         }
+    }
+}
+
+/** Under the place view: what it shows, the photo credit, and a way out. */
+@Composable
+private fun PlaceCredit(name: String, credit: PhotoCredit, onClose: () -> Unit) {
+    Row(
+        Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Column {
+            Text(name, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+            Text(
+                stringResource(R.string.place_credit, credit.author, credit.license),
+                style = PicoTheme.typography.labelSmall,
+                color = PicoTheme.colorScheme.labelSecondary,
+                maxLines = 1,
+            )
+        }
+        Button(onClick = onClose) { Text(stringResource(R.string.place_back_to_map)) }
     }
 }

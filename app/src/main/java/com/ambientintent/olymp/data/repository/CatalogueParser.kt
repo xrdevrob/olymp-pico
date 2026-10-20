@@ -11,6 +11,8 @@ import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.PhotoCredit
+import com.ambientintent.olymp.domain.model.PlaceSplat
 import com.ambientintent.olymp.domain.model.ProfilePoint
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -168,6 +170,7 @@ object CatalogueParser {
         val distanceKm: Double,
         val elevationM: Int? = null,
         val model: List<Float>,
+        val splat: SplatDto? = null,
     ) {
         fun toDomain() = Milestone(
             kind = when (kind) {
@@ -179,8 +182,17 @@ object CatalogueParser {
             distanceKm = distanceKm,
             elevationM = elevationM,
             model = model.toModelPoint(),
+            splat = splat?.let {
+                PlaceSplat(it.asset, it.format, PhotoCredit(it.credit.title, it.credit.author, it.credit.license, it.credit.url))
+            },
         )
     }
+
+    @Serializable
+    private data class SplatDto(val asset: String, val format: String = "spz", val credit: CreditDto)
+
+    @Serializable
+    private data class CreditDto(val title: String, val author: String, val license: String, val url: String)
 
     private fun List<Float>.toModelPoint(): ModelPoint {
         require(size == 3) { "Model point needs x, y, z" }

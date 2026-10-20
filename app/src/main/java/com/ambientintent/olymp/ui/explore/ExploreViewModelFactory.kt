@@ -32,7 +32,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
-         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`.
+         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
@@ -50,6 +50,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "rotate-map" -> arg?.toFloatOrNull()?.let { ExploreEvent.RotateMap(it) }
                 "play" -> ExploreEvent.TogglePlay
                 "plan" -> ExploreEvent.ShowPlan(true)
+                "place" -> arg?.toIntOrNull()?.let { ExploreEvent.ShowPlace(it) }
                 "depart" -> arg?.toIntOrNull()?.let { ExploreEvent.StepDeparture(it) }
                 "style" -> MapStyleId.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
                     ?.let { ExploreEvent.SelectMapStyle(it) }

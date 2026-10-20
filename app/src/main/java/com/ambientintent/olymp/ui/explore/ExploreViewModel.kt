@@ -46,6 +46,13 @@ class ExploreViewModel(
             is ExploreEvent.RotateMap, ExploreEvent.ResetMapNorth -> followMap = false
             else -> Unit
         }
+        // Moving on from a place closes its 3D view.
+        when (event) {
+            is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
+            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.TogglePlay ->
+                if (_state.value.revealedPlace != null) _state.update { it.copy(revealedPlace = null) }
+            else -> Unit
+        }
         when (event) {
             is ExploreEvent.SelectCountry -> _state.update {
                 if (it.country == event.country) it
@@ -131,6 +138,14 @@ class ExploreViewModel(
                 it.copy(departureMinutes = departure, plan = planHike(hike, departure))
             }
 
+            is ExploreEvent.ShowPlace -> _state.update {
+                val milestone = it.activeMountain?.hike?.milestones?.getOrNull(event.index)
+                if (it.mode !is ExploreMode.Hike || milestone?.splat == null) it
+                else it.copy(revealedPlace = event.index, selectedWaypoint = null)
+            }
+
+            ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }
+
             is ExploreEvent.ShowPlan -> _state.update {
                 it.copy(planOpen = event.open && it.mode is ExploreMode.Hike && it.plan != null)
             }
@@ -164,8 +179,16 @@ class ExploreViewModel(
                     )
                 }
             }
-            // Arrival: open the finish waypoint.
-            _state.update { it.copy(playing = false, selectedWaypoint = hike.milestones.lastIndex.takeIf { i -> i >= 0 }) }
+            // Arrival: reveal the destination in 3D when there is a view of it, otherwise open its waypoint.
+            val finish = hike.milestones.lastIndex.takeIf { it >= 0 }
+            val hasView = finish != null && hike.milestones[finish].splat != null
+            _state.update {
+                it.copy(
+                    playing = false,
+                    selectedWaypoint = finish.takeIf { !hasView },
+                    revealedPlace = finish.takeIf { hasView },
+                )
+            }
         }
     }
 

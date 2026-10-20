@@ -89,7 +89,14 @@ data class Milestone(
     val elevationM: Int?,
     /** Position inside the landscape model, normalized to its bounding box. */
     val model: ModelPoint,
+    /** Optional photoreal 3D view of this place, revealed when the hiker arrives. */
+    val splat: PlaceSplat? = null,
 )
+
+/** A Gaussian splat made from a photo of the place, with the photo's credit. */
+data class PlaceSplat(val asset: String, val format: String, val credit: PhotoCredit)
+
+data class PhotoCredit(val title: String, val author: String, val license: String, val url: String)
 
 /** 0..1 along each axis of a model's bounding box (y up, z toward the viewer's front edge). */
 data class ModelPoint(val x: Float, val y: Float, val z: Float)
