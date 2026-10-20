@@ -2,6 +2,8 @@ package com.ambientintent.olymp.domain.usecase
 
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.LocalizedText
+import com.ambientintent.olymp.domain.model.MapStyle
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
@@ -22,9 +24,7 @@ class HikeProgressUseCaseTest {
         distanceKm = 6.0,
         ascentM = 600,
         descentM = 0,
-        attribution = "",
-        puckAsset = "",
-        landscapeAsset = "",
+        styles = listOf(MapStyle(MapStyleId.Terrain, puckAsset = "", landscapeAsset = "", attribution = "")),
         landscapeSizeM = listOf(0.5f, 0.2f, 0.5f),
         milestones = listOf(
             Milestone(MilestoneKind.Start, "A", 0.0, 1000, ModelPoint(0f, 0f, 0f)),

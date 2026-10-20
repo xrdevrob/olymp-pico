@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import java.io.File
@@ -17,7 +18,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         val repository = AssetCatalogueRepository {
             app.assets.open("catalogue.json").bufferedReader().use { it.readText() }
         }
-        val script = if (BuildConfig.DEBUG) File(app.filesDir, DEBUG_SCRIPT) else null
+        val script = if (BuildConfig.LAUNCH_SCRIPTS) File(app.filesDir, DEBUG_SCRIPT) else null
         return ExploreViewModel(
             LoadCatalogueUseCase(repository),
             HikeProgressUseCase(),
@@ -27,11 +28,11 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
 
     companion object {
         /**
-         * Debug builds only: events replayed after launch, one per line, so emulator
+         * Debug and staging builds only: events replayed after launch, one per line, so emulator
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
-         * `progress <0..1>`, `waypoint <index>`.
+         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
@@ -46,6 +47,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "explore" -> ExploreEvent.ExploreFront
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }
                 "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
+                "style" -> MapStyleId.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
+                    ?.let { ExploreEvent.SelectMapStyle(it) }
                 else -> null
             }
         }

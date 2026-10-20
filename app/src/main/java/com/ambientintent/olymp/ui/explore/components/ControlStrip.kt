@@ -17,29 +17,35 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
+import com.ambientintent.olymp.domain.model.MapStyle
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.design.SegmentControl
+import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Slider
 import com.pico.spatial.ui.design.SliderDefaults
 import com.pico.spatial.ui.design.Text
 
 /**
  * `control-strip` content: back, hike title, stats, and the progress slider.
- * Hosted in a window-level `Toolbar` by the screen. The Terrain | Aerial toggle stays
- * hidden until shaded-terrain landscapes exist (design-spec `style-toggle.bindings.hidden`).
+ * Hosted in a window-level `Toolbar` by the screen. The Terrain | Aerial toggle only
+ * appears for hikes that have both styles (design-spec `style-toggle.bindings.hidden`).
  */
 @Composable
 internal fun ControlStrip(
     mountain: Mountain,
     hike: Hike,
+    style: MapStyle,
     progress: HikeProgressUseCase.Progress,
     compact: Boolean,
     onBack: () -> Unit,
     onProgress: (Float) -> Unit,
+    onSelectStyle: (MapStyleId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -60,7 +66,7 @@ internal fun ControlStrip(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = stringResource(R.string.strip_region_attribution, mountain.region.text(), hike.attribution),
+                    text = stringResource(R.string.strip_region_attribution, mountain.region.text(), style.attribution),
                     style = PicoTheme.typography.labelSmall,
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
@@ -87,7 +93,26 @@ internal fun ControlStrip(
                 color = PicoTheme.colorScheme.labelSecondary,
                 maxLines = 1,
             )
+            if (hike.styles.size > 1) {
+                StyleToggle(selected = style.id, available = hike.styles.map { it.id }, onSelect = onSelectStyle)
+            }
         }
+    }
+}
+
+/** `style-toggle`: Terrain | Aerial, in the design's order. */
+@Composable
+private fun StyleToggle(selected: MapStyleId, available: List<MapStyleId>, onSelect: (MapStyleId) -> Unit) {
+    SegmentControl {
+        listOf(MapStyleId.Terrain to R.string.style_terrain, MapStyleId.Aerial to R.string.style_aerial)
+            .filter { it.first in available }
+            .forEach { (id, label) ->
+                SegmentItem(
+                    selected = selected == id,
+                    onClick = { onSelect(id) },
+                    title = { Text(stringResource(label)) },
+                )
+            }
     }
 }
 

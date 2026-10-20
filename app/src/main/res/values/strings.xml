@@ -36,6 +36,8 @@
     <string name="strip_stat_ascent_caption">Ascent</string>
     <string name="strip_stat_descent_caption">Descent</string>
     <string name="strip_position">%1$s · %2$s</string>
+    <string name="style_terrain">Terrain</string>
+    <string name="style_aerial">Aerial</string>
     <string name="strip_progress">Position along the trail</string>
 
     <!-- Landscape unavailable -->

@@ -23,9 +23,6 @@
       "distanceKm": 4.32,
       "ascentM": 788,
       "descentM": 114,
-      "attribution": "© swisstopo",
-      "puckAsset": "models/matterhorn-hoernliweg-puck.glb",
-      "landscapeAsset": "models/matterhorn-hoernliweg-landscape.glb",
       "landscapeSizeM": [
        0.5,
        0.27519,
@@ -634,6 +631,14 @@
         0.544,
         0.4935
        ]
+      ],
+      "styles": [
+       {
+        "id": "aerial",
+        "puckAsset": "models/matterhorn-hoernliweg-puck.glb",
+        "landscapeAsset": "models/matterhorn-hoernliweg-landscape.glb",
+        "attribution": "© swisstopo"
+       }
       ]
      }
     },
@@ -654,9 +659,6 @@
       "distanceKm": 5.73,
       "ascentM": 118,
       "descentM": 808,
-      "attribution": "© swisstopo",
-      "puckAsset": "models/eiger-trail-puck.glb",
-      "landscapeAsset": "models/eiger-trail-landscape.glb",
       "landscapeSizeM": [
        0.5,
        0.32756,
@@ -1287,6 +1289,14 @@
         0.1442,
         0.3068
        ]
+      ],
+      "styles": [
+       {
+        "id": "aerial",
+        "puckAsset": "models/eiger-trail-puck.glb",
+        "landscapeAsset": "models/eiger-trail-landscape.glb",
+        "attribution": "© swisstopo"
+       }
       ]
      }
     },
@@ -1307,9 +1317,6 @@
       "distanceKm": 1.36,
       "ascentM": 214,
       "descentM": 187,
-      "attribution": "© swisstopo",
-      "puckAsset": "models/pilatus-tomlishorn-puck.glb",
-      "landscapeAsset": "models/pilatus-tomlishorn-landscape.glb",
       "landscapeSizeM": [
        0.5,
        0.24839,
@@ -1918,6 +1925,14 @@
         0.9579,
         0.4984
        ]
+      ],
+      "styles": [
+       {
+        "id": "aerial",
+        "puckAsset": "models/pilatus-tomlishorn-puck.glb",
+        "landscapeAsset": "models/pilatus-tomlishorn-landscape.glb",
+        "attribution": "© swisstopo"
+       }
       ]
      }
     },
@@ -1938,9 +1953,6 @@
       "distanceKm": 4.49,
       "ascentM": 35,
       "descentM": 397,
-      "attribution": "© swisstopo",
-      "puckAsset": "models/rigi-kulm-kaltbad-puck.glb",
-      "landscapeAsset": "models/rigi-kulm-kaltbad-landscape.glb",
       "landscapeSizeM": [
        0.5,
        0.17126,
@@ -2582,6 +2594,14 @@
         0.6487,
         0.4025
        ]
+      ],
+      "styles": [
+       {
+        "id": "aerial",
+        "puckAsset": "models/rigi-kulm-kaltbad-puck.glb",
+        "landscapeAsset": "models/rigi-kulm-kaltbad-landscape.glb",
+        "attribution": "© swisstopo"
+       }
       ]
      }
     },
@@ -2602,9 +2622,6 @@
       "distanceKm": 4.77,
       "ascentM": 1261,
       "descentM": 124,
-      "attribution": "© swisstopo",
-      "puckAsset": "models/saentis-tierwis-puck.glb",
-      "landscapeAsset": "models/saentis-tierwis-landscape.glb",
       "landscapeSizeM": [
        0.5,
        0.25703,
@@ -3224,6 +3241,14 @@
         0.9895,
         0.3987
        ]
+      ],
+      "styles": [
+       {
+        "id": "aerial",
+        "puckAsset": "models/saentis-tierwis-puck.glb",
+        "landscapeAsset": "models/saentis-tierwis-landscape.glb",
+        "attribution": "© swisstopo"
+       }
       ]
      }
     }

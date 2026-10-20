@@ -22,11 +22,25 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // Debug key until store signing is set up; lets the shrunk build be installed and tested.
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("boolean", "LAUNCH_SCRIPTS", "false")
+        }
+        debug {
+            buildConfigField("boolean", "LAUNCH_SCRIPTS", "true")
+        }
+        // Release code (R8-shrunk) that can still be driven by debug launch scripts in the emulator.
+        create("staging") {
+            initWith(getByName("release"))
+            isDebuggable = true
+            matchingFallbacks += "release"
+            buildConfigField("boolean", "LAUNCH_SCRIPTS", "true")
         }
     }
     compileOptions {

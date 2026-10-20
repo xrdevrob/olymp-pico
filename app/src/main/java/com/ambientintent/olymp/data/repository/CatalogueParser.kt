@@ -4,6 +4,8 @@ import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.LocalizedText
+import com.ambientintent.olymp.domain.model.MapStyle
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
@@ -80,9 +82,7 @@ object CatalogueParser {
         val distanceKm: Double,
         val ascentM: Int,
         val descentM: Int,
-        val attribution: String,
-        val puckAsset: String,
-        val landscapeAsset: String,
+        val styles: List<StyleDto>,
         val landscapeSizeM: List<Float>,
         val milestones: List<MilestoneDto>,
         val profile: List<List<Double>>,
@@ -96,13 +96,30 @@ object CatalogueParser {
             distanceKm = distanceKm,
             ascentM = ascentM,
             descentM = descentM,
-            attribution = attribution,
-            puckAsset = puckAsset,
-            landscapeAsset = landscapeAsset,
+            styles = styles.map { it.toDomain() }.also { require(it.isNotEmpty()) { "Hike $id has no map style" } },
             landscapeSizeM = landscapeSizeM.also { require(it.size == 3) { "landscapeSizeM needs x, y, z" } },
             milestones = milestones.map { it.toDomain() },
             profile = profile.map { ProfilePoint(it[0], it[1].toInt()) },
             route = routeModel.map { it.toModelPoint() },
+        )
+    }
+
+    @Serializable
+    private data class StyleDto(
+        val id: String,
+        val puckAsset: String,
+        val landscapeAsset: String,
+        val attribution: String,
+    ) {
+        fun toDomain() = MapStyle(
+            id = when (id) {
+                "aerial" -> MapStyleId.Aerial
+                "terrain" -> MapStyleId.Terrain
+                else -> error("Unknown map style $id")
+            },
+            puckAsset = puckAsset,
+            landscapeAsset = landscapeAsset,
+            attribution = attribution,
         )
     }
 

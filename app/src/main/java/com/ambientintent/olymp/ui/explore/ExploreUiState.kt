@@ -2,6 +2,7 @@ package com.ambientintent.olymp.ui.explore
 
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.CountryCatalogue
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 
@@ -23,6 +24,8 @@ data class ExploreUiState(
     val progress: HikeProgressUseCase.Progress? = null,
     /** Index into the active hike's milestones whose popover is open. */
     val selectedWaypoint: Int? = null,
+    /** The map style the user picked; hikes without it fall back to their default. */
+    val mapStyle: MapStyleId? = null,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -59,5 +62,6 @@ sealed interface ExploreEvent {
     data class SelectWaypoint(val index: Int) : ExploreEvent
     data object DismissWaypoint : ExploreEvent
     data object LandscapeFailed : ExploreEvent
+    data class SelectMapStyle(val style: MapStyleId) : ExploreEvent
     data object Retry : ExploreEvent
 }

@@ -1,5 +1,10 @@
 package com.ambientintent.olymp.ui.explore.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseInCubic
+import androidx.compose.animation.core.EaseOutCubic
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +18,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -27,6 +36,7 @@ import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.core.ecs.Entity
+import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.ViewCoordinateSpace
 import com.pico.spatial.core.math.EulerAngles
@@ -53,13 +63,20 @@ private const val LANDSCAPE_TILT_DEG = 0f
 // Leave a margin inside the view for the tilted block and the marker stems.
 private const val FIT_MARGIN = 0.85f
 
+private const val ENTER_MS = 550
+private const val EXIT_MS = 320
+private const val STYLE_FADE_MS = 400
+
 private const val HIKER_ID = "hiker"
 private fun waypointId(index: Int) = "waypoint-$index"
 
-/** Entities created in `SpatialView.initial`; kept so progress changes can move the hiker. */
+/** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
 private class LandscapeScene {
     var root: Entity? = null
+    var model: Entity? = null
+    var modelAsset: String? = null
     var hiker: Entity? = null
+    var fit = 1f
     var size: Vector3 = Vector3.ZERO
 }
 
@@ -67,11 +84,17 @@ private class LandscapeScene {
  * `trail-landscape`: the hike's terrain block (an ECS entity in a [SpatialView]) with
  * waypoint and hiker markers attached as child panels at model-local positions, the
  * pattern Canyon Crosser uses for its trailhead labels.
+ *
+ * The block grows and fades in once its model is ready, shrinks away while [visible] is
+ * false (the exit transition), and crossfades between map styles.
  */
 @Composable
 internal fun TrailLandscape(
     mountain: Mountain,
     hike: Hike,
+    landscapeAsset: String,
+    preloader: LandscapePreloader,
+    visible: Boolean,
     position: ModelPoint?,
     selectedWaypoint: Int?,
     onSelectWaypoint: (Int) -> Unit,
@@ -82,31 +105,27 @@ internal fun TrailLandscape(
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
     val scene = remember(hike.id) { LandscapeScene() }
     val size = Vector3(hike.landscapeSizeM[0], hike.landscapeSizeM[1], hike.landscapeSizeM[2])
+    val appear = remember(hike.id) { Animatable(0f) }
+    var ready by remember(hike.id) { mutableStateOf(false) }
 
     BoxWithConstraints(modifier.fillMaxSize().semantics { contentDescription = description }) {
         val scale = maxWidth.value / DESIGN_WIDTH_DP
         SpatialView(
             modifier = Modifier.align(Alignment.Center).size((FOOTPRINT_DP * scale).dp),
             initial = { content, attachments ->
-                val model = runCatching { Entity.loadSuspend(uriString = "asset://${hike.landscapeAsset}") }
-                    .getOrElse {
-                        onLoadFailed()
-                        return@SpatialView
-                    }
+                val model = runCatching { preloader.take(landscapeAsset) }.getOrElse {
+                    onLoadFailed()
+                    return@SpatialView
+                }
                 // The view's local spatial origin is its centre, so its top-left-back corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
                 val fit = FIT_MARGIN * min(2f * abs(corner.x) / size.x, 2f * abs(corner.z) / size.z)
 
-                // root: scaled and tilted; model and markers share its frame (model base centred at the origin).
+                // root: scaled and positioned; model and markers share its frame (model base centred at the origin).
                 val root = Entity()
-                root.components[TransformComponent::class.java]?.apply {
-                    setScaleVector(Vector3(fit, fit, fit))
-                    setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, 0f, 0f))
-                    setPosition(Vector3(0f, -size.y * fit / 2f, 0f))
-                }
+                root.components.set(OpacityControllerComponent(0f))
                 content.addEntity(root)
                 root.addChild(model)
-
                 hike.milestones.forEachIndexed { index, milestone ->
                     attachments.entity(waypointId(index))?.let { root.addChild(placeMarker(it, milestone.model, size, fit)) }
                 }
@@ -115,7 +134,12 @@ internal fun TrailLandscape(
                     scene.hiker = hiker
                 }
                 scene.root = root
+                scene.model = model
+                scene.modelAsset = landscapeAsset
+                scene.fit = fit
                 scene.size = size
+                applyAppear(scene, 0f)
+                ready = true
             },
             attachments = {
                 var waypointNumber = 0
@@ -150,8 +174,39 @@ internal fun TrailLandscape(
         )
     }
 
+    // Grow in when ready; shrink away during the exit transition.
+    LaunchedEffect(ready, visible) {
+        if (!ready) return@LaunchedEffect
+        appear.animateTo(
+            targetValue = if (visible) 1f else 0f,
+            animationSpec = if (visible) tween(ENTER_MS, easing = EaseOutCubic) else tween(EXIT_MS, easing = EaseInCubic),
+        )
+    }
+    LaunchedEffect(ready) {
+        if (ready) snapshotFlow { appear.value }.collect { applyAppear(scene, it) }
+    }
+
+    // Crossfade to another map style: load the new model, fade it in over the old one, then drop the old one.
+    LaunchedEffect(ready, landscapeAsset) {
+        val root = scene.root ?: return@LaunchedEffect
+        val old = scene.model ?: return@LaunchedEffect
+        if (scene.modelAsset == landscapeAsset) return@LaunchedEffect
+        val next = runCatching { preloader.take(landscapeAsset) }.getOrNull() ?: return@LaunchedEffect
+        scene.model = next
+        scene.modelAsset = landscapeAsset
+        val fadeIn = OpacityControllerComponent(0f).also { next.components.set(it) }
+        val fadeOut = OpacityControllerComponent(1f).also { old.components.set(it) }
+        root.addChild(next)
+        animate(0f, 1f, animationSpec = tween(STYLE_FADE_MS)) { value, _ ->
+            fadeIn.opacity = value
+            fadeOut.opacity = 1f - value
+        }
+        root.removeChild(old)
+        old.destroy(true)
+    }
+
     // Move the hiker along the trail as the slider changes.
-    LaunchedEffect(position) {
+    LaunchedEffect(ready, position) {
         val hiker = scene.hiker ?: return@LaunchedEffect
         val p = position ?: return@LaunchedEffect
         hiker.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
@@ -159,6 +214,18 @@ internal fun TrailLandscape(
     DisposableEffect(scene) {
         onDispose { scene.root?.destroy(true) }
     }
+}
+
+/** Grow from 60% and fade in; the block stays centred on its base. */
+private fun applyAppear(scene: LandscapeScene, a: Float) {
+    val root = scene.root ?: return
+    val s = scene.fit * (0.6f + 0.4f * a)
+    root.components[TransformComponent::class.java]?.apply {
+        setScaleVector(Vector3(s, s, s))
+        setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, 0f, 0f))
+        setPosition(Vector3(0f, -scene.size.y * s / 2f, 0f))
+    }
+    root.components[OpacityControllerComponent::class.java]?.opacity = a
 }
 
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */

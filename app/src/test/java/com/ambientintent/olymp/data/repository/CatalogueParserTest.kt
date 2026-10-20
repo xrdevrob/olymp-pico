@@ -2,6 +2,7 @@ package com.ambientintent.olymp.data.repository
 
 import com.ambientintent.olymp.bundledCatalogue
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -22,12 +23,15 @@ class CatalogueParserTest {
         val swiss = bundledCatalogue.first { it.country == Country.Switzerland }
         swiss.mountains.forEach { mountain ->
             val hike = requireNotNull(mountain.hike) { mountain.id }
-            assertTrue(hike.puckAsset.endsWith("-puck.glb"))
-            assertTrue(hike.landscapeAsset.endsWith("-landscape.glb"))
+            assertEquals(MapStyleId.Aerial, hike.styles.first().id)
+            hike.styles.forEach {
+                assertTrue(it.puckAsset.startsWith("models/") && it.puckAsset.endsWith(".glb"))
+                assertTrue(it.landscapeAsset.startsWith("models/") && it.landscapeAsset.endsWith(".glb"))
+            }
             assertEquals(64, hike.profile.size)
             assertEquals(MilestoneKind.Start, hike.milestones.first().kind)
             assertEquals(MilestoneKind.Finish, hike.milestones.last().kind)
-            assertEquals("© swisstopo", hike.attribution)
+            assertTrue(hike.styles.all { it.attribution.contains("swisstopo") })
         }
     }
 

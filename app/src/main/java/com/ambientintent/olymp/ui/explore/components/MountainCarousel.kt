@@ -1,6 +1,5 @@
 package com.ambientintent.olymp.ui.explore.components
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -21,6 +19,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -32,7 +32,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.style
 import com.ambientintent.olymp.domain.usecase.CarouselLayoutUseCase
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.PicoTheme
@@ -65,6 +67,9 @@ private val SnapEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
 internal fun MountainCarousel(
     mountains: List<Mountain>,
     rotation: Int,
+    mapStyle: MapStyleId?,
+    /** 0..1 visibility for enter/exit and country-switch fades (3D views ignore parent alpha). */
+    fade: Float,
     onTapItem: (Int) -> Unit,
     onRotateBy: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -77,9 +82,6 @@ internal fun MountainCarousel(
         label = "carousel-rotation",
     )
     val description = stringResource(R.string.carousel_accessibility)
-    // Items fade in when a country's carousel first appears (design: 320 ms country switch).
-    val appear = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { appear.animateTo(1f, tween(durationMillis = 320)) }
 
     BoxWithConstraints(
         modifier
@@ -104,6 +106,7 @@ internal fun MountainCarousel(
         Platter(
             Modifier
                 .align(Alignment.Center)
+                .alpha(fade)
                 .offset(y = platterCenterY)
                 .size(d(PLATTER_DIAMETER_DP)),
         )
@@ -116,12 +119,12 @@ internal fun MountainCarousel(
                 // Puck bases rest on the platter plane.
                 .offset { IntOffset((slot.x * d(RING_RADIUS_DP).toPx()).roundToInt(), (platterCenterY - d(ITEM_SIZE_DP) / 2).roundToPx()) }
                 .zOffset { slot.z * d(RING_RADIUS_DP).toPx() }
-                .alpha(slot.opacity * appear.value)
+                .alpha(slot.opacity * fade)
                 .size(d(ITEM_SIZE_DP))
             val hike = mountain.hike
             if (hike != null) {
                 SpatialModelView(
-                    Source.assets(hike.puckAsset),
+                    Source.assets(hike.style(mapStyle).puckAsset),
                     modifier = itemModifier
                         .rotate3D(ITEM_TILT_DEG, RotationAxis3D.X)
                         .spatialHoverEffect()
@@ -153,12 +156,15 @@ private fun Platter(modifier: Modifier) {
 private fun PlaceholderPuck(mountain: Mountain, modifier: Modifier) {
     val label = stringResource(R.string.carousel_placeholder_puck)
     Box(modifier.semantics { contentDescription = label }, contentAlignment = Alignment.BottomCenter) {
-        Canvas(Modifier.fillMaxSize().rotate3D(90f + ITEM_TILT_DEG, RotationAxis3D.X)) {
-            val radius = size.minDimension / 2 * 0.92f
-            drawCircle(color = OlympColors.placeholderStone, radius = radius)
-            drawCircle(
+        // A disc seen from above at the puck tilt, drawn as an ellipse in the item's plane.
+        Canvas(Modifier.fillMaxSize()) {
+            val discSize = Size(size.width * 0.92f, size.width * 0.92f * 0.42f)
+            val topLeft = Offset((size.width - discSize.width) / 2f, size.height - discSize.height)
+            drawOval(color = OlympColors.placeholderStone, topLeft = topLeft, size = discSize)
+            drawOval(
                 color = OlympColors.trailOutline,
-                radius = radius,
+                topLeft = topLeft,
+                size = discSize,
                 style = Stroke(width = 3.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))),
                 alpha = 0.7f,
             )

@@ -77,6 +77,8 @@ class ExploreViewModel(
 
             ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }
 
+            is ExploreEvent.SelectMapStyle -> _state.update { it.copy(mapStyle = event.style) }
+
             is ExploreEvent.SetProgress -> _state.update {
                 val hike = it.activeMountain?.hike ?: return@update it
                 it.copy(progress = hikeProgress(hike, event.fraction))

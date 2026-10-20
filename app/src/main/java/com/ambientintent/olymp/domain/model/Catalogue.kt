@@ -34,9 +34,8 @@ data class Hike(
     val distanceKm: Double,
     val ascentM: Int,
     val descentM: Int,
-    val attribution: String,
-    val puckAsset: String,
-    val landscapeAsset: String,
+    /** Available map styles; the first is the default. */
+    val styles: List<MapStyle>,
     /** Landscape model bounding box in metres: x (width), y (height), z (depth). */
     val landscapeSizeM: List<Float>,
     val milestones: List<Milestone>,
@@ -44,6 +43,19 @@ data class Hike(
     /** Trail samples inside the landscape model, normalized to its bounding box. */
     val route: List<ModelPoint>,
 )
+
+enum class MapStyleId { Aerial, Terrain }
+
+/** One rendering of a hike: puck and landscape models with the data attribution they need. */
+data class MapStyle(
+    val id: MapStyleId,
+    val puckAsset: String,
+    val landscapeAsset: String,
+    val attribution: String,
+)
+
+/** The style to show: [preferred] when this hike has it, otherwise the hike's default. */
+fun Hike.style(preferred: MapStyleId?): MapStyle = styles.firstOrNull { it.id == preferred } ?: styles.first()
 
 enum class MilestoneKind { Start, Waypoint, Finish }
 
