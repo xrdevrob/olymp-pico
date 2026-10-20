@@ -185,9 +185,11 @@ object CatalogueParser {
             splat = splat?.let {
                 PlaceSplat(
                     asset = it.asset,
-                    bands = it.bands,
                     format = it.format,
                     credit = PhotoCredit(it.credit.title, it.credit.author, it.credit.license, it.credit.url),
+                    cameraPosition = it.camera.position,
+                    cameraForward = it.camera.forward,
+                    metresPerUnit = it.metresPerUnit,
                 )
             },
         )
@@ -196,10 +198,14 @@ object CatalogueParser {
     @Serializable
     private data class SplatDto(
         val asset: String,
-        val bands: List<String> = emptyList(),
         val format: String = "spz",
         val credit: CreditDto,
+        val camera: CameraDto,
+        val metresPerUnit: Float,
     )
+
+    @Serializable
+    private data class CameraDto(val position: List<Float>, val forward: List<Float>)
 
     @Serializable
     private data class CreditDto(val title: String, val author: String, val license: String, val url: String)

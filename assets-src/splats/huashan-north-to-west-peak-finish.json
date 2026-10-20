@@ -133,43 +133,5 @@
     "author": "H2v5o68z",
     "license": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:West_Peak_seen_from_South_Peak,_Mount_Hua.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/huashan-north-to-west-peak-finish-band0.spz",
-      "splats/huashan-north-to-west-peak-finish-band1.spz",
-      "splats/huashan-north-to-west-peak-finish-band2.spz",
-      "splats/huashan-north-to-west-peak-finish-band3.spz",
-      "splats/huashan-north-to-west-peak-finish-band4.spz",
-      "splats/huashan-north-to-west-peak-finish-band5.spz",
-      "splats/huashan-north-to-west-peak-finish-band6.spz",
-      "splats/huashan-north-to-west-peak-finish-band7.spz"
-    ],
-    "counts": [
-      566,
-      2105,
-      3835,
-      6338,
-      9932,
-      5889,
-      2142,
-      2163
-    ],
-    "bytes": [
-      9085,
-      33180,
-      59899,
-      95688,
-      145814,
-      89602,
-      34173,
-      34129
-    ],
-    "origin": [
-      0.0003,
-      -0.4789,
-      0.0614
-    ],
-    "reach": 1.1537
   }
 }

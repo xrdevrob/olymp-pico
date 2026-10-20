@@ -133,43 +133,5 @@
     "author": "Asurnipal",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad-03ASD.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/rigi-kulm-kaltbad-finish-band0.spz",
-      "splats/rigi-kulm-kaltbad-finish-band1.spz",
-      "splats/rigi-kulm-kaltbad-finish-band2.spz",
-      "splats/rigi-kulm-kaltbad-finish-band3.spz",
-      "splats/rigi-kulm-kaltbad-finish-band4.spz",
-      "splats/rigi-kulm-kaltbad-finish-band5.spz",
-      "splats/rigi-kulm-kaltbad-finish-band6.spz",
-      "splats/rigi-kulm-kaltbad-finish-band7.spz"
-    ],
-    "counts": [
-      6819,
-      13646,
-      1519,
-      1874,
-      2278,
-      1412,
-      1574,
-      4179
-    ],
-    "bytes": [
-      99403,
-      185044,
-      24791,
-      30390,
-      36984,
-      23013,
-      25498,
-      63785
-    ],
-    "origin": [
-      0.0334,
-      -0.5258,
-      0.9031
-    ],
-    "reach": 2.291
   }
 }

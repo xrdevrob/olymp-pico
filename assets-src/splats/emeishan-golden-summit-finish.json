@@ -133,43 +133,5 @@
     "author": "Min Zhou",
     "license": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/emeishan-golden-summit-finish-band0.spz",
-      "splats/emeishan-golden-summit-finish-band1.spz",
-      "splats/emeishan-golden-summit-finish-band2.spz",
-      "splats/emeishan-golden-summit-finish-band3.spz",
-      "splats/emeishan-golden-summit-finish-band4.spz",
-      "splats/emeishan-golden-summit-finish-band5.spz",
-      "splats/emeishan-golden-summit-finish-band6.spz",
-      "splats/emeishan-golden-summit-finish-band7.spz"
-    ],
-    "counts": [
-      367,
-      2011,
-      5463,
-      9860,
-      8082,
-      3100,
-      2502,
-      1966
-    ],
-    "bytes": [
-      5632,
-      28980,
-      79068,
-      144288,
-      115947,
-      46328,
-      38262,
-      30161
-    ],
-    "origin": [
-      0.0156,
-      -0.4033,
-      0.1455
-    ],
-    "reach": 0.9759
   }
 }

@@ -133,40 +133,5 @@
     "author": "Tiia Monto",
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnli_Hut_-_Matterhorn.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/matterhorn-hoernliweg-finish-band1.spz",
-      "splats/matterhorn-hoernliweg-finish-band2.spz",
-      "splats/matterhorn-hoernliweg-finish-band3.spz",
-      "splats/matterhorn-hoernliweg-finish-band4.spz",
-      "splats/matterhorn-hoernliweg-finish-band5.spz",
-      "splats/matterhorn-hoernliweg-finish-band6.spz",
-      "splats/matterhorn-hoernliweg-finish-band7.spz"
-    ],
-    "counts": [
-      2223,
-      6572,
-      7705,
-      5366,
-      5016,
-      4426,
-      2064
-    ],
-    "bytes": [
-      34067,
-      97855,
-      110377,
-      78137,
-      75120,
-      67146,
-      32094
-    ],
-    "origin": [
-      -0.0114,
-      -0.5247,
-      0.1083
-    ],
-    "reach": 1.1343
   }
 }

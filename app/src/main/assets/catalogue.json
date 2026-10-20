@@ -71,16 +71,20 @@
         ],
         "splat": {
          "asset": "splats/matterhorn-hoernliweg-finish.spz",
-         "bands": [
-          "splats/matterhorn-hoernliweg-finish-band1.spz",
-          "splats/matterhorn-hoernliweg-finish-band2.spz",
-          "splats/matterhorn-hoernliweg-finish-band3.spz",
-          "splats/matterhorn-hoernliweg-finish-band4.spz",
-          "splats/matterhorn-hoernliweg-finish-band5.spz",
-          "splats/matterhorn-hoernliweg-finish-band6.spz",
-          "splats/matterhorn-hoernliweg-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           -0.0103,
+           -0.4823,
+           0.9468
+          ],
+          "forward": [
+           0.0,
+           0.2756,
+           -0.9613
+          ]
+         },
+         "metresPerUnit": 33.165,
          "credit": {
           "title": "File:Hörnli Hut - Matterhorn.jpg",
           "author": "Tiia Monto",
@@ -789,17 +793,20 @@
         ],
         "splat": {
          "asset": "splats/eiger-trail-finish.spz",
-         "bands": [
-          "splats/eiger-trail-finish-band0.spz",
-          "splats/eiger-trail-finish-band1.spz",
-          "splats/eiger-trail-finish-band2.spz",
-          "splats/eiger-trail-finish-band3.spz",
-          "splats/eiger-trail-finish-band4.spz",
-          "splats/eiger-trail-finish-band5.spz",
-          "splats/eiger-trail-finish-band6.spz",
-          "splats/eiger-trail-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.0356,
+           -0.3657,
+           1.2643
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 9.097,
          "credit": {
           "title": "File:141008Jungfrau, Bern, Switzerland31.jpg",
           "author": "최광모",
@@ -1487,17 +1494,20 @@
         ],
         "splat": {
          "asset": "splats/pilatus-tomlishorn-finish.spz",
-         "bands": [
-          "splats/pilatus-tomlishorn-finish-band0.spz",
-          "splats/pilatus-tomlishorn-finish-band1.spz",
-          "splats/pilatus-tomlishorn-finish-band2.spz",
-          "splats/pilatus-tomlishorn-finish-band3.spz",
-          "splats/pilatus-tomlishorn-finish-band4.spz",
-          "splats/pilatus-tomlishorn-finish-band5.spz",
-          "splats/pilatus-tomlishorn-finish-band6.spz",
-          "splats/pilatus-tomlishorn-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.0027,
+           -0.1263,
+           1.8418
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 10.57,
          "credit": {
           "title": "File:Pilatus Tomlishorn.jpg",
           "author": "Paradise Chronicle",
@@ -2219,17 +2229,20 @@
         ],
         "splat": {
          "asset": "splats/rigi-kulm-kaltbad-finish.spz",
-         "bands": [
-          "splats/rigi-kulm-kaltbad-finish-band0.spz",
-          "splats/rigi-kulm-kaltbad-finish-band1.spz",
-          "splats/rigi-kulm-kaltbad-finish-band2.spz",
-          "splats/rigi-kulm-kaltbad-finish-band3.spz",
-          "splats/rigi-kulm-kaltbad-finish-band4.spz",
-          "splats/rigi-kulm-kaltbad-finish-band5.spz",
-          "splats/rigi-kulm-kaltbad-finish-band6.spz",
-          "splats/rigi-kulm-kaltbad-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.0247,
+           -0.3887,
+           1.8496
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 10.121,
          "credit": {
           "title": "File:Rigi Kaltbad-03ASD.jpg",
           "author": "Asurnipal",
@@ -2930,16 +2943,20 @@
         ],
         "splat": {
          "asset": "splats/saentis-tierwis-finish.spz",
-         "bands": [
-          "splats/saentis-tierwis-finish-band1.spz",
-          "splats/saentis-tierwis-finish-band2.spz",
-          "splats/saentis-tierwis-finish-band3.spz",
-          "splats/saentis-tierwis-finish-band4.spz",
-          "splats/saentis-tierwis-finish-band5.spz",
-          "splats/saentis-tierwis-finish-band6.spz",
-          "splats/saentis-tierwis-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.0026,
+           -0.2075,
+           0.7667
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 28.35,
          "credit": {
           "title": "File:Der Gipfel des Säntis vom Lisengrat.jpg",
           "author": "Uwelino",
@@ -3651,17 +3668,20 @@
         ],
         "splat": {
          "asset": "splats/huangshan-front-mountain-finish.spz",
-         "bands": [
-          "splats/huangshan-front-mountain-finish-band0.spz",
-          "splats/huangshan-front-mountain-finish-band1.spz",
-          "splats/huangshan-front-mountain-finish-band2.spz",
-          "splats/huangshan-front-mountain-finish-band3.spz",
-          "splats/huangshan-front-mountain-finish-band4.spz",
-          "splats/huangshan-front-mountain-finish-band5.spz",
-          "splats/huangshan-front-mountain-finish-band6.spz",
-          "splats/huangshan-front-mountain-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.0021,
+           -0.2984,
+           0.8149
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 59.432,
          "credit": {
           "title": "File:光明顶风光 - panoramio.jpg",
           "author": "江上清风1961",
@@ -4370,17 +4390,20 @@
         ],
         "splat": {
          "asset": "splats/taishan-red-gate-finish.spz",
-         "bands": [
-          "splats/taishan-red-gate-finish-band0.spz",
-          "splats/taishan-red-gate-finish-band1.spz",
-          "splats/taishan-red-gate-finish-band2.spz",
-          "splats/taishan-red-gate-finish-band3.spz",
-          "splats/taishan-red-gate-finish-band4.spz",
-          "splats/taishan-red-gate-finish-band5.spz",
-          "splats/taishan-red-gate-finish-band6.spz",
-          "splats/taishan-red-gate-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.002,
+           -0.2609,
+           0.6567
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 23.051,
          "credit": {
           "title": "File:泰山玉皇顶 - Jade Emperor Peak - 2012.07 - panoramio.jpg",
           "author": "rheins",
@@ -5099,17 +5122,20 @@
         ],
         "splat": {
          "asset": "splats/huashan-north-to-west-peak-finish.spz",
-         "bands": [
-          "splats/huashan-north-to-west-peak-finish-band0.spz",
-          "splats/huashan-north-to-west-peak-finish-band1.spz",
-          "splats/huashan-north-to-west-peak-finish-band2.spz",
-          "splats/huashan-north-to-west-peak-finish-band3.spz",
-          "splats/huashan-north-to-west-peak-finish-band4.spz",
-          "splats/huashan-north-to-west-peak-finish-band5.spz",
-          "splats/huashan-north-to-west-peak-finish-band6.spz",
-          "splats/huashan-north-to-west-peak-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           0.0011,
+           -0.2385,
+           1.0114
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 37.49,
          "credit": {
           "title": "File:West Peak seen from South Peak, Mount Hua.jpg",
           "author": "H2v5o68z",
@@ -5817,17 +5843,20 @@
         ],
         "splat": {
          "asset": "splats/emeishan-golden-summit-finish.spz",
-         "bands": [
-          "splats/emeishan-golden-summit-finish-band0.spz",
-          "splats/emeishan-golden-summit-finish-band1.spz",
-          "splats/emeishan-golden-summit-finish-band2.spz",
-          "splats/emeishan-golden-summit-finish-band3.spz",
-          "splats/emeishan-golden-summit-finish-band4.spz",
-          "splats/emeishan-golden-summit-finish-band5.spz",
-          "splats/emeishan-golden-summit-finish-band6.spz",
-          "splats/emeishan-golden-summit-finish-band7.spz"
-         ],
          "format": "spz",
+         "camera": {
+          "position": [
+           -0.0194,
+           -0.0694,
+           0.7459
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 31.442,
          "credit": {
           "title": "File:Golden Summit (Jinding) (17264931860).jpg",
           "author": "Min Zhou",

@@ -133,40 +133,5 @@
     "author": "Uwelino",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/saentis-tierwis-finish-band1.spz",
-      "splats/saentis-tierwis-finish-band2.spz",
-      "splats/saentis-tierwis-finish-band3.spz",
-      "splats/saentis-tierwis-finish-band4.spz",
-      "splats/saentis-tierwis-finish-band5.spz",
-      "splats/saentis-tierwis-finish-band6.spz",
-      "splats/saentis-tierwis-finish-band7.spz"
-    ],
-    "counts": [
-      909,
-      3443,
-      8949,
-      7954,
-      5818,
-      3651,
-      2564
-    ],
-    "bytes": [
-      13512,
-      51930,
-      133355,
-      115983,
-      86253,
-      54274,
-      38546
-    ],
-    "origin": [
-      -0.0365,
-      -0.4432,
-      0.0144
-    ],
-    "reach": 1.0978
   }
 }

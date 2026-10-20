@@ -133,43 +133,5 @@
     "author": "최광모",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:141008Jungfrau,_Bern,_Switzerland31.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/eiger-trail-finish-band0.spz",
-      "splats/eiger-trail-finish-band1.spz",
-      "splats/eiger-trail-finish-band2.spz",
-      "splats/eiger-trail-finish-band3.spz",
-      "splats/eiger-trail-finish-band4.spz",
-      "splats/eiger-trail-finish-band5.spz",
-      "splats/eiger-trail-finish-band6.spz",
-      "splats/eiger-trail-finish-band7.spz"
-    ],
-    "counts": [
-      1012,
-      6140,
-      8861,
-      7118,
-      1697,
-      1494,
-      1658,
-      3158
-    ],
-    "bytes": [
-      16886,
-      94084,
-      133174,
-      105287,
-      28376,
-      25261,
-      27904,
-      50401
-    ],
-    "origin": [
-      -0.0527,
-      -0.4993,
-      0.305
-    ],
-    "reach": 1.5233
   }
 }

@@ -133,43 +133,5 @@
     "author": "江上清风1961",
     "license": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/huangshan-front-mountain-finish-band0.spz",
-      "splats/huangshan-front-mountain-finish-band1.spz",
-      "splats/huangshan-front-mountain-finish-band2.spz",
-      "splats/huangshan-front-mountain-finish-band3.spz",
-      "splats/huangshan-front-mountain-finish-band4.spz",
-      "splats/huangshan-front-mountain-finish-band5.spz",
-      "splats/huangshan-front-mountain-finish-band6.spz",
-      "splats/huangshan-front-mountain-finish-band7.spz"
-    ],
-    "counts": [
-      1129,
-      8057,
-      8586,
-      5388,
-      3801,
-      3037,
-      1464,
-      1910
-    ],
-    "bytes": [
-      16366,
-      112608,
-      125830,
-      78734,
-      56607,
-      45151,
-      22357,
-      29027
-    ],
-    "origin": [
-      -0.0327,
-      -0.5429,
-      0.2771
-    ],
-    "reach": 1.2624
   }
 }

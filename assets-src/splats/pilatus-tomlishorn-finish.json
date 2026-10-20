@@ -133,43 +133,5 @@
     "author": "Paradise Chronicle",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/pilatus-tomlishorn-finish-band0.spz",
-      "splats/pilatus-tomlishorn-finish-band1.spz",
-      "splats/pilatus-tomlishorn-finish-band2.spz",
-      "splats/pilatus-tomlishorn-finish-band3.spz",
-      "splats/pilatus-tomlishorn-finish-band4.spz",
-      "splats/pilatus-tomlishorn-finish-band5.spz",
-      "splats/pilatus-tomlishorn-finish-band6.spz",
-      "splats/pilatus-tomlishorn-finish-band7.spz"
-    ],
-    "counts": [
-      201,
-      1444,
-      4374,
-      6650,
-      7979,
-      6365,
-      4007,
-      2327
-    ],
-    "bytes": [
-      3354,
-      22185,
-      64707,
-      96463,
-      117198,
-      92984,
-      58167,
-      34434
-    ],
-    "origin": [
-      -0.026,
-      -0.4907,
-      -0.3624
-    ],
-    "reach": 1.5067
   }
 }

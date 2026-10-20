@@ -3,7 +3,7 @@
 Hike data (Olymp schema v3) comes from Olymp's bundled Swiss files (read-only) and from
 assets-src/terrain (China, written by build_china.py); model files and placement frames from the
 manifest written by build_models.py. Each hike lists its map styles (first = default). The finish
-milestone gets a "splat" (scene, reveal bands and photo credit) when tools/splats/ has built one
+milestone gets a "splat" (scene, camera pose and photo credit) when tools/splats/ has built one
 (sidecars in assets-src/splats/).
 
 Run from the project root:
@@ -172,15 +172,16 @@ def finish_splat(hike_id: str) -> dict | None:
     if not side_path.exists():
         return None
     side = json.loads(side_path.read_text())
-    # The full scene, plus the lighter reveal bands it blooms in from (tools/splats/bands.py).
-    bands = side["bands"]["assets"] if "bands" in side else []
-    for asset in [side["asset"], *bands]:
-        assert (APP_ASSETS / asset).exists(), asset
+    assert (APP_ASSETS / side["asset"]).exists(), side["asset"]
     credit = side["credit"]
     assert all(credit.get(k) for k in ("title", "author", "license", "url")), hike_id
     assert credit["url"].startswith("https://commons.wikimedia.org/"), hike_id
     return {
-        "asset": side["asset"], "bands": bands, "format": side["format"],
+        "asset": side["asset"], "format": side["format"],
+        # For the life-size immersive view: where the photo was taken from (scene units) and the
+        # scale back to metres, as estimated by the generator.
+        "camera": {"position": side["camera"]["position"], "forward": side["camera"]["forward"]},
+        "metresPerUnit": round(1.0 / side["transform"]["scale"], 3),
         "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
     }
 

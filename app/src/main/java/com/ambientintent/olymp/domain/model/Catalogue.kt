@@ -94,10 +94,18 @@ data class Milestone(
 )
 
 /**
- * A Gaussian splat made from a photo of the place ([asset]), with the photo's credit. [bands] is
- * a lighter copy split into shells around its ground point, inner to outer, for the reveal.
+ * A Gaussian splat made from a photo of the place ([asset]), with the photo's credit.
+ * [cameraPosition] and [cameraForward] (scene units, y up) and [metresPerUnit] place the viewer
+ * where the photo was taken, at life size.
  */
-data class PlaceSplat(val asset: String, val bands: List<String>, val format: String, val credit: PhotoCredit)
+data class PlaceSplat(
+    val asset: String,
+    val format: String,
+    val credit: PhotoCredit,
+    val cameraPosition: List<Float>,
+    val cameraForward: List<Float>,
+    val metresPerUnit: Float,
+)
 
 data class PhotoCredit(val title: String, val author: String, val license: String, val url: String)
 

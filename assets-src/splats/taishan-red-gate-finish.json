@@ -133,43 +133,5 @@
     "author": "rheins",
     "license": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6_-_Jade_Emperor_Peak_-_2012.07_-_panoramio.jpg"
-  },
-  "bands": {
-    "assets": [
-      "splats/taishan-red-gate-finish-band0.spz",
-      "splats/taishan-red-gate-finish-band1.spz",
-      "splats/taishan-red-gate-finish-band2.spz",
-      "splats/taishan-red-gate-finish-band3.spz",
-      "splats/taishan-red-gate-finish-band4.spz",
-      "splats/taishan-red-gate-finish-band5.spz",
-      "splats/taishan-red-gate-finish-band6.spz",
-      "splats/taishan-red-gate-finish-band7.spz"
-    ],
-    "counts": [
-      758,
-      14906,
-      5013,
-      2516,
-      2159,
-      2406,
-      2674,
-      2728
-    ],
-    "bytes": [
-      11803,
-      210197,
-      77764,
-      40376,
-      34101,
-      37820,
-      41389,
-      41812
-    ],
-    "origin": [
-      -0.0002,
-      -0.4495,
-      0.3203
-    ],
-    "reach": 1.082
   }
 }
