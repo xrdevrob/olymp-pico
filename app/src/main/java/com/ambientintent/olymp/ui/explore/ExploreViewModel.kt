@@ -57,7 +57,7 @@ class ExploreViewModel(
                 val mountain = it.frontMountain
                 val hike = mountain?.hike
                 if (it.mode != ExploreMode.Carousel || hike == null) it
-                else it.copy(mode = ExploreMode.Hike(mountain.id), progress = hikeProgress(hike, 0f))
+                else it.copy(mode = ExploreMode.Hike(mountain.id), progress = hikeProgress(hike, 0f), mapRotationDeg = 0f)
             }
 
             ExploreEvent.BackToCarousel -> _state.update {
@@ -78,6 +78,15 @@ class ExploreViewModel(
             ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }
 
             is ExploreEvent.SelectMapStyle -> _state.update { it.copy(mapStyle = event.style) }
+
+            // Unbounded so animations always take the direction the user turned; display code wraps it.
+            is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }
+
+            // Back to north along the shorter way round.
+            ExploreEvent.ResetMapNorth -> _state.update {
+                val wrapped = ((it.mapRotationDeg % 360f) + 540f) % 360f - 180f
+                it.copy(mapRotationDeg = it.mapRotationDeg - wrapped)
+            }
 
             is ExploreEvent.SetProgress -> _state.update {
                 val hike = it.activeMountain?.hike ?: return@update it

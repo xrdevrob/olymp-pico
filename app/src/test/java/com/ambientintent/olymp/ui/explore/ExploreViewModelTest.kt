@@ -119,4 +119,21 @@ class ExploreViewModelTest {
         assertNotNull(vm.state.value.frontMountain)
         assertEquals(2, repository.loads)
     }
+
+    @Test
+    fun `map rotation accumulates and resets to north the shorter way`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.RotateMap(200f))
+        vm.onEvent(ExploreEvent.RotateMap(100f))
+        assertEquals(300f, vm.state.value.mapRotationDeg)
+
+        vm.onEvent(ExploreEvent.ResetMapNorth) // 300° is 60° short of north going on
+        assertEquals(360f, vm.state.value.mapRotationDeg)
+
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(0f, vm.state.value.mapRotationDeg)
+    }
 }

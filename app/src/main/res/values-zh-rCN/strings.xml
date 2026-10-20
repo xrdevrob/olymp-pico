@@ -35,6 +35,7 @@
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">地形</string>
     <string name="style_aerial">航拍</string>
+    <string name="compass_accessibility">指南针。拖动以旋转地图，点按以朝向正北。</string>
     <string name="strip_progress">沿路线的位置</string>
 
     <string name="unavailable_title">无法打开该地形</string>

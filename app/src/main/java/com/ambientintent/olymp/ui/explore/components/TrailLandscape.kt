@@ -3,7 +3,10 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInCubic
 import androidx.compose.animation.core.EaseOutCubic
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -48,6 +51,7 @@ import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.min
 
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
@@ -75,7 +79,11 @@ private class LandscapeScene {
     var model: Entity? = null
     var modelAsset: String? = null
     var hiker: Entity? = null
+    val markers = mutableListOf<Entity>()
     var fit = 1f
+    var appear = 0f
+    /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
+    var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
     var floorY = 0f
     var size: Vector3 = Vector3.ZERO
@@ -96,6 +104,8 @@ internal fun TrailLandscape(
     landscapeAsset: String,
     preloader: LandscapePreloader,
     visible: Boolean,
+    /** Clockwise rotation seen from above, degrees; 0 keeps north away from the viewer. */
+    rotationDeg: Float,
     position: ModelPoint?,
     selectedWaypoint: Int?,
     onSelectWaypoint: (Int) -> Unit,
@@ -128,10 +138,14 @@ internal fun TrailLandscape(
                 content.addEntity(root)
                 root.addChild(model)
                 hike.milestones.forEachIndexed { index, milestone ->
-                    attachments.entity(waypointId(index))?.let { root.addChild(placeMarker(it, milestone.model, size, fit)) }
+                    attachments.entity(waypointId(index))?.let {
+                        root.addChild(placeMarker(it, milestone.model, size))
+                        scene.markers += it
+                    }
                 }
                 attachments.entity(HIKER_ID)?.let { hiker ->
-                    root.addChild(placeMarker(hiker, position ?: hike.route.first(), size, fit))
+                    root.addChild(placeMarker(hiker, position ?: hike.route.first(), size))
+                    scene.markers += hiker
                     scene.hiker = hiker
                 }
                 scene.root = root
@@ -140,7 +154,8 @@ internal fun TrailLandscape(
                 scene.fit = fit
                 scene.floorY = abs(corner.y)
                 scene.size = size
-                applyAppear(scene, 0f)
+                scene.yawDeg = northUpYawDeg(hike) - rotationDeg
+                applyTransform(scene)
                 ready = true
             },
             attachments = {
@@ -185,7 +200,22 @@ internal fun TrailLandscape(
         )
     }
     LaunchedEffect(ready) {
-        if (ready) snapshotFlow { appear.value }.collect { applyAppear(scene, it) }
+        if (ready) snapshotFlow { appear.value }.collect {
+            scene.appear = it
+            applyTransform(scene)
+        }
+    }
+
+    // Turn the map with the compass; a soft spring keeps drags fluid and resets gradual.
+    val turned by animateFloatAsState(
+        targetValue = rotationDeg,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow),
+        label = "map-rotation",
+    )
+    LaunchedEffect(ready, turned) {
+        if (!ready) return@LaunchedEffect
+        scene.yawDeg = northUpYawDeg(hike) - turned
+        applyTransform(scene)
     }
 
     // Crossfade to another map style: load the new model, fade it in over the old one, then drop the old one.
@@ -218,29 +248,40 @@ internal fun TrailLandscape(
     }
 }
 
-/** Grow from 60% and fade in, standing on the base plate throughout. */
-private fun applyAppear(scene: LandscapeScene, a: Float) {
+/** Scale (growing from 60%), opacity and yaw of the map; markers counter-rotate to keep facing the viewer. */
+private fun applyTransform(scene: LandscapeScene) {
     val root = scene.root ?: return
+    val a = scene.appear
     val s = scene.fit * (0.6f + 0.4f * a)
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, s, s))
-        setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, 0f, 0f))
+        setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))
         setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
     root.components[OpacityControllerComponent::class.java]?.opacity = a
+    val inverse = 1f / s
+    scene.markers.forEach { marker ->
+        marker.components[TransformComponent::class.java]?.apply {
+            setScaleVector(Vector3(inverse, inverse, inverse))
+            setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
+        }
+    }
 }
+
+/**
+ * Yaw that turns the hike's north vector to point away from the viewer (-z). With a
+ * right-handed rotation about +y, (x, z) maps to (x cos t + z sin t, -x sin t + z cos t).
+ */
+private fun northUpYawDeg(hike: Hike): Float =
+    180f - Math.toDegrees(atan2(hike.northX.toDouble(), hike.northZ.toDouble())).toFloat()
 
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */
 private fun modelPosition(p: ModelPoint, size: Vector3) =
     Vector3((p.x - 0.5f) * size.x, p.y * size.y, (p.z - 0.5f) * size.z)
 
-/** Positions a panel on the terrain, undoing the root's scale and tilt so it stays upright and legible. */
-private fun placeMarker(panel: Entity, p: ModelPoint, size: Vector3, fit: Float): Entity {
-    panel.components[TransformComponent::class.java]?.apply {
-        setPosition(modelPosition(p, size))
-        setScaleVector(Vector3(1f / fit, 1f / fit, 1f / fit))
-        setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, 0f, 0f))
-    }
+/** Positions a panel on the terrain; [applyTransform] keeps it upright, unscaled and facing the viewer. */
+private fun placeMarker(panel: Entity, p: ModelPoint, size: Vector3): Entity {
+    panel.components[TransformComponent::class.java]?.setPosition(modelPosition(p, size))
     return panel
 }
 

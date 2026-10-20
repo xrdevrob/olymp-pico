@@ -194,6 +194,7 @@ private fun AnimatedContentScope.LandscapeState(
         landscapeAsset = style.landscapeAsset,
         preloader = preloader,
         visible = visible,
+        rotationDeg = state.mapRotationDeg,
         position = progress.position,
         selectedWaypoint = state.selectedWaypoint.takeIf { visible },
         onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
@@ -211,6 +212,9 @@ private fun AnimatedContentScope.LandscapeState(
                 onBack = { onEvent(ExploreEvent.BackToCarousel) },
                 onProgress = { onEvent(ExploreEvent.SetProgress(it)) },
                 onSelectStyle = { onEvent(ExploreEvent.SelectMapStyle(it)) },
+                mapRotationDeg = state.mapRotationDeg,
+                onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
+                onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
             )
         }
     }

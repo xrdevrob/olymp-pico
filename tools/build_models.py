@@ -64,7 +64,8 @@ HIKES = {
 LANDSCAPE_SIZE = 0.50      # m, larger horizontal side
 LANDSCAPE_BASE = 0.015     # m, flat bottom below the lowest terrain point
 LANDSCAPE_GRID = 129
-LANDSCAPE_TEX = 2048       # aerial
+LANDSCAPE_RIM_SEGMENTS = 512
+LANDSCAPE_TEX = 1536       # aerial
 TERRAIN_LANDSCAPE_TEX = 1536
 TERRAIN_PUCK_TEX = 512
 TERRAIN_JPEG_QUALITY = 82
@@ -327,72 +328,48 @@ def merge(parts: list[dict]) -> dict:
 # ---------------------------------------------------------------- models
 
 def build_landscape(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, dict]:
-    elev = h["elev"]
-    rows, cols = elev.shape
-    step = max(1, (cols - 1) // (LANDSCAPE_GRID - 1))
-    assert (rows - 1) % step == 0 and (cols - 1) % step == 0
-    H = elev[::step, ::step]
-    r, c = H.shape
-    scale = LANDSCAPE_SIZE / max(h["width"], h["depth"])
-    min_elev = float(elev.min())
-
-    u = np.linspace(0, 1, c)
-    v = np.linspace(0, 1, r)
-    xs = (u - 0.5) * h["width"] * scale
-    zs = zsign * (v - 0.5) * h["depth"] * scale
-    Y = (H - min_elev) * scale + LANDSCAPE_BASE
-    X, Z = np.meshgrid(xs, zs)
-    U, V = np.meshgrid(u, v)
-
-    dYdz, dYdx = np.gradient(Y, zs, xs)  # central differences in model space
-    N = np.stack([-dYdx, np.ones_like(Y), -dYdz], -1)
-    N /= np.linalg.norm(N, axis=-1, keepdims=True)
-
-    pos = np.stack([X, Y, Z], -1).reshape(-1, 3)
-    terrain = {
-        "POSITION": pos,
-        "NORMAL": N.reshape(-1, 3),
-        "TEXCOORD_0": np.stack([U, V], -1).reshape(-1, 2),
-        "indices": orient(pos, grid_triangles(r, c), np.array([0.0, 1.0, 0.0])),
-    }
-
-    grid = pos.reshape(r, c, 3)
-    edges = [
-        (grid[0, :], np.array([0, 0, -zsign])),   # row 0  (local z = 0)
-        (grid[-1, :], np.array([0, 0, zsign])),   # last row
-        (grid[:, 0], np.array([-1.0, 0, 0])),     # column 0 (local x = 0)
-        (grid[:, -1], np.array([1.0, 0, 0])),
-    ]
-    walls = [wall_strip(top, n.astype(float)) for top, n in edges]
-    # Bottom: fan over the full perimeter so its edges match the wall bottoms (no T-junctions).
-    loop = np.vstack([grid[0, :], grid[1:, -1], grid[-1, -2::-1], grid[-2:0:-1, 0]]) * np.array([1, 0, 1])
-    skirt = merge(walls + [bottom_fan(loop)])
-
-    info = {"scale": scale, "minElevation": min_elev, "baseOffset": LANDSCAPE_BASE, "grid": [r, c]}
-    if style == "aerial":
-        base = h["photo"].resize((LANDSCAPE_TEX, LANDSCAPE_TEX), Image.LANCZOS)
-        tex = draw_overlay(base, h["route"], (0, 0, 1, 1), outline=13, line=8, marker=15, all_markers=True)
-        return terrain, skirt, jpeg_bytes(tex, 86), info
-    k = TERRAIN_LANDSCAPE_TEX / LANDSCAPE_TEX   # keep the trail the same size on the model as aerial
-    base = relief_image(h, (0, 0, 1, 1), TERRAIN_LANDSCAPE_TEX, contour_interval=100, index_interval=500)
-    tex = draw_overlay(base, h["route"], (0, 0, 1, 1), outline=13 * k, line=8 * k, marker=15 * k, all_markers=True)
-    return terrain, skirt, jpeg_bytes(tex, TERRAIN_JPEG_QUALITY), info
+    """Round hike landscape: true-scale disc inscribed in the tile, so it can turn on the base plate."""
+    k = LANDSCAPE_TEX / 2048   # trail and marker widths were tuned at 2048 px
+    return build_disc(
+        h, zsign, style,
+        diameter=LANDSCAPE_SIZE, exaggeration=1.0, base=LANDSCAPE_BASE,
+        grid=LANDSCAPE_GRID, rim_segments=LANDSCAPE_RIM_SEGMENTS,
+        aerial_tex=LANDSCAPE_TEX, aerial_quality=84, terrain_tex=TERRAIN_LANDSCAPE_TEX,
+        overlay=(13 * k, 8 * k, 15 * k), all_markers=True, contours=(100, 500),
+    )
 
 
 def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, dict]:
+    return build_disc(
+        h, zsign, style,
+        diameter=PUCK_DIAMETER, exaggeration=PUCK_EXAGGERATION, base=PUCK_BASE,
+        grid=PUCK_GRID, rim_segments=PUCK_RIM_SEGMENTS,
+        aerial_tex=PUCK_TEX, aerial_quality=85, terrain_tex=TERRAIN_PUCK_TEX,
+        overlay=(9, 5.5, 11), all_markers=False, contours=(0, 0),
+    )
+
+
+def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggeration: float, base: float,
+               grid: int, rim_segments: int, aerial_tex: int, aerial_quality: int, terrain_tex: int,
+               overlay: tuple[float, float, float], all_markers: bool,
+               contours: tuple[int, int]) -> tuple[dict, dict, bytes, dict]:
+    """Terrain disc inscribed in the tile and centred on it, with a cylindrical skirt and flat base.
+
+    Overlay widths are in pixels at `aerial_tex`; the terrain texture scales them to its own size.
+    """
     elev = h["elev"]
     W, D = h["width"], h["depth"]
-    side = min(W, D)                     # disc inscribed in the tile, centred on the tile centre
+    side = min(W, D)
     R = side / 2
-    scale = PUCK_DIAMETER / side
-    vscale = scale * PUCK_EXAGGERATION
+    scale = diameter / side
+    vscale = scale * exaggeration
 
     # Interior grid points (kept clear of the rim) plus exact rim points on the circle.
-    g = np.linspace(-R, R, PUCK_GRID)
+    g = np.linspace(-R, R, grid)
     cell = g[1] - g[0]
     gx, gz = np.meshgrid(g, g)
     keep = np.hypot(gx, gz) < R - 0.6 * cell
-    theta = np.linspace(0, 2 * np.pi, PUCK_RIM_SEGMENTS, endpoint=False)
+    theta = np.linspace(0, 2 * np.pi, rim_segments, endpoint=False)
     lx = np.concatenate([gx[keep], R * np.cos(theta)])  # local metres from the tile centre
     lz = np.concatenate([gz[keep], R * np.sin(theta)])
     n_inner = int(keep.sum())
@@ -401,7 +378,7 @@ def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, di
     v = lz / D + 0.5
     E = sample_elevation(elev, u, v)
     min_elev = float(E.min())
-    Y = (E - min_elev) * vscale + PUCK_BASE
+    Y = (E - min_elev) * vscale + base
     pos = np.stack([lx * scale, Y, zsign * lz * scale], 1)
 
     tris = Delaunay(np.stack([lx, lz], 1)).simplices.astype(np.int64)
@@ -421,24 +398,25 @@ def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, di
     wall = wall_strip(rim_loop, radial)
     skirt = merge([wall, bottom_fan(rim * np.array([1, 0, 1]))])
 
+    outline, line, marker = overlay
     if style == "aerial":
-        size, quality, k = PUCK_TEX, 85, 1.0
+        size, quality, k = aerial_tex, aerial_quality, 1.0
         pw, ph = h["photo"].size
         box = (round(u0 * pw), round(v0 * ph), round(u1 * pw), round(v1 * ph))
-        base = h["photo"].crop(box).resize((PUCK_TEX, PUCK_TEX), Image.LANCZOS)
+        texture = h["photo"].crop(box).resize((size, size), Image.LANCZOS)
     else:
-        size, quality = TERRAIN_PUCK_TEX, TERRAIN_JPEG_QUALITY
-        k = TERRAIN_PUCK_TEX / PUCK_TEX
-        base = relief_image(h, (u0, v0, u1, v1), size, contour_interval=0, index_interval=0)
-    tex = draw_overlay(base, h["route"], (u0, v0, u1, v1), outline=9 * k, line=5.5 * k, marker=11 * k,
-                       all_markers=False)
+        size, quality = terrain_tex, TERRAIN_JPEG_QUALITY
+        k = terrain_tex / aerial_tex
+        texture = relief_image(h, (u0, v0, u1, v1), size, contour_interval=contours[0], index_interval=contours[1])
+    tex = draw_overlay(texture, h["route"], (u0, v0, u1, v1), outline=outline * k, line=line * k,
+                       marker=marker * k, all_markers=all_markers)
     # Pixels well outside the disc are never sampled; flatten them so the JPEG stays small.
     yy, xx = np.mgrid[0:size, 0:size]
     c = (size - 1) / 2
     outside = np.hypot(xx - c, yy - c) > size / 2 * 1.03
     arr = np.asarray(tex).copy()
     arr[outside] = (48, 50, 53)
-    info = {"scale": scale, "verticalScale": vscale, "minElevation": min_elev, "baseOffset": PUCK_BASE,
+    info = {"scale": scale, "verticalScale": vscale, "minElevation": min_elev, "baseOffset": base,
             "vertices": len(pos)}
     return terrain, skirt, jpeg_bytes(Image.fromarray(arr), quality), info
 

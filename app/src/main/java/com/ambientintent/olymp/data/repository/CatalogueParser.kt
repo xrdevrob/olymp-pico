@@ -87,6 +87,7 @@ object CatalogueParser {
         val milestones: List<MilestoneDto>,
         val profile: List<List<Double>>,
         val routeModel: List<List<Float>>,
+        val northXZ: List<Float>,
     ) {
         fun toDomain() = Hike(
             id = id,
@@ -101,6 +102,8 @@ object CatalogueParser {
             milestones = milestones.map { it.toDomain() },
             profile = profile.map { ProfilePoint(it[0], it[1].toInt()) },
             route = routeModel.map { it.toModelPoint() },
+            northX = northXZ[0],
+            northZ = northXZ[1],
         )
     }
 

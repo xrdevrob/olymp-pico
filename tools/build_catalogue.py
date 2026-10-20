@@ -147,6 +147,8 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "milestones": milestones,
         "profile": elevation_profile(data),
         "routeModel": route_model_points(data, entry["frame"], size),
+        # Geographic north as a unit vector in the landscape model's x/z plane (for the compass).
+        "northXZ": entry["frame"]["northXZ"],
     }
 
 

@@ -46,6 +46,9 @@ internal fun ControlStrip(
     onBack: () -> Unit,
     onProgress: (Float) -> Unit,
     onSelectStyle: (MapStyleId) -> Unit,
+    mapRotationDeg: Float,
+    onRotateMap: (Float) -> Unit,
+    onResetNorth: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -80,6 +83,7 @@ internal fun ControlStrip(
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
             val sliderLabel = stringResource(R.string.strip_progress)
             Slider(
                 value = progress.fraction,

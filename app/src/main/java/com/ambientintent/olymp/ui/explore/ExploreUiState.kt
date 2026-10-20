@@ -26,6 +26,8 @@ data class ExploreUiState(
     val selectedWaypoint: Int? = null,
     /** The map style the user picked; hikes without it fall back to their default. */
     val mapStyle: MapStyleId? = null,
+    /** Map rotation about the vertical axis in degrees, clockwise seen from above; 0 = north away from the viewer. */
+    val mapRotationDeg: Float = 0f,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -63,5 +65,7 @@ sealed interface ExploreEvent {
     data object DismissWaypoint : ExploreEvent
     data object LandscapeFailed : ExploreEvent
     data class SelectMapStyle(val style: MapStyleId) : ExploreEvent
+    data class RotateMap(val deltaDeg: Float) : ExploreEvent
+    data object ResetMapNorth : ExploreEvent
     data object Retry : ExploreEvent
 }

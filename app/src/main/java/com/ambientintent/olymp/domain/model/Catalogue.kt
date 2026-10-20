@@ -42,6 +42,9 @@ data class Hike(
     val profile: List<ProfilePoint>,
     /** Trail samples inside the landscape model, normalized to its bounding box. */
     val route: List<ModelPoint>,
+    /** Geographic north as a unit vector (x, z) in the landscape model's horizontal plane. */
+    val northX: Float,
+    val northZ: Float,
 )
 
 enum class MapStyleId { Aerial, Terrain }

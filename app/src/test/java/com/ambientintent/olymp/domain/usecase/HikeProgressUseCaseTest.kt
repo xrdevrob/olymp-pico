@@ -33,6 +33,8 @@ class HikeProgressUseCaseTest {
         ),
         profile = listOf(ProfilePoint(0.0, 1000), ProfilePoint(4.0, 1000), ProfilePoint(6.0, 1600)),
         route = emptyList(),
+        northX = 0f,
+        northZ = -1f,
     )
 
     @Test
