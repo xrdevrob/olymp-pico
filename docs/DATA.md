@@ -384,3 +384,42 @@ shipping them inside the app (the CC0/CC BY ones have no share-alike condition).
   once — load the finish splat on demand and release it.
 - Our previews come from our own CPU rasteriser, not gsplat or the PICO renderer.
 - Photo focal lengths where EXIF is missing (see above), so metric depth/FOV are approximate.
+
+## Immersive place worlds (360° splats)
+
+Two pipelines produce a splat **world** that surrounds the viewer (no surround dome), both ending
+in `tools/splats/place_world.py`, which converts to the app frame (RUB, metres, viewer at the
+origin), merges to a Gaussian budget around the viewer (default 500k) and writes SPZ plus the usual
+sidecar. Stage results in `assets-src/raw/worlds/<hike>/` (git-ignored); `--activate` replaces the
+app's scene for that hike, then run `tools/build_catalogue.py`.
+
+**A. World Labs Marble** (commercial API, paid credits; commercial rights per their paid terms)
+
+    export WLT_API_KEY=...          # from https://platform.worldlabs.ai/api-keys, never committed
+    uv run --project tools/splats python tools/splats/marble.py generate matterhorn-hoernliweg assets-src/raw/splats/photos/matterhorn-hoernliweg.jpg
+    uv run --project tools/splats python tools/splats/place_world.py matterhorn-hoernliweg \
+        assets-src/raw/worlds/matterhorn-hoernliweg/marble/splats-full_res.spz --source marble \
+        --world-json assets-src/raw/worlds/matterhorn-hoernliweg/marble/world.json --variant marble
+
+Marble SPZ is in its `marble_raw_opencv` frame (y down, z forward); `metric_scale_factor` from the
+world JSON converts to metres. A panorama input (`--pano`) is also accepted.
+
+**B. Panorama → SPAG4d on Runpod** (open source; DA360 is MIT, SHARP 360 uses Apple's research
+licence, cleared for prototyping)
+
+    uv run --project tools/splats python tools/splats/prepare_pano.py saentis-tierwis "File:Säntis panosphere 20210812.jpg"
+    POD="root@<ip> -p <port> -i ~/.ssh/id_ed25519" tools/splats/runpod/run.sh saentis-tierwis
+    uv run --project tools/splats python tools/splats/place_world.py saentis-tierwis \
+        assets-src/raw/worlds/saentis-tierwis/spag4d/saentis-tierwis-da360.ply --source spag4d \
+        --credit-json assets-src/raw/worlds/saentis-tierwis/credit.json --variant da360
+
+`run.sh` installs SPAG4d (pinned commit) on first use, converts with DA360 and SHARP 360 at full
+density, and copies the PLYs back. Stop the pod afterwards. SPAG4d depth is scale-invariant: pass
+`--metres-per-unit` if a known size (eye height, a building) shows the scale is off; the frame is
+guessed from where the ground is (`--frame` overrides).
+
+Inputs found on Commons (2026-10-20): a full sphere at the Säntis summit (Daniel Kraft, CC BY-SA 3.0)
+and 360° strips around the Matterhorn (Tiia Monto, CC BY-SA 3.0); strips are filled to a sphere by
+`prepare_pano.py`, but the ground below the strip is invented and flat, so Marble suits those better.
+Checked in the emulator with a synthetic world: the app renders a 360° world around the viewer
+with the room fully replaced.
