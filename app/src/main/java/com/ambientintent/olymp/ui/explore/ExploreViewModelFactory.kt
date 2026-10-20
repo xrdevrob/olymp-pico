@@ -1,0 +1,53 @@
+package com.ambientintent.olymp.ui.explore
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.ambientintent.olymp.BuildConfig
+import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
+import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
+import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
+import java.io.File
+
+class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        val app = context.applicationContext
+        val repository = AssetCatalogueRepository {
+            app.assets.open("catalogue.json").bufferedReader().use { it.readText() }
+        }
+        val script = if (BuildConfig.DEBUG) File(app.filesDir, DEBUG_SCRIPT) else null
+        return ExploreViewModel(
+            LoadCatalogueUseCase(repository),
+            HikeProgressUseCase(),
+            startupEvents = script?.takeIf { it.exists() }?.readLines()?.mapNotNull(::parseDebugEvent).orEmpty(),
+        ) as T
+    }
+
+    companion object {
+        /**
+         * Debug builds only: events replayed after launch, one per line, so emulator
+         * states can be captured without spatial input, e.g.
+         * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
+         * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
+         * `progress <0..1>`, `waypoint <index>`.
+         */
+        const val DEBUG_SCRIPT = "debug_launch"
+
+        internal fun parseDebugEvent(line: String): ExploreEvent? {
+            val parts = line.trim().split(Regex("\\s+"))
+            val arg = parts.getOrNull(1)
+            return when (parts.firstOrNull()) {
+                "country" -> Country.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
+                    ?.let { ExploreEvent.SelectCountry(it) }
+                "rotate" -> arg?.toIntOrNull()?.let { ExploreEvent.RotateBy(it) }
+                "front" -> arg?.toIntOrNull()?.let { ExploreEvent.BringToFront(it) }
+                "explore" -> ExploreEvent.ExploreFront
+                "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }
+                "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
+                else -> null
+            }
+        }
+    }
+}

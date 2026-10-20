@@ -3,7 +3,7 @@
   "metadata": {
     "projectName": "Olymp for PICO",
     "sourceMode": "product_doc",
-    "revision": 1
+    "revision": 3
   },
   "experience": {
     "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -4908,11 +4908,11 @@
           "scaleRule": "none (perspective comes from true depth)"
         },
         "verticalPosition": {
-          "platterCenterYFraction": 0.56,
+          "platterCenterYFraction": 0.52,
           "note": "fraction of volume height from the top; puck bases rest on the platter plane, clear of the caption at the bottom front"
         },
         "platter": {
-          "diameterDp": 720,
+          "diameterDp": 820,
           "thicknessDp": 16,
           "implementation": "flat circular Box rotated 90 degrees about X (or a small platter mesh), centred under the ring",
           "persistsAcrossCountrySwitch": true
@@ -4945,6 +4945,7 @@
             "zh-Hans": "地形制作中"
           },
           "stringKey": "carousel_placeholder_puck",
+          "identity": "the disc carries the mountain's localized name as its identity mark (no imagery); 'label' is the item's accessibility announcement, the visible explanation lives in terrain-note",
           "rule": "items whose puckStatus is not 'ready' show a flat placeholder disc of the same footprint with a dashed rim; never a fake terrain"
         },
         "previewPosterFor": {
@@ -5338,9 +5339,9 @@
         "implementation": "SpatialModelView (Resizability.FitInside) of the 0.50 m landscape GLB; markers are Compose nodes placed with offset/zOffset from the model frame in assets-src/models/manifest.json and kept facing the viewer",
         "scalesWithSurface": "block, marker offsets and headroom are specified at the 960 dp default and scale with surface width",
         "block": {
-          "footprintDp": 720,
-          "baseYFraction": 0.92,
-          "labelHeadroomDp": 140,
+          "footprintDp": 800,
+          "baseYFraction": 0.8,
+          "labelHeadroomDp": 120,
           "enterTransition": {
             "durationMs": 500,
             "fromScale": 0.3,
@@ -5390,7 +5391,7 @@
             "zh-Hans": "{name} · {km|km} · {elevationM|m}"
           },
           "billboard": true,
-          "selectedRule": "a selected waypoint lifts its badge 12 dp toward the viewer and shows its label"
+          "selectedRule": "a selected waypoint lifts its badge 12 dp toward the viewer; its details appear in waypoint-popover (no duplicate label)"
         },
         "hiker": {
           "diameterDp": 20,
@@ -5462,7 +5463,9 @@
         "anchor": "marker of ui.selectedWaypointId",
         "vertical-placement": "above",
         "horizontal-placement": "center",
-        "offset-y": -8
+        "offset-y": -8,
+        "default-min-width": 220,
+        "default-min-height": 0
       },
       "bindings": {
         "hidden": "!ui.selectedWaypointId"
@@ -6215,8 +6218,8 @@
     {
       "id": "icon-alert",
       "kind": "icon",
-      "src": "icon70://7.0/ic_exclamation_mark",
-      "purpose": "Landscape failed to load",
+      "src": "icon70://7.0/ic_exclamation_mark_fill",
+      "purpose": "Landscape failed to load (ic_exclamation_mark in this catalog draws a question mark, so the fill variant is used)",
       "alt": "Warning"
     },
     {

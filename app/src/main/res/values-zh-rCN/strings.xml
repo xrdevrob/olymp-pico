@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">Olymp</string>
+
+    <string name="unit_km">%1$s km</string>
+    <string name="unit_m">%1$s m</string>
+    <string name="duration_h_min">%1$d 小时 %2$d 分钟</string>
+    <string name="duration_min">%1$d 分钟</string>
+
+    <string name="country_switzerland">瑞士</string>
+    <string name="country_china">中国</string>
+    <string name="carousel_accessibility">山峰轮播。滑动或点按山峰，将其移到最前。</string>
+    <string name="carousel_mountain_meta">%1$s · 海拔 %2$s</string>
+    <string name="carousel_featured_hike">推荐路线：%1$s</string>
+    <string name="carousel_terrain_pending">地形制作中 — 该路线地形将在后续更新中推出。</string>
+    <string name="carousel_placeholder_puck">地形制作中</string>
+    <string name="carousel_explore_hike">探索路线</string>
+    <string name="carousel_loading">正在加载山峰…</string>
+    <string name="carousel_load_failed">无法加载山峰。</string>
+    <string name="carousel_retry">重试</string>
+
+    <string name="landscape_accessibility">%1$s %2$s 地形</string>
+    <string name="waypoint_start">起点 · A</string>
+    <string name="waypoint_finish">终点 · B</string>
+    <string name="waypoint_n">途经点 %1$d</string>
+    <string name="waypoint_label">%1$s · %2$s · %3$s</string>
+    <string name="waypoint_elevation">海拔 %1$s</string>
+    <string name="waypoint_distance">距起点 %1$s</string>
+    <string name="back_to_mountains">返回山峰列表</string>
+    <string name="strip_hike_name">%1$s · %2$s</string>
+    <string name="strip_region_attribution">%1$s · %2$s</string>
+    <string name="strip_stat_distance_caption">距离</string>
+    <string name="strip_stat_time_caption">预计步行</string>
+    <string name="strip_stat_ascent_caption">爬升</string>
+    <string name="strip_stat_descent_caption">下降</string>
+    <string name="strip_position">%1$s · %2$s</string>
+    <string name="strip_progress">沿路线的位置</string>
+
+    <string name="unavailable_title">无法打开该地形</string>
+    <string name="unavailable_body">%1$s · %2$s 的地形未能加载。轮播中的位置已保留。</string>
+</resources>

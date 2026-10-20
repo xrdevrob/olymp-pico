@@ -1,0 +1,48 @@
+package com.ambientintent.olymp.data.repository
+
+import com.ambientintent.olymp.bundledCatalogue
+import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.MilestoneKind
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class CatalogueParserTest {
+
+    @Test
+    fun `bundled catalogue has five mountains per country`() {
+        assertEquals(listOf(Country.Switzerland, Country.China), bundledCatalogue.map { it.country })
+        bundledCatalogue.forEach { assertEquals(5, it.mountains.size) }
+    }
+
+    @Test
+    fun `swiss hikes carry models, profile and start and finish milestones`() {
+        val swiss = bundledCatalogue.first { it.country == Country.Switzerland }
+        swiss.mountains.forEach { mountain ->
+            val hike = requireNotNull(mountain.hike) { mountain.id }
+            assertTrue(hike.puckAsset.endsWith("-puck.glb"))
+            assertTrue(hike.landscapeAsset.endsWith("-landscape.glb"))
+            assertEquals(64, hike.profile.size)
+            assertEquals(MilestoneKind.Start, hike.milestones.first().kind)
+            assertEquals(MilestoneKind.Finish, hike.milestones.last().kind)
+            assertEquals("© swisstopo", hike.attribution)
+        }
+    }
+
+    @Test
+    fun `china mountains are placeholders with planned hikes`() {
+        val china = bundledCatalogue.first { it.country == Country.China }
+        china.mountains.forEach {
+            assertNull(it.hike)
+            assertNotNull(it.plannedHike)
+        }
+        assertEquals("黄山", china.mountains.first().name.zh)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `unknown schema version is rejected`() {
+        CatalogueParser.parse("""{"schemaVersion":2,"countries":[]}""")
+    }
+}

@@ -41,3 +41,6 @@ google-services.json
 .venv/
 node_modules/
 __pycache__/
+
+# Emulator screenshots (tools/emu_capture.sh)
+.scratch/evidence/

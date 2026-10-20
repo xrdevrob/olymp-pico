@@ -1,0 +1,62 @@
+package com.ambientintent.olymp.domain.model
+
+enum class Country { Switzerland, China }
+
+/** Copy that ships in both supported languages. */
+data class LocalizedText(val en: String, val zh: String) {
+    fun resolve(chinese: Boolean): String = if (chinese) zh else en
+}
+
+data class CountryCatalogue(
+    val country: Country,
+    val name: LocalizedText,
+    val mountains: List<Mountain>,
+)
+
+data class Mountain(
+    val id: String,
+    val name: LocalizedText,
+    val region: LocalizedText,
+    val summitM: Int,
+    /** Null while the mountain's terrain is still in preparation. */
+    val hike: Hike?,
+    /** Shown for mountains without terrain yet. */
+    val plannedHike: LocalizedText?,
+) {
+    val isAvailable: Boolean get() = hike != null
+}
+
+data class Hike(
+    val id: String,
+    val name: LocalizedText,
+    val summaryEn: String,
+    val routeType: LocalizedText,
+    val distanceKm: Double,
+    val ascentM: Int,
+    val descentM: Int,
+    val attribution: String,
+    val puckAsset: String,
+    val landscapeAsset: String,
+    /** Landscape model bounding box in metres: x (width), y (height), z (depth). */
+    val landscapeSizeM: List<Float>,
+    val milestones: List<Milestone>,
+    val profile: List<ProfilePoint>,
+    /** Trail samples inside the landscape model, normalized to its bounding box. */
+    val route: List<ModelPoint>,
+)
+
+enum class MilestoneKind { Start, Waypoint, Finish }
+
+data class Milestone(
+    val kind: MilestoneKind,
+    val name: String,
+    val distanceKm: Double,
+    val elevationM: Int?,
+    /** Position inside the landscape model, normalized to its bounding box. */
+    val model: ModelPoint,
+)
+
+/** 0..1 along each axis of a model's bounding box (y up, z toward the viewer's front edge). */
+data class ModelPoint(val x: Float, val y: Float, val z: Float)
+
+data class ProfilePoint(val distanceKm: Double, val elevationM: Int)

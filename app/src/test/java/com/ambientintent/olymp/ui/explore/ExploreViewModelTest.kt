@@ -1,0 +1,111 @@
+package com.ambientintent.olymp.ui.explore
+
+import com.ambientintent.olymp.FakeCatalogueRepository
+import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
+import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class ExploreViewModelTest {
+
+    @Before
+    fun setUp() = Dispatchers.setMain(StandardTestDispatcher())
+
+    @After
+    fun tearDown() = Dispatchers.resetMain()
+
+    private fun viewModel(repository: FakeCatalogueRepository = FakeCatalogueRepository()) =
+        ExploreViewModel(LoadCatalogueUseCase(repository), HikeProgressUseCase())
+
+    @Test
+    fun `init loads the catalogue with Matterhorn at the front`() = runTest {
+        val vm = viewModel()
+        assertEquals(true, vm.state.value.loading)
+        advanceUntilIdle()
+        val s = vm.state.value
+        assertFalse(s.loading)
+        assertEquals(Country.Switzerland, s.country)
+        assertEquals("Matterhorn", s.frontMountain?.name?.en)
+    }
+
+    @Test
+    fun `tapping a mountain rotates it to the front and explore opens its hike`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.BringToFront(4))
+        assertEquals(-1, vm.state.value.rotation)
+        assertEquals("Säntis", vm.state.value.frontMountain?.name?.en)
+
+        vm.onEvent(ExploreEvent.ExploreFront)
+        val s = vm.state.value
+        assertEquals(ExploreMode.Hike("saentis"), s.mode)
+        assertEquals(0f, s.progress?.fraction)
+
+        vm.onEvent(ExploreEvent.JumpToMilestone(1)) // Tierwis
+        assertEquals("Tierwis", vm.state.value.progress?.lastMilestone?.name)
+
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        assertEquals(ExploreMode.Carousel, vm.state.value.mode)
+        assertNull(vm.state.value.progress)
+        assertEquals("Säntis", vm.state.value.frontMountain?.name?.en)
+    }
+
+    @Test
+    fun `switching to China resets the carousel and placeholders cannot be explored`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.RotateBy(2))
+        vm.onEvent(ExploreEvent.SelectCountry(Country.China))
+        val s = vm.state.value
+        assertEquals(0, s.rotation)
+        assertEquals("Huangshan", s.frontMountain?.name?.en)
+
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(ExploreMode.Carousel, vm.state.value.mode)
+    }
+
+    @Test
+    fun `carousel ignores rotation while a hike is open and progress is clamped`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.RotateBy(1))
+        assertEquals(0, vm.state.value.rotation)
+
+        vm.onEvent(ExploreEvent.SetProgress(2f))
+        assertEquals(1f, vm.state.value.progress?.fraction)
+    }
+
+    @Test
+    fun `load failure surfaces an error and retry recovers`() = runTest {
+        var fail = true
+        val repository = FakeCatalogueRepository {
+            if (fail) error("catalogue missing") else com.ambientintent.olymp.bundledCatalogue
+        }
+        val vm = viewModel(repository)
+        advanceUntilIdle()
+        assertEquals("catalogue missing", vm.state.value.error)
+        assertEquals(emptyList<Any>(), vm.state.value.mountains)
+
+        fail = false
+        vm.onEvent(ExploreEvent.Retry)
+        advanceUntilIdle()
+        assertNull(vm.state.value.error)
+        assertNotNull(vm.state.value.frontMountain)
+        assertEquals(2, repository.loads)
+    }
+}

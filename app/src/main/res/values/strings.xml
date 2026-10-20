@@ -1,4 +1,44 @@
 <resources>
     <string name="app_name">Olymp</string>
-    <string name="hello">Hello, Spatial SDK!</string>
+
+    <!-- Units and formats -->
+    <string name="unit_km">%1$s km</string>
+    <string name="unit_m">%1$s m</string>
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="duration_min">%1$d min</string>
+
+    <!-- Carousel -->
+    <string name="country_switzerland">Switzerland</string>
+    <string name="country_china">China</string>
+    <string name="carousel_accessibility">Mountain carousel. Swipe or tap a mountain to bring it to the front.</string>
+    <string name="carousel_mountain_meta">%1$s · Summit %2$s</string>
+    <string name="carousel_featured_hike">Featured hike: %1$s</string>
+    <string name="carousel_terrain_pending">Terrain in preparation — this landscape arrives in a later update.</string>
+    <string name="carousel_placeholder_puck">Terrain in preparation</string>
+    <string name="carousel_explore_hike">Explore hike</string>
+    <string name="carousel_loading">Loading mountains…</string>
+    <string name="carousel_load_failed">Couldn\'t load the mountains.</string>
+    <string name="carousel_retry">Try again</string>
+
+    <!-- Landscape -->
+    <string name="landscape_accessibility">%1$s %2$s landscape</string>
+    <string name="waypoint_start">Start · A</string>
+    <string name="waypoint_finish">Finish · B</string>
+    <string name="waypoint_n">Waypoint %1$d</string>
+    <string name="waypoint_label">%1$s · %2$s · %3$s</string>
+    <string name="waypoint_elevation">Elevation %1$s</string>
+    <string name="waypoint_distance">%1$s from start</string>
+    <string name="back_to_mountains">Back to mountains</string>
+    <string name="strip_hike_name">%1$s · %2$s</string>
+    <string name="strip_region_attribution">%1$s · %2$s</string>
+    <string name="strip_stat_distance_caption">Distance</string>
+    <string name="strip_stat_time_caption">Est. walking</string>
+    <string name="strip_stat_ascent_caption">Ascent</string>
+    <string name="strip_stat_descent_caption">Descent</string>
+    <string name="strip_position">%1$s · %2$s</string>
+    <string name="strip_progress">Position along the trail</string>
+
+    <!-- Landscape unavailable -->
+    <string name="unavailable_title">Couldn\'t open this landscape</string>
+    <string name="unavailable_body">The terrain for %1$s · %2$s didn\'t load. Your place in the carousel is kept.</string>
 </resources>
