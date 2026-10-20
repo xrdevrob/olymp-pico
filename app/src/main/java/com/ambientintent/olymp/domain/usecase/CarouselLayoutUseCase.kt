@@ -7,9 +7,9 @@ import kotlin.math.sin
 
 /**
  * Radial carousel geometry, as in Apple's Canyon Crosser: items sit on a horizontal
- * ring and fade with depth (opacity = 1 − normalized depth).
+ * ring, fade with depth (opacity = 1 − normalized depth) and shrink towards the back.
  */
-class CarouselLayoutUseCase(private val minOpacity: Float = 0.25f) {
+class CarouselLayoutUseCase(private val minOpacity: Float = 0.25f, private val minScale: Float = 1f) {
 
     data class Slot(
         val index: Int,
@@ -20,6 +20,8 @@ class CarouselLayoutUseCase(private val minOpacity: Float = 0.25f) {
         /** 0 at the front, 1 at the back. */
         val depth: Float,
         val opacity: Float,
+        /** 1 at the front, [minScale] at the back. */
+        val scale: Float = 1f,
     )
 
     /**
@@ -31,7 +33,14 @@ class CarouselLayoutUseCase(private val minOpacity: Float = 0.25f) {
         val x = sin(angle).toFloat()
         val z = cos(angle).toFloat()
         val depth = (1f - z) / 2f
-        Slot(index = i, x = x, z = z, depth = depth, opacity = 1f - depth * (1f - minOpacity))
+        Slot(
+            index = i,
+            x = x,
+            z = z,
+            depth = depth,
+            opacity = 1f - depth * (1f - minOpacity),
+            scale = 1f - depth * (1f - minScale),
+        )
     }
 
     companion object {

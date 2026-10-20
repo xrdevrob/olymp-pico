@@ -1,0 +1,100 @@
+"""Build the carousel stage meshes: a glass pedestal under each mountain and the hollow ring band.
+
+Canyon Crosser's floor reads from any viewing height because its pieces have thickness, so these
+are thin lit solids rather than flat canvases. Both are 1 unit across; the app sizes them.
+
+    uv run --project tools python tools/build_stage.py
+"""
+
+import json
+import math
+import struct
+from pathlib import Path
+
+import numpy as np
+
+OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/models"
+SEGMENTS = 96
+# Keep in sync with MountainCarousel: band inner/outer radius and each piece's height/diameter.
+RING_INNER_RATIO = 0.518
+RING_HEIGHT = 0.006
+PEDESTAL_HEIGHT = 0.035
+GLASS_LINEAR = [1.0, 1.0, 1.0]
+
+
+def annulus(r_in: float, r_out: float, height: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A flat ring (r_in = 0 gives a disc) with top, bottom and walls; y up, base at y = 0."""
+    pos, nrm, idx = [], [], []
+
+    def quad_strip(ring_a, ring_b, normals):
+        base = len(pos)
+        for i in range(SEGMENTS + 1):
+            pos.extend([ring_a[i], ring_b[i]])
+            nrm.extend([normals[i], normals[i]])
+        for i in range(SEGMENTS):
+            a, b, c, d = base + 2 * i, base + 2 * i + 1, base + 2 * i + 2, base + 2 * i + 3
+            idx.extend([a, c, b, b, c, d])
+
+    ang = [2 * math.pi * i / SEGMENTS for i in range(SEGMENTS + 1)]
+    circ = lambda r, y: [(r * math.sin(t), y, r * math.cos(t)) for t in ang]
+    out_n = [(math.sin(t), 0.0, math.cos(t)) for t in ang]
+    in_n = [(-x, 0.0, -z) for x, _, z in out_n]
+    up = [(0.0, 1.0, 0.0)] * (SEGMENTS + 1)
+    down = [(0.0, -1.0, 0.0)] * (SEGMENTS + 1)
+    quad_strip(circ(r_out, height), circ(max(r_in, 1e-4), height), up)  # top
+    quad_strip(circ(max(r_in, 1e-4), 0.0), circ(r_out, 0.0), down)  # bottom
+    quad_strip(circ(r_out, 0.0), circ(r_out, height), out_n)  # outer wall
+    if r_in > 0:
+        quad_strip(circ(r_in, height), circ(r_in, 0.0), in_n)  # inner wall
+    p = np.array(pos, np.float32)
+    n = np.array(nrm, np.float32)
+    i = np.array(idx, np.uint32)
+    # Wind every triangle so its face normal agrees with the vertex normals (outward).
+    tri = i.reshape(-1, 3)
+    face = np.cross(p[tri[:, 1]] - p[tri[:, 0]], p[tri[:, 2]] - p[tri[:, 0]])
+    flip = (face * n[tri[:, 0]]).sum(1) < 0
+    tri[flip] = tri[flip][:, [0, 2, 1]]
+    return p, n, tri.reshape(-1)
+
+
+def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float) -> None:
+    p, n, i = mesh
+    blobs = [p.tobytes(), n.tobytes(), i.tobytes()]
+    offsets, buf = [], b""
+    for b in blobs:
+        offsets.append(len(buf))
+        buf += b + b"\0" * (-len(b) % 4)
+    gltf = {
+        "asset": {"version": "2.0", "generator": "olymp build_stage.py"},
+        "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0, "name": name}],
+        "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2, "material": 0}]}],
+        "materials": [{"name": f"{name}-glass", "alphaMode": "BLEND", "pbrMetallicRoughness": {
+            "baseColorFactor": GLASS_LINEAR + [alpha], "metallicFactor": 0.0, "roughnessFactor": roughness}}],
+        "buffers": [{"byteLength": len(buf)}],
+        "bufferViews": [
+            {"buffer": 0, "byteOffset": offsets[0], "byteLength": len(blobs[0]), "target": 34962},
+            {"buffer": 0, "byteOffset": offsets[1], "byteLength": len(blobs[1]), "target": 34962},
+            {"buffer": 0, "byteOffset": offsets[2], "byteLength": len(blobs[2]), "target": 34963},
+        ],
+        "accessors": [
+            {"bufferView": 0, "componentType": 5126, "count": len(p), "type": "VEC3",
+             "min": p.min(0).tolist(), "max": p.max(0).tolist()},
+            {"bufferView": 1, "componentType": 5126, "count": len(n), "type": "VEC3"},
+            {"bufferView": 2, "componentType": 5125, "count": len(i), "type": "SCALAR"},
+        ],
+    }
+    js = json.dumps(gltf, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    glb = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(buf))
+    glb += struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(buf), 0x004E4942) + buf
+    path.write_bytes(glb)
+    print(f"{path.name}: {len(glb) / 1024:.0f} KB")
+
+
+def main() -> None:
+    write_glb(OUT / "stage-pedestal.glb", "pedestal", annulus(0.0, 0.5, PEDESTAL_HEIGHT), alpha=0.55, roughness=0.3)
+    write_glb(OUT / "stage-ring.glb", "ring", annulus(0.5 * RING_INNER_RATIO, 0.5, RING_HEIGHT), alpha=0.42, roughness=0.5)
+
+
+if __name__ == "__main__":
+    main()

@@ -26,6 +26,14 @@ class CarouselLayoutUseCaseTest {
     }
 
     @Test
+    fun `items shrink towards the back`() {
+        val slots = CarouselLayoutUseCase(minOpacity = 0.25f, minScale = 0.72f)(count = 4, rotation = 0f)
+        assertEquals(1f, slots[0].scale, 1e-5f)
+        assertEquals(0.86f, slots[1].scale, 1e-5f) // side
+        assertEquals(0.72f, slots[2].scale, 1e-5f) // directly behind
+    }
+
+    @Test
     fun `rotation to front takes the shortest way round`() {
         assertEquals(1, CarouselLayoutUseCase.rotationToFront(current = 0, target = 1, count = 5))
         assertEquals(-1, CarouselLayoutUseCase.rotationToFront(current = 0, target = 4, count = 5))

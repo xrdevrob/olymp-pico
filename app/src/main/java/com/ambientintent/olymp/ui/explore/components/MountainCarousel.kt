@@ -44,10 +44,8 @@ import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.content.Resizability
 import com.pico.spatial.ui.foundation.content.SpatialModelView
 import com.pico.spatial.ui.foundation.content.Source
-import com.pico.spatial.ui.foundation.effect3d.rotate3D
 import com.pico.spatial.ui.foundation.effect3d.scale3D
 import com.pico.spatial.ui.foundation.geometry.NormalizedPoint3D
-import com.pico.spatial.ui.foundation.geometry.RotationAxis3D
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import com.pico.spatial.ui.foundation.layout.zOffset
 import kotlinx.coroutines.launch
@@ -55,18 +53,27 @@ import kotlin.math.roundToInt
 
 // Fractions of the volume's base plate (the volume width; volumes resize uniformly).
 private const val PLATE_FILL = 0.98f
-private const val PUCK_FRACTION = 0.32f
-private const val RIM_MARGIN_DP = 8f
+private const val PUCK_FRACTION = 0.27f
+// Canyon Crosser floor: each mountain stands on a glass pedestal centred on a hollow ring band.
+private const val PEDESTAL_FRACTION = 1.22f // of the puck
+private const val BAND_FRACTION = 0.55f // ring band width, of the pedestal
+// Stage meshes from tools/build_stage.py (1 unit across); keep these ratios in sync with it.
+private const val RING_ASSET = "models/stage-ring.glb"
+private const val PEDESTAL_ASSET = "models/stage-pedestal.glb"
+private const val RING_INNER_RATIO = 0.518f
+private const val RING_HEIGHT_RATIO = 0.006f
+private const val PEDESTAL_HEIGHT_RATIO = 0.035f
+private const val MIN_SCALE = 0.72f
 private const val DRAG_DP_PER_ITEM = 220f
 // How far a flick carries: seconds of release velocity added to the drag.
 private const val FLING_SECONDS = 0.18f
-private const val MIN_OPACITY = 0.35f
+private const val MIN_OPACITY = 0.8f
 private val SettleSpring = spring<Float>(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow)
 
 /**
  * Canyon Crosser–style carousel standing on the volume's base plate: one [SpatialModelView]
- * per mountain on a ring sized to the plate. The front item is opaque; the others fade with
- * depth. Rotation follows a spring that carries drag momentum and settles on the nearest item.
+ * per mountain, each on a glass pedestal along a hollow ring band sized to the plate. The
+ * front item is opaque and full size; the others fade and shrink with depth. Rotation follows a spring that carries drag momentum and settles on the nearest item.
  *
  * [explore] (0..1) morphs the front puck into the landscape: it glides to the centre and grows
  * to plate size while the rest fade, so the hike view can take over seamlessly.
@@ -83,7 +90,7 @@ internal fun MountainCarousel(
     onRotateBy: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val layout = remember { CarouselLayoutUseCase(minOpacity = MIN_OPACITY) }
+    val layout = remember { CarouselLayoutUseCase(minOpacity = MIN_OPACITY, minScale = MIN_SCALE) }
     val visual = remember { Animatable(rotation.toFloat()) }
     var releaseVelocity by remember { mutableFloatStateOf(0f) }
     val scope = rememberCoroutineScope()
@@ -121,15 +128,21 @@ internal fun MountainCarousel(
     ) {
         val plate = maxWidth * PLATE_FILL
         val puck = plate * PUCK_FRACTION
-        val ring = plate / 2 - puck / 2 - RIM_MARGIN_DP.dp
+        val pedestal = puck * PEDESTAL_FRACTION
+        val ring = plate / 2 - pedestal / 2
         val floor = maxHeight / 2 // children are centre-aligned, so +floor reaches the base plate
+        // The band is centred on the ring; its mesh's inner radius is RING_INNER_RATIO of the outer.
+        val ringOuter = ring + pedestal * BAND_FRACTION / 2
+        val ringHeight = ringOuter * 2 * RING_HEIGHT_RATIO
 
-        Platter(
-            Modifier
+        SpatialModelView(
+            Source.assets(RING_ASSET),
+            modifier = Modifier
                 .align(Alignment.Center)
-                .offset(y = floor)
-                .size(plate)
-                .alpha(fade * (1f - explore)),
+                .offset(y = floor - ringHeight / 2)
+                .alpha(fade * (1f - explore))
+                .size(width = ringOuter * 2, height = ringHeight),
+            resizability = Resizability.FitInside,
         )
 
         val slots = layout(mountains.size, visual.value)
@@ -141,12 +154,31 @@ internal fun MountainCarousel(
             val glide = if (isFront) 1f - explore else 1f
             val grow = if (isFront) 1f + (plate / puck - 1f) * explore else 1f
             val alpha = slot.opacity * fade * (if (isFront) 1f else 1f - explore)
+            // At rest the front sits at full size; while exploring it grows from there to plate size.
+            val scale = slot.scale + (grow - 1f)
             val hike = mountain.hike
             val aspect = hike?.let { it.puckSizeM[1] / it.puckSizeM[0] } ?: 0.42f
             val boxHeight = puck * aspect
+
+            // Each mountain stands on its pedestal, which stands on the band.
+            val pedestalSize = pedestal * slot.scale
+            val pedestalHeight = pedestalSize * PEDESTAL_HEIGHT_RATIO
+            val pedestalBase = floor - ringHeight
+            SpatialModelView(
+                Source.assets(PEDESTAL_ASSET),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .offset { IntOffset((slot.x * glide * ring.toPx()).roundToInt(), (pedestalBase - pedestalHeight / 2).roundToPx()) }
+                    .zOffset { slot.z * glide * ring.toPx() }
+                    .alpha(slot.opacity * fade * (1f - explore))
+                    .size(width = pedestalSize, height = pedestalHeight),
+                resizability = Resizability.FitInside,
+            )
+            val standOn = pedestalBase - pedestalHeight * (1f - explore)
+
             val itemModifier = Modifier
                 .align(Alignment.Center)
-                .offset { IntOffset((slot.x * glide * ring.toPx()).roundToInt(), (floor - boxHeight / 2).roundToPx()) }
+                .offset { IntOffset((slot.x * glide * ring.toPx()).roundToInt(), (standOn - boxHeight / 2).roundToPx()) }
                 .zOffset { slot.z * glide * ring.toPx() }
                 .alpha(alpha)
                 .size(width = puck, height = boxHeight)
@@ -154,7 +186,7 @@ internal fun MountainCarousel(
                 SpatialModelView(
                     Source.assets(hike.style(mapStyle).puckAsset),
                     modifier = itemModifier
-                        .scale3D(grow, NormalizedPoint3D.Bottom)
+                        .scale3D(scale, NormalizedPoint3D.Bottom)
                         .spatialHoverEffect()
                         .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
                     resizability = Resizability.FitInside,
@@ -163,20 +195,12 @@ internal fun MountainCarousel(
                 PlaceholderPuck(
                     mountain = mountain,
                     modifier = itemModifier
+                        .scale3D(slot.scale, NormalizedPoint3D.Bottom)
                         .spatialHoverEffect()
                         .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
                 )
             }
         }
-    }
-}
-
-/** The ring's footprint on the base plate: a soft disc with a fine rim. */
-@Composable
-private fun Platter(modifier: Modifier) {
-    Canvas(modifier.rotate3D(90f, RotationAxis3D.X)) {
-        drawCircle(color = OlympColors.platterSlate)
-        drawCircle(color = OlympColors.trailOutline, alpha = 0.25f, style = Stroke(width = 1.5.dp.toPx()))
     }
 }
 
