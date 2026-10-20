@@ -13,13 +13,13 @@ sui-sheet::part(surface) { width: max-content; }
 </style>
 </head>
 <body>
-<main id="app" data-design-spec-revision="7"></main>
+<main id="app" data-design-spec-revision="8"></main>
 <script id="pico-design-spec" type="application/json">{
  "schemaVersion": "1.0",
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 7
+  "revision": 8
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -17881,15 +17881,17 @@ sui-sheet::part(surface) { width: max-content; }
     "orientation": "the SDK reads SPZ y-down/z-forward; the splat entity turns 180 degrees about X so it stands upright and faces the wearer",
     "preload": "the finish milestone's splat loads into the hidden holder as soon as the landscape is ready, so arrival reveals it at once; hiding fades it out and keeps it loaded",
     "reveal": {
-     "durationMs": 700,
-     "easing": "EaseOutCubic",
+     "durationMs": 1600,
+     "progress": "linear; the rise, growth and map dim use ease-out cubic",
      "riseM": 0.04,
      "fromScale": 0.85,
-     "fade": true
+     "style": "bloom: 8 lighter shells around the scene's ground point fade in as a wave, inner first (RevealWaveUseCase, smoothstep, softness 0.38); at the end the full scene replaces them in one frame",
+     "whyNotAShader": "PICO SDK 6.1.9 exposes no material or shader on GaussianSplattingComponent",
+     "sdkConstraints": "a splat entity occludes even at opacity 0, takes seconds to appear once attached, and renders black when scaled towards zero; hidden splats stay attached at full size, parked far out of view"
     },
     "hide": {
-     "durationMs": 380,
-     "easing": "EaseInCubic"
+     "durationMs": 750,
+     "style": "the same wave in reverse: the full scene gives way to the bands, which dissolve from the outside in"
     },
     "mapDim": "trail-landscape fades to placeViewDimOpacity while the view is shown",
     "facing": "the wearer",

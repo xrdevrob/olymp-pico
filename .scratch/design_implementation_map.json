@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "2264323bf5377433b95c33592b52f8de5ab1e5feddf21f8086734787f4110be8"
+    "sha256": "6ec2efe5a1ff35a7e7bab6cc42f0dba5f4b4af1d7759b26b2688b46bec778535"
   },
   "source_mappings": [
     {
@@ -826,7 +826,7 @@
         "TrailLandscape"
       ],
       "evidence": [
-        "GaussianSplattingResource.load(asset, LoadType.FROM_ASSETS)",
+        "GaussianSplattingResource.load(it, LoadType.FROM_ASSETS)",
         "GaussianSplattingComponent().apply { gaussianSplattingResource = resource }",
         "AttachmentPanel(id = PLACE_CREDIT_ID)"
       ],
@@ -2693,15 +2693,17 @@
           "orientation": "the SDK reads SPZ y-down/z-forward; the splat entity turns 180 degrees about X so it stands upright and faces the wearer",
           "preload": "the finish milestone's splat loads into the hidden holder as soon as the landscape is ready, so arrival reveals it at once; hiding fades it out and keeps it loaded",
           "reveal": {
-            "durationMs": 700,
-            "easing": "EaseOutCubic",
+            "durationMs": 1600,
+            "progress": "linear; the rise, growth and map dim use ease-out cubic",
             "riseM": 0.04,
             "fromScale": 0.85,
-            "fade": true
+            "style": "bloom: 8 lighter shells around the scene's ground point fade in as a wave, inner first (RevealWaveUseCase, smoothstep, softness 0.38); at the end the full scene replaces them in one frame",
+            "whyNotAShader": "PICO SDK 6.1.9 exposes no material or shader on GaussianSplattingComponent",
+            "sdkConstraints": "a splat entity occludes even at opacity 0, takes seconds to appear once attached, and renders black when scaled towards zero; hidden splats stay attached at full size, parked far out of view"
           },
           "hide": {
-            "durationMs": 380,
-            "easing": "EaseInCubic"
+            "durationMs": 750,
+            "style": "the same wave in reverse: the full scene gives way to the bands, which dissolve from the outside in"
           },
           "mapDim": "trail-landscape fades to placeViewDimOpacity while the view is shown",
           "facing": "the wearer",

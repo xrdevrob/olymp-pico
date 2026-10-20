@@ -125,7 +125,7 @@ add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, m
 TL = C + "TrailLandscape.kt"
 add(TL, ["TrailLandscape"], ["SpatialView(", "onLoadFailed()", "detectHorizontalDragGestures { _, amount -> onRotateMap(amount.toDp().value * MAP_DRAG_DEG_PER_DP) }",
     "AttachmentPanel(id = HIKER_ID) { HikerMarker() }", "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
-add(TL, ["TrailLandscape"], ["GaussianSplattingResource.load(asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource }",
+add(TL, ["TrailLandscape"], ["GaussianSplattingResource.load(it, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource }",
     "AttachmentPanel(id = PLACE_CREDIT_ID)"], ["node:place-view"])
 add(TL, ["PlaceCredit"], ["Modifier.padding(horizontal = 16.dp, vertical = 10.dp)", "horizontalArrangement = Arrangement.spacedBy(14.dp)"], ["node:place-credit", "node:place-credit-text"])
 add(TL, ["PlaceCredit"], ["Text(name, style = PicoTheme.typography.titleSmall"], ["node:place-name"])
