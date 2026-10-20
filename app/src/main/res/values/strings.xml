@@ -47,4 +47,37 @@
     <!-- Landscape unavailable -->
     <string name="unavailable_title">Couldn\'t open this landscape</string>
     <string name="unavailable_body">The terrain for %1$s · %2$s didn\'t load. Your place in the carousel is kept.</string>
+    <string name="credits_open">Credits and data sources</string>
+    <string name="credits_title">Credits</string>
+    <string name="credits_swiss_heading">Switzerland</string>
+    <string name="credits_swiss_body">Elevation, hiking routes and SWISSIMAGE aerial imagery © swisstopo.</string>
+    <string name="credits_copernicus_heading">Elevation, China</string>
+    <string name="credits_copernicus_body">Contains modified Copernicus DEM data: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</string>
+    <string name="credits_osm_heading">Trails, China</string>
+    <string name="credits_osm_body">© OpenStreetMap contributors. Trail data is available under the Open Database License (openstreetmap.org/copyright).</string>
+    <string name="credits_version">Olymp %1$s</string>
+    <string name="plan_open">Plan this hike</string>
+    <string name="plan_title">%1$s · %2$s</string>
+    <string name="plan_grade">Difficulty</string>
+    <string name="plan_grade_value">%1$s · %2$s</string>
+    <string name="plan_grade_value_estimated">%1$s · %2$s (estimated)</string>
+    <string name="plan_season">Best months</string>
+    <string name="plan_out_of_season">Outside the usual season today: check trail and lift conditions.</string>
+    <string name="plan_access">Getting there</string>
+    <string name="plan_lift">Lift</string>
+    <string name="plan_stops">On the way</string>
+    <string name="plan_start">Start at</string>
+    <string name="plan_arrive">Arrive</string>
+    <string name="plan_arrive_value">%1$s (%2$s walking)</string>
+    <string name="plan_sunset">Sunset today</string>
+    <string name="plan_daylight_ok">%1$s of daylight to spare</string>
+    <string name="plan_daylight_tight">Tight: only %1$s before sunset</string>
+    <string name="plan_daylight_dark">You would finish %1$s after sunset</string>
+    <string name="plan_sunset_note">Sunset at the trailhead without terrain; in valleys the light goes earlier.</string>
+    <string name="sac_t1">Hike</string>
+    <string name="sac_t2">Mountain hike</string>
+    <string name="sac_t3">Demanding mountain hike</string>
+    <string name="sac_t4">Alpine hike</string>
+    <string name="sac_t5">Demanding alpine hike</string>
+    <string name="sac_t6">Difficult alpine hike</string>
 </resources>

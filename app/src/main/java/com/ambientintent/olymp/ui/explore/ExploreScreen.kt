@@ -30,14 +30,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.style
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.explore.components.CarouselBar
 import com.ambientintent.olymp.ui.explore.components.ControlStrip
+import com.ambientintent.olymp.ui.explore.components.CreditsSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
+import com.ambientintent.olymp.ui.explore.components.PlanSheet
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
 import com.ambientintent.olymp.ui.explore.components.rememberLandscapePreloader
@@ -147,6 +151,8 @@ private fun CarouselState(
         }
     }
 
+    var creditsOpen by remember { mutableStateOf(false) }
+
     // Explore: morph the front puck into the landscape, then hand over to the hike view.
     val explore = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
@@ -180,8 +186,12 @@ private fun CarouselState(
                 count = mountains.size,
                 onSelectIndex = { onEvent(ExploreEvent.BringToFront(it)) },
                 onExplore = startExplore,
+                onOpenCredits = { creditsOpen = true },
             )
         }
+    }
+    if (creditsOpen) {
+        CreditsSheet(versionName = BuildConfig.VERSION_NAME, onDismiss = { creditsOpen = false })
     }
 }
 
@@ -214,6 +224,7 @@ private fun AnimatedContentScope.LandscapeState(
         onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
         onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
         onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) },
+        onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
     )
     if (visible) {
         VolumeBar {
@@ -231,7 +242,19 @@ private fun AnimatedContentScope.LandscapeState(
                 onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
                 playing = state.playing,
                 onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
+                onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
             )
         }
+    }
+    val plan = state.plan
+    if (state.planOpen && visible && plan != null) {
+        PlanSheet(
+            mountain = mountain,
+            hike = hike,
+            plan = plan,
+            estimatedGrade = state.country == Country.China,
+            onStepDeparture = { onEvent(ExploreEvent.StepDeparture(it)) },
+            onDismiss = { onEvent(ExploreEvent.ShowPlan(false)) },
+        )
     }
 }

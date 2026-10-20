@@ -4,6 +4,7 @@ import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 
 sealed interface ExploreMode {
@@ -30,6 +31,10 @@ data class ExploreUiState(
     val mapRotationDeg: Float = 0f,
     /** "Play the hike" is running. */
     val playing: Boolean = false,
+    /** Planned departure, minutes after midnight in the trailhead's time zone. */
+    val departureMinutes: Int = HikePlanUseCase.DEFAULT_DEPARTURE_MIN,
+    val plan: HikePlanUseCase.Plan? = null,
+    val planOpen: Boolean = false,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -70,5 +75,8 @@ sealed interface ExploreEvent {
     data class RotateMap(val deltaDeg: Float) : ExploreEvent
     data object ResetMapNorth : ExploreEvent
     data object TogglePlay : ExploreEvent
+    /** Move the planned departure by whole steps of [HikePlanUseCase.DEPARTURE_STEP_MIN]. */
+    data class StepDeparture(val steps: Int) : ExploreEvent
+    data class ShowPlan(val open: Boolean) : ExploreEvent
     data object Retry : ExploreEvent
 }

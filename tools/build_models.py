@@ -2,8 +2,9 @@
 
 Run:  uv run --project tools python tools/build_models.py [--olymp-frame] [--no-install]
 
-Inputs: Swiss hikes from Olymp's bundled data (read-only), China hikes from assets-src/terrain
-(written by tools/build_china.py). Styles:
+Inputs: Swiss hikes from Olymp's bundled data (read-only), China hikes and re-tiled Swiss hikes
+(Matterhorn) from assets-src/terrain (tools/build_china.py, tools/build_swiss_tile.py); a local file
+wins over Olymp's (hike_data.hike_path). Styles:
   * aerial  - SWISSIMAGE orthophoto (Swiss hikes only):      <id>-landscape.glb, <id>-puck.glb
   * terrain - relief map baked from the DEM (all hikes):      <id>-landscape-terrain.glb, <id>-puck-terrain.glb
 Both styles share identical geometry, so app-side placement (manifest frame, catalogue model points)

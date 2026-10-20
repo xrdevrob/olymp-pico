@@ -1,0 +1,40 @@
+{
+  "approximateMetersPerPixel": 2.9995385325334563,
+  "attribution": "© swisstopo",
+  "horizontalMeters": [
+    6500.0,
+    6500.0
+  ],
+  "origin": [
+    2618306.425,
+    1092227.277
+  ],
+  "outputPixels": [
+    2167,
+    2167
+  ],
+  "rasterConvention": "Top-left pixel maps to local (x=0,z=0); terrain geometry is unchanged",
+  "requestURL": "https://wms.geo.admin.ch/?BBOX=2614023%2C1087944%2C2622590%2C1096511&CRS=EPSG%3A2056&FORMAT=image%2Fjpeg&HEIGHT=4096&LAYERS=ch.swisstopo.swissimage&REQUEST=GetMap&SERVICE=WMS&STYLES=default&VERSION=1.3.0&WIDTH=4096",
+  "resource": "matterhorn-hoernliweg-swissimage.jpg",
+  "retrievedAt": "2026-10-20T12:09:36Z",
+  "source": "SWISSIMAGE",
+  "sourceBoundsLV95": [
+    2614023,
+    1087944,
+    2622590,
+    1096511
+  ],
+  "sourcePixels": [
+    4096,
+    4096
+  ],
+  "sourceMetersPerPixel": 2.091552734375,
+  "xAxis": [
+    -0.9166771948761111,
+    -0.39962847795679457
+  ],
+  "zAxis": [
+    0.39962847795679457,
+    -0.9166771948761111
+  ]
+}

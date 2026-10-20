@@ -170,4 +170,16 @@ class ExploreViewModelTest {
         assertFalse(vm.state.value.playing)
         assertEquals(0.2f, vm.state.value.progress?.fraction)
     }
+
+    @Test
+    fun `departure steps re-plan the hike within the allowed range`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(java.time.LocalTime.of(8, 0), vm.state.value.plan?.departure)
+        vm.onEvent(ExploreEvent.StepDeparture(+3))
+        assertEquals(java.time.LocalTime.of(9, 30), vm.state.value.plan?.departure)
+        vm.onEvent(ExploreEvent.StepDeparture(-100))
+        assertEquals(4 * 60, vm.state.value.departureMinutes)
+    }
 }

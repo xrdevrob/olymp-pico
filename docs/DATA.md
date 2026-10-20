@@ -7,7 +7,7 @@ where the data comes from, what it may be used for, and how to rebuild it.
 
 | Country | Hikes | Map styles | Elevation | Trail |
 |---|---|---|---|---|
-| Switzerland | Matterhorn · Hörnliweg, Eiger Trail, Pilatus · Tomlishorn, Rigi · Kulm–Kaltbad, Säntis · via Tierwis | `aerial` (default), `terrain` | swisstopo DTM2 (via Olymp) | Olymp (swissTLM3D network) |
+| Switzerland | Matterhorn · Hörnliweg, Eiger Trail, Pilatus · Tomlishorn, Rigi · Kulm–Kaltbad, Säntis · via Tierwis | `aerial` (default), `terrain` | swisstopo DTM2 (via Olymp; Matterhorn re-sampled on a larger tile, below) | Olymp (swissTLM3D network) |
 | China | Huangshan · Front Mountain Trail, Taishan · Red Gate Stairway, Huashan · North to West Peak, Emeishan · Golden Summit, Yulong Xueshan · Spruce Meadow | `terrain` only | Copernicus DEM GLO-30 | OpenStreetMap |
 
 Each hike has, per style, a landscape model (`<id>-landscape[-terrain].glb`, 0.5 m on the long side)
@@ -20,6 +20,8 @@ files have no suffix. Both styles of one hike use **identical geometry**, so mar
 | Data | Source | Licence / terms | Attribution string (shown in the app per style) |
 |---|---|---|---|
 | Swiss elevation, trail, SWISSIMAGE aerial | swisstopo, via Olymp's bundled `Olymp/Data/*.json` and `*-swissimage.jpg` (read-only at `~/Developer/olymp`) | swisstopo open government data (free, incl. commercial use, with attribution) | aerial: `© swisstopo`; terrain: `© swisstopo` |
+| Matterhorn tile (elevation + aerial) | swisstopo, fetched directly with Olymp's services: DTM2 via `https://api3.geo.admin.ch/rest/services/profile.json`, SWISSIMAGE via `https://wms.geo.admin.ch/` (layer `ch.swisstopo.swissimage`, EPSG:2056); route from Olymp | same | same (`© swisstopo`) |
+| Hike facts (`hike.facts`) | tourism, operator and news pages listed per hike in `tools/hike_facts.py` (`sources`), researched 2026-10-20 | facts only, rewritten in our own words | — |
 | China elevation | Copernicus DEM GLO-30, public COGs `https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{lat}_00_E{lon}_00_DEM/…_DEM.tif` | Copernicus DEM licence: free, worldwide, incl. commercial use, with attribution | `Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors` |
 | China trails and waypoints | OpenStreetMap via the Overpass API (`overpass-api.de`) | ODbL 1.0: attribution, and the derived database (our route lines) stays ODbL | (same string as above) |
 
@@ -34,12 +36,14 @@ map providers (Amap/Baidu/Tencent): those are GCJ-02/BD-09 and would be offset b
 
 ```
 tools/china_fetch.py      download + cache raw inputs         -> assets-src/raw/{dem,osm}/   (gitignored)
+tools/build_swiss_tile.py re-tile a Swiss hike (Matterhorn)   -> assets-src/terrain/<hike>.json + -swissimage.jpg/.json (raw cache: assets-src/raw/swiss/)
 tools/build_china.py      route + tile + resample (China)     -> assets-src/terrain/<hike>.json (Olymp schema v3)
 tools/build_models.py     GLBs for every hike and style       -> assets-src/models/ + copy to app/src/main/assets/models/
 tools/build_catalogue.py  carousel/hike catalogue             -> app/src/main/assets/catalogue.json
 tools/render_previews.py  software-rendered previews + mesh checks -> assets-src/previews/
 tools/validate_glb.mjs    Khronos glTF validator
-tools/hike_data.py        shared: schema loading, bilinear sampling, profile smoothing, climb
+tools/hike_data.py        shared: schema loading, bilinear sampling, profile smoothing, climb, tile -> WGS-84
+tools/hike_facts.py       researched practical facts per hike (catalogue `facts`)
 ```
 
 ### China data (`build_china.py`)
@@ -63,6 +67,36 @@ tools/hike_data.py        shared: schema loading, bilinear sampling, profile smo
    plus `summit` and extra diagnostics in `source`: OSM way ids, highway metres by class, raw
    ascent, steepest 30 m grade, the published reference figures). `build_models.py` and
    `build_catalogue.py` then handle China and Switzerland with the same code.
+
+### Matterhorn tile (`build_swiss_tile.py`)
+
+Olymp frames every Swiss tile tightly around its route (route bounding box + 260 m, 4.8 km for the
+Hörnliweg), so the Matterhorn summit sat on the tile edge and the round map showed a 2,100 m tall cut
+face. `build_swiss_tile.py` keeps everything from Olymp's file that the app relies on (route points,
+milestones, published distance 4.32 km / +788 / −114 m, milestone elevations, `xAxis`/`zAxis`, so
+`localNorth` and the app's `northXZ` are unchanged) and only moves and enlarges the square:
+
+- **Tile**: 6,500 m side (25.4 m grid, 257 × 257), centre LV95 2618306.4 / 1092227.3, i.e. 2,900 m
+  from Schwarzsee along Olymp's route axis (+30 m across). Schwarzsee is 338 m inside the disc rim,
+  the Hörnlihütte 200 m from the centre, the summit 1,374 m from the centre (1,876 m inside the rim).
+  Highest point on the rim is now 3,494 m (Olymp tile: 4,244 m, the summit ridge itself).
+- **Summit**: swissNAMES3D "Matterhorn" point LV95 **2617049 / 1091673** (DTM2 4,477 m at that point;
+  the 25 m grid gives 4,465 m). The approximate 2617465 / 1091650 in the task brief is ~420 m east
+  of the summit, on the east face at ~3,870 m. Stored as `summit` in the hike JSON.
+- **Elevation**: `profile.json` (DTM2 for all 66,049 samples), one 257-point profile per grid row,
+  exactly as Olymp's `generate_hiking_data.py sample_grid` (row → local z, column → local x).
+- **Aerial**: one 4096 × 4096 WMS GetMap of the tile's axis-aligned LV95 bounds
+  (`BBOX=2614404,1088221,2622576,1096393`, 2.0 m/px), rotated into the tile frame with an exact
+  affine resample (corners verified against the georeference, as Olymp's
+  `generate_terrain_imagery.swift` does) and stored at 3.0 m/px (2,167 px, JPEG q92). The south-east
+  corner shows the seam between Swiss and Italian imagery in SWISSIMAGE; it is near the rim.
+- Route points and milestones are converted to LV95 with Olymp's georeference and back to the new
+  tile's normalized x/z; the polyline length is unchanged (4.316 km), milestone elevations stay
+  Olymp's (the new grid gives Schwarzsee 2,586 vs 2,587 m, Hörnlihütte 3,263 vs 3,263 m; recorded as
+  `tileElevationMeters`).
+- Output `assets-src/terrain/matterhorn-hoernliweg.json` (+ `-swissimage.jpg/.json`) is picked up by
+  `hike_data.hike_path()` in preference to Olymp's file, so both styles use it. Landscapes now show
+  6.5 km instead of 4.8 km at the same 0.5 m size (scale 0.5/6500), so the trail looks shorter.
 
 ### Terrain style texture (`build_models.relief_image`)
 
@@ -94,6 +128,11 @@ The aerial style is unchanged (2048 px landscapes / 1024 px pucks from SWISSIMAG
   tile grid, then a ~180 m distance-weighted moving average (`hike_data.smooth_profile`), then
   resampled to 64 points. Swiss published `distanceKm/ascentM/descentM` are unchanged; China
   ascent/descent are computed from the same smoothed profile.
+- `startLatLon` = WGS-84 [lat, lon] (5 decimals) of the first route point (Swiss: LV95 → WGS-84 via
+  pyproj; China: tile aeqd → WGS-84); `timeZone` = `Europe/Zurich` / `Asia/Shanghai`.
+- `facts` = `{difficulty, bestMonths, accessEn/Zh, liftEn/Zh, stopsEn/Zh, noteEn/Zh, sources}` from
+  `tools/hike_facts.py`; `build_catalogue.py` asserts the contract (grade T1–T6, months 1–12 sorted,
+  access/lift/stops ≤ 80 chars, note ≤ 90, En/Zh both null or both set, https sources).
 - `milestones[].model` and `routeModel` are normalised to the landscape bounding box (unchanged
   convention). China milestone `elevationM` is the published value where one is well known
   (summits, Zhongtianmen, South Gate, Leidongping, Jieyin Hall), otherwise the DEM; on Huashan
@@ -105,6 +144,7 @@ From the project root (Python deps via uv; validator via npm in `tools/`):
 
 ```sh
 uv run --project tools python tools/china_fetch.py          # once; needs network (DEM ~45 MB/tile, Overpass)
+uv run --project tools python tools/build_swiss_tile.py     # Matterhorn tile; network once (~260 profile calls + 1 WMS image), then cached
 uv run --project tools python tools/build_china.py --debug  # offline from assets-src/raw/
 uv run --project tools python tools/build_models.py         # all hikes, all styles; installs into the app
 uv run --project tools python tools/build_catalogue.py
@@ -118,8 +158,9 @@ deleted/merged OSM element will fail loudly). All later steps are offline and de
 
 ## Results (2026-10-20)
 
-Size of everything in `app/src/main/assets/models`: **24.8 MB** (budget 30 MB; aerial ≈ 11.5 MB,
-terrain ≈ 13.2 MB). Every landscape 34,304 triangles, every puck 15,120 (same as before).
+Size of everything in `app/src/main/assets/models`: **20.4 MB** (budget 22 MB; aerial ≈ 8.6 MB,
+terrain ≈ 11.7 MB; updated after the Matterhorn re-tile). Every landscape 27,320 triangles, every puck 15,120.
+Matterhorn (6.5 km tile): landscape 1.23 MB aerial / 0.81 MB terrain, puck 0.63 / 0.38 MB.
 Khronos validator: 0 errors, 0 warnings on all 30 GLBs (info only: 1536 px texture is NPOT, fine on GLES 3).
 
 | Hike | Route km (computed / published) | Ascent / descent (m) | Start → finish (shown; DEM) | Max 30 m grade |
@@ -170,3 +211,43 @@ below the east face.
 ## In-app credit line
 
 The app shows a short credit in the hike control strip ("© swisstopo" or "Copernicus DEM · © OpenStreetMap", see `short_attribution()` in tools/build_catalogue.py). The full attribution strings above must appear in the store listing and an in-app About/credits screen before submission.
+
+## Hike facts (catalogue `facts`)
+
+Researched 2026-10-20 (sources per hike in `tools/hike_facts.py`). Conservative choices; details that
+change (lift seasons, closures) should be re-checked before release.
+
+| Hike | Grade | Grade basis | Best months |
+|---|---|---|---|
+| Matterhorn · Hörnliweg | T4 | zermatt.swiss (trail no. 27, "demanding") | 7–9 (Hörnlihütte season ≈ July–mid Sept) |
+| Eiger Trail | T2 | inferred: jungfrau.ch "moderate", no official T grade found | 7–10 (opens when snow-free, usually early July) |
+| Pilatus · Tomlishorn | T2 | wegwandern.ch T2 (luzern.com "easy") | 6–10 |
+| Rigi · Kulm–Kaltbad | T1 | inferred: easy, partly asphalt | 5–10 (also a winter trail) |
+| Säntis · via Tierwis | T3 | SummitPost / common guide grade; no SchweizMobil grade found | 7–10 |
+| Huangshan · Front Mountain | T2 (**estimated**) | engineered stone steps with railings, long and steep, no scrambling | 3–11 (open all year; Dec–Feb icy) |
+| Taishan · Red Gate | T2 (**estimated**) | paved stairway with railings, strenuous, not technical | 4–11 (open all year; winter ice) |
+| Huashan · North to West Peak | T3 (**estimated**) | very steep, exposed cliff stairs with chains (Green Dragon Ridge); Plank Walk not included | 4–11 |
+| Emeishan · Golden Summit | T2 (**estimated**) | stone stairway near 3,000 m, not technical | 5–10 (snow/ice Dec–Apr) |
+| Yulong Xueshan · Spruce Meadow | T1 (**estimated**) | boardwalk, little climbing, but ~3,200 m altitude | 4–11 (ropeway stops on snow days) |
+
+All China grades are SAC-equivalent estimates by us; SAC grades are not used in China. The catalogue
+field holds the bare grade ("T2"); the app should label China grades as estimates if it shows them.
+
+Uncertainties and things to re-check:
+
+- **Säntis cable car** closed for a rebuild from 1 May 2026; reports say a few trips may resume in late
+  autumn 2026, official reopening spring 2027 (freizeit.ch, iamexpat.ch). The summit restaurant is
+  closed during the works; whether Alter Säntis is open in 2026 was not verified. `liftEn` mentions
+  the closure — update it when the new cable car runs.
+- **Yak Meadow ropeway** (Yulong) closed since 4 March 2026 for rebuilding, new ropeway expected 2028 —
+  source is a stock-market news report quoting the operator, not an official notice.
+- **Huangshan Lotus Peak** closed since 1 Dec 2023 (3–5-year rotation); no reopening found up to Oct 2026.
+- Hörnlihütte 2026 season dates and the fixed ropes/chains detail come from non-official sources
+  (Komoot, guides); zermatt.swiss does not mention ropes.
+- Published figures that differ from ours (we keep Olymp's numbers, as required): zermatt.swiss
+  gives the Hörnliweg +693 m (we show +788 m), jungfrau.ch gives the Eiger Trail 6.1 km (we show
+  5.73 km), luzern.com gives Rigi Kulm–Kaltbad ~4.0 km / −314 m (we show 4.49 km / −397 m), Komoot
+  gives the Spruce Meadow walk ~2.45 km (we show 3.65 km including the meadow loop).
+- China facts come mostly from Chinese news/travel sites (GMW, China Daily, Xinhua, Sina, Ctrip);
+  park websites and WeChat mini-programs could not be checked. Shuttle/bus routings, Taishan cableway
+  hours, and named inns/kiosks were not verified individually.

@@ -10,6 +10,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -72,6 +74,8 @@ private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
 private const val STYLE_FADE_MS = 400
 
+private const val MAP_DRAG_DEG_PER_DP = 0.35f
+
 private const val HIKER_ID = "hiker"
 private fun waypointId(index: Int) = "waypoint-$index"
 
@@ -115,6 +119,7 @@ internal fun TrailLandscape(
     onSelectWaypoint: (Int) -> Unit,
     onDismissWaypoint: () -> Unit,
     onLoadFailed: () -> Unit,
+    onRotateMap: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -123,7 +128,15 @@ internal fun TrailLandscape(
     val appear = remember(hike.id) { Animatable(0f) }
     var ready by remember(hike.id) { mutableStateOf(false) }
 
-    Box(modifier.fillMaxSize().semantics { contentDescription = description }) {
+    Box(
+        modifier
+            .fillMaxSize()
+            .semantics { contentDescription = description }
+            // Drag sideways across the map to turn it (the compass does the same at finer resolution).
+            .pointerInput(hike.id) {
+                detectHorizontalDragGestures { _, amount -> onRotateMap(amount.toDp().value * MAP_DRAG_DEG_PER_DP) }
+            },
+    ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
         SpatialView(
             modifier = Modifier.fillMaxSize(),

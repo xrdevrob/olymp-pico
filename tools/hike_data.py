@@ -14,7 +14,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 OLYMP_DATA = Path("/Users/rob/Developer/olymp/Olymp/Data")   # read-only Swiss source
-CHINA_DATA = ROOT / "assets-src" / "terrain"                 # written by build_china.py
+# Local hike files, preferred over Olymp's: China (build_china.py) and re-tiled Swiss hikes
+# (build_swiss_tile.py, e.g. the Matterhorn tile recentred to include the summit).
+CHINA_DATA = ROOT / "assets-src" / "terrain"
 
 PROFILE_SMOOTHING_M = 180.0  # width of the distance-weighted moving average applied to elevation profiles
 
@@ -78,6 +80,29 @@ def climb(elev: np.ndarray) -> tuple[float, float]:
     """Total ascent and descent (m) of an elevation series."""
     diff = np.diff(elev)
     return float(diff[diff > 0].sum()), float(-diff[diff < 0].sum())
+
+
+def tile_to_lonlat(data: dict, x, z) -> tuple[float, float]:
+    """WGS-84 (lon, lat) of normalized tile coordinates (x, z).
+
+    Swiss (Olymp): LV95 = origin + xAxis*(x-0.5)*W + zAxis*(z-0.5)*D, origin = tile centre.
+    China (build_china.py): aeqd metres = origin + xAxis*x*W + zAxis*z*D, origin = south-west corner,
+    with the projection in georeference.crs.
+    """
+    from pyproj import Transformer
+
+    tile = data["tile"]
+    ref = tile["georeference"]
+    w, d = tile["horizontalMeters"]
+    o, xa, za = ref["origin"], ref["xAxis"], ref["zAxis"]
+    if "crs" in ref:
+        fx, fz, crs = x * w, z * d, ref["crs"]
+    else:
+        fx, fz, crs = (x - 0.5) * w, (z - 0.5) * d, "EPSG:2056"
+    e = o[0] + xa[0] * fx + za[0] * fz
+    n = o[1] + xa[1] * fx + za[1] * fz
+    lon, lat = Transformer.from_crs(crs, "EPSG:4326", always_xy=True).transform(e, n)
+    return float(lon), float(lat)
 
 
 def route_profile(data: dict) -> tuple[np.ndarray, np.ndarray]:

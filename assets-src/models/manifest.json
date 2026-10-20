@@ -29,12 +29,12 @@
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.25985,
+      0.20244,
       0.5
     ],
     "puckSizeMeters": [
       0.16,
-      0.12556,
+      0.09737,
       0.16
     ],
     "frame": {
@@ -44,20 +44,20 @@
         0.916677
       ],
       "tileMeters": [
-        4805.12783750755,
-        4805.12783750755
+        6500.0,
+        6500.0
       ],
       "landscape": {
-        "scale": 0.000104056,
-        "verticalScale": 0.000104056,
-        "minElevation": 2113.426278027,
+        "scale": 7.6923e-05,
+        "verticalScale": 7.6923e-05,
+        "minElevation": 2036.262914869,
         "baseOffset": 0.015,
         "vertices": 13149
       },
       "puck": {
-        "scale": 3.3298e-05,
-        "verticalScale": 4.9947e-05,
-        "minElevation": 2114.367363747,
+        "scale": 2.4615e-05,
+        "verticalScale": 3.6923e-05,
+        "minElevation": 2038.728364782,
         "baseOffset": 0.008
       }
     }

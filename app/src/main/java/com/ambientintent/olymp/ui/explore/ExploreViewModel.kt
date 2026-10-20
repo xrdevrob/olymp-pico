@@ -3,6 +3,7 @@ package com.ambientintent.olymp.ui.explore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambientintent.olymp.domain.usecase.CarouselLayoutUseCase
+import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
@@ -22,6 +23,7 @@ class ExploreViewModel(
     private val loadCatalogue: LoadCatalogueUseCase,
     private val hikeProgress: HikeProgressUseCase,
     private val playback: HikePlaybackUseCase = HikePlaybackUseCase(),
+    private val planHike: HikePlanUseCase = HikePlanUseCase(),
     /** Events replayed once the catalogue has loaded (debug launch scripts). */
     private val startupEvents: List<ExploreEvent> = emptyList(),
 ) : ViewModel() {
@@ -75,11 +77,16 @@ class ExploreViewModel(
                 val mountain = it.frontMountain
                 val hike = mountain?.hike
                 if (it.mode != ExploreMode.Carousel || hike == null) it
-                else it.copy(mode = ExploreMode.Hike(mountain.id), progress = hikeProgress(hike, 0f), mapRotationDeg = 0f)
+                else it.copy(
+                    mode = ExploreMode.Hike(mountain.id),
+                    progress = hikeProgress(hike, 0f),
+                    mapRotationDeg = 0f,
+                    plan = planHike(hike, it.departureMinutes),
+                )
             }
 
             ExploreEvent.BackToCarousel -> _state.update {
-                it.copy(mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null)
+                it.copy(mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false)
             }
 
             ExploreEvent.LandscapeFailed -> _state.update {
@@ -115,6 +122,17 @@ class ExploreViewModel(
                 val hike = it.activeMountain?.hike ?: return@update it
                 val milestone = hike.milestones.getOrNull(event.index) ?: return@update it
                 it.copy(progress = hikeProgress(hike, hikeProgress.fractionOf(hike, milestone)))
+            }
+
+            is ExploreEvent.StepDeparture -> _state.update {
+                val hike = it.activeMountain?.hike ?: return@update it
+                val departure = (it.departureMinutes + event.steps * HikePlanUseCase.DEPARTURE_STEP_MIN)
+                    .coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)
+                it.copy(departureMinutes = departure, plan = planHike(hike, departure))
+            }
+
+            is ExploreEvent.ShowPlan -> _state.update {
+                it.copy(planOpen = event.open && it.mode is ExploreMode.Hike && it.plan != null)
             }
 
             ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()

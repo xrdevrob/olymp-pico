@@ -52,6 +52,7 @@ internal fun ControlStrip(
     onResetNorth: () -> Unit,
     playing: Boolean,
     onTogglePlay: () -> Unit,
+    onOpenPlan: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -77,6 +78,10 @@ internal fun ControlStrip(
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
                 )
+            }
+            val planLabel = stringResource(R.string.plan_open)
+            IconButton(onClick = onOpenPlan, modifier = Modifier.semantics { contentDescription = planLabel }) {
+                Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = planLabel)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
                 StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)

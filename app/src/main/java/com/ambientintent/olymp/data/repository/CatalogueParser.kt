@@ -3,6 +3,7 @@ package com.ambientintent.olymp.data.repository
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.Hike
+import com.ambientintent.olymp.domain.model.HikeFacts
 import com.ambientintent.olymp.domain.model.LocalizedText
 import com.ambientintent.olymp.domain.model.MapStyle
 import com.ambientintent.olymp.domain.model.MapStyleId
@@ -89,6 +90,9 @@ object CatalogueParser {
         val profile: List<List<Double>>,
         val routeModel: List<List<Float>>,
         val northXZ: List<Float>,
+        val startLatLon: List<Double>,
+        val timeZone: String,
+        val facts: FactsDto,
     ) {
         fun toDomain() = Hike(
             id = id,
@@ -106,7 +110,36 @@ object CatalogueParser {
             route = routeModel.map { it.toModelPoint() },
             northX = northXZ[0],
             northZ = northXZ[1],
+            startLat = startLatLon[0],
+            startLon = startLatLon[1],
+            timeZone = timeZone,
+            facts = facts.toDomain(),
         )
+    }
+
+    @Serializable
+    private data class FactsDto(
+        val difficulty: String,
+        val bestMonths: List<Int>,
+        val accessEn: String,
+        val accessZh: String,
+        val liftEn: String? = null,
+        val liftZh: String? = null,
+        val stopsEn: String? = null,
+        val stopsZh: String? = null,
+        val noteEn: String? = null,
+        val noteZh: String? = null,
+    ) {
+        fun toDomain() = HikeFacts(
+            difficulty = difficulty.also { require(Regex("T[1-6]").matches(it)) { "Bad SAC grade $it" } },
+            bestMonths = bestMonths.toSet(),
+            access = LocalizedText(accessEn, accessZh),
+            lift = text(liftEn, liftZh),
+            stops = text(stopsEn, stopsZh),
+            note = text(noteEn, noteZh),
+        )
+
+        private fun text(en: String?, zh: String?) = if (en != null && zh != null) LocalizedText(en, zh) else null
     }
 
     @Serializable

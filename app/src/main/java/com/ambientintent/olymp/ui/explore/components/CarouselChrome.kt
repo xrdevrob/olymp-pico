@@ -11,6 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
@@ -18,6 +20,7 @@ import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.Mountain
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
+import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PageControl
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.SegmentControl
@@ -54,13 +57,18 @@ internal fun CarouselBar(
     count: Int,
     onSelectIndex: (Int) -> Unit,
     onExplore: () -> Unit,
+    onOpenCredits: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier.width(900.dp).padding(horizontal = 24.dp, vertical = 16.dp),
+        modifier.width(960.dp).padding(start = 12.dp, end = 24.dp, top = 16.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
+        val creditsLabel = stringResource(R.string.credits_open)
+        IconButton(onClick = onOpenCredits, modifier = Modifier.semantics { contentDescription = creditsLabel }) {
+            Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = creditsLabel)
+        }
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(200.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
@@ -89,6 +97,9 @@ internal fun CarouselBar(
                     Stat(R.drawable.ic_route, km(hike.distanceKm))
                     Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM))
                     Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM))
+                    hike.facts?.let {
+                        Text(it.difficulty, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+                    }
                 }
             } else {
                 Text(

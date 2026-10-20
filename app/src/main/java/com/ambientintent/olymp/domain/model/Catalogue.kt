@@ -47,6 +47,24 @@ data class Hike(
     /** Geographic north as a unit vector (x, z) in the landscape model's horizontal plane. */
     val northX: Float,
     val northZ: Float,
+    /** Route start, WGS-84. */
+    val startLat: Double = 0.0,
+    val startLon: Double = 0.0,
+    /** IANA time zone of the trailhead, e.g. "Europe/Zurich". */
+    val timeZone: String = "UTC",
+    val facts: HikeFacts? = null,
+)
+
+/** Practical facts for planning; optional texts are null when they do not apply. */
+data class HikeFacts(
+    /** SAC hiking scale, "T1" (easy) to "T6" (very difficult alpine). */
+    val difficulty: String,
+    /** Months (1–12) when the route is normally open and snow-free. */
+    val bestMonths: Set<Int>,
+    val access: LocalizedText,
+    val lift: LocalizedText?,
+    val stops: LocalizedText?,
+    val note: LocalizedText?,
 )
 
 enum class MapStyleId { Aerial, Terrain }

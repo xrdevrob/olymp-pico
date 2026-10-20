@@ -43,4 +43,37 @@
 
     <string name="unavailable_title">无法打开该地形</string>
     <string name="unavailable_body">%1$s · %2$s 的地形未能加载。轮播中的位置已保留。</string>
+    <string name="credits_open">致谢与数据来源</string>
+    <string name="credits_title">致谢</string>
+    <string name="credits_swiss_heading">瑞士</string>
+    <string name="credits_swiss_body">高程、徒步路线及 SWISSIMAGE 航拍影像 © swisstopo。</string>
+    <string name="credits_copernicus_heading">中国高程数据</string>
+    <string name="credits_copernicus_body">包含经修改的 Copernicus DEM 数据：© DLR e.V. 2010–2014 及 © Airbus Defence and Space GmbH 2014–2018，由欧盟和欧洲航天局在 COPERNICUS 计划下提供；保留所有权利。</string>
+    <string name="credits_osm_heading">中国步道数据</string>
+    <string name="credits_osm_body">© OpenStreetMap 贡献者。步道数据依据开放数据库许可协议（ODbL）提供（openstreetmap.org/copyright）。</string>
+    <string name="credits_version">Olymp %1$s</string>
+    <string name="plan_open">规划此路线</string>
+    <string name="plan_title">%1$s · %2$s</string>
+    <string name="plan_grade">难度</string>
+    <string name="plan_grade_value">%1$s · %2$s</string>
+    <string name="plan_grade_value_estimated">%1$s · %2$s（估计）</string>
+    <string name="plan_season">最佳月份</string>
+    <string name="plan_out_of_season">今天不在常规季节内：请确认步道与缆车情况。</string>
+    <string name="plan_access">如何到达</string>
+    <string name="plan_lift">缆车</string>
+    <string name="plan_stops">途中补给</string>
+    <string name="plan_start">出发时间</string>
+    <string name="plan_arrive">到达</string>
+    <string name="plan_arrive_value">%1$s（步行 %2$s）</string>
+    <string name="plan_sunset">今日日落</string>
+    <string name="plan_daylight_ok">还有 %1$s 的日照余量</string>
+    <string name="plan_daylight_tight">时间紧张：距日落仅 %1$s</string>
+    <string name="plan_daylight_dark">将在日落后 %1$s 才到达</string>
+    <string name="plan_sunset_note">日落时间按起点计算，未考虑地形；山谷中天色会更早变暗。</string>
+    <string name="sac_t1">徒步</string>
+    <string name="sac_t2">山地徒步</string>
+    <string name="sac_t3">高难度山地徒步</string>
+    <string name="sac_t4">高山徒步</string>
+    <string name="sac_t5">高难度高山徒步</string>
+    <string name="sac_t6">艰难高山徒步</string>
 </resources>

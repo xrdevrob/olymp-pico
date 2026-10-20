@@ -15,7 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-from hike_data import bilinear, climb, elevation_grid, load_hike_data, route_profile, route_xz
+from hike_data import bilinear, climb, elevation_grid, load_hike_data, route_profile, route_xz, tile_to_lonlat
+from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "assets-src/models/manifest.json"
@@ -146,11 +147,37 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "landscapeSizeM": size,
         "puckSizeM": entry["puckSizeMeters"],
         "milestones": milestones,
+        # Route start (WGS-84, from the first route point) and local time zone, for sunrise/sunset etc.
+        "startLatLon": start_lat_lon(data),
+        "timeZone": "Asia/Shanghai" if entry["id"] in CHINA else "Europe/Zurich",
+        "facts": hike_facts(entry["id"]),
         "profile": elevation_profile(data),
         "routeModel": route_model_points(data, entry["frame"], size),
         # Geographic north as a unit vector in the landscape model's x/z plane (for the compass).
         "northXZ": entry["frame"]["northXZ"],
     }
+
+
+def start_lat_lon(data: dict) -> list[float]:
+    p = data["route"]["points"][0]
+    lon, lat = tile_to_lonlat(data, p["x"], p["z"])
+    return [round(lat, 5), round(lon, 5)]
+
+
+def hike_facts(hike_id: str) -> dict:
+    """Practical facts (tools/hike_facts.py), checked against the catalogue contract."""
+    facts = {k: FACTS[hike_id][k] for k in FACT_KEYS}
+    assert facts["difficulty"] in {f"T{i}" for i in range(1, 7)}, hike_id
+    months = facts["bestMonths"]
+    assert months and months == sorted(set(months)) and all(1 <= m <= 12 for m in months), hike_id
+    for key, limit in FACT_LIMITS.items():
+        value = facts[key]
+        assert value is None or (isinstance(value, str) and 0 < len(value) <= limit), (hike_id, key, value)
+        pair = key[:-2] + ("Zh" if key.endswith("En") else "En")
+        assert (value is None) == (facts[pair] is None), (hike_id, key)
+    assert facts["accessEn"] and facts["accessZh"] and facts["noteEn"] and facts["noteZh"], hike_id
+    assert facts["sources"] and all(u.startswith("https://") for u in facts["sources"]), hike_id
+    return facts
 
 
 def mountains(manifest: list[dict], table: dict, mountain_id) -> list[dict]:
