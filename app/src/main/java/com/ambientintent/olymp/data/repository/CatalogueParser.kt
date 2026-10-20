@@ -183,13 +183,23 @@ object CatalogueParser {
             elevationM = elevationM,
             model = model.toModelPoint(),
             splat = splat?.let {
-                PlaceSplat(it.asset, it.format, PhotoCredit(it.credit.title, it.credit.author, it.credit.license, it.credit.url))
+                PlaceSplat(
+                    asset = it.asset,
+                    bands = it.bands,
+                    format = it.format,
+                    credit = PhotoCredit(it.credit.title, it.credit.author, it.credit.license, it.credit.url),
+                )
             },
         )
     }
 
     @Serializable
-    private data class SplatDto(val asset: String, val format: String = "spz", val credit: CreditDto)
+    private data class SplatDto(
+        val asset: String,
+        val bands: List<String> = emptyList(),
+        val format: String = "spz",
+        val credit: CreditDto,
+    )
 
     @Serializable
     private data class CreditDto(val title: String, val author: String, val license: String, val url: String)
