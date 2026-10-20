@@ -1,14 +1,12 @@
-"""Turn a 360-degree splat world (Marble, or SPAG4d on Runpod) into an app place scene.
+"""Turn a 360-degree splat world into an app place scene.
 
-The input is a splat with the viewer at its origin (Marble: the input photo's camera; SPAG4d: the
-panorama's centre). This converts it to the app's frame (RUB: x right, y up, z back), metres,
+The input is a splat with the viewer at its origin (the panorama's centre). This converts it to the app's frame (RUB: x right, y up, z back), metres,
 merges it to a Gaussian budget with spherical (around-the-viewer) binning, writes SPZ, and a sidecar
 in the same shape as tools/splats/splats.py so build_catalogue.py and the app use it unchanged.
 No surround dome: the world itself surrounds the viewer.
 
     uv run --project tools/splats python tools/splats/place_world.py <hike> <input.ply|.spz> \
-        --source marble|spag4d [--frame opencv|rub|auto] [--metres-per-unit X] \
-        [--world-json world.json] [--gaussians 500000] [--credit-json credit.json] [--variant name] [--activate]
+        [--frame opencv|rub|auto] [--metres-per-unit X] [--gaussians 500000] [--credit-json credit.json] [--variant name] [--activate]
 
 Outputs (staging, always):  assets-src/raw/worlds/<hike>/<variant>.spz and .json
 With --activate:            app/src/main/assets/splats/<hike>-finish.spz and assets-src/splats/<hike>-finish.json
@@ -103,10 +101,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("hike")
     ap.add_argument("input", type=Path)
-    ap.add_argument("--source", choices=["marble", "spag4d"], required=True)
     ap.add_argument("--frame", choices=["opencv", "rub", "auto"], default=None)
     ap.add_argument("--metres-per-unit", type=float, default=None)
-    ap.add_argument("--world-json", type=Path, help="Marble world JSON (metric scale, ground offset)")
     ap.add_argument("--gaussians", type=int, default=500_000)
     ap.add_argument("--credit-json", type=Path, help="photo/panorama credit {title, author, license, url}")
     ap.add_argument("--place", default=None)
@@ -114,15 +110,9 @@ def main() -> None:
     ap.add_argument("--activate", action="store_true")
     args = ap.parse_args()
 
-    variant = args.variant or args.source
-    frame = args.frame or ("opencv" if args.source == "marble" else "auto")
-    k = args.metres_per_unit
-    ground = None
-    if args.world_json:
-        meta = json.loads(args.world_json.read_text())["assets"]["splats"]["semantics_metadata"] or {}
-        k = k or meta.get("metric_scale_factor")
-        ground = meta.get("ground_plane_offset")
-    k = k or 1.0
+    variant = args.variant or "sharp360"
+    frame = args.frame or "auto"
+    k = args.metres_per_unit or 1.0
 
     s = load(args.input)
     n_in = len(s)
@@ -148,8 +138,7 @@ def main() -> None:
         "asset": f"splats/{args.hike}-finish.spz", "format": "spz", "bytes": nbytes,
         "gaussians": {"input": n_in, "final": len(s)},
         "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
-        "source": {"kind": args.source, "file": args.input.name, "inputFrame": frame, "metresPerUnit": k,
-                   "groundPlaneOffset": ground, "variant": variant},
+        "source": {"file": args.input.name, "inputFrame": frame, "metresPerUnit": k, "variant": variant},
         # Same keys as splats.py sidecars: scale 1 (already metres), camera at the origin looking ahead.
         "transform": {"scale": 1.0, "depthRemap": {"farthestAfterM": round(farthest, 1)}},
         "camera": {"position": [0.0, 0.0, 0.0], "forward": [0.0, 0.0, -1.0], "up": [0.0, 1.0, 0.0]},

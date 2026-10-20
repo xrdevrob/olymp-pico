@@ -1,4 +1,4 @@
-"""Prepare a place panorama for the Runpod pipeline: a 2:1 equirectangular JPEG, filled to a full sphere.
+"""Prepare a place panorama for the 360-degree SHARP pipeline: a 2:1 equirectangular JPEG, filled to a full sphere.
 
 A full sphere (2:1) is resized as is. A 360-degree strip (wider than 2:1) covers the whole horizon
 but only a band of latitudes (--horizon says where the horizon is in it); the sky above and the ground below it are
