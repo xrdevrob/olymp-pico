@@ -80,11 +80,18 @@ class ExploreViewModel(
                 else ExploreEvent.BringToFront(event.index),
             )
 
+            ExploreEvent.RequestExplore -> _state.update {
+                if (it.mode == ExploreMode.Carousel && it.frontMountain?.hike != null) it.copy(exploreRequested = true) else it
+            }
+
+            is ExploreEvent.Wait -> Unit
+
             ExploreEvent.ExploreFront -> _state.update {
                 val mountain = it.frontMountain
                 val hike = mountain?.hike
                 if (it.mode != ExploreMode.Carousel || hike == null) it
                 else it.copy(
+                    exploreRequested = false,
                     mode = ExploreMode.Hike(mountain.id),
                     progress = hikeProgress(hike, 0f),
                     mapRotationDeg = 0f,
@@ -156,6 +163,14 @@ class ExploreViewModel(
         }
     }
 
+    /** Replays launch-script events in order, honouring [ExploreEvent.Wait] pauses. */
+    private fun replay(events: List<ExploreEvent>) {
+        if (events.isEmpty()) return
+        viewModelScope.launch {
+            events.forEach { if (it is ExploreEvent.Wait) delay(it.millis) else onEvent(it) }
+        }
+    }
+
     private fun startPlayback() {
         val start = _state.value
         val hike = start.activeMountain?.hike ?: return
@@ -204,7 +219,7 @@ class ExploreViewModel(
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
                     _state.update { it.copy(loading = false, catalogues = catalogues) }
-                    startupEvents.forEach(::onEvent)
+                    replay(startupEvents)
                 }
                 .onFailure { e -> _state.update { it.copy(loading = false, error = e.message ?: e.toString()) } }
         }

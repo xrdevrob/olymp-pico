@@ -37,6 +37,8 @@ data class ExploreUiState(
     val planOpen: Boolean = false,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
     val revealedPlace: Int? = null,
+    /** Explore was asked for: the carousel plays its morph, then sends [ExploreEvent.ExploreFront]. */
+    val exploreRequested: Boolean = false,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -67,6 +69,10 @@ sealed interface ExploreEvent {
     /** A tap on a carousel item: explores the front item, otherwise rotates to it. */
     data class TapItem(val index: Int) : ExploreEvent
     data object ExploreFront : ExploreEvent
+    /** Start the puck-to-map morph for the front mountain (Explore button, tap on the front puck). */
+    data object RequestExplore : ExploreEvent
+    /** A scripted pause between replayed debug events (debug/staging launch scripts only). */
+    data class Wait(val millis: Long) : ExploreEvent
     data object BackToCarousel : ExploreEvent
     data class SetProgress(val fraction: Float) : ExploreEvent
     data class JumpToMilestone(val index: Int) : ExploreEvent

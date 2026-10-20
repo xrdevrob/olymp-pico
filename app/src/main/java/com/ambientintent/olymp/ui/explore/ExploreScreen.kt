@@ -21,7 +21,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,7 +48,6 @@ import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 // design-spec.json responsiveRules `compact-volume`.
 private const val COMPACT_MAX_WIDTH_DP = 880
@@ -155,15 +153,13 @@ private fun CarouselState(
 
     // Explore: morph the front puck into the landscape, then hand over to the hike view.
     val explore = remember { Animatable(0f) }
-    val scope = rememberCoroutineScope()
-    val startExplore: () -> Unit = {
-        if (front.hike != null && explore.value == 0f) {
-            scope.launch {
-                explore.animateTo(1f, tween(EXPLORE_MORPH_MS, easing = EaseInOutCubic))
-                onEvent(ExploreEvent.ExploreFront)
-            }
+    LaunchedEffect(state.exploreRequested) {
+        if (state.exploreRequested && front.hike != null && explore.value == 0f) {
+            explore.animateTo(1f, tween(EXPLORE_MORPH_MS, easing = EaseInOutCubic))
+            onEvent(ExploreEvent.ExploreFront)
         }
     }
+    val startExplore: () -> Unit = { onEvent(ExploreEvent.RequestExplore) }
 
     Box(Modifier.fillMaxSize()) {
         MountainCarousel(

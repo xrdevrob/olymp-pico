@@ -32,7 +32,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
-         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`.
+         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
@@ -45,6 +45,11 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "rotate" -> arg?.toIntOrNull()?.let { ExploreEvent.RotateBy(it) }
                 "front" -> arg?.toIntOrNull()?.let { ExploreEvent.BringToFront(it) }
                 "explore" -> ExploreEvent.ExploreFront
+                "tap-explore" -> ExploreEvent.RequestExplore
+                "wait" -> arg?.toLongOrNull()?.let { ExploreEvent.Wait(it) }
+                "hide-place" -> ExploreEvent.HidePlace
+                "back" -> ExploreEvent.BackToCarousel
+                "close-plan" -> ExploreEvent.ShowPlan(false)
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }
                 "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
                 "rotate-map" -> arg?.toFloatOrNull()?.let { ExploreEvent.RotateMap(it) }
