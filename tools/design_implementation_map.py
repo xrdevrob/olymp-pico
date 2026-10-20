@@ -1,0 +1,216 @@
+"""Writes .scratch/design_implementation_map.json, the receipt PICO's design-fidelity gate checks.
+
+Run:  python3 tools/design_implementation_map.py
+
+The receipt pins design-spec.json by SHA-256, so rerun this after every spec revision, and
+re-check the code against the spec first: the implementation projection is the checker's own
+projection of the spec, and it is only true while the code still matches it. Each source
+mapping names the file, symbols and literal source tokens that implement a design entity;
+the checker fails if any token disappears from its file.
+"""
+import hashlib, importlib.util, json, sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+spec_path = ROOT / ".scratch/design-spec.json"
+chk = ROOT / ".claude/skills/spatial-design-to-app/scripts/check_design_fidelity.py"
+m = importlib.util.spec_from_file_location("cdf", chk); cdf = importlib.util.module_from_spec(m); m.loader.exec_module(cdf)
+spec = json.loads(spec_path.read_text())
+contract = cdf.build_contract(spec)
+
+K = "app/src/main/java/com/ambientintent/olymp/"
+UI = K + "ui/explore/"
+C = UI + "components/"
+M = []
+def add(file, symbols, evidence, refs): M.append({"file": file, "symbols": symbols, "evidence": evidence, "design_refs": refs})
+
+add(K + "Main.kt", ["mainApp", "DefaultWindowContainer"],
+    ["DefaultWindowContainer {", "minWidth = 800.dp", "maxWidth = 1440.dp", "maxDepth = 1440.dp"], ["surface:hike-volume"])
+add(UI + "ExploreUiState.kt", ["ExploreUiState", "ExploreMode"],
+    ["val mode: ExploreMode = ExploreMode.Carousel", "data object Carousel : ExploreMode"], ["state-model:initial"])
+add(UI + "ExploreScreen.kt", ["ExploreContent"],
+    ["BoxWithConstraints(modifier.fillMaxSize())", "AnimatedContent("], ["node:hike-volume"])
+add(UI + "ExploreScreen.kt", ["COMPACT_MAX_WIDTH_DP", "ExploreContent"],
+    ["COMPACT_MAX_WIDTH_DP = 880", "maxWidth.value <= COMPACT_MAX_WIDTH_DP"], ["responsive-rule:compact-volume"])
+add(UI + "ExploreScreen.kt", ["CarouselState"],
+    ["private fun CarouselState(", "Box(Modifier.fillMaxSize()) {"], ["state:carousel", "node:carousel-root"])
+add(UI + "ExploreScreen.kt", ["LandscapeState"],
+    ["is ExploreMode.Hike -> LandscapeState(", "TrailLandscape("], ["state:landscape", "node:landscape-root"])
+add(UI + "ExploreScreen.kt", ["ExploreContent", "LandscapeUnavailable"],
+    ["is ExploreMode.Unavailable ->", "LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })"],
+    ["state:landscape-unavailable", "transition:t-unavailable-back"])
+add(UI + "ExploreScreen.kt", ["ExploreContent"],
+    ["state.error != null -> Column(", "Modifier.align(Alignment.Center).padding(32.dp)", "R.string.carousel_load_failed",
+     "textAlign = TextAlign.Center", "Button(onClick = { onEvent(ExploreEvent.Retry) })", "R.string.carousel_retry"],
+    ["state:catalogue-unavailable", "node:catalogue-unavailable-root", "node:catalogue-failed-title", "node:retry-button",
+     "data-case:error"])
+add(UI + "ExploreScreen.kt", ["CarouselState", "MountainCarousel"],
+    ["ExploreEvent.RequestExplore", "explore.animateTo(1f, tween(EXPLORE_MORPH_MS", "onEvent(ExploreEvent.ExploreFront)",
+     "onExplore = startExplore", "if (it == frontIndex) startExplore()"],
+    ["action:explore", "transition:t-explore", "transition:t-explore-front"])
+add(UI + "ExploreScreen.kt", ["CarouselState", "CreditsSheet"],
+    ["onOpenCredits = { creditsOpen = true }", "onDismiss = { creditsOpen = false }"], ["action:open-credits", "action:close-credits"])
+add(UI + "ExploreScreen.kt", ["LandscapeState", "VolumeBar", "ControlStrip"],
+    ["VolumeBar {", "ControlStrip("], ["node:control-strip"])
+add(UI + "ExploreScreen.kt", ["LandscapeState", "PlanSheet"],
+    ["onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }", "onDismiss = { onEvent(ExploreEvent.ShowPlan(false)) }",
+     "state.planOpen && visible && plan != null"], ["action:open-plan", "action:close-plan"])
+add(UI + "ExploreScreen.kt", ["LandscapeState"],
+    ["onBack = { onEvent(ExploreEvent.BackToCarousel) }", "onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) }"],
+    ["transition:t-back", "transition:t-landscape-failed"])
+
+VM = UI + "ExploreViewModel.kt"
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectCountry -> _state.update", "rotation = 0,"], ["action:set-country"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.BringToFront -> _state.update", "CarouselLayoutUseCase.rotationToFront"], ["action:rotate-to-item"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ExploreFront -> _state.update", "progress = hikeProgress(hike, 0f)", "mapRotationDeg = 0f,"], ["action:enter-landscape"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.BackToCarousel -> _state.update", "mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false"], ["action:back"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.LandscapeFailed -> _state.update", "ExploreMode.Unavailable(mode.mountainId)"], ["action:landscape-failed"])
+add(VM, ["ExploreViewModel", "load"], [".onFailure { e -> _state.update { it.copy(loading = false, error ="], ["action:catalogue-failed", "transition:t-catalogue-failed"])
+add(VM, ["ExploreViewModel", "load"], ["ExploreEvent.Retry -> load()", ".onSuccess { catalogues ->"], ["action:retry-catalogue", "transition:t-retry"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SetProgress -> _state.update", "hikeProgress(hike, event.fraction)"], ["action:set-progress"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectMapStyle -> _state.update { it.copy(mapStyle = event.style) }"], ["action:set-map-style"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectWaypoint -> _state.update", "it.copy(selectedWaypoint = event.index)"], ["action:select-waypoint"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }"], ["action:dismiss-waypoint"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }"], ["action:rotate-map"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ResetMapNorth -> _state.update", "((it.mapRotationDeg % 360f) + 540f) % 360f - 180f"], ["action:reset-map-north"])
+add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "revealedPlace = finish.takeIf { hasView }"], ["action:toggle-play"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.StepDeparture -> _state.update", "HikePlanUseCase.DEPARTURE_STEP_MIN", "coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)"], ["action:step-departure"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.ShowPlace -> _state.update", "it.copy(revealedPlace = event.index, selectedWaypoint = null)"], ["action:show-place"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }"], ["action:hide-place"])
+
+add(C + "VolumeBar.kt", ["VolumeBar"],
+    ["NormalizedPoint3D.BottomFront", "AugmentContentAlignment.TopCenter", "followViewpoints = ViewPoint.All", "cornerRadius = 32.dp", "enableMaterialBackground = true"],
+    ["node:carousel-bar"])
+
+CC = C + "CarouselChrome.kt"
+add(CC, ["CarouselBar"], ["modifier.width(960.dp).padding(start = 12.dp, end = 24.dp, top = 16.dp, bottom = 16.dp)", "horizontalArrangement = Arrangement.spacedBy(20.dp)"], ["node:bar-content"])
+add(CC, ["CarouselBar"], ["IconButton(onClick = onOpenCredits", "R.drawable.ic_info_circle"], ["node:credits-button", "asset:icon-info"])
+add(CC, ["CountryToggle"], ["SegmentControl(modifier = modifier)", "R.string.country_switzerland", "R.string.country_china", "Modifier.width(200.dp)"], ["node:country-toggle"])
+add(CC, ["CarouselBar"], ["Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp))"], ["node:bar-mountain"])
+add(CC, ["CarouselBar"], ["text = mountain.name.text()", "PicoTheme.typography.headlineSmall"], ["node:mountain-name"])
+add(CC, ["CarouselBar"], ["R.string.carousel_mountain_meta"], ["node:mountain-meta"])
+add(CC, ["CarouselBar"], ["horizontalArrangement = Arrangement.spacedBy(14.dp)", "if (hike != null)"], ["node:hike-row"])
+add(CC, ["CarouselBar"], ["text = hike.name.text()", "PicoTheme.typography.titleSmall"], ["node:hike-name"])
+add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_route, km(hike.distanceKm))", "modifier = Modifier.size(18.dp)"],
+    ["node:hike-distance", "node:hike-distance-icon", "node:hike-distance-value", "asset:icon-distance"])
+add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM))"],
+    ["node:hike-ascent", "node:hike-ascent-icon", "node:hike-ascent-value", "asset:icon-ascent"])
+add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM))"],
+    ["node:hike-descent", "node:hike-descent-icon", "node:hike-descent-value", "asset:icon-descent"])
+add(CC, ["CarouselBar"], ["Text(it.difficulty, style = PicoTheme.typography.labelLarge"], ["node:hike-grade"])
+add(CC, ["CarouselBar"], ["R.string.carousel_terrain_pending", "PicoTheme.colorScheme.labelTertiary"], ["node:terrain-note-text"])
+add(CC, ["CarouselBar"], ["verticalArrangement = Arrangement.spacedBy(10.dp)"], ["node:bar-actions"])
+add(CC, ["CarouselBar"], ["Button(onClick = onExplore, enabled = mountain.hike != null)", "R.string.carousel_explore_hike"], ["node:explore-button"])
+add(CC, ["CarouselBar"], ["PageControl(currentIndex = index, onClickAction = onSelectIndex, totalDots = count)"], ["node:carousel-pager"])
+
+CS = C + "CreditsSheet.kt"
+add(CS, ["CreditsSheet"], ["Sheet(", "leadingAction = null", "onDismissRequest = onDismiss", "R.string.credits_title"], ["node:credits-sheet"])
+add(CS, ["CreditsSheet"], ["Column(Modifier.width(560.dp), verticalArrangement = Arrangement.spacedBy(16.dp))"], ["node:credits-body"])
+add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_swiss_heading, R.string.credits_swiss_body)", "Column(verticalArrangement = Arrangement.spacedBy(4.dp))"],
+    ["node:credits-swiss", "node:credits-swiss-heading", "node:credits-swiss-body"])
+add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_copernicus_heading, R.string.credits_copernicus_body)"],
+    ["node:credits-copernicus", "node:credits-copernicus-heading", "node:credits-copernicus-body"])
+add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_osm_heading, R.string.credits_osm_body)"],
+    ["node:credits-osm", "node:credits-osm-heading", "node:credits-osm-body"])
+add(CS, ["CreditsSheet"], ["R.string.credits_version, versionName", "PicoTheme.typography.labelSmall"], ["node:credits-version"])
+
+MC = C + "MountainCarousel.kt"
+add(MC, ["MountainCarousel"], ["SpatialModelView(", ".zOffset { slot.z * glide * ring.toPx() }", "onTapItem(slot.index)"], ["node:mountain-carousel"])
+add(MC, ["MountainCarousel"], ["onDragEnd = {", "onRotateBy(target - rotation)"], ["action:drag-carousel"])
+add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, modifier: Modifier)", "R.string.carousel_placeholder_puck"], ["data-case:fallback"])
+
+TL = C + "TrailLandscape.kt"
+add(TL, ["TrailLandscape"], ["SpatialView(", "onLoadFailed()", "detectHorizontalDragGestures { _, amount -> onRotateMap(amount.toDp().value * MAP_DRAG_DEG_PER_DP) }",
+    "AttachmentPanel(id = HIKER_ID) { HikerMarker() }", "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
+add(TL, ["TrailLandscape"], ["GaussianSplattingResource.load(asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource }",
+    "AttachmentPanel(id = PLACE_CREDIT_ID)"], ["node:place-view"])
+add(TL, ["PlaceCredit"], ["Modifier.padding(horizontal = 16.dp, vertical = 10.dp)", "horizontalArrangement = Arrangement.spacedBy(14.dp)"], ["node:place-credit", "node:place-credit-text"])
+add(TL, ["PlaceCredit"], ["Text(name, style = PicoTheme.typography.titleSmall"], ["node:place-name"])
+add(TL, ["PlaceCredit"], ["R.string.place_credit, credit.author, credit.license"], ["node:place-photo-credit"])
+add(TL, ["PlaceCredit"], ["Button(onClick = onClose) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
+add(TL, ["WaypointPopover"], ["SpatialPopup(", "VerticalPlacement.above(offset = (-8).dp)", "defaultMinWidth = 220.dp"], ["node:waypoint-popover"])
+add(TL, ["WaypointPopover"], ["Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp))"], ["node:popover-body"])
+add(TL, ["WaypointPopover"], ["Text(kindLabel, style = PicoTheme.typography.labelSmall"], ["node:popover-kind"])
+add(TL, ["WaypointPopover"], ["Text(name, style = PicoTheme.typography.titleMedium"], ["node:popover-name"])
+add(TL, ["WaypointPopover"], ["R.string.waypoint_elevation, meters(it)"], ["node:popover-elevation"])
+add(TL, ["WaypointPopover"], ["R.string.waypoint_distance, km(distanceKm)"], ["node:popover-distance"])
+add(TL, ["WaypointPopover"], ["Button(onClick = it) { Text(stringResource(R.string.place_view)) }"], ["node:place-view-button"])
+
+CSt = C + "ControlStrip.kt"
+add(CSt, ["ControlStrip"], ["modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)",
+    "verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)"], ["node:strip-content"])
+add(CSt, ["ControlStrip"], ["IconButton(onClick = onBack", "R.drawable.ic_arrow_left"], ["node:back-button", "asset:icon-back"])
+add(CSt, ["ControlStrip"], ["Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp))"], ["node:strip-title"])
+add(CSt, ["ControlStrip"], ["R.string.strip_hike_name, mountain.name.text(), hike.name.text()"], ["node:strip-hike-name"])
+add(CSt, ["ControlStrip"], ["R.string.strip_region_attribution, mountain.region.text(), style.attribution"], ["node:strip-subtitle"])
+add(CSt, ["ControlStrip"], ["IconButton(onClick = onOpenPlan"], ["node:plan-button"])
+add(CSt, ["ControlStrip"], ["Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp))"], ["node:strip-stats", "node:strip-top-row"])
+add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)", "if (!compact) {"],
+    ["node:stat-distance", "node:stat-distance-line", "node:stat-distance-icon", "node:stat-distance-value", "node:stat-distance-caption"])
+add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_clock, duration(progress.totalMinutes), R.string.strip_stat_time_caption, compact)"],
+    ["node:stat-time", "node:stat-time-line", "node:stat-time-icon", "node:stat-time-value", "node:stat-time-caption", "asset:icon-time"])
+add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact)"],
+    ["node:stat-ascent", "node:stat-ascent-line", "node:stat-ascent-icon", "node:stat-ascent-value", "node:stat-ascent-caption"])
+add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption, compact)",
+    "modifier = Modifier.size(16.dp)"],
+    ["node:stat-descent", "node:stat-descent-line", "node:stat-descent-icon", "node:stat-descent-value", "node:stat-descent-caption"])
+add(CSt, ["ControlStrip"], ["Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)"], ["node:strip-bottom-row"])
+add(CSt, ["ControlStrip"], ["IconButton(onClick = onTogglePlay", "R.drawable.ic_player_play", "R.drawable.ic_player_pause"],
+    ["node:play-button", "node:pause-button", "asset:icon-play", "asset:icon-pause"])
+add(CSt, ["ControlStrip"], ["Column(Modifier.weight(1f)) {", "ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress)"], ["node:strip-track"])
+add(CSt, ["ControlStrip"], ["Slider(", "onValueChange = onProgress", "SliderDefaults.sliderColors(progressColor = OlympColors.trailBlue)"], ["node:progress-slider"])
+add(CSt, ["ControlStrip"], ["R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)"], ["node:position-readout"])
+add(CSt, ["StyleToggle"], ["if (hike.styles.size > 1)", "SegmentControl(modifier = Modifier.width(200.dp))", "MapStyleId.Terrain to R.string.style_terrain"], ["node:style-toggle"])
+
+add(C + "Compass.kt", ["Compass"], [".size(56.dp)", "Canvas(Modifier.size(40.dp))", "DEG_PER_DP = 0.75f", ".clickable(onClick = onResetNorth)"], ["node:map-compass"])
+add(C + "ElevationProfile.kt", ["ElevationProfile"], [".height(56.dp)", "detectTapGestures { onScrub((it.x / size.width).coerceIn(0f, 1f)) }"], ["node:elevation-profile"])
+
+PS = C + "PlanSheet.kt"
+add(PS, ["PlanSheet"], ["Sheet(", "R.string.plan_title, mountain.name.text(), hike.name.text()"], ["node:plan-sheet"])
+add(PS, ["PlanSheet"], ["Column(Modifier.width(620.dp), verticalArrangement = Arrangement.spacedBy(14.dp))"], ["node:plan-body"])
+add(PS, ["PlanSheet", "Fact"], ["R.string.plan_grade", "R.string.plan_grade_value_estimated", "R.string.plan_grade_value,", "modifier = Modifier.width(140.dp)"],
+    ["node:plan-grade-row", "node:plan-grade-label", "node:plan-grade-value", "node:plan-grade-value-estimated"])
+add(PS, ["PlanSheet", "Fact"], ["Fact(stringResource(R.string.plan_season), months(facts.bestMonths))"], ["node:plan-season-row", "node:plan-season-label", "node:plan-season-value"])
+add(PS, ["PlanSheet", "Warning"], ["if (!plan.inSeason) Warning(stringResource(R.string.plan_out_of_season))", "R.drawable.ic_exclamation_mark_fill", "modifier = Modifier.size(20.dp)"],
+    ["node:plan-season-warning", "node:plan-season-icon", "node:plan-season-text", "asset:icon-alert"])
+add(PS, ["PlanSheet", "Fact"], ["Fact(stringResource(R.string.plan_access), facts.access.text())"], ["node:plan-access-row", "node:plan-access-label", "node:plan-access-value"])
+add(PS, ["PlanSheet", "Fact"], ["facts.lift?.let { Fact(stringResource(R.string.plan_lift), it.text()) }"], ["node:plan-lift-row", "node:plan-lift-label", "node:plan-lift-value"])
+add(PS, ["PlanSheet", "Fact"], ["facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }"], ["node:plan-stops-row", "node:plan-stops-label", "node:plan-stops-value"])
+add(PS, ["PlanSheet", "Warning"], ["facts.note?.let { Warning(it.text()) }"], ["node:plan-note-warning", "node:plan-note-icon", "node:plan-note-text"])
+add(PS, ["PlanSheet"], ["HorizontalDivider()"], ["node:plan-divider"])
+add(PS, ["PlanSheet"], ["Text(stringResource(R.string.plan_start)", "Stepper(value = clock(plan.departure), onStep = onStepDeparture)"],
+    ["node:plan-start-row", "node:plan-start-label", "node:departure-stepper"])
+add(PS, ["PlanSheet", "Fact"], ["R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)"], ["node:plan-arrive-row", "node:plan-arrive-label", "node:plan-arrive-value"])
+add(PS, ["PlanSheet", "Fact"], ["plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }"], ["node:plan-sunset-row", "node:plan-sunset-label", "node:plan-sunset-value"])
+add(PS, ["PlanSheet"], ["R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable"], ["node:plan-daylight-ok"])
+add(PS, ["PlanSheet"], ["R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert"], ["node:plan-daylight-tight"])
+add(PS, ["PlanSheet"], ["R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error"], ["node:plan-daylight-dark"])
+add(PS, ["PlanSheet"], ["R.string.plan_sunset_note"], ["node:plan-sunset-note"])
+
+LU = C + "LandscapeUnavailable.kt"
+add(LU, ["LandscapeUnavailable"], ["modifier.widthIn(max = 560.dp).padding(32.dp)", "verticalArrangement = Arrangement.spacedBy(16.dp)"], ["node:unavailable-root"])
+add(LU, ["LandscapeUnavailable"], ["modifier = Modifier.size(40.dp)", "tint = PicoTheme.colorScheme.alert"], ["node:unavailable-icon"])
+add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_title"], ["node:unavailable-title"])
+add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_body", "maxLines = 2"], ["node:unavailable-body"])
+add(LU, ["LandscapeUnavailable"], ["Button(onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }"], ["node:unavailable-back", "action:back-from-unavailable"])
+
+# Model assets: the shipped catalogue names every GLB the app loads.
+cat = "app/src/main/assets/catalogue.json"
+models = [a for a in spec["assets"] if a["kind"] == "model"]
+add(cat, ["puckAsset", "landscapeAsset"], sorted({a["src"].removeprefix("app/src/main/assets/") for a in models}),
+    [f"asset:{a['id']}" for a in models])
+# Poster images are preview-only stand-ins for the models (spec `purpose`); they live only in preview.html.
+posters = [a for a in spec["assets"] if a["id"].startswith("poster-")]
+add(".scratch/preview.html", ["poster-"], sorted({a["src"].split("design/")[-1] for a in posters}), [f"asset:{a['id']}" for a in posters])
+
+add(cat, ["schemaVersion", "countries"], ['"id": "switzerland"', '"id": "china"'], ["data-case:normal"])
+
+receipt = {
+    "schema_version": 1,
+    "design_spec": {"path": "design-spec.json", "sha256": hashlib.sha256(spec_path.read_bytes()).hexdigest()},
+    "source_mappings": M,
+    "implementation": contract,
+}
+out = ROOT / ".scratch/design_implementation_map.json"
+out.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print("wrote", out, len(M), "mappings")
