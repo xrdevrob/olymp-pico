@@ -26,8 +26,11 @@ class HikeProgressUseCase {
     operator fun invoke(hike: Hike, fraction: Float): Progress {
         val f = fraction.coerceIn(0f, 1f)
         val distance = hike.distanceKm * f
-        val total = walkingMinutes(hike, 0.0, hike.distanceKm)
-        val remaining = walkingMinutes(hike, distance, hike.distanceKm)
+        val total = totalMinutes(hike)
+        // Share the published total over the route by effort, so climbs weigh more than descents.
+        val effortTotal = segmentEffort(hike, 0.0, hike.distanceKm)
+        val effortAhead = segmentEffort(hike, distance, hike.distanceKm)
+        val remaining = if (effortTotal > 0.0) (total * effortAhead / effortTotal).roundToInt() else 0
         return Progress(
             fraction = f,
             distanceKm = distance,
@@ -69,13 +72,17 @@ class HikeProgressUseCase {
     }
 
     /**
-     * Swiss hiking-time rule (DIN 33466 / Swiss Alpine Club): 4 km/h on the level,
-     * 300 m/h up, 500 m/h down; total = larger part + half the smaller part.
-     * Summed per profile segment so mixed climbs and descents are handled.
+     * Swiss Alpine Club hiking-time rule: 4 km/h on the level, 400 m/h up, 800 m/h down;
+     * total = larger of the horizontal and vertical times + half the smaller. Applied to
+     * the hike's published distance, ascent and descent, which are free of profile noise.
      */
-    internal fun walkingMinutes(hike: Hike, fromKm: Double, toKm: Double): Int {
+    internal fun totalMinutes(hike: Hike): Int =
+        sacMinutes(hike.distanceKm, hike.ascentM.toDouble(), hike.descentM.toDouble()).roundToInt()
+
+    /** The same rule summed per profile segment; only used as relative effort along the route. */
+    internal fun segmentEffort(hike: Hike, fromKm: Double, toKm: Double): Double {
         val p = hike.profile
-        if (p.size < 2 || toKm <= fromKm) return 0
+        if (p.size < 2 || toKm <= fromKm) return 0.0
         var minutes = 0.0
         for (i in 1 until p.size) {
             val start = max(p[i - 1].distanceKm, fromKm)
@@ -84,10 +91,14 @@ class HikeProgressUseCase {
             val segment = p[i].distanceKm - p[i - 1].distanceKm
             val share = if (segment > 0) (end - start) / segment else 0.0
             val climb = (p[i].elevationM - p[i - 1].elevationM) * share
-            val horizontal = (end - start) / 4.0 * 60.0
-            val vertical = if (climb >= 0) climb / 300.0 * 60.0 else -climb / 500.0 * 60.0
-            minutes += max(horizontal, vertical) + min(horizontal, vertical) / 2.0
+            minutes += sacMinutes(end - start, max(climb, 0.0), max(-climb, 0.0))
         }
-        return minutes.roundToInt()
+        return minutes
+    }
+
+    private fun sacMinutes(km: Double, ascentM: Double, descentM: Double): Double {
+        val horizontal = km / 4.0 * 60.0
+        val vertical = ascentM / 400.0 * 60.0 + descentM / 800.0 * 60.0
+        return max(horizontal, vertical) + min(horizontal, vertical) / 2.0
     }
 }

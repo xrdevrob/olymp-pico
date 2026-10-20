@@ -36,11 +36,20 @@ class HikeProgressUseCaseTest {
     )
 
     @Test
-    fun `walking time follows the Swiss hiking rule`() {
-        // Flat: 4 km at 4 km/h = 60 min. Climb: 600 m at 300 m/h = 120 min, 2 km = 30 min → 120 + 15.
+    fun `total walking time uses the SAC rule on the published figures`() {
+        // 6 km at 4 km/h = 90 min; 600 m up at 400 m/h = 90 min → 90 + 90 / 2.
         val start = useCase(hike, 0f)
-        assertEquals(195, start.totalMinutes)
-        assertEquals(195, start.remainingMinutes)
+        assertEquals(135, start.totalMinutes)
+        assertEquals(135, start.remainingMinutes)
+    }
+
+    @Test
+    fun `profile noise does not inflate the total`() {
+        val noisy = hike.copy(
+            profile = (0..60).map { ProfilePoint(it * 0.1, 1000 + if (it % 2 == 0) 0 else 40) } +
+                ProfilePoint(6.0, 1600),
+        )
+        assertEquals(135, useCase(noisy, 0f).totalMinutes)
     }
 
     @Test
@@ -49,7 +58,8 @@ class HikeProgressUseCaseTest {
         assertEquals(5.0, p.distanceKm, 1e-3)
         assertEquals(1300, p.elevationM)
         assertEquals(1.0, p.remainingKm, 1e-3)
-        assertEquals(68, p.remainingMinutes) // 300 m → 60 min + 1 km (15 min) / 2 = 67.5
+        // Effort by segment: flat 60, climb 105 (90 + 30 / 2); the last half of the climb is 52.5 of 165.
+        assertEquals(43, p.remainingMinutes)
         assertEquals("Hut", p.lastMilestone?.name)
     }
 
