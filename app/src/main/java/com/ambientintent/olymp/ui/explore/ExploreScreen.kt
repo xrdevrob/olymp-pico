@@ -6,6 +6,7 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -89,26 +91,37 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                 Button(onClick = { onEvent(ExploreEvent.Retry) }) { Text(stringResource(R.string.carousel_retry)) }
             }
 
-            else -> AnimatedContent(
-                targetState = state.mode,
-                transitionSpec = {
-                    fadeIn(tween(MODE_FADE_MS, delayMillis = MODE_FADE_MS / 3, easing = EaseInOutCubic)) togetherWith
-                        fadeOut(tween(MODE_FADE_MS, easing = EaseInOutCubic))
-                },
-                contentKey = { it::class },
-                label = "explore-mode",
-            ) { mode ->
-                // 3D content does not inherit Compose alpha, so each mode drives its own fade from this.
-                val shown by transition.animateFloat(
-                    transitionSpec = { tween(MODE_FADE_MS, easing = EaseInOutCubic) },
-                    label = "mode-visibility",
-                ) { if (it == EnterExitState.Visible) 1f else 0f }
-                when (mode) {
-                    ExploreMode.Carousel -> CarouselState(state, shown, preloader, onEvent)
-                    is ExploreMode.Hike -> LandscapeState(state, mode, compact, preloader, onEvent)
-                    is ExploreMode.Unavailable -> state.mountains.firstOrNull { it.id == mode.mountainId }?.let { mountain ->
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })
+            else -> {
+                // The carousel stays composed under the hike view, so Back shows it without reloading
+                // its models; it fades with the mode like the AnimatedContent below.
+                val inCarousel = state.mode == ExploreMode.Carousel
+                val carouselShown by animateFloatAsState(
+                    targetValue = if (inCarousel) 1f else 0f,
+                    animationSpec = tween(MODE_FADE_MS, delayMillis = if (inCarousel) MODE_FADE_MS / 3 else 0, easing = EaseInOutCubic),
+                    label = "carousel-visibility",
+                )
+                CarouselState(state, carouselShown, active = inCarousel, preloader, onEvent)
+                AnimatedContent(
+                    targetState = state.mode,
+                    transitionSpec = {
+                        fadeIn(tween(MODE_FADE_MS, delayMillis = MODE_FADE_MS / 3, easing = EaseInOutCubic)) togetherWith
+                            fadeOut(tween(MODE_FADE_MS, easing = EaseInOutCubic))
+                    },
+                    contentKey = { it::class },
+                    label = "explore-mode",
+                ) { mode ->
+                    // 3D content does not inherit Compose alpha, so each mode drives its own fade from this.
+                    val shown by transition.animateFloat(
+                        transitionSpec = { tween(MODE_FADE_MS, easing = EaseInOutCubic) },
+                        label = "mode-visibility",
+                    ) { if (it == EnterExitState.Visible) 1f else 0f }
+                    when (mode) {
+                        ExploreMode.Carousel -> Unit // composed above
+                        is ExploreMode.Hike -> LandscapeState(state, mode, compact, preloader, onEvent)
+                        is ExploreMode.Unavailable -> state.mountains.firstOrNull { it.id == mode.mountainId }?.let { mountain ->
+                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })
+                            }
                         }
                     }
                 }
@@ -121,6 +134,7 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
 private fun CarouselState(
     state: ExploreUiState,
     shown: Float,
+    active: Boolean,
     preloader: LandscapePreloader,
     onEvent: (ExploreEvent) -> Unit,
 ) {
@@ -137,6 +151,11 @@ private fun CarouselState(
     }
     if (state.country == displayedCountry) displayedRotation = state.rotation
     val mountains = state.catalogues.firstOrNull { it.country == displayedCountry }?.mountains.orEmpty()
+    // Back from a hike: the front puck returns from plate size to the ring while the carousel fades in.
+    val explore = remember { Animatable(0f) }
+    LaunchedEffect(active) {
+        if (active && explore.value > 0f) explore.snapTo(0f)
+    }
     if (mountains.isEmpty()) return
     val frontIndex = Math.floorMod(displayedRotation, mountains.size)
     val front = mountains[frontIndex]
@@ -154,27 +173,34 @@ private fun CarouselState(
     var creditsOpen by remember { mutableStateOf(false) }
 
     // Explore: morph the front puck into the landscape, then hand over to the hike view.
-    val explore = remember { Animatable(0f) }
     LaunchedEffect(state.exploreRequested) {
-        if (state.exploreRequested && front.hike != null && explore.value == 0f) {
+        if (active && state.exploreRequested && front.hike != null && explore.value == 0f) {
             explore.animateTo(1f, tween(EXPLORE_MORPH_MS, easing = EaseInOutCubic))
             onEvent(ExploreEvent.ExploreFront)
         }
     }
     val startExplore: () -> Unit = { onEvent(ExploreEvent.RequestExplore) }
 
+    // Every country's carousel stays composed (hidden ones invisible and inert), so switching
+    // country fades between loaded models instead of loading new ones.
     Box(Modifier.fillMaxSize()) {
-        MountainCarousel(
-            mountains = mountains,
-            rotation = displayedRotation,
-            mapStyle = state.mapStyle,
-            fade = fade,
-            explore = explore.value,
-            onTapItem = { if (it == frontIndex) startExplore() else onEvent(ExploreEvent.BringToFront(it)) },
-            onRotateBy = { onEvent(ExploreEvent.RotateBy(it)) },
-        )
+        state.catalogues.forEach { catalogue ->
+            key(catalogue.country) {
+                val displayed = catalogue.country == displayedCountry
+                MountainCarousel(
+                    mountains = catalogue.mountains,
+                    rotation = if (displayed) displayedRotation else 0,
+                    mapStyle = state.mapStyle,
+                    fade = if (displayed) fade else 0f,
+                    explore = if (displayed) explore.value else 0f,
+                    interactive = displayed && active,
+                    onTapItem = { if (it == frontIndex) startExplore() else onEvent(ExploreEvent.BringToFront(it)) },
+                    onRotateBy = { onEvent(ExploreEvent.RotateBy(it)) },
+                )
+            }
+        }
     }
-    if (shown > 0.5f && explore.value == 0f) {
+    if (active && shown > 0.5f && explore.value == 0f) {
         VolumeBar {
             CarouselBar(
                 country = state.country,

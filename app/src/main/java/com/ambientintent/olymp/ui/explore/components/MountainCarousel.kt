@@ -69,6 +69,11 @@ private const val DRAG_DP_PER_ITEM = 220f
 // How far a flick carries: seconds of release velocity added to the drag.
 private const val FLING_SECONDS = 0.18f
 private const val MIN_OPACITY = 0.8f
+// A 3D view at alpha 0 is dropped and reloads when shown again; hidden models sit just above it.
+private const val KEEP_ALIVE_ALPHA = 0.02f
+
+private fun Modifier.keepAliveAlpha(alpha: Float) = alpha(alpha.coerceAtLeast(KEEP_ALIVE_ALPHA))
+
 private val SettleSpring = spring<Float>(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow)
 
 /**
@@ -87,6 +92,8 @@ internal fun MountainCarousel(
     /** 0..1 visibility for enter/exit and country-switch fades (3D views ignore parent alpha). */
     fade: Float,
     explore: Float,
+    /** False while hidden (another country, or under the hike view): no drags or taps. */
+    interactive: Boolean,
     onTapItem: (Int) -> Unit,
     onRotateBy: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -107,7 +114,8 @@ internal fun MountainCarousel(
         modifier
             .fillMaxSize()
             .semantics { contentDescription = description }
-            .pointerInput(rotation) {
+            .pointerInput(rotation, interactive) {
+                if (!interactive) return@pointerInput
                 val tracker = VelocityTracker()
                 detectHorizontalDragGestures(
                     onDragStart = { tracker.resetTracking() },
@@ -141,7 +149,7 @@ internal fun MountainCarousel(
             modifier = Modifier
                 .align(Alignment.Center)
                 .offset(y = floor - ringHeight / 2)
-                .alpha(fade * (1f - explore))
+                .keepAliveAlpha(fade * (1f - explore))
                 .size(width = ringOuter * 2, height = ringHeight),
             resizability = Resizability.FitInside,
         )
@@ -172,7 +180,7 @@ internal fun MountainCarousel(
                     .align(Alignment.Center)
                     .offset { IntOffset((slot.x * glide * ring.toPx()).roundToInt(), (pedestalBase - pedestalHeight / 2).roundToPx()) }
                     .zOffset { slot.z * glide * ring.toPx() }
-                    .alpha(slot.opacity * fade * (1f - explore))
+                    .keepAliveAlpha(slot.opacity * fade * (1f - explore))
                     .size(width = pedestalSize, height = pedestalHeight),
                 resizability = Resizability.FitInside,
             )
@@ -182,7 +190,7 @@ internal fun MountainCarousel(
                 .align(Alignment.Center)
                 .offset { IntOffset((slot.x * glide * ring.toPx()).roundToInt(), (standOn - boxHeight / 2).roundToPx()) }
                 .zOffset { slot.z * glide * ring.toPx() }
-                .alpha(alpha)
+                .keepAliveAlpha(alpha)
                 .size(width = puck, height = boxHeight)
             if (hike != null) {
                 SpatialModelView(
@@ -190,7 +198,7 @@ internal fun MountainCarousel(
                     modifier = itemModifier
                         .scale3D(scale, NormalizedPoint3D.Bottom)
                         .spatialHoverEffect()
-                        .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
+                        .clickable(enabled = interactive && explore == 0f) { onTapItem(slot.index) },
                     resizability = Resizability.FitInside,
                 )
             } else {
@@ -199,7 +207,7 @@ internal fun MountainCarousel(
                     modifier = itemModifier
                         .scale3D(slot.scale, NormalizedPoint3D.Bottom)
                         .spatialHoverEffect()
-                        .clickable(enabled = explore == 0f) { onTapItem(slot.index) },
+                        .clickable(enabled = interactive && explore == 0f) { onTapItem(slot.index) },
                 )
             }
         } }
