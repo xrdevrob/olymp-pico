@@ -55,6 +55,9 @@
     <string name="credits_copernicus_body">Contains modified Copernicus DEM data: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</string>
     <string name="credits_osm_heading">Trails, China</string>
     <string name="credits_osm_body">© OpenStreetMap contributors. Trail data is available under the Open Database License (openstreetmap.org/copyright).</string>
+    <string name="credits_places_heading">Destination scenes</string>
+    <string name="credits_places_body">3D scenes generated from these photos (Wikimedia Commons):</string>
+    <string name="credits_place_line">%1$s: %2$s, %3$s</string>
     <string name="credits_version">Olymp %1$s</string>
     <string name="plan_open">Plan this hike</string>
     <string name="plan_title">%1$s · %2$s</string>

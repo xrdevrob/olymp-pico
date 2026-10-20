@@ -218,7 +218,11 @@ private fun CarouselState(
         }
     }
     if (creditsOpen) {
-        CreditsSheet(versionName = BuildConfig.VERSION_NAME, onDismiss = { creditsOpen = false })
+        CreditsSheet(
+            versionName = BuildConfig.VERSION_NAME,
+            places = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.filter { it.splat != null },
+            onDismiss = { creditsOpen = false },
+        )
     }
 }
 
