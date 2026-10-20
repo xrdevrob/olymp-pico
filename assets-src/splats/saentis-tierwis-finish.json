@@ -3,22 +3,22 @@
   "place": "Säntis summit",
   "asset": "splats/saentis-tierwis-finish.spz",
   "format": "spz",
-  "bytes": 7681156,
+  "bytes": 36463938,
   "gaussians": {
     "input": 5730699,
-    "final": 499239
+    "final": 2491214
   },
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "source": {
     "file": "world.spz",
     "inputFrame": "opencv",
     "metresPerUnit": 0.85,
-    "variant": "sharp360"
+    "variant": "merge-2500000"
   },
   "transform": {
     "scale": 1.0,
     "depthRemap": {
-      "farthestAfterM": 166.7
+      "farthestAfterM": 181.9
     }
   },
   "camera": {

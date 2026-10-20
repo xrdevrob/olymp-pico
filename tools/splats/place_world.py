@@ -1,7 +1,7 @@
 """Turn a 360-degree splat world into an app place scene.
 
 The input is a splat with the viewer at its origin (the panorama's centre). This converts it to the app's frame (RUB: x right, y up, z back), metres,
-merges it to a Gaussian budget with spherical (around-the-viewer) binning, writes SPZ, and a sidecar
+reduces it to a Gaussian budget (by default keeping the most visible Gaussians untouched), writes SPZ, and a sidecar
 in the same shape as tools/splats/splats.py so build_catalogue.py and the app use it unchanged.
 No surround dome: the world itself surrounds the viewer.
 
@@ -97,6 +97,18 @@ def merge_to(s: so.Splats, target: int) -> so.Splats:
     return so.merge_bins(s, spherical_keys(s, best or hi), spread_boost=2.0, radial_keep=0.3, alpha_gain=1.3)
 
 
+def prune_to(s: so.Splats, target: int) -> so.Splats:
+    """Keep the Gaussians that cover the most of the viewer's view: opacity x apparent area
+    (size^2 / distance^2). Unlike merging, the kept ones stay untouched, so fine detail stays sharp."""
+    if len(s) <= target:
+        return s
+    d2 = np.maximum((s.pos.astype(np.float64) ** 2).sum(1), 1e-6)
+    size2 = np.cbrt(np.maximum(np.linalg.det(s.cov.astype(np.float64)), 1e-30)) ** 1  # ~ sigma^2
+    score = s.alpha * size2 / d2
+    keep = np.argpartition(-score, target - 1)[:target]
+    return s.subset(np.sort(keep))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("hike")
@@ -104,6 +116,8 @@ def main() -> None:
     ap.add_argument("--frame", choices=["opencv", "rub", "auto"], default=None)
     ap.add_argument("--metres-per-unit", type=float, default=None)
     ap.add_argument("--gaussians", type=int, default=500_000)
+    ap.add_argument("--reduce", choices=["prune", "merge"], default="merge",
+                    help="merge combines neighbours (smooth; best from ~1.5M up); prune keeps the most visible ones untouched (sharp edges, spotty surfaces)")
     ap.add_argument("--credit-json", type=Path, help="photo/panorama credit {title, author, license, url}")
     ap.add_argument("--place", default=None)
     ap.add_argument("--variant", default=None)
@@ -123,7 +137,7 @@ def main() -> None:
         print(f"frame guessed: {frame}")
     s = s.subset(s.alpha >= ALPHA_MIN)
     s = scale(to_rub(s, frame), k)
-    s = merge_to(s, args.gaussians)
+    s = prune_to(s, args.gaussians) if args.reduce == "prune" else merge_to(s, args.gaussians)
     d = np.linalg.norm(s.pos, axis=1)
     farthest = float(np.percentile(d, 99.5))
 
