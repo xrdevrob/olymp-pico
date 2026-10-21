@@ -4,13 +4,13 @@
   "asset": "splats/emeishan-golden-summit-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 3986273,
+  "bytes": 12149042,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1134052,
-    "final": 369434
+    "final": 1134052
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -85,16 +85,16 @@
     "min": [
       -0.8166999816894531,
       -0.5626000165939331,
-      -0.40709999203681946
+      -0.4074999988079071
     ],
     "max": [
-      0.7953000068664551,
-      0.5256999731063843,
+      0.7991999983787537,
+      0.5257999897003174,
       0.7627999782562256
     ]
   },
   "merge": {
-    "cellRad": 0.003094,
+    "cellRad": 0.0,
     "nearRefM": 112.29
   },
   "params": {
@@ -108,7 +108,7 @@
     "skyQuantile": 0.97,
     "pitchDeg": 0.0,
     "rollDeg": 0.0,
-    "budgetKB": 4000,
+    "budgetKB": 12000,
     "spzVersion": 3,
     "nearGamma": 0.5,
     "detailPower": 0.5,
