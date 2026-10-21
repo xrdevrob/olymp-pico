@@ -3,10 +3,10 @@
   "place": "South Heavenly Gate",
   "asset": "splats/taishan-red-gate-finish.spz",
   "format": "spz",
-  "bytes": 36487561,
+  "bytes": 27649475,
   "gaussians": {
     "input": 5701078,
-    "final": 2492540
+    "final": 1869405
   },
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "source": {
@@ -43,5 +43,10 @@
     "author": "Liuxingy",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA%E5%8D%97%E5%A4%A9%E9%97%A8.jpg"
+  },
+  "slim": {
+    "dropShare": 0.25,
+    "from": 2492540,
+    "metric": "opacity x on-screen area from the viewpoint"
   }
 }

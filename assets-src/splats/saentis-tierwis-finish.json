@@ -3,10 +3,10 @@
   "place": "Säntis summit",
   "asset": "splats/saentis-tierwis-finish.spz",
   "format": "spz",
-  "bytes": 36463938,
+  "bytes": 19200513,
   "gaussians": {
     "input": 5730699,
-    "final": 2491214
+    "final": 1245607
   },
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "source": {
@@ -43,5 +43,10 @@
     "author": "Daniel Kraft",
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_panosphere_20210812.jpg"
+  },
+  "slim": {
+    "dropShare": 0.5,
+    "from": 2491214,
+    "metric": "opacity x on-screen area from the viewpoint"
   }
 }
