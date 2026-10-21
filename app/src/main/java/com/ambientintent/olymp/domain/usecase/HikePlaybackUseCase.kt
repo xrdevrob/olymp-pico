@@ -26,6 +26,17 @@ class HikePlaybackUseCase {
         return currentDeg + wrap180(target - currentDeg)
     }
 
+    /**
+     * The map's rotation when a hike opens: the middle of the route faces the viewer, so the trail
+     * is in front and the summit and ridges behind it (a trail on the far side of a ridge would
+     * otherwise be hidden). North-up when the route is centred on the map.
+     */
+    fun openingRotationDeg(route: List<ModelPoint>, northX: Float, northZ: Float): Float {
+        if (route.isEmpty()) return 0f
+        val centre = ModelPoint(route.map { it.x }.average().toFloat(), 0f, route.map { it.z }.average().toFloat())
+        return followRotationDeg(centre, northX, northZ, 0f) ?: 0f
+    }
+
     companion object {
         private const val MS_PER_WALKING_MINUTE = 100.0
         private const val MIN_MS = 10_000L

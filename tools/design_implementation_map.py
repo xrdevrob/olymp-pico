@@ -65,7 +65,7 @@ add(UI + "ExploreScreen.kt", ["LandscapeState"],
 VM = UI + "ExploreViewModel.kt"
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectCountry -> _state.update", "rotation = 0,"], ["action:set-country"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.BringToFront -> _state.update", "CarouselLayoutUseCase.rotationToFront"], ["action:rotate-to-item"])
-add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ExploreFront -> _state.update", "progress = hikeProgress(hike, 0f)", "mapRotationDeg = 0f,"], ["action:enter-landscape"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ExploreFront -> _state.update", "progress = hikeProgress(hike, 0f)", "mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),"], ["action:enter-landscape"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.BackToCarousel -> _state.update", "mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false"], ["action:back"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.LandscapeFailed -> _state.update", "ExploreMode.Unavailable(mode.mountainId)"], ["action:landscape-failed"])
 add(VM, ["ExploreViewModel", "load"], [".onFailure { e -> _state.update { it.copy(loading = false, error ="], ["action:catalogue-failed", "transition:t-catalogue-failed"])
@@ -181,7 +181,7 @@ add(PS, ["PlanSheet", "Fact"], ["facts.lift?.let { Fact(stringResource(R.string.
 add(PS, ["PlanSheet", "Fact"], ["facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }"], ["node:plan-stops-row", "node:plan-stops-label", "node:plan-stops-value"])
 add(PS, ["PlanSheet", "Warning"], ["facts.note?.let { Warning(it.text()) }"], ["node:plan-note-warning", "node:plan-note-icon", "node:plan-note-text"])
 add(PS, ["PlanSheet"], ["HorizontalDivider()"], ["node:plan-divider"])
-add(PS, ["PlanSheet"], ["Text(stringResource(R.string.plan_start)", "Stepper(value = clock(plan.departure), onStep = onStepDeparture)"],
+add(PS, ["PlanSheet"], ["Text(stringResource(R.string.plan_start)", "value = clock(plan.departure),"],
     ["node:plan-start-row", "node:plan-start-label", "node:departure-stepper"])
 add(PS, ["PlanSheet", "Fact"], ["R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)"], ["node:plan-arrive-row", "node:plan-arrive-label", "node:plan-arrive-value"])
 add(PS, ["PlanSheet", "Fact"], ["plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }"], ["node:plan-sunset-row", "node:plan-sunset-label", "node:plan-sunset-value"])

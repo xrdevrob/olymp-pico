@@ -68,7 +68,13 @@ internal fun PlanSheet(
             // Planner: departure → arrival, against today's sunset at the trailhead.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(R.string.plan_start), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
-                Stepper(value = clock(plan.departure), onStep = onStepDeparture)
+                // The default step icons are faint on the sheet's glass; full-contrast ones read as enabled.
+                Stepper(
+                    value = clock(plan.departure),
+                    onStep = onStepDeparture,
+                    decreaseIcon = { StepIcon(R.drawable.ic_minus) },
+                    increaseIcon = { StepIcon(R.drawable.ic_plus) },
+                )
             }
             Fact(stringResource(R.string.plan_arrive), stringResource(R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)))
             plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }
@@ -83,6 +89,11 @@ internal fun PlanSheet(
             Text(stringResource(R.string.plan_sunset_note), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
         }
     }
+}
+
+@Composable
+private fun StepIcon(icon: Int) {
+    Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(20.dp), tint = PicoTheme.colorScheme.labelPrimary)
 }
 
 @Composable

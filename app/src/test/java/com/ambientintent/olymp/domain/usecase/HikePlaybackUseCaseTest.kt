@@ -35,4 +35,14 @@ class HikePlaybackUseCaseTest {
     fun `positions near the centre do not steer the map`() {
         assertNull(playback.followRotationDeg(ModelPoint(0.52f, 0f, 0.48f), 0f, -1f, 0f))
     }
+
+    @Test
+    fun `a hike opens with its route facing the viewer`() {
+        // Route north of centre (towards -z with north along -z): turned half way round.
+        val north = listOf(ModelPoint(0.4f, 0f, 0.2f), ModelPoint(0.6f, 0f, 0.1f))
+        assertEquals(180f, kotlin.math.abs(playback.openingRotationDeg(north, 0f, -1f)), 1e-3f)
+        // Route in front already, or centred: north-up.
+        assertEquals(0f, playback.openingRotationDeg(listOf(ModelPoint(0.5f, 0f, 0.9f)), 0f, -1f), 1e-3f)
+        assertEquals(0f, playback.openingRotationDeg(listOf(ModelPoint(0.2f, 0f, 0.5f), ModelPoint(0.8f, 0f, 0.5f)), 0f, -1f), 1e-3f)
+    }
 }

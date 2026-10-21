@@ -99,7 +99,7 @@ class ExploreViewModel(
                     exploreRequested = false,
                     mode = ExploreMode.Hike(mountain.id),
                     progress = hikeProgress(hike, 0f),
-                    mapRotationDeg = 0f,
+                    mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
                     plan = planHike(hike, it.departureMinutes),
                 )
             }

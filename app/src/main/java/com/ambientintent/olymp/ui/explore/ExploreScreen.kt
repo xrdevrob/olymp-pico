@@ -35,6 +35,7 @@ import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.style
+import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.ui.explore.components.CarouselBar
 import com.ambientintent.olymp.ui.explore.components.ControlStrip
 import com.ambientintent.olymp.ui.explore.components.CreditsSheet
@@ -323,6 +324,7 @@ private fun LandscapeLayer(
     val hike = mountain.hike ?: return
     val visible = hikeMode != null
     key(hike.id) {
+        val opening = remember { HikePlaybackUseCase().openingRotationDeg(hike.route, hike.northX, hike.northZ) }
         // A staged view that failed to load only reports it once it is explored.
         var failed by remember { mutableStateOf(false) }
         LaunchedEffect(failed, visible) { if (failed && visible) onEvent(ExploreEvent.LandscapeFailed) }
@@ -332,7 +334,8 @@ private fun LandscapeLayer(
             landscapeAsset = hike.style(state.mapStyle).landscapeAsset,
             preloader = preloader,
             visible = { (live().mode as? ExploreMode.Hike)?.mountainId == mountain.id },
-            rotationDeg = { if (live().mode is ExploreMode.Hike) live().mapRotationDeg else 0f },
+            // Staged at the angle the hike opens at, so it rises without turning.
+            rotationDeg = { if (live().mode is ExploreMode.Hike) live().mapRotationDeg else opening },
             position = { live().progress?.position },
             selectedWaypoint = state.selectedWaypoint.takeIf { visible },
             onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },

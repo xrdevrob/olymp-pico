@@ -242,7 +242,7 @@
       "evidence": [
         "ExploreEvent.ExploreFront -> _state.update",
         "progress = hikeProgress(hike, 0f)",
-        "mapRotationDeg = 0f,"
+        "mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),"
       ],
       "design_refs": [
         "action:enter-landscape"
@@ -1380,7 +1380,7 @@
       ],
       "evidence": [
         "Text(stringResource(R.string.plan_start)",
-        "Stepper(value = clock(plan.departure), onStep = onStepDeparture)"
+        "value = clock(plan.departure),"
       ],
       "design_refs": [
         "node:plan-start-row",

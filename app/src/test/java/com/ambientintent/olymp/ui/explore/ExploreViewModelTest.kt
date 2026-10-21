@@ -144,16 +144,20 @@ class ExploreViewModelTest {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onEvent(ExploreEvent.ExploreFront)
+        val opening = vm.state.value.mapRotationDeg // turned so the route faces the viewer
+        vm.onEvent(ExploreEvent.ResetMapNorth)
+        val north = vm.state.value.mapRotationDeg
+        assertEquals(0f, north % 360f, 1e-3f)
         vm.onEvent(ExploreEvent.RotateMap(200f))
         vm.onEvent(ExploreEvent.RotateMap(100f))
-        assertEquals(300f, vm.state.value.mapRotationDeg)
+        assertEquals(north + 300f, vm.state.value.mapRotationDeg, 1e-3f)
 
         vm.onEvent(ExploreEvent.ResetMapNorth) // 300° is 60° short of north going on
-        assertEquals(360f, vm.state.value.mapRotationDeg)
+        assertEquals(north + 360f, vm.state.value.mapRotationDeg, 1e-3f)
 
         vm.onEvent(ExploreEvent.BackToCarousel)
         vm.onEvent(ExploreEvent.ExploreFront)
-        assertEquals(0f, vm.state.value.mapRotationDeg)
+        assertEquals(opening, vm.state.value.mapRotationDeg, 1e-3f)
     }
 
     @Test
