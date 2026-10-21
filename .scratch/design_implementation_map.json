@@ -1202,10 +1202,10 @@
         "Compass"
       ],
       "evidence": [
-        ".size(56.dp)",
-        "Canvas(Modifier.size(40.dp))",
+        "IconButton(",
+        "Canvas(Modifier.size(26.dp))",
         "DEG_PER_DP = 0.75f",
-        ".clickable(onClick = onResetNorth)"
+        "onClick = onResetNorth"
       ],
       "design_refs": [
         "node:map-compass"

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -77,7 +78,7 @@ internal fun PlanSheet(
                     Daylight.Tight -> stringResource(R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert
                     Daylight.AfterDark -> stringResource(R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error
                 }
-                Text(text, style = PicoTheme.typography.titleSmall, color = color)
+                Status(text, color)
             }
             Text(stringResource(R.string.plan_sunset_note), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
         }
@@ -89,6 +90,15 @@ private fun Fact(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(label, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelTertiary, modifier = Modifier.width(140.dp))
         Text(value, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary)
+    }
+}
+
+/** The daylight verdict: readable primary text, its state carried by a tinted clock icon. */
+@Composable
+private fun Status(text: String, tint: Color) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(painter = painterResource(R.drawable.ic_clock), contentDescription = null, modifier = Modifier.size(20.dp), tint = tint)
+        Text(text, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
     }
 }
 

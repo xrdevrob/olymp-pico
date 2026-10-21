@@ -165,7 +165,7 @@ add(CSt, ["ControlStrip"], ["ElevationProfile(hike = hike, fraction = progress.f
 add(CSt, ["ControlStrip"], ["R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)"], ["node:position-readout"])
 add(CSt, ["StyleToggle"], ["if (hike.styles.size > 1)", "SegmentControl(modifier = Modifier.width(200.dp))", "MapStyleId.Terrain to R.string.style_terrain"], ["node:style-toggle"])
 
-add(C + "Compass.kt", ["Compass"], [".size(56.dp)", "Canvas(Modifier.size(40.dp))", "DEG_PER_DP = 0.75f", ".clickable(onClick = onResetNorth)"], ["node:map-compass"])
+add(C + "Compass.kt", ["Compass"], ["IconButton(", "Canvas(Modifier.size(26.dp))", "DEG_PER_DP = 0.75f", "onClick = onResetNorth"], ["node:map-compass"])
 add(C + "ElevationProfile.kt", ["ElevationProfile"], [".height(56.dp)", "detectTapGestures { onScrub((it.x / size.width).coerceIn(0f, 1f)) }"], ["node:elevation-profile"])
 
 PS = C + "PlanSheet.kt"
