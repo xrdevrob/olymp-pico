@@ -13,13 +13,13 @@ sui-sheet::part(surface) { width: max-content; }
 </style>
 </head>
 <body>
-<main id="app" data-design-spec-revision="10"></main>
+<main id="app" data-design-spec-revision="11"></main>
 <script id="pico-design-spec" type="application/json">{
  "schemaVersion": "1.0",
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 10
+  "revision": 11
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -18668,8 +18668,7 @@ sui-sheet::part(surface) { width: max-content; }
     "grow": 1
    },
    "children": [
-    "elevation-profile",
-    "progress-slider"
+    "elevation-profile"
    ],
    "purpose": "The profile shows where the climbs are; the slider below stays the precise control"
   },
@@ -18767,28 +18766,6 @@ sui-sheet::part(surface) { width: max-content; }
       "foreground": "trailOutline"
      }
     }
-   }
-  },
-  {
-   "id": "progress-slider",
-   "kind": "spatialui",
-   "component": "sui-slider",
-   "accessibilityLabel": "Position along the trail",
-   "props": {
-    "size": "regular",
-    "min": 0,
-    "max": 1,
-    "width": "100%",
-    "progress-color-brand": "trailBlue"
-   },
-   "layout": {
-    "mode": "row"
-   },
-   "bindings": {
-    "value": "ui.progress"
-   },
-   "events": {
-    "value-change": "set-progress"
    }
   },
   {

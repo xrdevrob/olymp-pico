@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "c1ea9918ca91f2189e0f5135a8006a2e6b83bc0835cce4cd005f807a32e677c7"
+    "sha256": "b5b908c26fae3b2cc023e856e720b41f68442c65c78cc6853ec66e4cbf90ab84"
   },
   "source_mappings": [
     {
@@ -340,7 +340,7 @@
       ],
       "evidence": [
         "is ExploreEvent.SelectWaypoint -> _state.update",
-        "it.copy(selectedWaypoint = event.index)"
+        "it.copy(selectedWaypoint = event.index.takeIf { i -> i != it.selectedWaypoint })"
       ],
       "design_refs": [
         "action:select-waypoint"
@@ -904,7 +904,7 @@
         "WaypointPopover"
       ],
       "evidence": [
-        "Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp))"
+        "Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)"
       ],
       "design_refs": [
         "node:popover-body"
@@ -1164,25 +1164,10 @@
         "ControlStrip"
       ],
       "evidence": [
-        "Column(Modifier.weight(1f)) {",
-        "ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress)"
+        "ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress, modifier = Modifier.weight(1f))"
       ],
       "design_refs": [
         "node:strip-track"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
-      "symbols": [
-        "ControlStrip"
-      ],
-      "evidence": [
-        "Slider(",
-        "onValueChange = onProgress",
-        "SliderDefaults.sliderColors(progressColor = OlympColors.trailBlue)"
-      ],
-      "design_refs": [
-        "node:progress-slider"
       ]
     },
     {
@@ -3410,8 +3395,7 @@
           "grow": 1
         },
         "children": [
-          "elevation-profile",
-          "progress-slider"
+          "elevation-profile"
         ]
       },
       "elevation-profile": {
@@ -3468,27 +3452,6 @@
           "heightDp": 56
         },
         "accessibilityLabel": "Elevation profile. Tap or drag to move along the trail."
-      },
-      "progress-slider": {
-        "kind": "spatialui",
-        "component": "sui-slider",
-        "props": {
-          "size": "regular",
-          "min": 0,
-          "max": 1,
-          "width": "100%",
-          "progress-color-brand": "trailBlue"
-        },
-        "bindings": {
-          "value": "ui.progress"
-        },
-        "events": {
-          "value-change": "set-progress"
-        },
-        "layout": {
-          "mode": "row"
-        },
-        "accessibilityLabel": "Position along the trail"
       },
       "position-readout": {
         "kind": "text",

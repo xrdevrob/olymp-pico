@@ -72,7 +72,7 @@ add(VM, ["ExploreViewModel", "load"], [".onFailure { e -> _state.update { it.cop
 add(VM, ["ExploreViewModel", "load"], ["ExploreEvent.Retry -> load()", ".onSuccess { catalogues ->"], ["action:retry-catalogue", "transition:t-retry"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SetProgress -> _state.update", "hikeProgress(hike, event.fraction)"], ["action:set-progress"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectMapStyle -> _state.update { it.copy(mapStyle = event.style) }"], ["action:set-map-style"])
-add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectWaypoint -> _state.update", "it.copy(selectedWaypoint = event.index)"], ["action:select-waypoint"])
+add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectWaypoint -> _state.update", "it.copy(selectedWaypoint = event.index.takeIf { i -> i != it.selectedWaypoint })"], ["action:select-waypoint"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }"], ["action:dismiss-waypoint"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }"], ["action:rotate-map"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ResetMapNorth -> _state.update", "((it.mapRotationDeg % 360f) + 540f) % 360f - 180f"], ["action:reset-map-north"])
@@ -133,7 +133,7 @@ add(PL, ["PlacePanel"], ["Text(args.name, style = PicoTheme.typography.titleMedi
 add(PL, ["PlacePanel"], ["R.string.place_credit, args.creditAuthor, args.creditLicense"], ["node:place-photo-credit"])
 add(PL, ["PlacePanel"], ["Button(onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
 add(TL, ["WaypointPopover"], ["SpatialPopup(", "VerticalPlacement.above(offset = (-8).dp)", "defaultMinWidth = 220.dp"], ["node:waypoint-popover"])
-add(TL, ["WaypointPopover"], ["Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp))"], ["node:popover-body"])
+add(TL, ["WaypointPopover"], ["Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)"], ["node:popover-body"])
 add(TL, ["WaypointPopover"], ["Text(kindLabel, style = PicoTheme.typography.labelSmall"], ["node:popover-kind"])
 add(TL, ["WaypointPopover"], ["Text(name, style = PicoTheme.typography.titleMedium"], ["node:popover-name"])
 add(TL, ["WaypointPopover"], ["R.string.waypoint_elevation, meters(it)"], ["node:popover-elevation"])
@@ -161,8 +161,7 @@ add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_arrow_long_dow
 add(CSt, ["ControlStrip"], ["Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)"], ["node:strip-bottom-row"])
 add(CSt, ["ControlStrip"], ["IconButton(onClick = onTogglePlay", "R.drawable.ic_player_play", "R.drawable.ic_player_pause"],
     ["node:play-button", "node:pause-button", "asset:icon-play", "asset:icon-pause"])
-add(CSt, ["ControlStrip"], ["Column(Modifier.weight(1f)) {", "ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress)"], ["node:strip-track"])
-add(CSt, ["ControlStrip"], ["Slider(", "onValueChange = onProgress", "SliderDefaults.sliderColors(progressColor = OlympColors.trailBlue)"], ["node:progress-slider"])
+add(CSt, ["ControlStrip"], ["ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress, modifier = Modifier.weight(1f))"], ["node:strip-track"])
 add(CSt, ["ControlStrip"], ["R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)"], ["node:position-readout"])
 add(CSt, ["StyleToggle"], ["if (hike.styles.size > 1)", "SegmentControl(modifier = Modifier.width(200.dp))", "MapStyleId.Terrain to R.string.style_terrain"], ["node:style-toggle"])
 

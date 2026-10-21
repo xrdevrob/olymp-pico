@@ -527,3 +527,9 @@ hike. Arrival in Play the hike opens the finish popover; the scene opens only on
 Place view takes over the space: a surround dome (the photo continued into sky and ground) dissolves
 the room away, then the scene, now about 3.5x denser with true depth and feathered edges, fades in at
 life size. Leaving fades the scene, then the surround, back to the room.
+
+## Revision 11
+
+The progress slider is gone: the coloured elevation profile is the progress control (tap or drag).
+Waypoint popovers have a close button, a fixed 260 dp width, and also close on a tap on the map or
+on their marker.
