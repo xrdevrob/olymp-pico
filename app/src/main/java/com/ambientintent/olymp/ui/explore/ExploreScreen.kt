@@ -120,27 +120,12 @@ internal fun ExploreContent(
                 // The carousel stays composed under the hike view, so Back shows it without reloading
                 // its models; it fades with the mode like the AnimatedContent below.
                 val inCarousel = state.mode == ExploreMode.Carousel
-                // After Explore, the grown front puck (already the map's size and shape) stays until the
-                // landscape is loaded and has had time to be drawn, then they crossfade: a model added to
-                // the scene takes a moment before the renderer shows it, which left the room empty.
-                var landscapeReady by remember { mutableStateOf(false) }
-                var landscapeDrawn by remember { mutableStateOf(false) }
-                if (inCarousel) {
-                    landscapeReady = false
-                    landscapeDrawn = false
-                }
-                LaunchedEffect(landscapeReady) {
-                    if (landscapeReady) {
-                        delay(HANDOVER_HOLD_MS)
-                        landscapeDrawn = true
-                    }
-                }
-                val carouselTarget = if (inCarousel || (state.mode is ExploreMode.Hike && !landscapeDrawn)) 1f else 0f
                 val carouselShown = remember { Animatable(0f) }
-                LaunchedEffect(carouselTarget) {
-                    carouselShown.tweenOnTimer(carouselTarget, MODE_FADE_MS, delayMs = if (inCarousel) MODE_FADE_MS / 3 else 0)
+                LaunchedEffect(inCarousel) {
+                    carouselShown.tweenOnTimer(if (inCarousel) 1f else 0f, MODE_FADE_MS, delayMs = if (inCarousel) MODE_FADE_MS / 3 else 0)
                 }
                 CarouselState(state, { carouselShown.value }, active = inCarousel, preloader, onEvent)
+                LandscapeLayer(state, live, preloader, onEvent)
                 AnimatedContent(
                     targetState = state.mode,
                     transitionSpec = {
@@ -157,7 +142,7 @@ internal fun ExploreContent(
                     ) { if (it == EnterExitState.Visible) 1f else 0f }
                     when (mode) {
                         ExploreMode.Carousel -> Unit // composed above
-                        is ExploreMode.Hike -> LandscapeState(state, live, mode, compact, preloader, onEvent, onReady = { landscapeReady = true })
+                        is ExploreMode.Hike -> LandscapeState(state, mode, compact, onEvent)
                         is ExploreMode.Unavailable -> state.mountains.firstOrNull { it.id == mode.mountainId }?.let { mountain ->
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })
@@ -268,15 +253,60 @@ private fun CarouselState(
     }
 }
 
+/**
+ * The landscape of the hike being explored, or, on the carousel, of the front mountain: built ahead
+ * of time (hidden under the carousel) so Explore only has to raise it, with no wait for the view, its
+ * markers and its model to be created and first drawn. One instance per hike, kept across the switch
+ * between carousel and hike so the staged view is the one that rises.
+ */
+@Composable
+private fun LandscapeLayer(
+    state: ExploreUiState,
+    live: () -> ExploreUiState,
+    preloader: LandscapePreloader,
+    onEvent: (ExploreEvent) -> Unit,
+) {
+    val hikeMode = state.mode as? ExploreMode.Hike
+    val front = state.mountains.takeIf { it.isNotEmpty() }?.let { it[Math.floorMod(state.rotation, it.size)] }
+    // Stage the front mountain once the carousel settles on it, not on every mountain spun past.
+    var staged by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(front?.id, hikeMode) {
+        if (hikeMode != null) return@LaunchedEffect
+        delay(PRELOAD_DELAY_MS)
+        staged = front?.takeIf { it.hike != null }?.id
+    }
+    val mountainId = hikeMode?.mountainId ?: staged
+    val mountain = state.mountains.firstOrNull { it.id == mountainId } ?: return
+    val hike = mountain.hike ?: return
+    val visible = hikeMode != null
+    key(hike.id) {
+        // A staged view that failed to load only reports it once it is explored.
+        var failed by remember { mutableStateOf(false) }
+        LaunchedEffect(failed, visible) { if (failed && visible) onEvent(ExploreEvent.LandscapeFailed) }
+        TrailLandscape(
+            mountain = mountain,
+            hike = hike,
+            landscapeAsset = hike.style(state.mapStyle).landscapeAsset,
+            preloader = preloader,
+            visible = { (live().mode as? ExploreMode.Hike)?.mountainId == mountain.id },
+            rotationDeg = { if (live().mode is ExploreMode.Hike) live().mapRotationDeg else 0f },
+            position = { live().progress?.position },
+            selectedWaypoint = state.selectedWaypoint.takeIf { visible },
+            onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
+            onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
+            onLoadFailed = { failed = true },
+            onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
+            onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
+        )
+    }
+}
+
 @Composable
 private fun AnimatedContentScope.LandscapeState(
     state: ExploreUiState,
-    live: () -> ExploreUiState,
     mode: ExploreMode.Hike,
     compact: Boolean,
-    preloader: LandscapePreloader,
     onEvent: (ExploreEvent) -> Unit,
-    onReady: () -> Unit,
 ) {
     // While this state animates out, the ViewModel has already moved on; keep showing the last values.
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
@@ -287,22 +317,6 @@ private fun AnimatedContentScope.LandscapeState(
     val visible = transition.targetState == EnterExitState.Visible
     val style = hike.style(state.mapStyle)
 
-    TrailLandscape(
-        mountain = mountain,
-        hike = hike,
-        landscapeAsset = style.landscapeAsset,
-        preloader = preloader,
-        visible = visible,
-        rotationDeg = { live().mapRotationDeg },
-        position = { live().progress?.position ?: progress.position },
-        selectedWaypoint = state.selectedWaypoint.takeIf { visible },
-        onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
-        onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
-        onReady = onReady,
-        onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) },
-        onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
-        onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
-    )
     PlaceStageLauncher(place = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible }, onEvent = onEvent)
     if (visible) {
         VolumeBar {

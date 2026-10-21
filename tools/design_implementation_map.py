@@ -59,7 +59,7 @@ add(UI + "ExploreScreen.kt", ["LandscapeState", "PlanSheet"],
     ["onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }", "onDismiss = { onEvent(ExploreEvent.ShowPlan(false)) }",
      "state.planOpen && visible && plan != null"], ["action:open-plan", "action:close-plan"])
 add(UI + "ExploreScreen.kt", ["LandscapeState"],
-    ["onBack = { onEvent(ExploreEvent.BackToCarousel) }", "onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) }"],
+    ["onBack = { onEvent(ExploreEvent.BackToCarousel) }", "if (failed && visible) onEvent(ExploreEvent.LandscapeFailed)"],
     ["transition:t-back", "transition:t-landscape-failed"])
 
 VM = UI + "ExploreViewModel.kt"

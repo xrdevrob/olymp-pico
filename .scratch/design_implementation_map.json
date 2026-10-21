@@ -198,7 +198,7 @@
       ],
       "evidence": [
         "onBack = { onEvent(ExploreEvent.BackToCarousel) }",
-        "onLoadFailed = { onEvent(ExploreEvent.LandscapeFailed) }"
+        "if (failed && visible) onEvent(ExploreEvent.LandscapeFailed)"
       ],
       "design_refs": [
         "transition:t-back",

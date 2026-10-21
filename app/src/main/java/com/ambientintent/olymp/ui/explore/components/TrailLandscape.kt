@@ -67,6 +67,9 @@ import com.pico.spatial.core.ecs.CollisionComponent
 import androidx.compose.ui.platform.LocalContext
 import kotlin.math.sqrt
 import kotlinx.coroutines.delay
+import androidx.compose.animation.core.AnimationVector1D
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 import androidx.compose.runtime.rememberUpdatedState
 import android.os.SystemClock
 
@@ -120,7 +123,7 @@ private class LandscapeScene {
     var fit = 1f
     var appear = 0f
     /** Entering: fully opaque from the first (flat) frame; exiting fades out at the end of the sink. */
-    var entering = true
+    var entering = false
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
     var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
@@ -133,7 +136,7 @@ private class LandscapeScene {
  * waypoint and hiker markers attached as child panels at model-local positions, the
  * pattern Canyon Crosser uses for its trailhead labels.
  *
- * The block grows and fades in once its model is ready, shrinks away while [visible] is
+ * The block rises out of the plate while [visible] (staged hidden and flat before), sinks while it is
  * false (the exit transition), and crossfades between map styles.
  */
 @Composable
@@ -142,7 +145,8 @@ internal fun TrailLandscape(
     hike: Hike,
     landscapeAsset: String,
     preloader: LandscapePreloader,
-    visible: Boolean,
+    /** Raised (rising out of the plate) or staged/sunk; read on the map's timer. */
+    visible: () -> Boolean,
     /** Clockwise rotation seen from above, degrees; 0 keeps north away from the viewer. */
     /** Map rotation and hiker position, read on every tick of the map's own timer. */
     rotationDeg: () -> Float,
@@ -150,8 +154,6 @@ internal fun TrailLandscape(
     selectedWaypoint: Int?,
     onSelectWaypoint: (Int) -> Unit,
     onDismissWaypoint: () -> Unit,
-    /** The landscape model is loaded and starting to appear. */
-    onReady: () -> Unit,
     onLoadFailed: () -> Unit,
     onRotateMap: (Float) -> Unit,
     /** Opens a milestone's place scene (immersive, see PlaceStage). */
@@ -164,6 +166,7 @@ internal fun TrailLandscape(
     val size = Vector3(hike.landscapeSizeM[0], hike.landscapeSizeM[1], hike.landscapeSizeM[2])
     val appear = remember(hike.id) { Animatable(0f) }
     var ready by remember(hike.id) { mutableStateOf(false) }
+    var readyAt by remember(hike.id) { mutableStateOf(0L) }
 
     Box(
         modifier
@@ -227,8 +230,8 @@ internal fun TrailLandscape(
                 scene.yawDeg = northUpYawDeg(hike) - rotationDeg()
                 scene.turned = rotationDeg()
                 applyTransform(scene)
+                readyAt = SystemClock.uptimeMillis()
                 ready = true
-                onReady()
             },
             attachments = {
                 var waypointNumber = 0
@@ -264,22 +267,22 @@ internal fun TrailLandscape(
         )
     }
 
-    // Grow in when ready; shrink away during the exit transition.
-    LaunchedEffect(ready, visible) {
+    // Rise while [visible], sink when it turns false. It is polled on a timer, not taken from
+    // recomposition: the frame clock in a volume can take a second to deliver the change.
+    val currentVisible by rememberUpdatedState(visible)
+    LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
-        // Entering: lie flat on the plate while it gets drawn, then rise; a new entity can take a
-        // moment to appear, and the rise should not be spent before it does.
-        scene.entering = visible
-        if (visible && appear.value == 0f) {
-            appear.snapTo(FLAT)
-            scene.appear = FLAT
-            delay(HANDOVER_HOLD_MS)
+        var shown: Boolean? = null
+        var motion: Job? = null
+        while (true) {
+            val v = currentVisible()
+            if (v != shown) {
+                shown = v
+                motion?.cancel()
+                motion = launch { riseOrSink(v, scene, appear, readyAt) }
+            }
+            delay(TICK_MS)
         }
-        appear.tweenOnTimer(
-            target = if (visible) 1f else 0f,
-            durationMs = if (visible) RISE_MS else SINK_MS,
-            easing = if (visible) EaseInOutCubic else EaseInCubic,
-        ) { scene.appear = it }
     }
 
     // Every ~16 ms: turn the map towards the compass rotation with a soft spring (drags stay fluid,
@@ -305,6 +308,8 @@ internal fun TrailLandscape(
                 scene.hikerAt = p
                 scene.hiker?.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
             }
+            // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
+            scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
             applyTransform(scene)
         }
     }
@@ -331,6 +336,25 @@ internal fun TrailLandscape(
     DisposableEffect(scene) {
         onDispose { scene.root?.destroy(true) }
     }
+}
+
+/**
+ * Entering lies flat on the plate until the view has had time to be drawn, then rises; a new entity
+ * can take a moment to appear, and the rise should not be spent before it does. A view staged ahead
+ * (hidden under the carousel) is long past that and rises at once. Leaving sinks it into the plate.
+ */
+private suspend fun riseOrSink(visible: Boolean, scene: LandscapeScene, appear: Animatable<Float, AnimationVector1D>, readyAt: Long) {
+    scene.entering = visible
+    if (visible && appear.value == 0f) {
+        appear.snapTo(FLAT)
+        scene.appear = FLAT
+        delay((readyAt + HANDOVER_HOLD_MS - SystemClock.uptimeMillis()).coerceAtLeast(0L))
+    }
+    appear.tweenOnTimer(
+        target = if (visible) 1f else 0f,
+        durationMs = if (visible) RISE_MS else SINK_MS,
+        easing = if (visible) EaseInOutCubic else EaseInCubic,
+    ) { scene.appear = it }
 }
 
 /**
