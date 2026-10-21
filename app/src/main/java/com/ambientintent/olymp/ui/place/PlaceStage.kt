@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.ui.theme.OlympButtons
@@ -246,7 +247,7 @@ private fun PlacePanel(args: PlaceStageArgs, enabled: Boolean, onBack: () -> Uni
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column {
-            Text(args.name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+            Text(args.name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 stringResource(R.string.place_credit, args.creditAuthor, args.creditLicense),
                 style = PicoTheme.typography.labelSmall,

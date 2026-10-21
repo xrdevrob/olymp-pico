@@ -11,8 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
@@ -67,7 +65,7 @@ internal fun CarouselBar(
         horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         val creditsLabel = stringResource(R.string.credits_open)
-        IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits, modifier = Modifier.semantics { contentDescription = creditsLabel }) {
+        IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits) {
             Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = creditsLabel)
         }
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(200.dp))
@@ -77,6 +75,7 @@ internal fun CarouselBar(
                 style = PicoTheme.typography.headlineSmall,
                 color = PicoTheme.colorScheme.labelPrimary,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(R.string.carousel_mountain_meta, mountain.region.text(), meters(mountain.summitM)),
@@ -95,9 +94,9 @@ internal fun CarouselBar(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Stat(R.drawable.ic_route, km(hike.distanceKm))
-                    Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM))
-                    Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM))
+                    Stat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)
+                    Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)
+                    Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption)
                     hike.facts?.let {
                         Text(it.difficulty, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
                     }
@@ -121,12 +120,12 @@ internal fun CarouselBar(
 }
 
 @Composable
-private fun Stat(icon: Int, value: String) {
+private fun Stat(icon: Int, value: String, caption: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(
             painter = painterResource(icon),
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
+            contentDescription = stringResource(caption),
+            modifier = Modifier.size(STAT_ICON_DP.dp),
             tint = PicoTheme.colorScheme.labelSecondary,
         )
         Text(text = value, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary, maxLines = 1)

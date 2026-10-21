@@ -10,11 +10,9 @@
     <string name="country_china">中国</string>
     <string name="carousel_accessibility">山峰轮播。滑动或点按山峰，将其移到最前。</string>
     <string name="carousel_mountain_meta">%1$s · 海拔 %2$s</string>
-    <string name="carousel_featured_hike">推荐路线：%1$s</string>
-    <string name="carousel_terrain_pending">地形制作中 — 该路线地形将在后续更新中推出。</string>
+    <string name="carousel_terrain_pending">地形制作中——该地形将在后续更新中推出。</string>
     <string name="carousel_placeholder_puck">地形制作中</string>
     <string name="carousel_explore_hike">探索路线</string>
-    <string name="carousel_loading">正在加载山峰…</string>
     <string name="carousel_load_failed">无法加载山峰。</string>
     <string name="carousel_retry">重试</string>
 
@@ -22,7 +20,6 @@
     <string name="waypoint_start">起点 · A</string>
     <string name="waypoint_finish">终点 · B</string>
     <string name="waypoint_n">途经点 %1$d</string>
-    <string name="waypoint_label">%1$s · %2$s · %3$s</string>
     <string name="waypoint_elevation">海拔 %1$s</string>
     <string name="waypoint_distance">距起点 %1$s</string>
     <string name="back_to_mountains">返回山峰列表</string>
@@ -38,7 +35,7 @@
     <string name="compass_accessibility">指南针。拖动以旋转地图，点按以朝向正北。</string>
     <string name="profile_accessibility">海拔剖面。点按或拖动以沿路线移动。</string>
     <string name="play_hike">播放路线</string>
-    <string name="pause_hike">暂停</string>
+    <string name="pause_hike">暂停路线</string>
 
     <string name="unavailable_title">无法打开该地形</string>
     <string name="unavailable_body">%1$s · %2$s 的地形未能加载。轮播中的位置已保留。</string>
@@ -64,7 +61,7 @@
     <string name="plan_out_of_season">今天不在常规季节内：请确认步道与缆车情况。</string>
     <string name="plan_access">如何到达</string>
     <string name="plan_lift">缆车</string>
-    <string name="plan_stops">途中补给</string>
+    <string name="plan_stops">餐饮住宿</string>
     <string name="plan_start">出发时间</string>
     <string name="plan_arrive">到达</string>
     <string name="plan_arrive_value">%1$s（步行 %2$s）</string>
@@ -79,7 +76,10 @@
     <string name="sac_t4">高山徒步</string>
     <string name="sac_t5">高难度高山徒步</string>
     <string name="sac_t6">艰难高山徒步</string>
-    <string name="place_view">查看 3D 实景</string>
+    <string name="place_view">查看三维实景</string>
     <string name="place_credit">照片：%1$s · %2$s</string>
     <string name="place_back_to_map">返回地图</string>
+    <string name="months_range">%1$s至%2$s</string>
+    <string name="months_separator">、</string>
+    <string name="waypoint_pin">%1$s：%2$s</string>
 </resources>

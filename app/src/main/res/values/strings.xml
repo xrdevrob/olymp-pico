@@ -12,11 +12,9 @@
     <string name="country_china">China</string>
     <string name="carousel_accessibility">Mountain carousel. Swipe or tap a mountain to bring it to the front.</string>
     <string name="carousel_mountain_meta">%1$s · Summit %2$s</string>
-    <string name="carousel_featured_hike">Featured hike: %1$s</string>
     <string name="carousel_terrain_pending">Terrain in preparation — this landscape arrives in a later update.</string>
     <string name="carousel_placeholder_puck">Terrain in preparation</string>
     <string name="carousel_explore_hike">Explore hike</string>
-    <string name="carousel_loading">Loading mountains…</string>
     <string name="carousel_load_failed">Couldn\'t load the mountains.</string>
     <string name="carousel_retry">Try again</string>
 
@@ -25,7 +23,6 @@
     <string name="waypoint_start">Start · A</string>
     <string name="waypoint_finish">Finish · B</string>
     <string name="waypoint_n">Waypoint %1$d</string>
-    <string name="waypoint_label">%1$s · %2$s · %3$s</string>
     <string name="waypoint_elevation">Elevation %1$s</string>
     <string name="waypoint_distance">%1$s from start</string>
     <string name="back_to_mountains">Back to mountains</string>
@@ -41,7 +38,7 @@
     <string name="compass_accessibility">Compass. Drag to turn the map; tap to face north.</string>
     <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
     <string name="play_hike">Play the hike</string>
-    <string name="pause_hike">Pause</string>
+    <string name="pause_hike">Pause the hike</string>
 
     <!-- Landscape unavailable -->
     <string name="unavailable_title">Couldn\'t open this landscape</string>
@@ -68,7 +65,7 @@
     <string name="plan_out_of_season">Outside the usual season today: check trail and lift conditions.</string>
     <string name="plan_access">Getting there</string>
     <string name="plan_lift">Lift</string>
-    <string name="plan_stops">On the way</string>
+    <string name="plan_stops">Food and lodging</string>
     <string name="plan_start">Start at</string>
     <string name="plan_arrive">Arrive</string>
     <string name="plan_arrive_value">%1$s (%2$s walking)</string>
@@ -76,7 +73,7 @@
     <string name="plan_daylight_ok">%1$s of daylight to spare</string>
     <string name="plan_daylight_tight">Tight: only %1$s before sunset</string>
     <string name="plan_daylight_dark">You would finish %1$s after sunset</string>
-    <string name="plan_sunset_note">Sunset at the trailhead without terrain; in valleys the light goes earlier.</string>
+    <string name="plan_sunset_note">Sunset time at the trailhead, ignoring surrounding mountains; in valleys it gets dark earlier.</string>
     <string name="sac_t1">Hike</string>
     <string name="sac_t2">Mountain hike</string>
     <string name="sac_t3">Demanding mountain hike</string>
@@ -86,4 +83,7 @@
     <string name="place_view">View in 3D</string>
     <string name="place_credit">Photo: %1$s · %2$s</string>
     <string name="place_back_to_map">Back to map</string>
+    <string name="months_range">%1$s – %2$s</string>
+    <string name="months_separator">", "</string>
+    <string name="waypoint_pin">%1$s: %2$s</string>
 </resources>

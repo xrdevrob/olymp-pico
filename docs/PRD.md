@@ -1,5 +1,8 @@
 # Olymp for PICO — product brief
 
+> The original brief (Oct 20). What shipped since is in [V2.md](V2.md); where they differ
+> (carousel fading, the progress slider, map style names, the planner and place views, China), V2.md is current.
+
 PICO VibeLab Launch Pad entry. Platform: **PICO Spatial SDK (Kotlin, PICO OS 6)**.
 Port of Olymp (visionOS, `~/Developer/olymp`), with a new launch experience
 modelled on Apple's Canyon Crosser sample.

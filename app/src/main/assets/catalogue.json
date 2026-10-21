@@ -10,8 +10,8 @@
      "id": "matterhorn",
      "nameEn": "Matterhorn",
      "nameZh": "马特洪峰",
-     "regionEn": "Valais, Switzerland",
-     "regionZh": "瑞士 · 瓦莱州",
+     "regionEn": "Valais",
+     "regionZh": "瓦莱州",
      "summitM": 4478,
      "hike": {
       "id": "matterhorn-hoernliweg",
@@ -51,6 +51,7 @@
        {
         "kind": "start",
         "name": "Schwarzsee",
+        "nameZh": "黑湖",
         "distanceKm": 0.0,
         "elevationM": 2587,
         "model": [
@@ -62,6 +63,7 @@
        {
         "kind": "finish",
         "name": "Hörnlihütte",
+        "nameZh": "霍恩利小屋",
         "distanceKm": 4.32,
         "elevationM": 3263,
         "model": [
@@ -711,13 +713,13 @@
      "id": "eiger",
      "nameEn": "Eiger",
      "nameZh": "艾格峰",
-     "regionEn": "Bernese Oberland, Switzerland",
-     "regionZh": "瑞士 · 伯尔尼高地",
+     "regionEn": "Bernese Oberland",
+     "regionZh": "伯尔尼高地",
      "summitM": 3967,
      "hike": {
       "id": "eiger-trail",
-      "nameEn": "North Face Trail",
-      "nameZh": "北壁步道",
+      "nameEn": "Eiger Trail",
+      "nameZh": "艾格步道",
       "summaryEn": "Walk beneath the Eiger north face from Eigergletscher to Alpiglen. A mountain trail crossing steep alpine pastures and streams.",
       "routeTypeEn": "Point to point",
       "routeTypeZh": "点对点",
@@ -752,6 +754,7 @@
        {
         "kind": "start",
         "name": "Eigergletscher",
+        "nameZh": "艾格冰川站",
         "distanceKm": 0.0,
         "elevationM": 2320,
         "model": [
@@ -762,7 +765,8 @@
        },
        {
         "kind": "place",
-        "name": "Eiger north face trail",
+        "name": "Below the North Face",
+        "nameZh": "北壁脚下",
         "distanceKm": 2.24,
         "elevationM": 2060,
         "model": [
@@ -773,7 +777,8 @@
        },
        {
         "kind": "place",
-        "name": "Eigertrail junction",
+        "name": "Eiger Trail junction",
+        "nameZh": "艾格步道岔口",
         "distanceKm": 4.4,
         "elevationM": 1822,
         "model": [
@@ -785,6 +790,7 @@
        {
         "kind": "finish",
         "name": "Alpiglen",
+        "nameZh": "阿尔皮格伦",
         "distanceKm": 5.73,
         "elevationM": 1630,
         "model": [
@@ -1435,8 +1441,8 @@
      "id": "pilatus",
      "nameEn": "Pilatus",
      "nameZh": "皮拉图斯山",
-     "regionEn": "Central Switzerland, Switzerland",
-     "regionZh": "瑞士 · 瑞士中部",
+     "regionEn": "Central Switzerland",
+     "regionZh": "瑞士中部",
      "summitM": 2128,
      "hike": {
       "id": "pilatus-tomlishorn",
@@ -1476,6 +1482,7 @@
        {
         "kind": "start",
         "name": "Pilatus Kulm",
+        "nameZh": "皮拉图斯山顶",
         "distanceKm": 0.0,
         "elevationM": 2062,
         "model": [
@@ -1487,6 +1494,7 @@
        {
         "kind": "finish",
         "name": "Tomlishorn",
+        "nameZh": "托姆利斯霍恩峰",
         "distanceKm": 1.36,
         "elevationM": 2090,
         "model": [
@@ -2138,8 +2146,8 @@
      "id": "rigi",
      "nameEn": "Rigi",
      "nameZh": "瑞吉山",
-     "regionEn": "Central Switzerland, Switzerland",
-     "regionZh": "瑞士 · 瑞士中部",
+     "regionEn": "Central Switzerland",
+     "regionZh": "瑞士中部",
      "summitM": 1798,
      "hike": {
       "id": "rigi-kulm-kaltbad",
@@ -2179,6 +2187,7 @@
        {
         "kind": "start",
         "name": "Rigi Kulm",
+        "nameZh": "瑞吉山顶",
         "distanceKm": 0.0,
         "elevationM": 1797,
         "model": [
@@ -2190,6 +2199,7 @@
        {
         "kind": "place",
         "name": "Rigi Staffel",
+        "nameZh": "瑞吉施塔费尔",
         "distanceKm": 1.43,
         "elevationM": 1599,
         "model": [
@@ -2201,6 +2211,7 @@
        {
         "kind": "place",
         "name": "Staffelhöhe",
+        "nameZh": "施塔费尔赫厄",
         "distanceKm": 2.75,
         "elevationM": 1566,
         "model": [
@@ -2212,6 +2223,7 @@
        {
         "kind": "place",
         "name": "Känzeli",
+        "nameZh": "肯策利观景台",
         "distanceKm": 3.65,
         "elevationM": 1464,
         "model": [
@@ -2223,6 +2235,7 @@
        {
         "kind": "finish",
         "name": "Rigi Kaltbad",
+        "nameZh": "瑞吉卡尔特巴德",
         "distanceKm": 4.49,
         "elevationM": 1436,
         "model": [
@@ -2875,13 +2888,13 @@
      "id": "saentis",
      "nameEn": "Säntis",
      "nameZh": "森蒂斯山",
-     "regionEn": "Appenzell Alps, Switzerland",
-     "regionZh": "瑞士 · 阿彭策尔阿尔卑斯",
+     "regionEn": "Appenzell Alps",
+     "regionZh": "阿彭策尔阿尔卑斯",
      "summitM": 2502,
      "hike": {
       "id": "saentis-tierwis",
-      "nameEn": "via Tierwis",
-      "nameZh": "经蒂尔维斯",
+      "nameEn": "Tierwis Route",
+      "nameZh": "蒂尔维斯路线",
       "summaryEn": "A demanding T3 mountain hike from Schwägalp via Tierwis and the Himmelsleiter to Säntis. Steep, exposed terrain requires sure-footedness and a head for heights.",
       "routeTypeEn": "Point to point",
       "routeTypeZh": "点对点",
@@ -2916,6 +2929,7 @@
        {
         "kind": "start",
         "name": "Schwägalp",
+        "nameZh": "施韦格阿尔普",
         "distanceKm": 0.0,
         "elevationM": 1350,
         "model": [
@@ -2927,6 +2941,7 @@
        {
         "kind": "place",
         "name": "Tierwis",
+        "nameZh": "蒂尔维斯",
         "distanceKm": 3.06,
         "elevationM": 2085,
         "model": [
@@ -2938,6 +2953,7 @@
        {
         "kind": "finish",
         "name": "Säntis",
+        "nameZh": "森蒂斯峰",
         "distanceKm": 4.77,
         "elevationM": 2487,
         "model": [
@@ -2985,8 +3001,8 @@
        ],
        "accessEn": "PostBus from Urnäsch or Nesslau to Schwägalp",
        "accessZh": "从乌尔奈施或内斯劳乘邮政巴士至施韦格阿尔普",
-       "liftEn": "Säntis cable car down to Schwägalp (closed for rebuild from May 2026)",
-       "liftZh": "可乘森蒂斯缆车下至施韦格阿尔普（2026年5月起改建停运）",
+       "liftEn": "Säntis cable car down to Schwägalp (closed for rebuilding since May 2026)",
+       "liftZh": "可乘森蒂斯缆车下至施韦格阿尔普（自2026年5月起改建停运）",
        "stopsEn": "Berggasthaus Tierwis (summer); Alter Säntis inn at the summit",
        "stopsZh": "蒂尔维斯山屋（夏季）；山顶有老森蒂斯客栈",
        "noteEn": "Steep rock below Tierwis; the Himmelsleiter is exposed, with fixed cables",
@@ -3595,8 +3611,8 @@
      "id": "huangshan",
      "nameEn": "Huangshan",
      "nameZh": "黄山",
-     "regionEn": "Anhui, China",
-     "regionZh": "中国 · 安徽省",
+     "regionEn": "Anhui",
+     "regionZh": "安徽省",
      "summitM": 1864,
      "hike": {
       "id": "huangshan-front-mountain",
@@ -3630,6 +3646,7 @@
        {
         "kind": "start",
         "name": "Ciguang Pavilion",
+        "nameZh": "慈光阁",
         "distanceKm": 0.0,
         "elevationM": 832,
         "model": [
@@ -3641,6 +3658,7 @@
        {
         "kind": "place",
         "name": "Yuping Tower",
+        "nameZh": "玉屏楼",
         "distanceKm": 2.67,
         "elevationM": 1635,
         "model": [
@@ -3652,6 +3670,7 @@
        {
         "kind": "place",
         "name": "Lotus Pavilion",
+        "nameZh": "莲花亭",
         "distanceKm": 3.43,
         "elevationM": 1707,
         "model": [
@@ -3663,6 +3682,7 @@
        {
         "kind": "finish",
         "name": "Bright Summit",
+        "nameZh": "光明顶",
         "distanceKm": 4.75,
         "elevationM": 1860,
         "model": [
@@ -4318,8 +4338,8 @@
      "id": "taishan",
      "nameEn": "Taishan",
      "nameZh": "泰山",
-     "regionEn": "Shandong, China",
-     "regionZh": "中国 · 山东省",
+     "regionEn": "Shandong",
+     "regionZh": "山东省",
      "summitM": 1545,
      "hike": {
       "id": "taishan-red-gate",
@@ -4353,6 +4373,7 @@
        {
         "kind": "start",
         "name": "Red Gate",
+        "nameZh": "红门",
         "distanceKm": 0.0,
         "elevationM": 260,
         "model": [
@@ -4364,6 +4385,7 @@
        {
         "kind": "place",
         "name": "Zhongtianmen",
+        "nameZh": "中天门",
         "distanceKm": 3.68,
         "elevationM": 847,
         "model": [
@@ -4375,6 +4397,7 @@
        {
         "kind": "place",
         "name": "South Gate to Heaven",
+        "nameZh": "南天门",
         "distanceKm": 6.2,
         "elevationM": 1460,
         "model": [
@@ -4386,6 +4409,7 @@
        {
         "kind": "finish",
         "name": "Jade Emperor Peak",
+        "nameZh": "玉皇顶",
         "distanceKm": 6.81,
         "elevationM": 1545,
         "model": [
@@ -5039,8 +5063,8 @@
      "id": "huashan",
      "nameEn": "Huashan",
      "nameZh": "华山",
-     "regionEn": "Shaanxi, China",
-     "regionZh": "中国 · 陕西省",
+     "regionEn": "Shaanxi",
+     "regionZh": "陕西省",
      "summitM": 2155,
      "hike": {
       "id": "huashan-north-to-west-peak",
@@ -5074,6 +5098,7 @@
        {
         "kind": "start",
         "name": "North Peak",
+        "nameZh": "北峰",
         "distanceKm": 0.0,
         "elevationM": 1615,
         "model": [
@@ -5085,6 +5110,7 @@
        {
         "kind": "place",
         "name": "Green Dragon Ridge",
+        "nameZh": "苍龙岭",
         "distanceKm": 0.62,
         "elevationM": null,
         "model": [
@@ -5096,6 +5122,7 @@
        {
         "kind": "place",
         "name": "Golden Lock Pass",
+        "nameZh": "金锁关",
         "distanceKm": 1.27,
         "elevationM": null,
         "model": [
@@ -5107,6 +5134,7 @@
        {
         "kind": "place",
         "name": "South Peak",
+        "nameZh": "南峰",
         "distanceKm": 2.36,
         "elevationM": 2155,
         "model": [
@@ -5118,6 +5146,7 @@
        {
         "kind": "finish",
         "name": "West Peak",
+        "nameZh": "西峰",
         "distanceKm": 3.01,
         "elevationM": 2083,
         "model": [
@@ -5772,8 +5801,8 @@
      "id": "emeishan",
      "nameEn": "Emeishan",
      "nameZh": "峨眉山",
-     "regionEn": "Sichuan, China",
-     "regionZh": "中国 · 四川省",
+     "regionEn": "Sichuan",
+     "regionZh": "四川省",
      "summitM": 3099,
      "hike": {
       "id": "emeishan-golden-summit",
@@ -5807,6 +5836,7 @@
        {
         "kind": "start",
         "name": "Leidongping",
+        "nameZh": "雷洞坪",
         "distanceKm": 0.0,
         "elevationM": 2430,
         "model": [
@@ -5818,6 +5848,7 @@
        {
         "kind": "place",
         "name": "Jieyin Hall",
+        "nameZh": "接引殿",
         "distanceKm": 0.83,
         "elevationM": 2540,
         "model": [
@@ -5829,6 +5860,7 @@
        {
         "kind": "place",
         "name": "Taiziping",
+        "nameZh": "太子坪",
         "distanceKm": 2.09,
         "elevationM": 2858,
         "model": [
@@ -5840,6 +5872,7 @@
        {
         "kind": "finish",
         "name": "Golden Summit",
+        "nameZh": "金顶",
         "distanceKm": 3.73,
         "elevationM": 3079,
         "model": [
@@ -6492,8 +6525,8 @@
      "id": "yulong-xueshan",
      "nameEn": "Yulong Xueshan",
      "nameZh": "玉龙雪山",
-     "regionEn": "Yunnan, China",
-     "regionZh": "中国 · 云南省",
+     "regionEn": "Yunnan",
+     "regionZh": "云南省",
      "summitM": 5596,
      "hike": {
       "id": "yulong-xueshan-spruce-meadow",
@@ -6527,6 +6560,7 @@
        {
         "kind": "start",
         "name": "Spruce Meadow ropeway",
+        "nameZh": "云杉坪索道",
         "distanceKm": 0.0,
         "elevationM": 3208,
         "model": [
@@ -6538,6 +6572,7 @@
        {
         "kind": "place",
         "name": "Spruce Meadow",
+        "nameZh": "云杉坪",
         "distanceKm": 1.32,
         "elevationM": 3216,
         "model": [
@@ -6549,6 +6584,7 @@
        {
         "kind": "finish",
         "name": "Spruce Meadow ropeway",
+        "nameZh": "云杉坪索道",
         "distanceKm": 3.65,
         "elevationM": 3208,
         "model": [

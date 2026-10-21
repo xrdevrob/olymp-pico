@@ -12,6 +12,13 @@ import org.junit.Test
 class CatalogueParserTest {
 
     @Test
+    fun `every waypoint has its own Chinese name`() {
+        val milestones = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }
+        assertTrue(milestones.isNotEmpty())
+        milestones.forEach { assertTrue("${it.name.en} has no Chinese name", it.name.zh.isNotBlank() && it.name.zh != it.name.en) }
+    }
+
+    @Test
     fun `bundled catalogue has five mountains per country`() {
         assertEquals(listOf(Country.Switzerland, Country.China), bundledCatalogue.map { it.country })
         bundledCatalogue.forEach { assertEquals(5, it.mountains.size) }

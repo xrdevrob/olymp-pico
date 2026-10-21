@@ -94,11 +94,11 @@ add(CC, ["CarouselBar"], ["text = mountain.name.text()", "PicoTheme.typography.h
 add(CC, ["CarouselBar"], ["R.string.carousel_mountain_meta"], ["node:mountain-meta"])
 add(CC, ["CarouselBar"], ["horizontalArrangement = Arrangement.spacedBy(14.dp)", "if (hike != null)"], ["node:hike-row"])
 add(CC, ["CarouselBar"], ["text = hike.name.text()", "PicoTheme.typography.titleSmall"], ["node:hike-name"])
-add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_route, km(hike.distanceKm))", "modifier = Modifier.size(18.dp)"],
+add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)", "modifier = Modifier.size(STAT_ICON_DP.dp)"],
     ["node:hike-distance", "node:hike-distance-icon", "node:hike-distance-value", "asset:icon-distance"])
-add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM))"],
+add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)"],
     ["node:hike-ascent", "node:hike-ascent-icon", "node:hike-ascent-value", "asset:icon-ascent"])
-add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM))"],
+add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption)"],
     ["node:hike-descent", "node:hike-descent-icon", "node:hike-descent-value", "asset:icon-descent"])
 add(CC, ["CarouselBar"], ["Text(it.difficulty, style = PicoTheme.typography.labelLarge"], ["node:hike-grade"])
 add(CC, ["CarouselBar"], ["R.string.carousel_terrain_pending", "PicoTheme.colorScheme.labelTertiary"], ["node:terrain-note-text"])
@@ -125,7 +125,7 @@ add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, m
 TL = C + "TrailLandscape.kt"
 PL = UI.replace("ui/explore/", "ui/place/") + "PlaceStage.kt"
 add(TL, ["TrailLandscape"], ["SpatialView(", "onLoadFailed()", "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
-    "buildHiker(hiker, scene)", "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
+    "buildHiker(hiker, scene)", "WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
 add(PL, ["PlaceStageScreen"], ["GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource",
     "AttachmentPanel(id = PANEL_ID)"], ["node:place-view"])
 add(PL, ["PlacePanel"], ["Modifier.padding(horizontal = 20.dp, vertical = 14.dp)", "horizontalArrangement = Arrangement.spacedBy(16.dp)"], ["node:place-credit", "node:place-credit-text"])
@@ -156,7 +156,7 @@ add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_clock, duratio
 add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact)"],
     ["node:stat-ascent", "node:stat-ascent-line", "node:stat-ascent-icon", "node:stat-ascent-value", "node:stat-ascent-caption"])
 add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption, compact)",
-    "modifier = Modifier.size(16.dp)"],
+    "modifier = Modifier.size(STAT_ICON_DP.dp)"],
     ["node:stat-descent", "node:stat-descent-line", "node:stat-descent-icon", "node:stat-descent-value", "node:stat-descent-caption"])
 add(CSt, ["ControlStrip"], ["Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)"], ["node:strip-bottom-row"])
 add(CSt, ["ControlStrip"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay", "R.drawable.ic_player_play", "R.drawable.ic_player_pause"],

@@ -1,6 +1,5 @@
 package com.ambientintent.olymp.ui.explore.components
 
-import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Easing

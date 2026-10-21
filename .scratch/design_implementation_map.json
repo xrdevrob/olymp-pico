@@ -573,8 +573,8 @@
         "Stat"
       ],
       "evidence": [
-        "Stat(R.drawable.ic_route, km(hike.distanceKm))",
-        "modifier = Modifier.size(18.dp)"
+        "Stat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)",
+        "modifier = Modifier.size(STAT_ICON_DP.dp)"
       ],
       "design_refs": [
         "node:hike-distance",
@@ -590,7 +590,7 @@
         "Stat"
       ],
       "evidence": [
-        "Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM))"
+        "Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)"
       ],
       "design_refs": [
         "node:hike-ascent",
@@ -606,7 +606,7 @@
         "Stat"
       ],
       "evidence": [
-        "Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM))"
+        "Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption)"
       ],
       "design_refs": [
         "node:hike-descent",
@@ -814,7 +814,7 @@
         "onLoadFailed()",
         "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
         "buildHiker(hiker, scene)",
-        "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"
+        "WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) })"
       ],
       "design_refs": [
         "node:trail-landscape"
@@ -1119,7 +1119,7 @@
       ],
       "evidence": [
         "StripStat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption, compact)",
-        "modifier = Modifier.size(16.dp)"
+        "modifier = Modifier.size(STAT_ICON_DP.dp)"
       ],
       "design_refs": [
         "node:stat-descent",

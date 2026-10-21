@@ -28,9 +28,9 @@ class HikeProgressUseCaseTest {
         landscapeSizeM = listOf(0.5f, 0.2f, 0.5f),
         puckSizeM = listOf(0.16f, 0.1f, 0.16f),
         milestones = listOf(
-            Milestone(MilestoneKind.Start, "A", 0.0, 1000, ModelPoint(0f, 0f, 0f)),
-            Milestone(MilestoneKind.Waypoint, "Hut", 4.0, 1000, ModelPoint(0f, 0f, 0f)),
-            Milestone(MilestoneKind.Finish, "B", 6.0, 1600, ModelPoint(0f, 0f, 0f)),
+            Milestone(MilestoneKind.Start, LocalizedText("A", "A"), 0.0, 1000, ModelPoint(0f, 0f, 0f)),
+            Milestone(MilestoneKind.Waypoint, LocalizedText("Hut", "Hut"), 4.0, 1000, ModelPoint(0f, 0f, 0f)),
+            Milestone(MilestoneKind.Finish, LocalizedText("B", "B"), 6.0, 1600, ModelPoint(0f, 0f, 0f)),
         ),
         profile = listOf(ProfilePoint(0.0, 1000), ProfilePoint(4.0, 1000), ProfilePoint(6.0, 1600)),
         route = emptyList(),
@@ -63,7 +63,7 @@ class HikeProgressUseCaseTest {
         assertEquals(1.0, p.remainingKm, 1e-3)
         // Effort by segment: flat 60, climb 105 (90 + 30 / 2); the last half of the climb is 52.5 of 165.
         assertEquals(43, p.remainingMinutes)
-        assertEquals("Hut", p.lastMilestone?.name)
+        assertEquals("Hut", p.lastMilestone?.name?.en)
     }
 
     @Test
@@ -71,7 +71,7 @@ class HikeProgressUseCaseTest {
         val p = useCase(hike, 1.5f)
         assertEquals(1f, p.fraction)
         assertEquals(0, p.remainingMinutes)
-        assertEquals("B", p.lastMilestone?.name)
+        assertEquals("B", p.lastMilestone?.name?.en)
     }
 
     @Test

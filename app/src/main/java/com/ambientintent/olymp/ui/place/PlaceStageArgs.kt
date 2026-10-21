@@ -41,10 +41,10 @@ data class PlaceStageArgs(
         private const val KEY_AUTHOR = "author"
         private const val KEY_LICENSE = "license"
 
-        fun of(place: Milestone): PlaceStageArgs? {
+        fun of(place: Milestone, name: String): PlaceStageArgs? {
             val splat = place.splat ?: return null
             return PlaceStageArgs(
-                name = place.name,
+                name = name,
                 asset = splat.asset,
                 cameraPosition = splat.cameraPosition.toFloatArray(),
                 cameraForward = splat.cameraForward.toFloatArray(),

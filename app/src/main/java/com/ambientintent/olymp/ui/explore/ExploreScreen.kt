@@ -45,6 +45,7 @@ import com.ambientintent.olymp.ui.explore.components.PlanSheet
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
 import com.ambientintent.olymp.ui.explore.components.rememberLandscapePreloader
+import com.ambientintent.olymp.ui.explore.components.text
 import com.ambientintent.olymp.ui.explore.components.tweenOnTimer
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
@@ -76,7 +77,7 @@ private const val COUNTRY_IN_MS = 320
 private const val EXPLORE_MORPH_MS = 1200
 // Wait for the carousel to settle before preloading the front mountain's landscape.
 private const val PRELOAD_DELAY_MS = 350L
-// Time for a freshly added landscape to be drawn before the puck hands over to it.
+// Time for a freshly added landscape to be drawn before it rises out of the plate.
 internal const val HANDOVER_HOLD_MS = 1200L
 
 @Composable
@@ -374,8 +375,9 @@ private fun AnimatedContentScope.LandscapeState(
 @Composable
 private fun PlaceStageLauncher(place: Milestone?, onEvent: (ExploreEvent) -> Unit) {
     val navigator = LocalSpatialNavigator.current
+    val name = place?.name?.text()
     LaunchedEffect(place) {
-        val args = place?.let { PlaceStageArgs.of(it) } ?: return@LaunchedEffect
+        val args = place?.let { PlaceStageArgs.of(it, name.orEmpty()) } ?: return@LaunchedEffect
         val result = navigator.openStage(PLACE_STAGE_ID, StageStyle.Mixed, args.toBundle())
         if (result !is OpenStageResult.Allowed) onEvent(ExploreEvent.HidePlace)
     }

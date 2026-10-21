@@ -30,52 +30,88 @@ PROFILE_SAMPLES = 64
 # Bilingual copy the Olymp data does not carry.
 SWISS = {
     "matterhorn-hoernliweg": {
-        "regionZh": "瑞士 · 瓦莱州",
+        "regionZh": "瓦莱州",
         "hikeNameZh": "霍恩利小径",
         "routeTypeZh": "单程 · 山屋步道",
     },
     "eiger-trail": {
-        "regionZh": "瑞士 · 伯尔尼高地",
-        "hikeNameZh": "北壁步道",
+        "regionZh": "伯尔尼高地",
+        "hikeNameEn": "Eiger Trail",
+        "hikeNameZh": "艾格步道",
         "routeTypeZh": "点对点",
     },
     "pilatus-tomlishorn": {
-        "regionZh": "瑞士 · 瑞士中部",
+        "regionZh": "瑞士中部",
         "hikeNameZh": "托姆利斯霍恩",
         "routeTypeZh": "单程 · 原路返回",
     },
     "rigi-kulm-kaltbad": {
-        "regionZh": "瑞士 · 瑞士中部",
+        "regionZh": "瑞士中部",
         "hikeNameZh": "山顶至卡尔特巴德",
         "routeTypeZh": "点对点",
     },
     "saentis-tierwis": {
-        "regionZh": "瑞士 · 阿彭策尔阿尔卑斯",
-        "hikeNameZh": "经蒂尔维斯",
+        "regionZh": "阿彭策尔阿尔卑斯",
+        "hikeNameEn": "Tierwis Route",
+        "hikeNameZh": "蒂尔维斯路线",
         "routeTypeZh": "点对点",
     },
 }
 
+# Waypoint names: English fixes (keyed by the source name) and Chinese names.
+MILESTONE_EN = {
+    "Eiger north face trail": "Below the North Face",
+    "Eigertrail junction": "Eiger Trail junction",
+}
+MILESTONE_ZH = {
+    "Schwarzsee": "黑湖", "Hörnlihütte": "霍恩利小屋",
+    "Eigergletscher": "艾格冰川站", "Below the North Face": "北壁脚下",
+    "Eiger Trail junction": "艾格步道岔口", "Alpiglen": "阿尔皮格伦",
+    "Pilatus Kulm": "皮拉图斯山顶", "Tomlishorn": "托姆利斯霍恩峰",
+    "Rigi Kulm": "瑞吉山顶", "Rigi Staffel": "瑞吉施塔费尔", "Staffelhöhe": "施塔费尔赫厄",
+    "Känzeli": "肯策利观景台", "Rigi Kaltbad": "瑞吉卡尔特巴德",
+    "Schwägalp": "施韦格阿尔普", "Tierwis": "蒂尔维斯", "Säntis": "森蒂斯峰",
+    "Ciguang Pavilion": "慈光阁", "Yuping Tower": "玉屏楼", "Lotus Pavilion": "莲花亭",
+    "Bright Summit": "光明顶",
+    "Red Gate": "红门", "Zhongtianmen": "中天门", "South Gate to Heaven": "南天门",
+    "Jade Emperor Peak": "玉皇顶",
+    "North Peak": "北峰", "Green Dragon Ridge": "苍龙岭", "Golden Lock Pass": "金锁关",
+    "South Peak": "南峰", "West Peak": "西峰",
+    "Leidongping": "雷洞坪", "Jieyin Hall": "接引殿", "Taiziping": "太子坪", "Golden Summit": "金顶",
+    "Spruce Meadow ropeway": "云杉坪索道", "Spruce Meadow": "云杉坪",
+}
+
+
+def region_en(region: str) -> str:
+    """The country is shown by the country toggle beside it: "Valais, Switzerland" -> "Valais"."""
+    return region.rsplit(", ", 1)[0] if region.endswith((", Switzerland", ", China")) else region
+
+
+def milestone_names(name: str) -> dict:
+    en = MILESTONE_EN.get(name, name)
+    return {"name": en, "nameZh": MILESTONE_ZH[en]}
+
+
 # China: hike id -> mountain id, bilingual copy and region (hike data from build_china.py).
 CHINA = {
     "huangshan-front-mountain": {
-        "mountainId": "huangshan", "regionZh": "中国 · 安徽省",
+        "mountainId": "huangshan", "regionZh": "安徽省",
         "hikeNameZh": "前山步道", "routeTypeZh": "单程 · 石阶步道",
     },
     "taishan-red-gate": {
-        "mountainId": "taishan", "regionZh": "中国 · 山东省",
+        "mountainId": "taishan", "regionZh": "山东省",
         "hikeNameZh": "红门登山道", "routeTypeZh": "单程 · 石阶步道",
     },
     "huashan-north-to-west-peak": {
-        "mountainId": "huashan", "regionZh": "中国 · 陕西省",
+        "mountainId": "huashan", "regionZh": "陕西省",
         "hikeNameZh": "北峰至西峰", "routeTypeZh": "单程 · 山脊石阶",
     },
     "emeishan-golden-summit": {
-        "mountainId": "emeishan", "regionZh": "中国 · 四川省",
+        "mountainId": "emeishan", "regionZh": "四川省",
         "hikeNameZh": "金顶", "routeTypeZh": "单程 · 石阶步道",
     },
     "yulong-xueshan-spruce-meadow": {
-        "mountainId": "yulong-xueshan", "regionZh": "中国 · 云南省",
+        "mountainId": "yulong-xueshan", "regionZh": "云南省",
         "hikeNameZh": "云杉坪", "routeTypeZh": "往返 · 栈道",
     },
 }
@@ -124,7 +160,7 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
     milestones = [
         {
             "kind": m["kind"],
-            "name": m["name"],
+            **milestone_names(m["name"]),
             "distanceKm": round(m["distanceKilometers"], 2),
             "elevationM": m.get("elevationMeters"),
             "model": model_point(data, entry["frame"], size, m["coordinate"]["x"], m["coordinate"]["z"],
@@ -139,7 +175,7 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         milestones[-1]["splat"] = splat
     return {
         "id": entry["id"],
-        "nameEn": route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
+        "nameEn": extra.get("hikeNameEn") or route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
         "nameZh": extra["hikeNameZh"],
         "summaryEn": route["summary"],
         "routeTypeEn": route["routeType"],
@@ -221,7 +257,7 @@ def mountains(manifest: list[dict], table: dict, mountain_id) -> list[dict]:
             "id": mountain_id(entry["id"], extra),
             "nameEn": entry["mountain"],
             "nameZh": entry["mountainZh"],
-            "regionEn": data["route"]["region"],
+            "regionEn": region_en(data["route"]["region"]),
             "regionZh": extra["regionZh"],
             "summitM": entry["summitMeters"],
             "hike": hike_entry(entry, data, extra),

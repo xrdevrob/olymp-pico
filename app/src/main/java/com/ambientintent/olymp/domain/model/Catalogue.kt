@@ -84,7 +84,7 @@ enum class MilestoneKind { Start, Waypoint, Finish }
 
 data class Milestone(
     val kind: MilestoneKind,
-    val name: String,
+    val name: LocalizedText,
     val distanceKm: Double,
     val elevationM: Int?,
     /** Position inside the landscape model, normalized to its bounding box. */

@@ -59,8 +59,8 @@ private fun PlaceCredits(places: List<Milestone>) {
         places.forEach { place ->
             val credit = place.splat?.credit ?: return@forEach
             Text(
-                text = stringResource(R.string.credits_place_line, place.name, credit.author, credit.license),
-                style = PicoTheme.typography.bodySmall,
+                text = stringResource(R.string.credits_place_line, place.name.text(), credit.author, credit.license),
+                style = PicoTheme.typography.bodyMedium,
                 color = PicoTheme.colorScheme.labelSecondary,
             )
         }

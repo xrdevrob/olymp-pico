@@ -3,7 +3,6 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInCubic
 import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,17 +26,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
-import com.pico.spatial.core.ecs.LoadType
 import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.explore.HANDOVER_HOLD_MS
@@ -73,7 +70,6 @@ import androidx.compose.animation.core.AnimationVector1D
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
 import androidx.compose.runtime.rememberUpdatedState
-import android.os.SystemClock
 
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
 private const val BADGE_DP = 32f
@@ -159,8 +155,8 @@ internal fun TrailLandscape(
     preloader: LandscapePreloader,
     /** Raised (rising out of the plate) or staged/sunk; read on the map's timer. */
     visible: () -> Boolean,
-    /** Clockwise rotation seen from above, degrees; 0 keeps north away from the viewer. */
-    /** Map rotation and hiker position, read on every tick of the map's own timer. */
+    /** Map rotation (clockwise seen from above, degrees; 0 keeps north away from the viewer) and
+     *  hiker position, read on every tick of the map's own timer. */
     rotationDeg: () -> Float,
     position: () -> ModelPoint?,
     selectedWaypoint: Int?,
@@ -187,7 +183,6 @@ internal fun TrailLandscape(
         modifier
             .fillMaxSize()
             .semantics { contentDescription = description }
-            // Drag sideways across the map to turn it (the compass does the same at finer resolution).
             // Drag sideways on the map to turn it (the compass follows the same rotation); tap it to
             // close an open popover. 3D content only receives input through spatial gestures aimed at
             // an interactable entity with a collision shape: the map's hit box.
@@ -264,11 +259,12 @@ internal fun TrailLandscape(
                             MilestoneKind.Finish -> stringResource(R.string.waypoint_finish)
                             MilestoneKind.Waypoint -> stringResource(R.string.waypoint_n, number)
                         }
-                        if (markersShown) WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) }) {
+                        val pinLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
+                        if (markersShown) WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 WaypointPopover(
                                     kindLabel = kindLabel,
-                                    name = milestone.name,
+                                    name = milestone.name.text(),
                                     elevationM = milestone.elevationM,
                                     distanceKm = milestone.distanceKm,
                                     onDismiss = onDismissWaypoint,
@@ -473,10 +469,11 @@ private fun placeMarker(panel: Entity, p: ModelPoint, size: Vector3): Entity {
  * symmetrically with the stem's foot at the centre, on the terrain point.
  */
 @Composable
-private fun WaypointMarker(badge: String, onClick: () -> Unit, popover: @Composable () -> Unit) {
+private fun WaypointMarker(badge: String, label: String, onClick: () -> Unit, popover: @Composable () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
-            Modifier.size(HIT_TARGET_DP.dp).spatialHoverEffect().clickable(onClick = onClick),
+            Modifier.size(HIT_TARGET_DP.dp).spatialHoverEffect().clickable(onClick = onClick)
+                .semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
         ) {
             Canvas(Modifier.size(BADGE_DP.dp)) { drawCircle(color = OlympColors.waypointPeach) }
@@ -514,7 +511,7 @@ private fun WaypointPopover(
                 Text(kindLabel, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, modifier = Modifier.weight(1f))
                 SheetCloseButton(onClose = onDismiss)
             }
-            Text(name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+            Text(name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             elevationM?.let {
                 Text(
                     stringResource(R.string.waypoint_elevation, meters(it)),

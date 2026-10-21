@@ -11,8 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
@@ -30,8 +28,8 @@ import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 
 /**
- * `control-strip` content: back, hike title, stats, and the progress slider.
- * Hosted in a window-level `Toolbar` by the screen. The Terrain | Aerial toggle only
+ * `control-strip` content: back, hike title, stats, and the elevation profile (the progress control).
+ * Hosted in the volume's bar by the screen. The Terrain | Satellite toggle only
  * appears for hikes that have both styles (design-spec `style-toggle.bindings.hidden`).
  */
 @Composable
@@ -58,7 +56,7 @@ internal fun ControlStrip(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             val backLabel = stringResource(R.string.back_to_mountains)
-            IconButton(colors = OlympButtons.iconColors(), onClick = onBack, modifier = Modifier.semantics { contentDescription = backLabel }) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onBack) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = backLabel)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -74,11 +72,12 @@ internal fun ControlStrip(
                     style = PicoTheme.typography.labelSmall,
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             val planLabel = stringResource(R.string.plan_open)
-            IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan, modifier = Modifier.semantics { contentDescription = planLabel }) {
-                Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = planLabel)
+            IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan) {
+                Icon(painter = painterResource(R.drawable.ic_rectangle_list), contentDescription = planLabel)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
                 StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)
@@ -90,7 +89,7 @@ internal fun ControlStrip(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
             val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
-            IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay, modifier = Modifier.semantics { contentDescription = playLabel }) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
                 Icon(
                     painter = painterResource(if (playing) R.drawable.ic_player_pause else R.drawable.ic_player_play),
                     contentDescription = playLabel,
@@ -111,10 +110,10 @@ internal fun ControlStrip(
     }
 }
 
-/** `style-toggle`: Terrain | Aerial, in the design's order. */
+/** `style-toggle`: Terrain | Satellite, in the design's order. */
 @Composable
 private fun StyleToggle(selected: MapStyleId, available: List<MapStyleId>, onSelect: (MapStyleId) -> Unit) {
-    // A fixed width keeps the toggle compact so the slider keeps the rest of the row.
+    // A fixed width keeps the toggle compact so the elevation profile keeps the rest of the row.
     SegmentControl(modifier = Modifier.width(200.dp)) {
         listOf(MapStyleId.Terrain to R.string.style_terrain, MapStyleId.Aerial to R.string.style_aerial)
             .filter { it.first in available }
@@ -135,8 +134,8 @@ private fun StripStat(icon: Int, value: String, caption: Int, compact: Boolean) 
             Icon(
                 painter = painterResource(icon),
                 contentDescription = if (compact) stringResource(caption) else null,
-                modifier = Modifier.size(16.dp),
-                tint = PicoTheme.colorScheme.labelPrimary,
+                modifier = Modifier.size(STAT_ICON_DP.dp),
+                tint = PicoTheme.colorScheme.labelSecondary,
             )
             Text(value, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
         }
@@ -150,3 +149,6 @@ private fun StripStat(icon: Int, value: String, caption: Int, compact: Boolean) 
         }
     }
 }
+
+/** Stat icons in both bars (carousel and hike strip). */
+internal const val STAT_ICON_DP = 16f

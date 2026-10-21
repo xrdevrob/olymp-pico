@@ -57,7 +57,7 @@ class ExploreViewModelTest {
         assertEquals(0f, s.progress?.fraction)
 
         vm.onEvent(ExploreEvent.JumpToMilestone(1)) // Tierwis
-        assertEquals("Tierwis", vm.state.value.progress?.lastMilestone?.name)
+        assertEquals("Tierwis", vm.state.value.progress?.lastMilestone?.name?.en)
 
         vm.onEvent(ExploreEvent.BackToCarousel)
         assertEquals(ExploreMode.Carousel, vm.state.value.mode)

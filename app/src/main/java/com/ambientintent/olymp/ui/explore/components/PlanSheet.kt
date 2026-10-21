@@ -127,16 +127,16 @@ private fun gradeName(grade: String): Int = when (grade) {
 
 private fun clock(time: LocalTime): String = time.format(DateTimeFormatter.ofPattern("HH:mm"))
 
-/** "Jul – Sep", or a list when the season wraps or has gaps. */
+/** "Jul – Sep" (zh "7月至9月"), or a list when the season wraps or has gaps. */
 @Composable
 private fun months(months: Set<Int>): String {
     val locale = LocalConfiguration.current.locales[0]
     val sorted = months.sorted()
     fun name(m: Int) = Month.of(m).getDisplayName(TextStyle.SHORT, locale)
     return if (sorted.isNotEmpty() && sorted.last() - sorted.first() == sorted.size - 1) {
-        if (sorted.size == 1) name(sorted.first()) else "${name(sorted.first())} – ${name(sorted.last())}"
+        if (sorted.size == 1) name(sorted.first()) else stringResource(R.string.months_range, name(sorted.first()), name(sorted.last()))
     } else {
-        sorted.joinToString(", ") { name(it) }
+        sorted.joinToString(stringResource(R.string.months_separator)) { name(it) }
     }
 }
 

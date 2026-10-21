@@ -167,6 +167,7 @@ object CatalogueParser {
     private data class MilestoneDto(
         val kind: String,
         val name: String,
+        val nameZh: String? = null,
         val distanceKm: Double,
         val elevationM: Int? = null,
         val model: List<Float>,
@@ -178,7 +179,7 @@ object CatalogueParser {
                 "finish" -> MilestoneKind.Finish
                 else -> MilestoneKind.Waypoint
             },
-            name = name,
+            name = LocalizedText(name, nameZh ?: name),
             distanceKm = distanceKm,
             elevationM = elevationM,
             model = model.toModelPoint(),
