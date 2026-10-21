@@ -21,6 +21,7 @@ import com.pico.spatial.ui.design.windows.Sheet
 internal fun CreditsSheet(versionName: String, places: List<Milestone>, onDismiss: () -> Unit) {
     Sheet(
         leadingAction = null,
+        trailingAction = { SheetCloseButton(onClose = onDismiss) },
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.credits_title)) },
     ) {

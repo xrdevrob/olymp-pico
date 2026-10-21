@@ -58,6 +58,7 @@
     <string name="credits_places_heading">Destination scenes</string>
     <string name="credits_places_body">3D scenes generated from these photos (Wikimedia Commons):</string>
     <string name="credits_place_line">%1$s: %2$s, %3$s</string>
+    <string name="sheet_close">Close</string>
     <string name="credits_version">Olymp %1$s</string>
     <string name="plan_open">Plan this hike</string>
     <string name="plan_title">%1$s · %2$s</string>

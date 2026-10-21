@@ -41,6 +41,7 @@ internal fun PlanSheet(
 ) {
     Sheet(
         leadingAction = null,
+        trailingAction = { SheetCloseButton(onClose = onDismiss) },
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.plan_title, mountain.name.text(), hike.name.text())) },
     ) {

@@ -54,6 +54,7 @@
     <string name="credits_places_heading">目的地三维场景</string>
     <string name="credits_places_body">三维场景根据以下照片生成（维基共享资源）：</string>
     <string name="credits_place_line">%1$s：%2$s，%3$s</string>
+    <string name="sheet_close">关闭</string>
     <string name="credits_version">Olymp %1$s</string>
     <string name="plan_open">规划此路线</string>
     <string name="plan_title">%1$s · %2$s</string>
