@@ -10,8 +10,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +60,14 @@ import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.min
+import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
+import com.pico.spatial.ui.foundation.gesture.TargetEntity
+import com.pico.spatial.core.ecs.resource.ShapeResource
+import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
+import com.pico.spatial.core.ecs.InteractableComponent
+import com.pico.spatial.core.ecs.CollisionComponent
+import androidx.compose.ui.platform.LocalContext
 
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
 private const val BADGE_DP = 32f
@@ -96,6 +102,7 @@ private class LandscapeScene {
     var model: Entity? = null
     var modelAsset: String? = null
     var hiker: Entity? = null
+    var hitBox: Entity? = null
     val markers = mutableListOf<Entity>()
     var fit = 1f
     var appear = 0f
@@ -138,6 +145,7 @@ internal fun TrailLandscape(
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
+    val context = LocalContext.current
     val scene = remember(hike.id) { LandscapeScene() }
     val size = Vector3(hike.landscapeSizeM[0], hike.landscapeSizeM[1], hike.landscapeSizeM[2])
     val appear = remember(hike.id) { Animatable(0f) }
@@ -148,12 +156,17 @@ internal fun TrailLandscape(
             .fillMaxSize()
             .semantics { contentDescription = description }
             // Drag sideways across the map to turn it (the compass does the same at finer resolution).
+            // Drag sideways on the map to turn it (the compass follows the same rotation); tap it to
+            // close an open popover. 3D content only receives input through spatial gestures aimed at
+            // an interactable entity with a collision shape: the map's hit box.
             .pointerInput(hike.id) {
-                detectHorizontalDragGestures { _, amount -> onRotateMap(amount.toDp().value * MAP_DRAG_DEG_PER_DP) }
+                detectSpatialDragGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { drag ->
+                    onRotateMap(drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)
+                }
             }
-            // A tap on the map closes an open popover: SpatialPopup's own outside-tap dismissal does
-            // not fire for popovers anchored to attachment panels in the 3D view.
-            .pointerInput(hike.id) { detectTapGestures { onDismissWaypoint() } },
+            .pointerInput(hike.id) {
+                detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { onDismissWaypoint() }
+            },
     ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
         SpatialView(
@@ -172,6 +185,14 @@ internal fun TrailLandscape(
                 root.components.set(OpacityControllerComponent(0f))
                 content.addEntity(root)
                 root.addChild(model)
+                // Hit box over the terrain, so drags and taps on the map reach the gestures above.
+                val hitBox = Entity().apply {
+                    components.set(InteractableComponent())
+                    components.set(CollisionComponent(listOf(ShapeResource.createBox(size)), PhysicsMaterialResource()))
+                    components[TransformComponent::class.java]?.setPosition(Vector3(0f, size.y / 2f, 0f))
+                }
+                root.addChild(hitBox)
+                scene.hitBox = hitBox
                 hike.milestones.forEachIndexed { index, milestone ->
                     attachments.entity(waypointId(index))?.let {
                         root.addChild(placeMarker(it, milestone.model, size))
