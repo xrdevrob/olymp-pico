@@ -71,7 +71,9 @@ TERRAIN_LANDSCAPE_TEX = 1536
 TERRAIN_PUCK_TEX = 512
 TERRAIN_JPEG_QUALITY = 82
 PUCK_DIAMETER = 0.16       # m
-PUCK_EXAGGERATION = 1.5
+PUCK_EXAGGERATION = 1.5    # default; pucks use PUCK_RELIEF instead
+# Every carousel puck gets the same relief height, so steep and gentle mountains read alike.
+PUCK_RELIEF = 0.085        # m, lowest to highest terrain point inside the disc
 PUCK_BASE = 0.008          # m, flat bottom below the lowest terrain point inside the disc
 PUCK_GRID = 97
 PUCK_RIM_SEGMENTS = 256
@@ -82,6 +84,7 @@ WHITE = (255, 255, 255, 255)
 DARK = (28, 28, 30, 255)
 START_GREEN = (52, 199, 89, 255)
 FINISH_RED = (255, 59, 48, 255)
+# The side wall is double-sided: PICO culls these walls from the outside otherwise (seen as a hollow shell).
 SIDE_COLOR_LINEAR = [0.105, 0.112, 0.124, 1.0]  # ~#5A5D62 sRGB: soft slate, reads as a model base rather than a void
 
 
@@ -343,7 +346,7 @@ def build_landscape(h: dict, zsign: float, style: str) -> tuple[dict, dict, byte
 def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, dict]:
     return build_disc(
         h, zsign, style,
-        diameter=PUCK_DIAMETER, exaggeration=PUCK_EXAGGERATION, base=PUCK_BASE,
+        diameter=PUCK_DIAMETER, exaggeration=PUCK_EXAGGERATION, base=PUCK_BASE, relief=PUCK_RELIEF,
         grid=PUCK_GRID, rim_segments=PUCK_RIM_SEGMENTS,
         aerial_tex=PUCK_TEX, aerial_quality=85, terrain_tex=TERRAIN_PUCK_TEX,
         overlay=(9, 5.5, 11), all_markers=False, contours=(0, 0),
@@ -351,6 +354,7 @@ def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, di
 
 
 def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggeration: float, base: float,
+               relief: float | None = None,
                grid: int, rim_segments: int, aerial_tex: int, aerial_quality: int, terrain_tex: int,
                overlay: tuple[float, float, float], all_markers: bool,
                contours: tuple[int, int]) -> tuple[dict, dict, bytes, dict]:
@@ -379,6 +383,8 @@ def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggerati
     v = lz / D + 0.5
     E = sample_elevation(elev, u, v)
     min_elev = float(E.min())
+    if relief is not None:  # exaggeration chosen so the terrain spans exactly `relief`
+        vscale = relief / max(float(E.max()) - min_elev, 1.0)
     Y = (E - min_elev) * vscale + base
     pos = np.stack([lx * scale, Y, zsign * lz * scale], 1)
 
@@ -477,7 +483,7 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
         "materials": [
             {"name": "terrain", "pbrMetallicRoughness": {
                 "baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 0.9}},
-            {"name": "side", "pbrMetallicRoughness": {
+            {"name": "side", "doubleSided": True, "pbrMetallicRoughness": {
                 "baseColorFactor": SIDE_COLOR_LINEAR, "metallicFactor": 0.0, "roughnessFactor": 0.9}},
         ],
         "textures": [{"sampler": 0, "source": 0}],
@@ -581,11 +587,13 @@ def main() -> None:
     print(f"wrote {OUT / 'manifest.json'}")
 
     if not args.no_install:
-        # Mirror assets-src/models into the app (GLBs + manifest), dropping stale files.
+        # Mirror assets-src/models into the app (GLBs + manifest), dropping stale landscapes and pucks.
+        # Other models in the folder (surround domes, carousel stage) belong to other tools: keep them.
         INSTALL.mkdir(parents=True, exist_ok=True)
         wanted = {"manifest.json"} | {s[k] for e in manifest for s in e["styles"] for k in ("landscapeFile", "puckFile")}
         for f in INSTALL.iterdir():
-            if f.suffix in (".glb", ".json") and f.name not in wanted:
+            ours = f.name.endswith(".glb") and ("-landscape" in f.name or "-puck" in f.name)
+            if ours and f.name not in wanted:
                 f.unlink()
         for name in sorted(wanted):
             shutil.copy2(OUT / name, INSTALL / name)

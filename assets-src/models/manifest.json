@@ -34,7 +34,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.09737,
+      0.093,
       0.16
     ],
     "frame": {
@@ -56,7 +56,7 @@
       },
       "puck": {
         "scale": 2.4615e-05,
-        "verticalScale": 3.6923e-05,
+        "verticalScale": 3.5119e-05,
         "minElevation": 2038.728364782,
         "baseOffset": 0.008
       }
@@ -97,7 +97,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.15121,
+      0.093,
       0.16
     ],
     "frame": {
@@ -119,7 +119,7 @@
       },
       "puck": {
         "scale": 3.8454e-05,
-        "verticalScale": 5.7681e-05,
+        "verticalScale": 3.4235e-05,
         "minElevation": 1474.711291665,
         "baseOffset": 0.008
       }
@@ -160,7 +160,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.11642,
+      0.093,
       0.16
     ],
     "frame": {
@@ -182,7 +182,7 @@
       },
       "puck": {
         "scale": 9.0539e-05,
-        "verticalScale": 0.000135808,
+        "verticalScale": 0.000106473,
         "minElevation": 1325.018116353,
         "baseOffset": 0.008
       }
@@ -223,7 +223,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.07037,
+      0.093,
       0.16
     ],
     "frame": {
@@ -245,7 +245,7 @@
       },
       "puck": {
         "scale": 5.3348e-05,
-        "verticalScale": 8.0022e-05,
+        "verticalScale": 0.000109063,
         "minElevation": 1016.737101977,
         "baseOffset": 0.008
       }
@@ -286,7 +286,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.12043,
+      0.093,
       0.16
     ],
     "frame": {
@@ -308,7 +308,7 @@
       },
       "puck": {
         "scale": 6.284e-05,
-        "verticalScale": 9.426e-05,
+        "verticalScale": 7.1265e-05,
         "minElevation": 1303.763345707,
         "baseOffset": 0.008
       }
@@ -341,7 +341,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.0634,
+      0.093,
       0.16
     ],
     "frame": {
@@ -363,7 +363,7 @@
       },
       "puck": {
         "scale": 2.8571e-05,
-        "verticalScale": 4.2857e-05,
+        "verticalScale": 6.5751e-05,
         "minElevation": 528.131457857,
         "baseOffset": 0.008
       }
@@ -396,7 +396,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.05425,
+      0.093,
       0.16
     ],
     "frame": {
@@ -418,7 +418,7 @@
       },
       "puck": {
         "scale": 2.2857e-05,
-        "verticalScale": 3.4286e-05,
+        "verticalScale": 6.3008e-05,
         "minElevation": 171.613445395,
         "baseOffset": 0.008
       }
@@ -451,7 +451,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.0669,
+      0.093,
       0.16
     ],
     "frame": {
@@ -473,7 +473,7 @@
       },
       "puck": {
         "scale": 3.2e-05,
-        "verticalScale": 4.8e-05,
+        "verticalScale": 6.9276e-05,
         "minElevation": 723.520799685,
         "baseOffset": 0.008
       }
@@ -506,7 +506,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.09968,
+      0.093,
       0.16
     ],
     "frame": {
@@ -528,7 +528,7 @@
       },
       "puck": {
         "scale": 3.2e-05,
-        "verticalScale": 4.8e-05,
+        "verticalScale": 4.4501e-05,
         "minElevation": 1183.533333333,
         "baseOffset": 0.008
       }
@@ -561,7 +561,7 @@
     ],
     "puckSizeMeters": [
       0.16,
-      0.08458,
+      0.093,
       0.16
     ],
     "frame": {
@@ -583,7 +583,7 @@
       },
       "puck": {
         "scale": 2e-05,
-        "verticalScale": 3e-05,
+        "verticalScale": 3.33e-05,
         "minElevation": 2881.5,
         "baseOffset": 0.008
       }
