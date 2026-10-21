@@ -69,7 +69,7 @@ private const val COMPACT_MAX_WIDTH_DP = 880
 private const val MODE_FADE_MS = 450
 private const val COUNTRY_OUT_MS = 180
 private const val COUNTRY_IN_MS = 320
-private const val EXPLORE_MORPH_MS = 800
+private const val EXPLORE_MORPH_MS = 1200
 // Wait for the carousel to settle before preloading the front mountain's landscape.
 private const val PRELOAD_DELAY_MS = 350L
 // Time for a freshly added landscape to be drawn before the puck hands over to it.

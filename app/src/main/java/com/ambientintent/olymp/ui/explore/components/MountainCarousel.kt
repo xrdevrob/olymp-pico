@@ -71,10 +71,11 @@ private const val PEDESTAL_HEIGHT_RATIO = 0.035f
 private const val MIN_SCALE = 0.72f
 private const val MIN_OPACITY = 1f
 private const val HIDDEN_BELOW = 0.001f
-// Explore: share of the sink spent staggering by depth, and share over which the ring closes.
+// Explore: the dioramas shrink over the first ITEMS_SHARE (staggered by depth over SINK_STAGGER of
+// that), then the ring closes over the rest.
+private const val ITEMS_SHARE = 0.6f
 private const val SINK_STAGGER = 0.35f
-private const val RING_SHARE = 1f
-private const val MIN_STAY = 0.01f
+private const val MIN_STAY = 0.001f
 private const val DRAG_DP_PER_ITEM = 220f
 // How far a flick carries: seconds of release velocity added to the drag.
 private const val FLING_SECONDS = 0.18f
@@ -304,8 +305,8 @@ private suspend fun setPuck(item: Item, asset: String) {
 
 /**
  * Places every entity for rotation [visual] (fractional while animating), [fade] and [explore].
- * Explore (0..1) sinks the mountains into the plate, back ones first and the front one last, each
- * shrinking at its base, while the ring band closes into the centre; going back runs it in reverse.
+ * Explore (0..1) first shrinks the mountains into the plate, back ones first and the front one last,
+ * then, once they are gone, closes the ring band into the centre; going back runs it in reverse.
  */
 private fun apply(scene: CarouselScene, layout: CarouselLayoutUseCase, visual: Float, rotation: Int, fade: Float, explore: Float) {
     val items = scene.items
@@ -316,7 +317,7 @@ private fun apply(scene: CarouselScene, layout: CarouselLayoutUseCase, visual: F
         group.enabled = fade > HIDDEN_BELOW && explore < 1f
         group.components[OpacityControllerComponent::class.java]?.opacity = fade
     }
-    val ringOpen = smoothstep((1f - explore) / RING_SHARE).coerceAtLeast(MIN_STAY)
+    val ringOpen = (1f - smoothstep((explore - ITEMS_SHARE) / (1f - ITEMS_SHARE))).coerceAtLeast(MIN_STAY)
     val ring = 2 * scene.ringOuter * ringOpen
     scene.ring?.components[TransformComponent::class.java]?.setScaleVector(Vector3(ring, 2 * scene.ringOuter, ring))
     val pedestalHeight = scene.pedestal * PEDESTAL_HEIGHT_RATIO
@@ -326,7 +327,7 @@ private fun apply(scene: CarouselScene, layout: CarouselLayoutUseCase, visual: F
         // Staggered by depth: the back mountains sink first, the front one last.
         val start = slot.depth * SINK_STAGGER
         // Never exactly zero: a degenerate scale can leave a mesh undrawn after it grows back.
-        val stay = (1f - smoothstep((explore - start) / (1f - SINK_STAGGER))).coerceAtLeast(MIN_STAY)
+        val stay = (1f - smoothstep((explore / ITEMS_SHARE - start) / (1f - SINK_STAGGER))).coerceAtLeast(MIN_STAY)
         item.item.components[TransformComponent::class.java]?.setPosition(
             Vector3(slot.x * scene.radius, base, slot.z * scene.radius),
         )
