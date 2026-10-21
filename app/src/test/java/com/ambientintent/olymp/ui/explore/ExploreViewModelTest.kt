@@ -175,6 +175,20 @@ class ExploreViewModelTest {
     }
 
     @Test
+    fun `tapping the open waypoint again closes its popover`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.SelectWaypoint(1))
+        assertEquals(1, vm.state.value.selectedWaypoint)
+        vm.onEvent(ExploreEvent.SelectWaypoint(1))
+        assertNull(vm.state.value.selectedWaypoint)
+        vm.onEvent(ExploreEvent.SelectWaypoint(0))
+        vm.onEvent(ExploreEvent.SelectWaypoint(1))
+        assertEquals(1, vm.state.value.selectedWaypoint)
+    }
+
+    @Test
     fun `scrubbing pauses playback`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()

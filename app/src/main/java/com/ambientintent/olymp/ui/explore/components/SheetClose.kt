@@ -7,7 +7,7 @@ import com.ambientintent.olymp.R
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 
-/** A visible close button for a [com.pico.spatial.ui.design.windows.Sheet]'s trailing action. */
+/** A visible close button for a sheet's trailing action or a popover's header. */
 @Composable
 internal fun SheetCloseButton(onClose: () -> Unit) {
     val label = stringResource(R.string.sheet_close)

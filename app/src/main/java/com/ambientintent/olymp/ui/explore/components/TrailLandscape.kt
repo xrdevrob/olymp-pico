@@ -11,10 +11,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -78,6 +80,8 @@ private const val ENTER_FROM_SCALE = 0.94f
 private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
 private const val MIN_MARKER_SCALE = 0.001f
+// Fixed so the header row (kind label + close) can't stretch the popover across the volume.
+private val POPOVER_WIDTH = 260.dp
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
@@ -146,7 +150,10 @@ internal fun TrailLandscape(
             // Drag sideways across the map to turn it (the compass does the same at finer resolution).
             .pointerInput(hike.id) {
                 detectHorizontalDragGestures { _, amount -> onRotateMap(amount.toDp().value * MAP_DRAG_DEG_PER_DP) }
-            },
+            }
+            // A tap on the map closes an open popover: SpatialPopup's own outside-tap dismissal does
+            // not fire for popovers anchored to attachment panels in the 3D view.
+            .pointerInput(hike.id) { detectTapGestures { onDismissWaypoint() } },
     ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
         SpatialView(
@@ -364,8 +371,14 @@ private fun WaypointPopover(
         ),
         defaultMinWidth = 220.dp,
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(kindLabel, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
+        Column(
+            Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(kindLabel, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, modifier = Modifier.weight(1f))
+                SheetCloseButton(onClose = onDismiss)
+            }
             Text(name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
             elevationM?.let {
                 Text(

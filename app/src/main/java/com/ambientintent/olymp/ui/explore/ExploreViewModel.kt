@@ -111,7 +111,8 @@ class ExploreViewModel(
             is ExploreEvent.SelectWaypoint -> _state.update {
                 val hike = it.activeMountain?.hike
                 if (it.mode !is ExploreMode.Hike || hike == null || event.index !in hike.milestones.indices) it
-                else it.copy(selectedWaypoint = event.index)
+                // Tapping the open waypoint's marker again closes its popover.
+                else it.copy(selectedWaypoint = event.index.takeIf { i -> i != it.selectedWaypoint })
             }
 
             ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }
