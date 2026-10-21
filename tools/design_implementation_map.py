@@ -48,7 +48,7 @@ add(UI + "ExploreScreen.kt", ["ExploreContent"],
     ["state:catalogue-unavailable", "node:catalogue-unavailable-root", "node:catalogue-failed-title", "node:retry-button",
      "data-case:error"])
 add(UI + "ExploreScreen.kt", ["CarouselState", "MountainCarousel"],
-    ["ExploreEvent.RequestExplore", "explore.animateTo(1f, tween(EXPLORE_MORPH_MS", "onEvent(ExploreEvent.ExploreFront)",
+    ["ExploreEvent.RequestExplore", "explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)", "onEvent(ExploreEvent.ExploreFront)",
      "onExplore = startExplore", "if (it == frontIndex) startExplore()"],
     ["action:explore", "transition:t-explore", "transition:t-explore-front"])
 add(UI + "ExploreScreen.kt", ["CarouselState", "CreditsSheet"],
@@ -118,8 +118,8 @@ add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_osm_heading, R.str
 add(CS, ["CreditsSheet"], ["R.string.credits_version, versionName", "PicoTheme.typography.labelSmall"], ["node:credits-version"])
 
 MC = C + "MountainCarousel.kt"
-add(MC, ["MountainCarousel"], ["SpatialModelView(", ".zOffset { slot.z * glide * ring.toPx() }", "onTapItem(slot.index)"], ["node:mountain-carousel"])
-add(MC, ["MountainCarousel"], ["onDragEnd = {", "onRotateBy(target - rotation)"], ["action:drag-carousel"])
+add(MC, ["MountainCarousel"], ["SpatialView(", "Vector3(slot.x * glide * scene.radius, base, slot.z * glide * scene.radius)", "currentOnTap(index)"], ["node:mountain-carousel"])
+add(MC, ["MountainCarousel"], ["onDragEnd = {", "currentOnRotate(target - currentRotation)"], ["action:drag-carousel"])
 add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, modifier: Modifier)", "R.string.carousel_placeholder_puck"], ["data-case:fallback"])
 
 TL = C + "TrailLandscape.kt"

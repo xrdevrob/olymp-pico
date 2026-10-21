@@ -6,7 +6,6 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -47,6 +46,7 @@ import com.ambientintent.olymp.ui.explore.components.PlanSheet
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
 import com.ambientintent.olymp.ui.explore.components.rememberLandscapePreloader
+import com.ambientintent.olymp.ui.explore.components.tweenOnTimer
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
@@ -114,12 +114,12 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                 // After Explore, the grown front puck stays until the landscape has loaded, then they crossfade.
                 var landscapeReady by remember { mutableStateOf(false) }
                 if (inCarousel) landscapeReady = false
-                val carouselShown by animateFloatAsState(
-                    targetValue = if (inCarousel || (state.mode is ExploreMode.Hike && !landscapeReady)) 1f else 0f,
-                    animationSpec = tween(MODE_FADE_MS, delayMillis = if (inCarousel) MODE_FADE_MS / 3 else 0, easing = EaseInOutCubic),
-                    label = "carousel-visibility",
-                )
-                CarouselState(state, carouselShown, active = inCarousel, preloader, onEvent)
+                val carouselTarget = if (inCarousel || (state.mode is ExploreMode.Hike && !landscapeReady)) 1f else 0f
+                val carouselShown = remember { Animatable(0f) }
+                LaunchedEffect(carouselTarget) {
+                    carouselShown.tweenOnTimer(carouselTarget, MODE_FADE_MS, delayMs = if (inCarousel) MODE_FADE_MS / 3 else 0)
+                }
+                CarouselState(state, { carouselShown.value }, active = inCarousel, preloader, onEvent)
                 AnimatedContent(
                     targetState = state.mode,
                     transitionSpec = {
@@ -152,7 +152,8 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
 @Composable
 private fun CarouselState(
     state: ExploreUiState,
-    shown: Float,
+    /** Read on every tick by the carousel's own timer, so the fade is smooth. */
+    shown: () -> Float,
     active: Boolean,
     preloader: LandscapePreloader,
     onEvent: (ExploreEvent) -> Unit,
@@ -163,9 +164,9 @@ private fun CarouselState(
     val countryFade = remember { Animatable(1f) }
     LaunchedEffect(state.country) {
         if (state.country != displayedCountry) {
-            countryFade.animateTo(0f, tween(COUNTRY_OUT_MS, easing = EaseInOutCubic))
+            countryFade.tweenOnTimer(0f, COUNTRY_OUT_MS)
             displayedCountry = state.country
-            countryFade.animateTo(1f, tween(COUNTRY_IN_MS, easing = EaseInOutCubic))
+            countryFade.tweenOnTimer(1f, COUNTRY_IN_MS)
         }
     }
     if (state.country == displayedCountry) displayedRotation = state.rotation
@@ -178,7 +179,6 @@ private fun CarouselState(
     if (mountains.isEmpty()) return
     val frontIndex = Math.floorMod(displayedRotation, mountains.size)
     val front = mountains[frontIndex]
-    val fade = shown * countryFade.value
 
     // Preload the front mountain's landscape once the carousel settles, so Explore is instant.
     val frontLandscape = front.hike?.style(state.mapStyle)?.landscapeAsset
@@ -194,7 +194,7 @@ private fun CarouselState(
     // Explore: morph the front puck into the landscape, then hand over to the hike view.
     LaunchedEffect(state.exploreRequested) {
         if (active && state.exploreRequested && front.hike != null && explore.value == 0f) {
-            explore.animateTo(1f, tween(EXPLORE_MORPH_MS, easing = EaseInOutCubic))
+            explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)
             onEvent(ExploreEvent.ExploreFront)
         }
     }
@@ -210,8 +210,8 @@ private fun CarouselState(
                     mountains = catalogue.mountains,
                     rotation = if (displayed) displayedRotation else 0,
                     mapStyle = state.mapStyle,
-                    fade = if (displayed) fade else 0f,
-                    explore = if (displayed) explore.value else 0f,
+                    fade = { if (displayed) shown() * countryFade.value else 0f },
+                    explore = { if (displayed) explore.value else 0f },
                     interactive = displayed && active,
                     onTapItem = { if (it == frontIndex) startExplore() else onEvent(ExploreEvent.BringToFront(it)) },
                     onRotateBy = { onEvent(ExploreEvent.RotateBy(it)) },
@@ -219,7 +219,7 @@ private fun CarouselState(
             }
         }
     }
-    if (active && shown > 0.5f && explore.value == 0f) {
+    if (active && shown() > 0.5f && explore.value == 0f) {
         VolumeBar {
             CarouselBar(
                 country = state.country,

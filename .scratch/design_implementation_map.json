@@ -134,7 +134,7 @@
       ],
       "evidence": [
         "ExploreEvent.RequestExplore",
-        "explore.animateTo(1f, tween(EXPLORE_MORPH_MS",
+        "explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)",
         "onEvent(ExploreEvent.ExploreFront)",
         "onExplore = startExplore",
         "if (it == frontIndex) startExplore()"
@@ -770,9 +770,9 @@
         "MountainCarousel"
       ],
       "evidence": [
-        "SpatialModelView(",
-        ".zOffset { slot.z * glide * ring.toPx() }",
-        "onTapItem(slot.index)"
+        "SpatialView(",
+        "Vector3(slot.x * glide * scene.radius, base, slot.z * glide * scene.radius)",
+        "currentOnTap(index)"
       ],
       "design_refs": [
         "node:mountain-carousel"
@@ -785,7 +785,7 @@
       ],
       "evidence": [
         "onDragEnd = {",
-        "onRotateBy(target - rotation)"
+        "currentOnRotate(target - currentRotation)"
       ],
       "design_refs": [
         "action:drag-carousel"
