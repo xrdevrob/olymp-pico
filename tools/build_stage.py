@@ -1,4 +1,5 @@
-"""Build the carousel stage meshes: a glass pedestal under each mountain and the hollow ring band.
+"""Build the carousel stage meshes (a glass pedestal under each mountain and the hollow ring band)
+and the hiker marker spheres (a glossy blue core, the halo it pulses with, and its soft shadow).
 
 Canyon Crosser's floor reads from any viewing height because its pieces have thickness, so these
 are thin lit solids rather than flat canvases. Both are 1 unit across; the app sizes them.
@@ -20,6 +21,9 @@ RING_INNER_RATIO = 0.518
 RING_HEIGHT = 0.006
 PEDESTAL_HEIGHT = 0.035
 GLASS_LINEAR = [1.0, 1.0, 1.0]
+# Hiker: OlympColors.trailBlue (#2F7BFF) in linear RGB; spheres are 1 unit across.
+HIKER_BLUE_LINEAR = [0.028, 0.198, 1.0]
+SPHERE_RINGS, SPHERE_SEGMENTS = 16, 32
 
 
 def annulus(r_in: float, r_out: float, height: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -57,7 +61,28 @@ def annulus(r_in: float, r_out: float, height: float) -> tuple[np.ndarray, np.nd
     return p, n, tri.reshape(-1)
 
 
-def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float) -> None:
+def sphere(radius: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """UV sphere centred on the origin."""
+    th = np.linspace(0, math.pi, SPHERE_RINGS + 1)
+    ph = np.linspace(0, 2 * math.pi, SPHERE_SEGMENTS + 1)
+    t, f = np.meshgrid(th, ph, indexing="ij")
+    n = np.stack([np.sin(t) * np.cos(f), np.cos(t), np.sin(t) * np.sin(f)], -1).reshape(-1, 3)
+    cols = SPHERE_SEGMENTS + 1
+    r, c = np.meshgrid(np.arange(SPHERE_RINGS), np.arange(SPHERE_SEGMENTS), indexing="ij")
+    a = (r * cols + c).ravel()
+    b, d = a + cols, a + 1
+    e = b + 1
+    tri = np.concatenate([np.stack([a, d, b], 1), np.stack([d, e, b], 1)])
+    p = (n * radius).astype(np.float32)
+    # Outward winding (counter-clockwise seen from outside).
+    face = np.cross(p[tri[:, 1]] - p[tri[:, 0]], p[tri[:, 2]] - p[tri[:, 0]])
+    flip = (face * p[tri[:, 0]]).sum(1) < 0
+    tri[flip] = tri[flip][:, [0, 2, 1]]
+    return p, n.astype(np.float32), tri.astype(np.uint32).reshape(-1)
+
+
+def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float,
+              color: list[float] = GLASS_LINEAR, emissive: list[float] | None = None, blend: bool = True) -> None:
     p, n, i = mesh
     blobs = [p.tobytes(), n.tobytes(), i.tobytes()]
     offsets, buf = [], b""
@@ -68,8 +93,9 @@ def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float) -> No
         "asset": {"version": "2.0", "generator": "olymp build_stage.py"},
         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0, "name": name}],
         "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2, "material": 0}]}],
-        "materials": [{"name": f"{name}-glass", "alphaMode": "BLEND", "pbrMetallicRoughness": {
-            "baseColorFactor": GLASS_LINEAR + [alpha], "metallicFactor": 0.0, "roughnessFactor": roughness}}],
+        "materials": [{"name": f"{name}-material", "alphaMode": "BLEND" if blend else "OPAQUE", "pbrMetallicRoughness": {
+            "baseColorFactor": color + [alpha], "metallicFactor": 0.0, "roughnessFactor": roughness},
+            **({"emissiveFactor": emissive} if emissive else {})}],
         "buffers": [{"byteLength": len(buf)}],
         "bufferViews": [
             {"buffer": 0, "byteOffset": offsets[0], "byteLength": len(blobs[0]), "target": 34962},
@@ -94,6 +120,12 @@ def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float) -> No
 def main() -> None:
     write_glb(OUT / "stage-pedestal.glb", "pedestal", annulus(0.0, 0.5, PEDESTAL_HEIGHT), alpha=0.55, roughness=0.3)
     write_glb(OUT / "stage-ring.glb", "ring", annulus(0.5 * RING_INNER_RATIO, 0.5, RING_HEIGHT), alpha=0.42, roughness=0.5)
+    blue = HIKER_BLUE_LINEAR
+    write_glb(OUT / "hiker-core.glb", "hiker-core", sphere(), alpha=1.0, roughness=0.22, color=blue,
+              emissive=[c * 0.25 for c in blue], blend=False)
+    write_glb(OUT / "hiker-halo.glb", "hiker-halo", sphere(), alpha=0.6, roughness=0.6, color=blue,
+              emissive=[c * 0.5 for c in blue])
+    write_glb(OUT / "hiker-shadow.glb", "hiker-shadow", sphere(), alpha=0.32, roughness=1.0, color=[0.0, 0.0, 0.02])
 
 
 if __name__ == "__main__":

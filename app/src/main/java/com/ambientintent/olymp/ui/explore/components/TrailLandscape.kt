@@ -67,6 +67,8 @@ import com.pico.spatial.core.ecs.CollisionComponent
 import androidx.compose.ui.platform.LocalContext
 import kotlin.math.sqrt
 import kotlinx.coroutines.delay
+import kotlin.math.sin
+import kotlin.math.PI
 import androidx.compose.animation.core.AnimationVector1D
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
@@ -77,7 +79,14 @@ import android.os.SystemClock
 private const val BADGE_DP = 32f
 private const val HIT_TARGET_DP = 56f
 private const val STEM_DP = 40f
-private const val HIKER_DP = 20f
+// Hiker ball (world metres): diameter, gap between terrain and ball, bob and pulse.
+private const val HIKER_DIAMETER_M = 0.018f
+private const val HIKER_HOVER_M = 0.01f
+private const val HIKER_BOB_M = 0.0015f
+private const val HIKER_BOB_MS = 2400L
+private const val HIKER_PULSE_MS = 1600L
+private const val HIKER_HALO_GROWTH = 1.6f
+private const val HIKER_HALO_OPACITY = 0.55f
 // Degrees about X. 0 keeps the map level, resting flat in the volume like a table model.
 private const val LANDSCAPE_TILT_DEG = 0f
 // The block spans the volume's base plate; a hair under full size avoids clipping at its edges.
@@ -105,7 +114,6 @@ private const val STYLE_FADE_MS = 400
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
 
 
-private const val HIKER_ID = "hiker"
 private fun waypointId(index: Int) = "waypoint-$index"
 
 /** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
@@ -115,6 +123,8 @@ private class LandscapeScene {
     var modelAsset: String? = null
     var hiker: Entity? = null
     var hikerAt: ModelPoint? = null
+    var hikerCore: Entity? = null
+    var hikerHalo: Entity? = null
     /** Map rotation as shown (degrees), springing towards the compass rotation. */
     var turned = 0f
     var turnVelocity = 0f
@@ -216,11 +226,12 @@ internal fun TrailLandscape(
                         scene.markers += it
                     }
                 }
-                attachments.entity(HIKER_ID)?.let { hiker ->
-                    root.addChild(placeMarker(hiker, position() ?: hike.route.first(), size))
-                    scene.markers += hiker
-                    scene.hiker = hiker
-                }
+                // The hiker: a glossy blue ball hovering over the trail, pulsing, with a soft shadow below.
+                val hiker = Entity()
+                root.addChild(placeMarker(hiker, position() ?: hike.route.first(), size))
+                buildHiker(hiker, scene)
+                scene.markers += hiker
+                scene.hiker = hiker
                 scene.root = root
                 scene.model = model
                 scene.modelAsset = landscapeAsset
@@ -262,7 +273,6 @@ internal fun TrailLandscape(
                         }
                     }
                 }
-                AttachmentPanel(id = HIKER_ID) { HikerMarker() }
             },
         )
     }
@@ -308,6 +318,7 @@ internal fun TrailLandscape(
                 scene.hikerAt = p
                 scene.hiker?.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
             }
+            animateHiker(scene, now)
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
             applyTransform(scene)
@@ -392,6 +403,50 @@ private fun applyTransform(scene: LandscapeScene) {
 private fun northUpYawDeg(hike: Hike): Float =
     180f - Math.toDegrees(atan2(hike.northX.toDouble(), hike.northZ.toDouble())).toFloat()
 
+/**
+ * Fills [hiker] (kept at world scale by [applyTransform]) with the ball, its halo and its shadow.
+ * The parts are 1-unit spheres (tools/build_stage.py) sized here.
+ */
+private suspend fun buildHiker(hiker: Entity, scene: LandscapeScene) {
+    suspend fun part(name: String): Entity? = runCatching { Entity.loadSuspend(uriString = "asset://models/$name.glb") }.getOrNull()
+    val d = HIKER_DIAMETER_M
+    part("hiker-shadow")?.let { shadow ->
+        shadow.components[TransformComponent::class.java]?.apply {
+            setScaleVector(Vector3(d * 1.1f, d * 0.06f, d * 1.1f))
+            setPosition(Vector3(0f, d * 0.03f, 0f))
+        }
+        hiker.addChild(shadow)
+    }
+    part("hiker-halo")?.let { halo ->
+        halo.components.set(OpacityControllerComponent(0f))
+        hiker.addChild(halo)
+        scene.hikerHalo = halo
+    }
+    part("hiker-core")?.let { core ->
+        core.components[TransformComponent::class.java]?.setScaleVector(Vector3(d, d, d))
+        hiker.addChild(core)
+        scene.hikerCore = core
+    }
+    animateHiker(scene, SystemClock.uptimeMillis())
+}
+
+/** The ball bobs gently over its shadow; a halo swells out of it and fades, like a location pulse. */
+private fun animateHiker(scene: LandscapeScene, now: Long) {
+    val d = HIKER_DIAMETER_M
+    val bob = sin((now % HIKER_BOB_MS) / HIKER_BOB_MS.toFloat() * 2f * PI.toFloat()) * HIKER_BOB_M
+    val centre = Vector3(0f, HIKER_HOVER_M + d / 2f + bob, 0f)
+    scene.hikerCore?.components[TransformComponent::class.java]?.setPosition(centre)
+    scene.hikerHalo?.let { halo ->
+        val t = (now % HIKER_PULSE_MS) / HIKER_PULSE_MS.toFloat()
+        val grow = d * (1f + HIKER_HALO_GROWTH * (1f - (1f - t) * (1f - t)))
+        halo.components[TransformComponent::class.java]?.apply {
+            setScaleVector(Vector3(grow, grow, grow))
+            setPosition(centre)
+        }
+        halo.components[OpacityControllerComponent::class.java]?.opacity = HIKER_HALO_OPACITY * (1f - t) * (1f - t)
+    }
+}
+
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */
 private fun modelPosition(p: ModelPoint, size: Vector3) =
     Vector3((p.x - 0.5f) * size.x, p.y * size.y, (p.z - 0.5f) * size.z)
@@ -421,14 +476,6 @@ private fun WaypointMarker(badge: String, onClick: () -> Unit, popover: @Composa
             drawRect(color = OlympColors.trailOutline, alpha = 0.85f)
         }
         Spacer(Modifier.size(HIT_TARGET_DP.dp + STEM_DP.dp))
-    }
-}
-
-@Composable
-private fun HikerMarker() {
-    Canvas(Modifier.size(HIKER_DP.dp)) {
-        drawCircle(color = OlympColors.trailOutline)
-        drawCircle(color = OlympColors.trailBlue, radius = size.minDimension / 2 * 0.72f)
     }
 }
 

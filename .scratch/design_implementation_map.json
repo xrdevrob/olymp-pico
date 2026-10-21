@@ -813,7 +813,7 @@
         "SpatialView(",
         "onLoadFailed()",
         "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
-        "AttachmentPanel(id = HIKER_ID) { HikerMarker() }",
+        "buildHiker(hiker, scene)",
         "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"
       ],
       "design_refs": [
