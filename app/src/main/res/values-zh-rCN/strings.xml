@@ -34,7 +34,7 @@
     <string name="strip_stat_descent_caption">下降</string>
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">地形</string>
-    <string name="style_aerial">航拍</string>
+    <string name="style_aerial">卫星</string>
     <string name="compass_accessibility">指南针。拖动以旋转地图，点按以朝向正北。</string>
     <string name="profile_accessibility">海拔剖面。点按或拖动以沿路线移动。</string>
     <string name="play_hike">播放路线</string>

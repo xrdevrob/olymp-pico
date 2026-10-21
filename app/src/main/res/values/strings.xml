@@ -37,7 +37,7 @@
     <string name="strip_stat_descent_caption">Descent</string>
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">Terrain</string>
-    <string name="style_aerial">Aerial</string>
+    <string name="style_aerial">Satellite</string>
     <string name="compass_accessibility">Compass. Drag to turn the map; tap to face north.</string>
     <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
     <string name="play_hike">Play the hike</string>

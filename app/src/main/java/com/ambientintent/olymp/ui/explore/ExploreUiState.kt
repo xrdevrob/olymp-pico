@@ -26,7 +26,8 @@ data class ExploreUiState(
     /** Index into the active hike's milestones whose popover is open. */
     val selectedWaypoint: Int? = null,
     /** The map style the user picked; hikes without it fall back to their default. */
-    val mapStyle: MapStyleId? = null,
+    // Stylized terrain by default; satellite (aerial photo) is the alternative where available.
+    val mapStyle: MapStyleId? = MapStyleId.Terrain,
     /** Map rotation about the vertical axis in degrees, clockwise seen from above; 0 = north away from the viewer. */
     val mapRotationDeg: Float = 0f,
     /** "Play the hike" is running. */

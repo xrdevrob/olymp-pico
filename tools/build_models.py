@@ -38,6 +38,8 @@ from pathlib import Path
 import shutil
 
 import numpy as np
+
+from strata import STRATA_HEIGHT_M, STRATA_WIDTH_M, strata_jpeg
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import Delaunay
@@ -85,8 +87,10 @@ DARK = (28, 28, 30, 255)
 START_GREEN = (52, 199, 89, 255)
 FINISH_RED = (255, 59, 48, 255)
 # The side wall is double-sided: PICO culls these walls from the outside otherwise (seen as a hollow shell).
-SIDE_COLOR_LINEAR = [0.105, 0.112, 0.124, 1.0]  # ~#5A5D62 sRGB: soft slate, reads as a model base rather than a void
+# It shows a cut through layered sandstone (tools/strata.py), mapped in metres so every model matches.
 
+
+STRATA_JPEG = strata_jpeg()
 
 # ---------------------------------------------------------------- data
 
@@ -296,17 +300,25 @@ def area_weighted_normals(positions: np.ndarray, tris: np.ndarray) -> np.ndarray
 
 
 def wall_strip(top: np.ndarray, outward: np.ndarray) -> dict:
-    """Vertical quad strip from a polyline of top points down to y = 0."""
+    """Vertical quad strip from a closed polyline of top points down to y = 0, with strata UVs:
+    u runs around the wall in whole texture repeats, v is height above the base (row 0 = top)."""
     bottom = top.copy()
     bottom[:, 1] = 0.0
     n = len(top)
     pos = np.empty((2 * n, 3))
     pos[0::2], pos[1::2] = top, bottom
+    arc = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(top * np.array([1, 0, 1]), axis=0), axis=1))])
+    repeats = max(1, round(arc[-1] / STRATA_WIDTH_M))
+    u = arc / arc[-1] * repeats
+    uv = np.empty((2 * n, 2))
+    uv[0::2, 0], uv[1::2, 0] = u, u
+    uv[0::2, 1] = 1 - np.minimum(top[:, 1], STRATA_HEIGHT_M) / STRATA_HEIGHT_M
+    uv[1::2, 1] = 1.0
     i = np.arange(n - 1) * 2
     tris = np.concatenate([np.stack([i, i + 1, i + 2], 1), np.stack([i + 2, i + 1, i + 3], 1)])
     normals = np.broadcast_to(outward, pos.shape).copy() if outward.ndim == 1 else np.repeat(outward, 2, 0)
     tris = orient(pos, tris, outward if outward.ndim == 1 else normals[tris[:, 0]])
-    return {"POSITION": pos, "NORMAL": normals, "indices": tris}
+    return {"POSITION": pos, "NORMAL": normals, "TEXCOORD_0": uv, "indices": tris}
 
 
 def bottom_fan(loop: np.ndarray) -> dict:
@@ -315,15 +327,17 @@ def bottom_fan(loop: np.ndarray) -> dict:
     k = np.arange(1, len(pos))
     tris = np.stack([np.zeros_like(k), k, np.where(k + 1 < len(pos), k + 1, 1)], 1)
     down = np.array([0.0, -1.0, 0.0])
-    return {"POSITION": pos, "NORMAL": np.tile(down, (len(pos), 1)), "indices": orient(pos, tris, down)}
+    return {"POSITION": pos, "NORMAL": np.tile(down, (len(pos), 1)), "TEXCOORD_0": np.tile([0.5, 1.0], (len(pos), 1)),
+            "indices": orient(pos, tris, down)}
 
 
 def merge(parts: list[dict]) -> dict:
-    out = {"POSITION": [], "NORMAL": [], "indices": []}
+    out = {"POSITION": [], "NORMAL": [], "TEXCOORD_0": [], "indices": []}
     offset = 0
     for p in parts:
         out["POSITION"].append(p["POSITION"])
         out["NORMAL"].append(p["NORMAL"])
+        out["TEXCOORD_0"].append(p["TEXCOORD_0"])
         out["indices"].append(p["indices"] + offset)
         offset += len(p["POSITION"])
     return {k: np.concatenate(v) for k, v in out.items()}
@@ -470,6 +484,7 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
 
     prims = [primitive(terrain, 0), primitive(skirt, 1)]
     image_view = add_view(jpeg, None)
+    strata_view = add_view(STRATA_JPEG, None)
     while len(bin_chunk) % 4:
         bin_chunk.append(0)
 
@@ -484,11 +499,13 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
             {"name": "terrain", "pbrMetallicRoughness": {
                 "baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 0.9}},
             {"name": "side", "doubleSided": True, "pbrMetallicRoughness": {
-                "baseColorFactor": SIDE_COLOR_LINEAR, "metallicFactor": 0.0, "roughnessFactor": 0.9}},
+                "baseColorTexture": {"index": 1}, "metallicFactor": 0.0, "roughnessFactor": 0.95}},
         ],
-        "textures": [{"sampler": 0, "source": 0}],
-        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-        "images": [{"bufferView": image_view, "mimeType": "image/jpeg", "name": f"{name}-color"}],
+        "textures": [{"sampler": 0, "source": 0}, {"sampler": 1, "source": 1}],
+        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071},
+                     {"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 33071}],
+        "images": [{"bufferView": image_view, "mimeType": "image/jpeg", "name": f"{name}-color"},
+                   {"bufferView": strata_view, "mimeType": "image/jpeg", "name": "strata"}],
         "accessors": accessors,
         "bufferViews": buffer_views,
         "buffers": [{"byteLength": len(bin_chunk)}],
