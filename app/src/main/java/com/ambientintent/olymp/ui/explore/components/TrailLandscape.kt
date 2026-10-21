@@ -161,7 +161,7 @@ internal fun TrailLandscape(
             // an interactable entity with a collision shape: the map's hit box.
             .pointerInput(hike.id) {
                 detectSpatialDragGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { drag ->
-                    onRotateMap(drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)
+                    onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP) // the map follows the hand
                 }
             }
             .pointerInput(hike.id) {

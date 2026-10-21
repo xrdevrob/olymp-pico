@@ -812,7 +812,7 @@
       "evidence": [
         "SpatialView(",
         "onLoadFailed()",
-        "onRotateMap(drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
+        "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
         "AttachmentPanel(id = HIKER_ID) { HikerMarker() }",
         "WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) })"
       ],
