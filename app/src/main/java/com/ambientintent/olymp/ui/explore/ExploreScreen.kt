@@ -71,6 +71,8 @@ private const val COUNTRY_IN_MS = 320
 private const val EXPLORE_MORPH_MS = 480
 // Wait for the carousel to settle before preloading the front mountain's landscape.
 private const val PRELOAD_DELAY_MS = 350L
+// Time for a freshly added landscape to be drawn before the puck hands over to it.
+internal const val HANDOVER_HOLD_MS = 1200L
 
 @Composable
 fun ExploreScreen(modifier: Modifier = Modifier) {
@@ -117,10 +119,22 @@ internal fun ExploreContent(
                 // The carousel stays composed under the hike view, so Back shows it without reloading
                 // its models; it fades with the mode like the AnimatedContent below.
                 val inCarousel = state.mode == ExploreMode.Carousel
-                // After Explore, the grown front puck stays until the landscape has loaded, then they crossfade.
+                // After Explore, the grown front puck (already the map's size and shape) stays until the
+                // landscape is loaded and has had time to be drawn, then they crossfade: a model added to
+                // the scene takes a moment before the renderer shows it, which left the room empty.
                 var landscapeReady by remember { mutableStateOf(false) }
-                if (inCarousel) landscapeReady = false
-                val carouselTarget = if (inCarousel || (state.mode is ExploreMode.Hike && !landscapeReady)) 1f else 0f
+                var landscapeDrawn by remember { mutableStateOf(false) }
+                if (inCarousel) {
+                    landscapeReady = false
+                    landscapeDrawn = false
+                }
+                LaunchedEffect(landscapeReady) {
+                    if (landscapeReady) {
+                        delay(HANDOVER_HOLD_MS)
+                        landscapeDrawn = true
+                    }
+                }
+                val carouselTarget = if (inCarousel || (state.mode is ExploreMode.Hike && !landscapeDrawn)) 1f else 0f
                 val carouselShown = remember { Animatable(0f) }
                 LaunchedEffect(carouselTarget) {
                     carouselShown.tweenOnTimer(carouselTarget, MODE_FADE_MS, delayMs = if (inCarousel) MODE_FADE_MS / 3 else 0)

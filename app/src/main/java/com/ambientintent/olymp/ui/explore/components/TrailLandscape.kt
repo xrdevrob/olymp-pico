@@ -39,6 +39,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.ambientintent.olymp.ui.theme.OlympButtons
+import com.ambientintent.olymp.ui.explore.HANDOVER_HOLD_MS
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
@@ -261,6 +262,8 @@ internal fun TrailLandscape(
     LaunchedEffect(ready, visible) {
         if (!ready) return@LaunchedEffect
         scene.fromScale = if (visible) ENTER_FROM_SCALE else EXIT_TO_SCALE
+        // Entering: wait (invisible, already in the scene) while it gets drawn, under the grown puck.
+        if (visible && appear.value == 0f) delay(HANDOVER_HOLD_MS)
         appear.tweenOnTimer(
             target = if (visible) 1f else 0f,
             durationMs = if (visible) ENTER_MS else EXIT_MS,
@@ -345,7 +348,7 @@ private fun applyTransform(scene: LandscapeScene) {
  * Yaw that turns the hike's north vector to point away from the viewer (-z). With a
  * right-handed rotation about +y, (x, z) maps to (x cos t + z sin t, -x sin t + z cos t).
  */
-private fun northUpYawDeg(hike: Hike): Float =
+internal fun northUpYawDeg(hike: Hike): Float =
     180f - Math.toDegrees(atan2(hike.northX.toDouble(), hike.northZ.toDouble())).toFloat()
 
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */

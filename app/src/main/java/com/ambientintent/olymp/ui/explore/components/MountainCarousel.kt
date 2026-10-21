@@ -43,6 +43,7 @@ import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.ViewCoordinateSpace
 import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
 import com.pico.spatial.core.ecs.resource.ShapeResource
+import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
@@ -104,6 +105,8 @@ private class Item(val item: Entity, val pedestal: Entity, val puckHolder: Entit
     /** Landscape height/width over puck height/width: the morph flattens the puck by this, so it
      *  ends at the landscape's true proportions (pucks are exaggerated for the carousel). */
     var landscapeFlatten = 1f
+    /** The landscape's north-up yaw, wrapped to ±180°: the morph turns the puck to it. */
+    var landscapeYaw = 0f
 }
 
 private class CarouselScene {
@@ -261,6 +264,7 @@ internal fun MountainCarousel(
                         item.puckDiameterM = hike.puckSizeM[0]
                         item.landscapeFlatten = (hike.landscapeSizeM[1] / hike.landscapeSizeM[0]) /
                             (hike.puckSizeM[1] / hike.puckSizeM[0])
+                        item.landscapeYaw = ((northUpYawDeg(hike) % 360f) + 540f) % 360f - 180f
                         setPuck(item, hike.style(mapStyle).puckAsset)
                         // Tap and drag target: a box around pedestal and puck, in item units (metres).
                         val h = scene.pedestal * PEDESTAL_HEIGHT_RATIO + scene.puck * hike.puckSizeM[1] / hike.puckSizeM[0]
@@ -335,6 +339,8 @@ private fun apply(scene: CarouselScene, layout: CarouselLayoutUseCase, visual: F
         val flatten = if (isFront) 1f + (item.landscapeFlatten - 1f) * explore else 1f
         item.puckHolder.components[TransformComponent::class.java]?.apply {
             setScaleVector(Vector3(s, s * flatten, s))
+            // The morph turns the puck to the landscape's orientation, so the map takes over in place.
+            setEulerAngles(EulerAngles(0f, if (isFront) item.landscapeYaw * explore else 0f, 0f))
             setPosition(Vector3(0f, pedestalHeight * slot.scale * (1f - explore), 0f))
         }
     }
