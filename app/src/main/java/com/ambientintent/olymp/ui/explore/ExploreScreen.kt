@@ -51,6 +51,10 @@ import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineScope
 import androidx.compose.runtime.collectAsState
 import com.pico.spatial.ui.platform.containers.StageStyle
 import com.pico.spatial.ui.platform.containers.OpenStageResult
@@ -121,10 +125,10 @@ internal fun ExploreContent(
                 // its models; it fades with the mode like the AnimatedContent below.
                 val inCarousel = state.mode == ExploreMode.Carousel
                 val carouselShown = remember { Animatable(0f) }
-                LaunchedEffect(inCarousel) {
-                    carouselShown.tweenOnTimer(if (inCarousel) 1f else 0f, MODE_FADE_MS, delayMs = if (inCarousel) MODE_FADE_MS / 3 else 0)
+                OnLiveChange({ live().mode == ExploreMode.Carousel }) { carousel ->
+                    carouselShown.tweenOnTimer(if (carousel) 1f else 0f, MODE_FADE_MS, delayMs = if (carousel) MODE_FADE_MS / 3 else 0)
                 }
-                CarouselState(state, { carouselShown.value }, active = inCarousel, preloader, onEvent)
+                CarouselState(state, live, { carouselShown.value }, active = inCarousel, preloader, onEvent)
                 LandscapeLayer(state, live, preloader, onEvent)
                 AnimatedContent(
                     targetState = state.mode,
@@ -158,6 +162,7 @@ internal fun ExploreContent(
 @Composable
 private fun CarouselState(
     state: ExploreUiState,
+    live: () -> ExploreUiState,
     /** Read on every tick by the carousel's own timer, so the fade is smooth. */
     shown: () -> Float,
     active: Boolean,
@@ -177,11 +182,12 @@ private fun CarouselState(
     }
     if (state.country == displayedCountry) displayedRotation = state.rotation
     val mountains = state.catalogues.firstOrNull { it.country == displayedCountry }?.mountains.orEmpty()
-    // Back from a hike: once the terrain has sunk into the plate, the mountains rise back out of it.
+    // Back from a hike: as the terrain finishes sinking into the plate, the ring reopens and the
+    // mountains rise back out of it.
     val explore = remember { Animatable(0f) }
-    LaunchedEffect(active) {
-        if (active && explore.value > 0f) {
-            delay(SINK_MS.toLong())
+    OnLiveChange({ live().mode == ExploreMode.Carousel }) { carousel ->
+        if (carousel && explore.value > 0f) {
+            delay(SINK_MS * 3L / 4)
             explore.tweenOnTimer(0f, EXPLORE_MORPH_MS)
         }
     }
@@ -375,3 +381,29 @@ private fun PlaceStageLauncher(place: Milestone?, onEvent: (ExploreEvent) -> Uni
     }
 }
 
+/**
+ * Runs [onChange] with [read]'s value whenever it changes (and once at the start), cancelling the
+ * previous run. Polled on a timer: in a volume the frame clock can deliver a state change through
+ * recomposition a second late, which stalls 3D transitions that start on it.
+ */
+@Composable
+private fun <T> OnLiveChange(read: () -> T, onChange: suspend CoroutineScope.(T) -> Unit) {
+    val currentRead by rememberUpdatedState(read)
+    val currentOnChange by rememberUpdatedState(onChange)
+    LaunchedEffect(Unit) {
+        var last: Any? = OnLiveChangeUnset
+        var run: Job? = null
+        while (true) {
+            val value = currentRead()
+            if (value != last) {
+                last = value
+                run?.cancel()
+                run = launch { currentOnChange(value) }
+            }
+            delay(LIVE_POLL_MS)
+        }
+    }
+}
+
+private object OnLiveChangeUnset
+private const val LIVE_POLL_MS = 16L
