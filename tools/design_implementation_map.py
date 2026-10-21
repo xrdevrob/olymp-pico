@@ -44,7 +44,7 @@ add(UI + "ExploreScreen.kt", ["ExploreContent", "LandscapeUnavailable"],
     ["state:landscape-unavailable", "transition:t-unavailable-back"])
 add(UI + "ExploreScreen.kt", ["ExploreContent"],
     ["state.error != null -> Column(", "Modifier.align(Alignment.Center).padding(32.dp)", "R.string.carousel_load_failed",
-     "textAlign = TextAlign.Center", "Button(onClick = { onEvent(ExploreEvent.Retry) })", "R.string.carousel_retry"],
+     "textAlign = TextAlign.Center", "Button(colors = OlympButtons.colors(), onClick = { onEvent(ExploreEvent.Retry) })", "R.string.carousel_retry"],
     ["state:catalogue-unavailable", "node:catalogue-unavailable-root", "node:catalogue-failed-title", "node:retry-button",
      "data-case:error"])
 add(UI + "ExploreScreen.kt", ["CarouselState", "MountainCarousel"],
@@ -87,7 +87,7 @@ add(C + "VolumeBar.kt", ["VolumeBar"],
 
 CC = C + "CarouselChrome.kt"
 add(CC, ["CarouselBar"], ["modifier.width(960.dp).padding(start = 12.dp, end = 24.dp, top = 16.dp, bottom = 16.dp)", "horizontalArrangement = Arrangement.spacedBy(20.dp)"], ["node:bar-content"])
-add(CC, ["CarouselBar"], ["IconButton(onClick = onOpenCredits", "R.drawable.ic_info_circle"], ["node:credits-button", "asset:icon-info"])
+add(CC, ["CarouselBar"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits", "R.drawable.ic_info_circle"], ["node:credits-button", "asset:icon-info"])
 add(CC, ["CountryToggle"], ["SegmentControl(modifier = modifier)", "R.string.country_switzerland", "R.string.country_china", "Modifier.width(200.dp)"], ["node:country-toggle"])
 add(CC, ["CarouselBar"], ["Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp))"], ["node:bar-mountain"])
 add(CC, ["CarouselBar"], ["text = mountain.name.text()", "PicoTheme.typography.headlineSmall"], ["node:mountain-name"])
@@ -103,7 +103,7 @@ add(CC, ["CarouselBar", "Stat"], ["Stat(R.drawable.ic_arrow_long_down, meters(hi
 add(CC, ["CarouselBar"], ["Text(it.difficulty, style = PicoTheme.typography.labelLarge"], ["node:hike-grade"])
 add(CC, ["CarouselBar"], ["R.string.carousel_terrain_pending", "PicoTheme.colorScheme.labelTertiary"], ["node:terrain-note-text"])
 add(CC, ["CarouselBar"], ["verticalArrangement = Arrangement.spacedBy(10.dp)"], ["node:bar-actions"])
-add(CC, ["CarouselBar"], ["Button(onClick = onExplore, enabled = mountain.hike != null)", "R.string.carousel_explore_hike"], ["node:explore-button"])
+add(CC, ["CarouselBar"], ["Button(colors = OlympButtons.colors(), onClick = onExplore, enabled = mountain.hike != null)", "R.string.carousel_explore_hike"], ["node:explore-button"])
 add(CC, ["CarouselBar"], ["PageControl(currentIndex = index, onClickAction = onSelectIndex, totalDots = count)"], ["node:carousel-pager"])
 
 CS = C + "CreditsSheet.kt"
@@ -131,23 +131,23 @@ add(PL, ["PlaceStageScreen"], ["GaussianSplattingResource.load(args.asset, LoadT
 add(PL, ["PlacePanel"], ["Modifier.padding(horizontal = 20.dp, vertical = 14.dp)", "horizontalArrangement = Arrangement.spacedBy(16.dp)"], ["node:place-credit", "node:place-credit-text"])
 add(PL, ["PlacePanel"], ["Text(args.name, style = PicoTheme.typography.titleMedium"], ["node:place-name"])
 add(PL, ["PlacePanel"], ["R.string.place_credit, args.creditAuthor, args.creditLicense"], ["node:place-photo-credit"])
-add(PL, ["PlacePanel"], ["Button(onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
+add(PL, ["PlacePanel"], ["Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
 add(TL, ["WaypointPopover"], ["SpatialPopup(", "VerticalPlacement.above(offset = (-8).dp)", "defaultMinWidth = 220.dp"], ["node:waypoint-popover"])
 add(TL, ["WaypointPopover"], ["Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)"], ["node:popover-body"])
 add(TL, ["WaypointPopover"], ["Text(kindLabel, style = PicoTheme.typography.labelSmall"], ["node:popover-kind"])
 add(TL, ["WaypointPopover"], ["Text(name, style = PicoTheme.typography.titleMedium"], ["node:popover-name"])
 add(TL, ["WaypointPopover"], ["R.string.waypoint_elevation, meters(it)"], ["node:popover-elevation"])
 add(TL, ["WaypointPopover"], ["R.string.waypoint_distance, km(distanceKm)"], ["node:popover-distance"])
-add(TL, ["WaypointPopover"], ["Button(onClick = it) { Text(stringResource(R.string.place_view)) }"], ["node:place-view-button"])
+add(TL, ["WaypointPopover"], ["Button(colors = OlympButtons.colors(), onClick = it) { Text(stringResource(R.string.place_view)) }"], ["node:place-view-button"])
 
 CSt = C + "ControlStrip.kt"
 add(CSt, ["ControlStrip"], ["modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)",
     "verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)"], ["node:strip-content"])
-add(CSt, ["ControlStrip"], ["IconButton(onClick = onBack", "R.drawable.ic_arrow_left"], ["node:back-button", "asset:icon-back"])
+add(CSt, ["ControlStrip"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onBack", "R.drawable.ic_arrow_left"], ["node:back-button", "asset:icon-back"])
 add(CSt, ["ControlStrip"], ["Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp))"], ["node:strip-title"])
 add(CSt, ["ControlStrip"], ["R.string.strip_hike_name, mountain.name.text(), hike.name.text()"], ["node:strip-hike-name"])
 add(CSt, ["ControlStrip"], ["R.string.strip_region_attribution, mountain.region.text(), style.attribution"], ["node:strip-subtitle"])
-add(CSt, ["ControlStrip"], ["IconButton(onClick = onOpenPlan"], ["node:plan-button"])
+add(CSt, ["ControlStrip"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan"], ["node:plan-button"])
 add(CSt, ["ControlStrip"], ["Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp))"], ["node:strip-stats", "node:strip-top-row"])
 add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)", "if (!compact) {"],
     ["node:stat-distance", "node:stat-distance-line", "node:stat-distance-icon", "node:stat-distance-value", "node:stat-distance-caption"])
@@ -159,7 +159,7 @@ add(CSt, ["ControlStrip", "StripStat"], ["StripStat(R.drawable.ic_arrow_long_dow
     "modifier = Modifier.size(16.dp)"],
     ["node:stat-descent", "node:stat-descent-line", "node:stat-descent-icon", "node:stat-descent-value", "node:stat-descent-caption"])
 add(CSt, ["ControlStrip"], ["Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)"], ["node:strip-bottom-row"])
-add(CSt, ["ControlStrip"], ["IconButton(onClick = onTogglePlay", "R.drawable.ic_player_play", "R.drawable.ic_player_pause"],
+add(CSt, ["ControlStrip"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay", "R.drawable.ic_player_play", "R.drawable.ic_player_pause"],
     ["node:play-button", "node:pause-button", "asset:icon-play", "asset:icon-pause"])
 add(CSt, ["ControlStrip"], ["ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress, modifier = Modifier.weight(1f))"], ["node:strip-track"])
 add(CSt, ["ControlStrip"], ["R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)"], ["node:position-readout"])
@@ -195,7 +195,7 @@ add(LU, ["LandscapeUnavailable"], ["modifier.widthIn(max = 560.dp).padding(32.dp
 add(LU, ["LandscapeUnavailable"], ["modifier = Modifier.size(40.dp)", "tint = PicoTheme.colorScheme.alert"], ["node:unavailable-icon"])
 add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_title"], ["node:unavailable-title"])
 add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_body", "maxLines = 2"], ["node:unavailable-body"])
-add(LU, ["LandscapeUnavailable"], ["Button(onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }"], ["node:unavailable-back", "action:back-from-unavailable"])
+add(LU, ["LandscapeUnavailable"], ["Button(colors = OlympButtons.colors(), onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }"], ["node:unavailable-back", "action:back-from-unavailable"])
 
 # Model assets: the shipped catalogue names every GLB the app loads.
 cat = MODULE + "/src/main/assets/catalogue.json"

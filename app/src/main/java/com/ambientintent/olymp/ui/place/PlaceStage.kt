@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.GaussianSplattingComponent
 import com.pico.spatial.core.ecs.LoadType
@@ -253,6 +254,6 @@ private fun PlacePanel(args: PlaceStageArgs, enabled: Boolean, onBack: () -> Uni
                 maxLines = 1,
             )
         }
-        Button(onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }
+        Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }
     }
 }

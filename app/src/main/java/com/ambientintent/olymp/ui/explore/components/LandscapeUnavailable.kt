@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
@@ -50,6 +51,6 @@ internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifi
             textAlign = TextAlign.Center,
             maxLines = 2,
         )
-        Button(onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }
+        Button(colors = OlympButtons.colors(), onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }
     }
 }

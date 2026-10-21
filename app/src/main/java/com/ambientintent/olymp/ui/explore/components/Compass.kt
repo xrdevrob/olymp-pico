@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.LocalContentColor
 import com.pico.spatial.ui.design.PicoTheme
@@ -36,6 +37,7 @@ internal fun Compass(
     val north = PicoTheme.colorScheme.error
     // Same container, size and hover as the strip's other icon buttons; drawn in their content colour.
     IconButton(
+        colors = OlympButtons.iconColors(),
         onClick = onResetNorth,
         modifier = modifier
             .semantics { contentDescription = label }

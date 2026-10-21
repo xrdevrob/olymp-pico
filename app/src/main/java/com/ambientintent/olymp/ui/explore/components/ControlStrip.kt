@@ -21,6 +21,7 @@ import com.ambientintent.olymp.domain.model.MapStyle
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
@@ -57,7 +58,7 @@ internal fun ControlStrip(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             val backLabel = stringResource(R.string.back_to_mountains)
-            IconButton(onClick = onBack, modifier = Modifier.semantics { contentDescription = backLabel }) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onBack, modifier = Modifier.semantics { contentDescription = backLabel }) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = backLabel)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -76,7 +77,7 @@ internal fun ControlStrip(
                 )
             }
             val planLabel = stringResource(R.string.plan_open)
-            IconButton(onClick = onOpenPlan, modifier = Modifier.semantics { contentDescription = planLabel }) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan, modifier = Modifier.semantics { contentDescription = planLabel }) {
                 Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = planLabel)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
@@ -89,7 +90,7 @@ internal fun ControlStrip(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
             val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
-            IconButton(onClick = onTogglePlay, modifier = Modifier.semantics { contentDescription = playLabel }) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay, modifier = Modifier.semantics { contentDescription = playLabel }) {
                 Icon(
                     painter = painterResource(if (playing) R.drawable.ic_player_pause else R.drawable.ic_player_play),
                     contentDescription = playLabel,

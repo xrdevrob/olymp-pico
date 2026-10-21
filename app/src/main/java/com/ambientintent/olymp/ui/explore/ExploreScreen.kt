@@ -59,6 +59,7 @@ import com.ambientintent.olymp.ui.place.PlaceStageSession
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
 import com.ambientintent.olymp.domain.model.Milestone
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -103,7 +104,7 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                     color = PicoTheme.colorScheme.labelPrimary,
                     textAlign = TextAlign.Center,
                 )
-                Button(onClick = { onEvent(ExploreEvent.Retry) }) { Text(stringResource(R.string.carousel_retry)) }
+                Button(colors = OlympButtons.colors(), onClick = { onEvent(ExploreEvent.Retry) }) { Text(stringResource(R.string.carousel_retry)) }
             }
 
             else -> {

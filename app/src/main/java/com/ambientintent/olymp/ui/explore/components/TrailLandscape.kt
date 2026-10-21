@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.Row
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.ambientintent.olymp.ui.theme.OlympColors
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
@@ -413,7 +414,7 @@ private fun WaypointPopover(
                 style = PicoTheme.typography.bodyLarge,
                 color = PicoTheme.colorScheme.labelSecondary,
             )
-            onViewPlace?.let { Button(onClick = it) { Text(stringResource(R.string.place_view)) } }
+            onViewPlace?.let { Button(colors = OlympButtons.colors(), onClick = it) { Text(stringResource(R.string.place_view)) } }
         }
     }
 }

@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
@@ -66,7 +67,7 @@ internal fun CarouselBar(
         horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         val creditsLabel = stringResource(R.string.credits_open)
-        IconButton(onClick = onOpenCredits, modifier = Modifier.semantics { contentDescription = creditsLabel }) {
+        IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits, modifier = Modifier.semantics { contentDescription = creditsLabel }) {
             Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = creditsLabel)
         }
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(200.dp))
@@ -111,7 +112,7 @@ internal fun CarouselBar(
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(onClick = onExplore, enabled = mountain.hike != null) {
+            Button(colors = OlympButtons.colors(), onClick = onExplore, enabled = mountain.hike != null) {
                 Text(stringResource(R.string.carousel_explore_hike))
             }
             PageControl(currentIndex = index, onClickAction = onSelectIndex, totalDots = count)

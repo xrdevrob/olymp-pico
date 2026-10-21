@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.IconButtonDefaults
@@ -12,7 +13,7 @@ import com.pico.spatial.ui.design.IconButtonDefaults
 @Composable
 internal fun SheetCloseButton(onClose: () -> Unit) {
     val label = stringResource(R.string.sheet_close)
-    IconButton(onClick = onClose, size = IconButtonDefaults.Small) {
+    IconButton(colors = OlympButtons.iconColors(), onClick = onClose, size = IconButtonDefaults.Small) {
         Icon(painter = painterResource(R.drawable.ic_cross), contentDescription = label)
     }
 }

@@ -115,7 +115,7 @@
         "Modifier.align(Alignment.Center).padding(32.dp)",
         "R.string.carousel_load_failed",
         "textAlign = TextAlign.Center",
-        "Button(onClick = { onEvent(ExploreEvent.Retry) })",
+        "Button(colors = OlympButtons.colors(), onClick = { onEvent(ExploreEvent.Retry) })",
         "R.string.carousel_retry"
       ],
       "design_refs": [
@@ -480,7 +480,7 @@
         "CarouselBar"
       ],
       "evidence": [
-        "IconButton(onClick = onOpenCredits",
+        "IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits",
         "R.drawable.ic_info_circle"
       ],
       "design_refs": [
@@ -658,7 +658,7 @@
         "CarouselBar"
       ],
       "evidence": [
-        "Button(onClick = onExplore, enabled = mountain.hike != null)",
+        "Button(colors = OlympButtons.colors(), onClick = onExplore, enabled = mountain.hike != null)",
         "R.string.carousel_explore_hike"
       ],
       "design_refs": [
@@ -878,7 +878,7 @@
         "PlacePanel"
       ],
       "evidence": [
-        "Button(onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"
+        "Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"
       ],
       "design_refs": [
         "node:place-back-button"
@@ -964,7 +964,7 @@
         "WaypointPopover"
       ],
       "evidence": [
-        "Button(onClick = it) { Text(stringResource(R.string.place_view)) }"
+        "Button(colors = OlympButtons.colors(), onClick = it) { Text(stringResource(R.string.place_view)) }"
       ],
       "design_refs": [
         "node:place-view-button"
@@ -989,7 +989,7 @@
         "ControlStrip"
       ],
       "evidence": [
-        "IconButton(onClick = onBack",
+        "IconButton(colors = OlympButtons.iconColors(), onClick = onBack",
         "R.drawable.ic_arrow_left"
       ],
       "design_refs": [
@@ -1039,7 +1039,7 @@
         "ControlStrip"
       ],
       "evidence": [
-        "IconButton(onClick = onOpenPlan"
+        "IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan"
       ],
       "design_refs": [
         "node:plan-button"
@@ -1147,7 +1147,7 @@
         "ControlStrip"
       ],
       "evidence": [
-        "IconButton(onClick = onTogglePlay",
+        "IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay",
         "R.drawable.ic_player_play",
         "R.drawable.ic_player_pause"
       ],
@@ -1523,7 +1523,7 @@
         "LandscapeUnavailable"
       ],
       "evidence": [
-        "Button(onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }"
+        "Button(colors = OlympButtons.colors(), onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }"
       ],
       "design_refs": [
         "node:unavailable-back",
