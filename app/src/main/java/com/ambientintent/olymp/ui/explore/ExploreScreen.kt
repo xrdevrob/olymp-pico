@@ -225,7 +225,8 @@ private fun CarouselState(
             }
         }
     }
-    if (active && shown() > 0.5f && explore.value == 0f) {
+    // Only once the carousel is fully back, so the hike strip and this bar never show together.
+    if (active && shown() > 0.99f && explore.value == 0f) {
         VolumeBar {
             CarouselBar(
                 country = state.country,
