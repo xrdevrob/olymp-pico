@@ -22,12 +22,12 @@ internal suspend fun Animatable<Float, AnimationVector1D>.tweenOnTimer(
     easing: Easing = EaseInOutCubic,
     onValue: (Float) -> Unit = {},
 ) {
-    if (delayMs > 0) delay(delayMs.toLong())
+    if (delayMs > 0) animDelay(delayMs.toLong())
     val from = value
     if (from == target) return onValue(target)
-    val start = SystemClock.uptimeMillis()
+    val start = AnimClock.now()
     while (true) {
-        val t = ((SystemClock.uptimeMillis() - start) / durationMs.toFloat()).coerceIn(0f, 1f)
+        val t = ((AnimClock.now() - start) / durationMs.toFloat()).coerceIn(0f, 1f)
         snapTo(from + (target - from) * easing.transform(t))
         onValue(value)
         if (t >= 1f) return

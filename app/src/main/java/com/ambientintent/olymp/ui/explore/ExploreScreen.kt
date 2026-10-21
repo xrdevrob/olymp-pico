@@ -50,6 +50,7 @@ import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import kotlinx.coroutines.delay
+import com.ambientintent.olymp.ui.explore.components.animDelay
 import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
@@ -246,7 +247,7 @@ private fun CarouselState(
     val explore = remember { Animatable(0f) }
     OnLiveChange({ live().mode == ExploreMode.Carousel }) { carousel ->
         if (carousel && explore.value > 0f) {
-            delay(SINK_MS * 3L / 4)
+            animDelay(SINK_MS * 3L / 4)
             explore.tweenOnTimer(0f, EXPLORE_MORPH_MS)
         }
     }

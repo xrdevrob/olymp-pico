@@ -9,6 +9,7 @@ import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import com.ambientintent.olymp.ui.explore.components.AnimClock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -168,7 +169,7 @@ class ExploreViewModel(
     private fun replay(events: List<ExploreEvent>) {
         if (events.isEmpty()) return
         viewModelScope.launch {
-            events.forEach { if (it is ExploreEvent.Wait) delay(it.millis) else onEvent(it) }
+            events.forEach { if (it is ExploreEvent.Wait) delay((it.millis * AnimClock.scale).toLong()) else onEvent(it) }
         }
     }
 
@@ -184,7 +185,7 @@ class ExploreViewModel(
             var fraction = from
             while (fraction < 1f) {
                 delay(FRAME_MS)
-                fraction = (fraction + FRAME_MS.toFloat() / durationMs).coerceAtMost(1f)
+                fraction = (fraction + FRAME_MS.toFloat() / (durationMs * AnimClock.scale)).coerceAtMost(1f)
                 val progress = hikeProgress(hike, fraction)
                 _state.update { s ->
                     val target = progress.position?.takeIf { followMap }

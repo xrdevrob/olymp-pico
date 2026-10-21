@@ -9,6 +9,7 @@ import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
+import com.ambientintent.olymp.ui.explore.components.AnimClock
 import java.io.File
 
 class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
@@ -19,10 +20,15 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
             app.assets.open("catalogue.json").bufferedReader().use { it.readText() }
         }
         val script = if (BuildConfig.LAUNCH_SCRIPTS) File(app.filesDir, DEBUG_SCRIPT) else null
+        val lines = script?.takeIf { it.exists() }?.readLines().orEmpty()
+        // `timescale <n>`: slow every animation (and script waits) down n times, for demo recording.
+        AnimClock.scale = lines.firstNotNullOfOrNull { l ->
+            l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()
+        }?.coerceIn(1f, 50f) ?: 1f
         return ExploreViewModel(
             LoadCatalogueUseCase(repository),
             HikeProgressUseCase(),
-            startupEvents = script?.takeIf { it.exists() }?.readLines()?.mapNotNull(::parseDebugEvent).orEmpty(),
+            startupEvents = lines.mapNotNull(::parseDebugEvent),
         ) as T
     }
 

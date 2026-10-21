@@ -161,10 +161,10 @@ internal fun MountainCarousel(
     // content changes, which would make the 3D motion stutter.
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
-        var last = SystemClock.uptimeMillis()
+        var last = AnimClock.now()
         while (true) {
             delay(FRAME_MS)
-            val now = SystemClock.uptimeMillis()
+            val now = AnimClock.now()
             motion.step(currentRotation.toFloat(), ((now - last) / 1000f).coerceAtMost(0.05f))
             last = now
             apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())

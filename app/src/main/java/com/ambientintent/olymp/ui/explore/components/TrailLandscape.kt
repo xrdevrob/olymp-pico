@@ -134,6 +134,8 @@ private class LandscapeScene {
     var appear = 0f
     /** Entering: fully opaque from the first (flat) frame; exiting fades out at the end of the sink. */
     var entering = false
+    /** Markers are shown (the terrain under them has risen); see [applyTransform]. */
+    var markersOn = false
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
     var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
@@ -176,6 +178,9 @@ internal fun TrailLandscape(
     val size = Vector3(hike.landscapeSizeM[0], hike.landscapeSizeM[1], hike.landscapeSizeM[2])
     val appear = remember(hike.id) { Animatable(0f) }
     var ready by remember(hike.id) { mutableStateOf(false) }
+    // Pin panels draw nothing until shown: before the landscape has loaded they are not yet attached
+    // to the map and would float, full size, at the view's default spot.
+    var markersShown by remember(hike.id) { mutableStateOf(false) }
     var readyAt by remember(hike.id) { mutableStateOf(0L) }
 
     Box(
@@ -241,7 +246,7 @@ internal fun TrailLandscape(
                 scene.yawDeg = northUpYawDeg(hike) - rotationDeg()
                 scene.turned = rotationDeg()
                 applyTransform(scene)
-                readyAt = SystemClock.uptimeMillis()
+                readyAt = AnimClock.now()
                 ready = true
             },
             attachments = {
@@ -259,7 +264,7 @@ internal fun TrailLandscape(
                             MilestoneKind.Finish -> stringResource(R.string.waypoint_finish)
                             MilestoneKind.Waypoint -> stringResource(R.string.waypoint_n, number)
                         }
-                        WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) }) {
+                        if (markersShown) WaypointMarker(badge = badge, onClick = { onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 WaypointPopover(
                                     kindLabel = kindLabel,
@@ -302,10 +307,10 @@ internal fun TrailLandscape(
     val currentPosition by rememberUpdatedState(position)
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
-        var last = SystemClock.uptimeMillis()
+        var last = AnimClock.now()
         while (true) {
             delay(TICK_MS)
-            val now = SystemClock.uptimeMillis()
+            val now = AnimClock.now()
             val dt = ((now - last) / 1000f).coerceAtMost(0.05f)
             last = now
             val target = currentRotation()
@@ -322,6 +327,7 @@ internal fun TrailLandscape(
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
             applyTransform(scene)
+            if (scene.markersOn != markersShown) markersShown = scene.markersOn
         }
     }
 
@@ -359,7 +365,7 @@ private suspend fun riseOrSink(visible: Boolean, scene: LandscapeScene, appear: 
     if (visible && appear.value == 0f) {
         appear.snapTo(FLAT)
         scene.appear = FLAT
-        delay((readyAt + HANDOVER_HOLD_MS - SystemClock.uptimeMillis()).coerceAtLeast(0L))
+        animDelay((readyAt + HANDOVER_HOLD_MS - AnimClock.now()).coerceAtLeast(0L))
     }
     appear.tweenOnTimer(
         target = if (visible) 1f else 0f,
@@ -388,7 +394,12 @@ private fun applyTransform(scene: LandscapeScene) {
     // Undo the parent's scale per axis so markers stay upright and unsquashed; attachment panels
     // don't follow the map's opacity, so they are scaled in and out instead.
     val show = ((a - MARKERS_FROM) / (1f - MARKERS_FROM)).coerceIn(0f, 1f).coerceAtLeast(MIN_MARKER_SCALE)
+    // Off entirely until shown: on flat terrain the height compensation (1 / sy) is huge, which
+    // turned "scaled to nothing" pins back into visible slivers floating over a staged map.
+    val markersOn = show > MIN_MARKER_SCALE && scene.root?.components?.get(OpacityControllerComponent::class.java)?.let { it.opacity > 0f } != false
+    scene.markersOn = markersOn
     scene.markers.forEach { marker ->
+        marker.enabled = markersOn
         marker.components[TransformComponent::class.java]?.apply {
             setScaleVector(Vector3(show / s, show / sy, show / s))
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
@@ -427,7 +438,7 @@ private suspend fun buildHiker(hiker: Entity, scene: LandscapeScene) {
         hiker.addChild(core)
         scene.hikerCore = core
     }
-    animateHiker(scene, SystemClock.uptimeMillis())
+    animateHiker(scene, AnimClock.now())
 }
 
 /** The ball bobs gently over its shadow; a halo swells out of it and fades, like a location pulse. */
