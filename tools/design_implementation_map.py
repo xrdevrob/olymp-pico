@@ -49,7 +49,7 @@ add(UI + "ExploreScreen.kt", ["ExploreContent"],
      "data-case:error"])
 add(UI + "ExploreScreen.kt", ["CarouselState", "MountainCarousel"],
     ["ExploreEvent.RequestExplore", "explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)", "onEvent(ExploreEvent.ExploreFront)",
-     "onExplore = startExplore", "if (it == frontIndex) startExplore()"],
+     "onExplore = { onEvent(ExploreEvent.RequestExplore) }", "if (it == frontIndex) startExplore()"],
     ["action:explore", "transition:t-explore", "transition:t-explore-front"])
 add(UI + "ExploreScreen.kt", ["CarouselState", "CreditsSheet"],
     ["onOpenCredits = { creditsOpen = true }", "onDismiss = { creditsOpen = false }"], ["action:open-credits", "action:close-credits"])

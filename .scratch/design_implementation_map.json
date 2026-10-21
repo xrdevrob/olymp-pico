@@ -136,7 +136,7 @@
         "ExploreEvent.RequestExplore",
         "explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)",
         "onEvent(ExploreEvent.ExploreFront)",
-        "onExplore = startExplore",
+        "onExplore = { onEvent(ExploreEvent.RequestExplore) }",
         "if (it == frontIndex) startExplore()"
       ],
       "design_refs": [

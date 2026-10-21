@@ -35,7 +35,6 @@ import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.style
-import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.explore.components.CarouselBar
 import com.ambientintent.olymp.ui.explore.components.ControlStrip
 import com.ambientintent.olymp.ui.explore.components.CreditsSheet
@@ -101,6 +100,7 @@ internal fun ExploreContent(
     live: () -> ExploreUiState = { state },
 ) {
     val preloader = rememberLandscapePreloader()
+    var creditsOpen by remember { mutableStateOf(false) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP
         when {
@@ -146,7 +146,7 @@ internal fun ExploreContent(
                     ) { if (it == EnterExitState.Visible) 1f else 0f }
                     when (mode) {
                         ExploreMode.Carousel -> Unit // composed above
-                        is ExploreMode.Hike -> LandscapeState(state, mode, compact, onEvent)
+                        is ExploreMode.Hike -> LandscapeState(state, mode, onEvent)
                         is ExploreMode.Unavailable -> state.mountains.firstOrNull { it.id == mode.mountainId }?.let { mountain ->
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })
@@ -154,9 +154,68 @@ internal fun ExploreContent(
                         }
                     }
                 }
+                // One bar window for both views, its content following the mode: each Augment is a
+                // system window that takes a moment to appear, so swapping content in the open bar
+                // makes Back and Explore change it in the same frame as the mode.
+                if (state.mode !is ExploreMode.Unavailable) {
+                    VolumeBar {
+                        when (val mode = state.mode) {
+                            ExploreMode.Carousel -> CarouselBarContent(state, onEvent, onOpenCredits = { creditsOpen = true })
+                            is ExploreMode.Hike -> HikeStrip(state, mode, compact, onEvent)
+                            else -> Unit
+                        }
+                    }
+                }
             }
         }
     }
+    if (creditsOpen) {
+        CreditsSheet(
+            versionName = BuildConfig.VERSION_NAME,
+            places = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.filter { it.splat != null },
+            onDismiss = { creditsOpen = false },
+        )
+    }
+}
+
+@Composable
+private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit, onOpenCredits: () -> Unit) {
+    val mountains = state.mountains
+    if (mountains.isEmpty()) return
+    val index = Math.floorMod(state.rotation, mountains.size)
+    CarouselBar(
+        country = state.country,
+        onSelectCountry = { onEvent(ExploreEvent.SelectCountry(it)) },
+        mountain = mountains[index],
+        index = index,
+        count = mountains.size,
+        onSelectIndex = { onEvent(ExploreEvent.BringToFront(it)) },
+        onExplore = { onEvent(ExploreEvent.RequestExplore) },
+        onOpenCredits = onOpenCredits,
+    )
+}
+
+@Composable
+private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit) {
+    val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
+    val hike = mountain.hike ?: return
+    val progress = state.progress ?: return
+    ControlStrip(
+        mountain = mountain,
+        hike = hike,
+        style = hike.style(state.mapStyle),
+        progress = progress,
+        compact = compact,
+        onBack = { onEvent(ExploreEvent.BackToCarousel) },
+        onProgress = { onEvent(ExploreEvent.SetProgress(it)) },
+        onSelectStyle = { onEvent(ExploreEvent.SelectMapStyle(it)) },
+        mapRotationDeg = state.mapRotationDeg,
+        onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
+        onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
+        playing = state.playing,
+        onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
+        onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
+    )
 }
 
 @Composable
@@ -204,8 +263,6 @@ private fun CarouselState(
         }
     }
 
-    var creditsOpen by remember { mutableStateOf(false) }
-
     // Explore: the mountains sink into the plate, then the hike view loads its landscape, which rises
     // out of the same plate. Loading a landscape can stall drawing, so it waits until the sink is done.
     LaunchedEffect(state.exploreRequested) {
@@ -234,28 +291,6 @@ private fun CarouselState(
                 )
             }
         }
-    }
-    // Only once the carousel is fully back, so the hike strip and this bar never show together.
-    if (active && shown() > 0.99f && explore.value == 0f) {
-        VolumeBar {
-            CarouselBar(
-                country = state.country,
-                onSelectCountry = { onEvent(ExploreEvent.SelectCountry(it)) },
-                mountain = front,
-                index = frontIndex,
-                count = mountains.size,
-                onSelectIndex = { onEvent(ExploreEvent.BringToFront(it)) },
-                onExplore = startExplore,
-                onOpenCredits = { creditsOpen = true },
-            )
-        }
-    }
-    if (creditsOpen) {
-        CreditsSheet(
-            versionName = BuildConfig.VERSION_NAME,
-            places = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.filter { it.splat != null },
-            onDismiss = { creditsOpen = false },
-        )
     }
 }
 
@@ -311,39 +346,13 @@ private fun LandscapeLayer(
 private fun AnimatedContentScope.LandscapeState(
     state: ExploreUiState,
     mode: ExploreMode.Hike,
-    compact: Boolean,
     onEvent: (ExploreEvent) -> Unit,
 ) {
-    // While this state animates out, the ViewModel has already moved on; keep showing the last values.
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
     val hike = mountain.hike ?: return
-    var lastProgress by remember { mutableStateOf<HikeProgressUseCase.Progress?>(null) }
-    state.progress?.let { lastProgress = it }
-    val progress = lastProgress ?: return
     val visible = transition.targetState == EnterExitState.Visible
-    val style = hike.style(state.mapStyle)
 
     PlaceStageLauncher(place = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible }, onEvent = onEvent)
-    if (visible) {
-        VolumeBar {
-            ControlStrip(
-                mountain = mountain,
-                hike = hike,
-                style = style,
-                progress = progress,
-                compact = compact,
-                onBack = { onEvent(ExploreEvent.BackToCarousel) },
-                onProgress = { onEvent(ExploreEvent.SetProgress(it)) },
-                onSelectStyle = { onEvent(ExploreEvent.SelectMapStyle(it)) },
-                mapRotationDeg = state.mapRotationDeg,
-                onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
-                onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
-                playing = state.playing,
-                onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
-                onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
-            )
-        }
-    }
     val plan = state.plan
     if (state.planOpen && visible && plan != null) {
         PlanSheet(
