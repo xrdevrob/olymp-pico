@@ -3,11 +3,6 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInCubic
 import androidx.compose.animation.core.EaseOutCubic
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animate
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -69,6 +63,10 @@ import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
 import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.CollisionComponent
 import androidx.compose.ui.platform.LocalContext
+import kotlin.math.sqrt
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.rememberUpdatedState
+import android.os.SystemClock
 
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
 private const val BADGE_DP = 32f
@@ -87,6 +85,9 @@ private const val ENTER_FROM_SCALE = 0.94f
 private const val EXIT_TO_SCALE = 0.6f
 private const val EXIT_MS = 320
 private const val MIN_MARKER_SCALE = 0.001f
+private const val TICK_MS = 16L
+// Critically damped turn spring (per second squared), like Compose's StiffnessLow without bounce.
+private const val TURN_STIFFNESS = 200f
 // Fixed so the header row (kind label + close) can't stretch the popover across the volume.
 private val POPOVER_WIDTH = 260.dp
 private const val STYLE_FADE_MS = 400
@@ -103,6 +104,10 @@ private class LandscapeScene {
     var model: Entity? = null
     var modelAsset: String? = null
     var hiker: Entity? = null
+    var hikerAt: ModelPoint? = null
+    /** Map rotation as shown (degrees), springing towards the compass rotation. */
+    var turned = 0f
+    var turnVelocity = 0f
     var hitBox: Entity? = null
     val markers = mutableListOf<Entity>()
     var fit = 1f
@@ -132,8 +137,9 @@ internal fun TrailLandscape(
     preloader: LandscapePreloader,
     visible: Boolean,
     /** Clockwise rotation seen from above, degrees; 0 keeps north away from the viewer. */
-    rotationDeg: Float,
-    position: ModelPoint?,
+    /** Map rotation and hiker position, read on every tick of the map's own timer. */
+    rotationDeg: () -> Float,
+    position: () -> ModelPoint?,
     selectedWaypoint: Int?,
     onSelectWaypoint: (Int) -> Unit,
     onDismissWaypoint: () -> Unit,
@@ -201,7 +207,7 @@ internal fun TrailLandscape(
                     }
                 }
                 attachments.entity(HIKER_ID)?.let { hiker ->
-                    root.addChild(placeMarker(hiker, position ?: hike.route.first(), size))
+                    root.addChild(placeMarker(hiker, position() ?: hike.route.first(), size))
                     scene.markers += hiker
                     scene.hiker = hiker
                 }
@@ -211,7 +217,8 @@ internal fun TrailLandscape(
                 scene.fit = fit
                 scene.floorY = abs(corner.y)
                 scene.size = size
-                scene.yawDeg = northUpYawDeg(hike) - rotationDeg
+                scene.yawDeg = northUpYawDeg(hike) - rotationDeg()
+                scene.turned = rotationDeg()
                 applyTransform(scene)
                 ready = true
                 onReady()
@@ -254,28 +261,38 @@ internal fun TrailLandscape(
     LaunchedEffect(ready, visible) {
         if (!ready) return@LaunchedEffect
         scene.fromScale = if (visible) ENTER_FROM_SCALE else EXIT_TO_SCALE
-        appear.animateTo(
-            targetValue = if (visible) 1f else 0f,
-            animationSpec = if (visible) tween(ENTER_MS, easing = EaseOutCubic) else tween(EXIT_MS, easing = EaseInCubic),
-        )
-    }
-    LaunchedEffect(ready) {
-        if (ready) snapshotFlow { appear.value }.collect {
-            scene.appear = it
-            applyTransform(scene)
-        }
+        appear.tweenOnTimer(
+            target = if (visible) 1f else 0f,
+            durationMs = if (visible) ENTER_MS else EXIT_MS,
+            easing = if (visible) EaseOutCubic else EaseInCubic,
+        ) { scene.appear = it }
     }
 
-    // Turn the map with the compass; a soft spring keeps drags fluid and resets gradual.
-    val turned by animateFloatAsState(
-        targetValue = rotationDeg,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow),
-        label = "map-rotation",
-    )
-    LaunchedEffect(ready, turned) {
+    // Every ~16 ms: turn the map towards the compass rotation with a soft spring (drags stay fluid,
+    // resets gradual), move the hiker, and place everything. A timer, not the Compose frame clock,
+    // which slows to about 1 Hz in a volume; the latest state is read directly, not via recomposition.
+    val currentRotation by rememberUpdatedState(rotationDeg)
+    val currentPosition by rememberUpdatedState(position)
+    LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
-        scene.yawDeg = northUpYawDeg(hike) - turned
-        applyTransform(scene)
+        var last = SystemClock.uptimeMillis()
+        while (true) {
+            delay(TICK_MS)
+            val now = SystemClock.uptimeMillis()
+            val dt = ((now - last) / 1000f).coerceAtMost(0.05f)
+            last = now
+            val target = currentRotation()
+            val accel = -TURN_STIFFNESS * (scene.turned - target) - 2f * sqrt(TURN_STIFFNESS) * scene.turnVelocity
+            scene.turnVelocity += accel * dt
+            scene.turned += scene.turnVelocity * dt
+            scene.yawDeg = northUpYawDeg(hike) - scene.turned
+            val p = currentPosition()
+            if (p != null && p != scene.hikerAt) {
+                scene.hikerAt = p
+                scene.hiker?.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
+            }
+            applyTransform(scene)
+        }
     }
 
     // Crossfade to another map style: load the new model, fade it in over the old one, then drop the old one.
@@ -289,7 +306,7 @@ internal fun TrailLandscape(
         val fadeIn = OpacityControllerComponent(0f).also { next.components.set(it) }
         val fadeOut = OpacityControllerComponent(1f).also { old.components.set(it) }
         root.addChild(next)
-        animate(0f, 1f, animationSpec = tween(STYLE_FADE_MS)) { value, _ ->
+        Animatable(0f).tweenOnTimer(1f, STYLE_FADE_MS) { value ->
             fadeIn.opacity = value
             fadeOut.opacity = 1f - value
         }
@@ -297,12 +314,6 @@ internal fun TrailLandscape(
         old.destroy(true)
     }
 
-    // Move the hiker along the trail as the slider changes.
-    LaunchedEffect(ready, position) {
-        val hiker = scene.hiker ?: return@LaunchedEffect
-        val p = position ?: return@LaunchedEffect
-        hiker.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
-    }
     DisposableEffect(scene) {
         onDispose { scene.root?.destroy(true) }
     }

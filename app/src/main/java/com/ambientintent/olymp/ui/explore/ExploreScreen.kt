@@ -82,11 +82,17 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     LaunchedEffect(vm) {
         vm.state.map { it.revealedPlace }.distinctUntilChanged().collect { if (it == null) PlaceStageSession.requestClose() }
     }
-    ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier)
+    // The 3D views read the latest state on their own ticks, not only when the UI recomposes.
+    ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier, live = { vm.state.value })
 }
 
 @Composable
-internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit, modifier: Modifier = Modifier) {
+internal fun ExploreContent(
+    state: ExploreUiState,
+    onEvent: (ExploreEvent) -> Unit,
+    modifier: Modifier = Modifier,
+    live: () -> ExploreUiState = { state },
+) {
     val preloader = rememberLandscapePreloader()
     BoxWithConstraints(modifier.fillMaxSize()) {
         val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP
@@ -136,7 +142,7 @@ internal fun ExploreContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Un
                     ) { if (it == EnterExitState.Visible) 1f else 0f }
                     when (mode) {
                         ExploreMode.Carousel -> Unit // composed above
-                        is ExploreMode.Hike -> LandscapeState(state, mode, compact, preloader, onEvent, onReady = { landscapeReady = true })
+                        is ExploreMode.Hike -> LandscapeState(state, live, mode, compact, preloader, onEvent, onReady = { landscapeReady = true })
                         is ExploreMode.Unavailable -> state.mountains.firstOrNull { it.id == mode.mountainId }?.let { mountain ->
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 LandscapeUnavailable(mountain, onBack = { onEvent(ExploreEvent.BackToCarousel) })
@@ -245,6 +251,7 @@ private fun CarouselState(
 @Composable
 private fun AnimatedContentScope.LandscapeState(
     state: ExploreUiState,
+    live: () -> ExploreUiState,
     mode: ExploreMode.Hike,
     compact: Boolean,
     preloader: LandscapePreloader,
@@ -266,8 +273,8 @@ private fun AnimatedContentScope.LandscapeState(
         landscapeAsset = style.landscapeAsset,
         preloader = preloader,
         visible = visible,
-        rotationDeg = state.mapRotationDeg,
-        position = progress.position,
+        rotationDeg = { live().mapRotationDeg },
+        position = { live().progress?.position ?: progress.position },
         selectedWaypoint = state.selectedWaypoint.takeIf { visible },
         onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
         onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
