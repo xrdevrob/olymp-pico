@@ -1,59 +1,31 @@
 {
   "hike": "taishan-red-gate",
-  "place": "Jade Emperor Peak",
+  "place": "South Heavenly Gate",
   "asset": "splats/taishan-red-gate-finish.spz",
   "format": "spz",
-  "spzVersion": 3,
-  "bytes": 3924560,
-  "shDegree": 0,
-  "antialiased": false,
+  "bytes": 36487561,
   "gaussians": {
-    "raw": 1179648,
-    "afterPrune": 1140913,
-    "final": 350456
+    "input": 5701078,
+    "final": 2492540
   },
-  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
+  "source": {
+    "file": "world.spz",
+    "inputFrame": "opencv",
+    "metresPerUnit": 0.31,
+    "variant": "merge-2500000"
+  },
   "transform": {
-    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-    "rotation": [
-      [
-        1.0,
-        0.0,
-        0.0
-      ],
-      [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      [
-        0.0,
-        0.0,
-        -1.0
-      ]
-    ],
-    "scale": 0.0065,
-    "translation": [
-      0.00149,
-      -0.26864,
-      0.73069
-    ],
+    "scale": 1.0,
     "depthRemap": {
-      "nearM": 4.6,
-      "power": 1.0,
-      "capM": 183.94,
-      "farthestBeforeM": 335.4,
-      "farthestAfterM": 183.1,
-      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-    },
-    "skyCutM": null
+      "farthestAfterM": 118.1
+    }
   },
   "camera": {
     "position": [
-      0.0015,
-      -0.2686,
-      0.7307
+      0.0,
+      0.0,
+      0.0
     ],
     "forward": [
       0.0,
@@ -64,79 +36,12 @@
       0.0,
       1.0,
       0.0
-    ],
-    "verticalFovDeg": 85.67,
-    "horizontalFovDeg": 102.06
-  },
-  "contentBounds": {
-    "min": [
-      -0.9019,
-      -0.5,
-      -0.3047
-    ],
-    "max": [
-      0.9019,
-      0.5,
-      0.3047
-    ],
-    "note": "opacity-weighted 1-99 % extent"
-  },
-  "fullBounds": {
-    "min": [
-      -0.9277999997138977,
-      -0.5759999752044678,
-      -0.3181999921798706
-    ],
-    "max": [
-      0.9336000084877014,
-      0.5375000238418579,
-      0.7139000296592712
-    ]
-  },
-  "merge": {
-    "cellRad": 0.005607,
-    "nearRefM": 72.33
-  },
-  "params": {
-    "alphaMin": 0.04,
-    "nearQuantile": 0.05,
-    "depthPower": 1.0,
-    "farMaxFactor": 40.0,
-    "nearCropQuantile": 0.0,
-    "hiddenVisibility": 0.0,
-    "sky": "keep",
-    "skyQuantile": 0.97,
-    "pitchDeg": 0.0,
-    "rollDeg": 0.0,
-    "budgetKB": 4000,
-    "spzVersion": 3,
-    "nearGamma": 0.5,
-    "detailPower": 0.5,
-    "depthStep": 0.06,
-    "spreadBoost": 4.0,
-    "alphaGain": 1.5,
-    "maxCellFactor": 4.0,
-    "radialKeep": 0.3,
-    "frameMargin": 0.02,
-    "edgeFeather": 0.07
-  },
-  "generator": {
-    "generator": "sharp",
-    "checkpoint": "sharp_2572gikvuh.pt",
-    "focalPx": 1294.300457858868,
-    "imageSize": [
-      3200,
-      2400
     ]
   },
   "credit": {
-    "title": "File:泰山玉皇顶 - Jade Emperor Peak - 2012.07 - panoramio.jpg",
-    "author": "rheins",
-    "license": "CC BY 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6_-_Jade_Emperor_Peak_-_2012.07_-_panoramio.jpg"
-  },
-  "dome": {
-    "asset": "models/taishan-red-gate-dome.glb",
-    "radiusM": 600.0
+    "title": "File:泰山风景区南天门.jpg",
+    "author": "Liuxingy",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA%E5%8D%97%E5%A4%A9%E9%97%A8.jpg"
   }
 }
