@@ -2,6 +2,7 @@ package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInCubic
+import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -81,10 +82,15 @@ private const val PLATE_FILL = 0.98f
 // Lift above the plate so the block's base does not z-fight with it (metres, before scaling).
 private const val PLATE_CLEARANCE_M = 0.002f
 
-private const val ENTER_MS = 420
-private const val ENTER_FROM_SCALE = 0.94f
-private const val EXIT_TO_SCALE = 0.6f
-private const val EXIT_MS = 320
+// The terrain rises out of the base plate (height 0 -> full) on enter and sinks back on exit.
+private const val RISE_MS = 1600
+internal const val SINK_MS = 700
+// Height the terrain waits at, flat on the plate, before it rises.
+private const val FLAT = 0.01f
+// On exit, opacity goes over the last part of the sink.
+private const val RISE_FADE_SHARE = 0.08f
+// Markers grow in over the last part of the rise, once the terrain under them has risen.
+private const val MARKERS_FROM = 0.7f
 private const val MIN_MARKER_SCALE = 0.001f
 private const val TICK_MS = 16L
 // Critically damped turn spring (per second squared), like Compose's StiffnessLow without bounce.
@@ -113,8 +119,8 @@ private class LandscapeScene {
     val markers = mutableListOf<Entity>()
     var fit = 1f
     var appear = 0f
-    /** Scale at appear = 0: near full size when entering (the carousel puck has grown into it), smaller on exit. */
-    var fromScale = ENTER_FROM_SCALE
+    /** Entering: fully opaque from the first (flat) frame; exiting fades out at the end of the sink. */
+    var entering = true
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
     var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
@@ -261,13 +267,18 @@ internal fun TrailLandscape(
     // Grow in when ready; shrink away during the exit transition.
     LaunchedEffect(ready, visible) {
         if (!ready) return@LaunchedEffect
-        scene.fromScale = if (visible) ENTER_FROM_SCALE else EXIT_TO_SCALE
-        // Entering: wait (invisible, already in the scene) while it gets drawn, under the grown puck.
-        if (visible && appear.value == 0f) delay(HANDOVER_HOLD_MS)
+        // Entering: lie flat on the plate while it gets drawn, then rise; a new entity can take a
+        // moment to appear, and the rise should not be spent before it does.
+        scene.entering = visible
+        if (visible && appear.value == 0f) {
+            appear.snapTo(FLAT)
+            scene.appear = FLAT
+            delay(HANDOVER_HOLD_MS)
+        }
         appear.tweenOnTimer(
             target = if (visible) 1f else 0f,
-            durationMs = if (visible) ENTER_MS else EXIT_MS,
-            easing = if (visible) EaseOutCubic else EaseInCubic,
+            durationMs = if (visible) RISE_MS else SINK_MS,
+            easing = if (visible) EaseInOutCubic else EaseInCubic,
         ) { scene.appear = it }
     }
 
@@ -322,23 +333,29 @@ internal fun TrailLandscape(
     }
 }
 
-/** Scale (growing from [LandscapeScene.fromScale]), opacity and yaw of the map; markers counter-rotate to keep facing the viewer. */
+/**
+ * Rise ([LandscapeScene.appear] 0..1), opacity and yaw of the map. The terrain's height grows from
+ * flat to full while its footprint stays the plate, so it emerges from the base plate; markers
+ * ride up with it, keep their size, and grow in once the terrain under them has risen.
+ */
 private fun applyTransform(scene: LandscapeScene) {
     val root = scene.root ?: return
     val a = scene.appear
-    val s = scene.fit * (scene.fromScale + (1f - scene.fromScale) * a)
+    val s = scene.fit
+    val sy = s * a.coerceAtLeast(MIN_MARKER_SCALE)
     root.components[TransformComponent::class.java]?.apply {
-        setScaleVector(Vector3(s, s, s))
+        setScaleVector(Vector3(s, sy, s))
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))
         setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
-    root.components[OpacityControllerComponent::class.java]?.opacity = a
-    // Markers keep a constant size on the map, but grow in and shrink away with it: attachment
-    // panels don't follow the map's opacity, so on exit they would otherwise linger.
-    val inverse = a.coerceAtLeast(MIN_MARKER_SCALE) / s
+    root.components[OpacityControllerComponent::class.java]?.opacity =
+        if (scene.entering && a > 0f) 1f else (a / RISE_FADE_SHARE).coerceIn(0f, 1f)
+    // Undo the parent's scale per axis so markers stay upright and unsquashed; attachment panels
+    // don't follow the map's opacity, so they are scaled in and out instead.
+    val show = ((a - MARKERS_FROM) / (1f - MARKERS_FROM)).coerceIn(0f, 1f).coerceAtLeast(MIN_MARKER_SCALE)
     scene.markers.forEach { marker ->
         marker.components[TransformComponent::class.java]?.apply {
-            setScaleVector(Vector3(inverse, inverse, inverse))
+            setScaleVector(Vector3(show / s, show / sy, show / s))
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
         }
     }
@@ -348,7 +365,7 @@ private fun applyTransform(scene: LandscapeScene) {
  * Yaw that turns the hike's north vector to point away from the viewer (-z). With a
  * right-handed rotation about +y, (x, z) maps to (x cos t + z sin t, -x sin t + z cos t).
  */
-internal fun northUpYawDeg(hike: Hike): Float =
+private fun northUpYawDeg(hike: Hike): Float =
     180f - Math.toDegrees(atan2(hike.northX.toDouble(), hike.northZ.toDouble())).toFloat()
 
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */

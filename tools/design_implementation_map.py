@@ -118,7 +118,7 @@ add(CS, ["CreditsSheet", "Credit"], ["Credit(R.string.credits_osm_heading, R.str
 add(CS, ["CreditsSheet"], ["R.string.credits_version, versionName", "PicoTheme.typography.labelSmall"], ["node:credits-version"])
 
 MC = C + "MountainCarousel.kt"
-add(MC, ["MountainCarousel"], ["SpatialView(", "Vector3(slot.x * glide * scene.radius, base, slot.z * glide * scene.radius)", "currentOnTap(index)"], ["node:mountain-carousel"])
+add(MC, ["MountainCarousel"], ["SpatialView(", "Vector3(slot.x * scene.radius, base, slot.z * scene.radius)", "currentOnTap(index)"], ["node:mountain-carousel"])
 add(MC, ["MountainCarousel"], ["onDragEnd = {", "currentOnRotate(target - currentRotation)"], ["action:drag-carousel"])
 add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, modifier: Modifier)", "R.string.carousel_placeholder_puck"], ["data-case:fallback"])
 

@@ -62,13 +62,14 @@ import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.ambientintent.olymp.ui.explore.components.SINK_MS
 
 // design-spec.json responsiveRules `compact-volume`.
 private const val COMPACT_MAX_WIDTH_DP = 880
 private const val MODE_FADE_MS = 450
 private const val COUNTRY_OUT_MS = 180
 private const val COUNTRY_IN_MS = 320
-private const val EXPLORE_MORPH_MS = 480
+private const val EXPLORE_MORPH_MS = 800
 // Wait for the carousel to settle before preloading the front mountain's landscape.
 private const val PRELOAD_DELAY_MS = 350L
 // Time for a freshly added landscape to be drawn before the puck hands over to it.
@@ -191,10 +192,13 @@ private fun CarouselState(
     }
     if (state.country == displayedCountry) displayedRotation = state.rotation
     val mountains = state.catalogues.firstOrNull { it.country == displayedCountry }?.mountains.orEmpty()
-    // Back from a hike: the front puck returns from plate size to the ring while the carousel fades in.
+    // Back from a hike: once the terrain has sunk into the plate, the mountains rise back out of it.
     val explore = remember { Animatable(0f) }
     LaunchedEffect(active) {
-        if (active && explore.value > 0f) explore.snapTo(0f)
+        if (active && explore.value > 0f) {
+            delay(SINK_MS.toLong())
+            explore.tweenOnTimer(0f, EXPLORE_MORPH_MS)
+        }
     }
     if (mountains.isEmpty()) return
     val frontIndex = Math.floorMod(displayedRotation, mountains.size)
@@ -211,7 +215,8 @@ private fun CarouselState(
 
     var creditsOpen by remember { mutableStateOf(false) }
 
-    // Explore: morph the front puck into the landscape, then hand over to the hike view.
+    // Explore: the mountains sink into the plate, then the hike view loads its landscape, which rises
+    // out of the same plate. Loading a landscape can stall drawing, so it waits until the sink is done.
     LaunchedEffect(state.exploreRequested) {
         if (active && state.exploreRequested && front.hike != null && explore.value == 0f) {
             explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)

@@ -771,7 +771,7 @@
       ],
       "evidence": [
         "SpatialView(",
-        "Vector3(slot.x * glide * scene.radius, base, slot.z * glide * scene.radius)",
+        "Vector3(slot.x * scene.radius, base, slot.z * scene.radius)",
         "currentOnTap(index)"
       ],
       "design_refs": [

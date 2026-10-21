@@ -43,7 +43,6 @@ import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.ViewCoordinateSpace
 import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
 import com.pico.spatial.core.ecs.resource.ShapeResource
-import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
@@ -72,6 +71,10 @@ private const val PEDESTAL_HEIGHT_RATIO = 0.035f
 private const val MIN_SCALE = 0.72f
 private const val MIN_OPACITY = 1f
 private const val HIDDEN_BELOW = 0.001f
+// Explore: share of the sink spent staggering by depth, and share over which the ring closes.
+private const val SINK_STAGGER = 0.35f
+private const val RING_SHARE = 1f
+private const val MIN_STAY = 0.01f
 private const val DRAG_DP_PER_ITEM = 220f
 // How far a flick carries: seconds of release velocity added to the drag.
 private const val FLING_SECONDS = 0.18f
@@ -102,11 +105,6 @@ private class Item(val item: Entity, val pedestal: Entity, val puckHolder: Entit
     var puck: Entity? = null
     var puckAsset: String? = null
     var puckDiameterM = 0.16f
-    /** Landscape height/width over puck height/width: the morph flattens the puck by this, so it
-     *  ends at the landscape's true proportions (pucks are exaggerated for the carousel). */
-    var landscapeFlatten = 1f
-    /** The landscape's north-up yaw, wrapped to ±180°: the morph turns the puck to it. */
-    var landscapeYaw = 0f
 }
 
 private class CarouselScene {
@@ -118,6 +116,7 @@ private class CarouselScene {
     var puck = 0f
     var radius = 0f
     var ringHeight = 0f
+    var ringOuter = 0f
     var pedestal = 0f
 }
 
@@ -126,8 +125,8 @@ private class CarouselScene {
  * [SpatialView]: pucks, pedestals and the ring band are entities, and a per-frame loop moves them
  * (rotation spring, depth scale, country fade, Explore morph) by transform and opacity only. Nothing is laid out or recomposed per frame, which keeps rotation smooth.
  *
- * [explore] (0..1) morphs the front puck into the landscape: it glides to the centre and grows to
- * plate size while the rest fade, so the hike view can take over seamlessly.
+ * [explore] (0..1) sinks the mountains into the plate and closes the ring, so the hike's landscape
+ * can rise out of the same plate.
  */
 @Composable
 internal fun MountainCarousel(
@@ -231,6 +230,7 @@ internal fun MountainCarousel(
                 scene.pedestal = scene.puck * PEDESTAL_FRACTION
                 scene.radius = scene.plate / 2 - scene.pedestal / 2
                 val ringOuter = scene.radius + scene.pedestal * BAND_FRACTION / 2
+                scene.ringOuter = ringOuter
                 scene.ringHeight = 2 * ringOuter * RING_HEIGHT_RATIO
 
                 val group = Entity().apply { components.set(OpacityControllerComponent(0f)) }
@@ -262,9 +262,6 @@ internal fun MountainCarousel(
                 scene.items.forEachIndexed { i, item ->
                     mountains[i].hike?.let { hike ->
                         item.puckDiameterM = hike.puckSizeM[0]
-                        item.landscapeFlatten = (hike.landscapeSizeM[1] / hike.landscapeSizeM[0]) /
-                            (hike.puckSizeM[1] / hike.puckSizeM[0])
-                        item.landscapeYaw = ((northUpYawDeg(hike) % 360f) + 540f) % 360f - 180f
                         setPuck(item, hike.style(mapStyle).puckAsset)
                         // Tap and drag target: a box around pedestal and puck, in item units (metres).
                         val h = scene.pedestal * PEDESTAL_HEIGHT_RATIO + scene.puck * hike.puckSizeM[1] / hike.puckSizeM[0]
@@ -305,45 +302,48 @@ private suspend fun setPuck(item: Item, asset: String) {
     item.puckAsset = asset
 }
 
-/** Places every entity for rotation [visual] (fractional while animating), [fade] and [explore]. */
+/**
+ * Places every entity for rotation [visual] (fractional while animating), [fade] and [explore].
+ * Explore (0..1) sinks the mountains into the plate, back ones first and the front one last, each
+ * shrinking at its base, while the ring band closes into the centre; going back runs it in reverse.
+ */
 private fun apply(scene: CarouselScene, layout: CarouselLayoutUseCase, visual: Float, rotation: Int, fade: Float, explore: Float) {
     val items = scene.items
     if (items.isEmpty()) return
     // A hidden carousel (other country, or under the hike) is switched off, not just transparent:
     // invisible entities still take part in transparency sorting and can flash through.
     scene.group?.let { group ->
-        group.enabled = fade > HIDDEN_BELOW
+        group.enabled = fade > HIDDEN_BELOW && explore < 1f
         group.components[OpacityControllerComponent::class.java]?.opacity = fade
     }
-    scene.ring?.components[OpacityControllerComponent::class.java]?.opacity = 1f - explore
-    val front = Math.floorMod(rotation, items.size)
+    val ringOpen = smoothstep((1f - explore) / RING_SHARE).coerceAtLeast(MIN_STAY)
+    val ring = 2 * scene.ringOuter * ringOpen
+    scene.ring?.components[TransformComponent::class.java]?.setScaleVector(Vector3(ring, 2 * scene.ringOuter, ring))
     val pedestalHeight = scene.pedestal * PEDESTAL_HEIGHT_RATIO
     val base = scene.floorY + scene.ringHeight
     for (slot in layout(items.size, visual)) {
         val item = items[slot.index]
-        val isFront = slot.index == front
-        // The front puck glides to the centre and grows to plate size; the others fade out.
-        val glide = if (isFront) 1f - explore else 1f
-        val grow = if (isFront) (scene.plate / scene.puck - 1f) * explore else 0f
+        // Staggered by depth: the back mountains sink first, the front one last.
+        val start = slot.depth * SINK_STAGGER
+        // Never exactly zero: a degenerate scale can leave a mesh undrawn after it grows back.
+        val stay = (1f - smoothstep((explore - start) / (1f - SINK_STAGGER))).coerceAtLeast(MIN_STAY)
         item.item.components[TransformComponent::class.java]?.setPosition(
-            Vector3(slot.x * glide * scene.radius, base, slot.z * glide * scene.radius),
+            Vector3(slot.x * scene.radius, base, slot.z * scene.radius),
         )
-        // Opaque while rotating (depth reads from scale): moving semi-transparent pucks re-sort every
-        // frame and flicker against each other. They only fade for the Explore morph.
-        item.item.components[OpacityControllerComponent::class.java]?.opacity = if (isFront) 1f else 1f - explore
         val p = scene.pedestal * slot.scale
-        item.pedestal.components[TransformComponent::class.java]?.setScaleVector(Vector3(p, p, p))
-        item.pedestal.components[OpacityControllerComponent::class.java]?.opacity = 1f - explore
+        item.pedestal.components[TransformComponent::class.java]?.setScaleVector(Vector3(p * stay, p * stay, p * stay))
         // The puck model is puckDiameterM across with its base at y = 0; it stands on the pedestal.
-        val s = scene.puck / item.puckDiameterM * (slot.scale + grow)
-        val flatten = if (isFront) 1f + (item.landscapeFlatten - 1f) * explore else 1f
+        val s = scene.puck / item.puckDiameterM * slot.scale * stay
         item.puckHolder.components[TransformComponent::class.java]?.apply {
-            setScaleVector(Vector3(s, s * flatten, s))
-            // The morph turns the puck to the landscape's orientation, so the map takes over in place.
-            setEulerAngles(EulerAngles(0f, if (isFront) item.landscapeYaw * explore else 0f, 0f))
-            setPosition(Vector3(0f, pedestalHeight * slot.scale * (1f - explore), 0f))
+            setScaleVector(Vector3(s, s, s))
+            setPosition(Vector3(0f, pedestalHeight * slot.scale * stay, 0f))
         }
     }
+}
+
+private fun smoothstep(x: Float): Float {
+    val c = x.coerceIn(0f, 1f)
+    return c * c * (3f - 2f * c)
 }
 
 /** Mountains without terrain yet: a flat disc with a dashed rim carrying the mountain's name. */
