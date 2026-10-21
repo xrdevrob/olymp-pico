@@ -16,7 +16,9 @@ from PIL import Image
 STRATA_WIDTH_M = 0.12
 STRATA_HEIGHT_M = 0.30
 STRATA_PX = (512, 1280)          # (width, height)
-GRID_M = 0.02                    # survey grid spacing
+GRID_M = 0.03                    # survey grid spacing
+GRID_HALF_WIDTH_PX = 2.5         # soft line half-width (~0.6 mm): visible on a landscape, delicate on a puck
+GRID_STRENGTH = 0.13             # how much a line darkens the stone
 SEED = 7
 
 # sRGB palette from cream to warm tan, with a hint of rose (like sandstone in daylight).
@@ -72,9 +74,10 @@ def strata_image() -> Image.Image:
     # Faint survey grid.
     gx = (np.arange(w) / w * STRATA_WIDTH_M / GRID_M) % 1
     gy = (np.arange(h) / px_per_m / GRID_M) % 1
-    line = lambda f, n: (np.minimum(f, 1 - f) * n < 0.6)  # ~1 px lines
-    grid = line(gx[None, :], w * GRID_M / STRATA_WIDTH_M) | line(gy[:, None], GRID_M * px_per_m)
-    img[grid] *= 0.9
+    # Antialiased lines: coverage falls off linearly with distance (in pixels) from the line centre.
+    line = lambda f, n: np.clip(1 - np.minimum(f, 1 - f) * n / GRID_HALF_WIDTH_PX, 0, 1)
+    grid = np.maximum(line(gx[None, :], w * GRID_M / STRATA_WIDTH_M), line(gy[:, None], GRID_M * px_per_m))
+    img *= 1 - GRID_STRENGTH * grid[..., None]
     # Darker toward the base (row h-1 is the model's base), like a block shadowing itself.
     depth = np.linspace(0, 1, h)[:, None, None]
     img *= 1 - 0.18 * depth ** 1.5
