@@ -3,7 +3,6 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,14 +21,11 @@ import com.ambientintent.olymp.domain.model.MapStyle
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
-import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.SegmentControl
 import com.pico.spatial.ui.design.SegmentItem
-import com.pico.spatial.ui.design.Slider
-import com.pico.spatial.ui.design.SliderDefaults
 import com.pico.spatial.ui.design.Text
 
 /**
@@ -99,17 +95,8 @@ internal fun ControlStrip(
                     contentDescription = playLabel,
                 )
             }
-            val sliderLabel = stringResource(R.string.strip_progress)
-            // The profile shows where the climbs are; the slider below stays the precise control.
-            Column(Modifier.weight(1f)) {
-                ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress)
-                Slider(
-                    value = progress.fraction,
-                    onValueChange = onProgress,
-                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = sliderLabel },
-                    colors = SliderDefaults.sliderColors(progressColor = OlympColors.trailBlue),
-                )
-            }
+            // The profile is the progress control: tap or drag along it to move the hiker.
+            ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress, modifier = Modifier.weight(1f))
             Text(
                 text = stringResource(R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)),
                 style = PicoTheme.typography.labelLarge,

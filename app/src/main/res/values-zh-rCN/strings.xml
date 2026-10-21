@@ -39,7 +39,6 @@
     <string name="profile_accessibility">海拔剖面。点按或拖动以沿路线移动。</string>
     <string name="play_hike">播放路线</string>
     <string name="pause_hike">暂停</string>
-    <string name="strip_progress">沿路线的位置</string>
 
     <string name="unavailable_title">无法打开该地形</string>
     <string name="unavailable_body">%1$s · %2$s 的地形未能加载。轮播中的位置已保留。</string>

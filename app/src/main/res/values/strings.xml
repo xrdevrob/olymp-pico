@@ -42,7 +42,6 @@
     <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
     <string name="play_hike">Play the hike</string>
     <string name="pause_hike">Pause</string>
-    <string name="strip_progress">Position along the trail</string>
 
     <!-- Landscape unavailable -->
     <string name="unavailable_title">Couldn\'t open this landscape</string>
