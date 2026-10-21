@@ -66,6 +66,24 @@ class ExploreViewModelTest {
     }
 
     @Test
+    fun `the carousel ignores country and mountain changes while explore is under way`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.RequestExplore)
+        vm.onEvent(ExploreEvent.SelectCountry(Country.China))
+        vm.onEvent(ExploreEvent.RotateBy(1))
+        vm.onEvent(ExploreEvent.BringToFront(2))
+        assertEquals(Country.Switzerland, vm.state.value.country)
+        assertEquals("Matterhorn", vm.state.value.frontMountain?.name?.en)
+
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(ExploreMode.Hike("matterhorn"), vm.state.value.mode)
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        vm.onEvent(ExploreEvent.SelectCountry(Country.China))
+        assertEquals(Country.China, vm.state.value.country)
+    }
+
+    @Test
     fun `switching to China resets the carousel and opens its terrain hikes`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()

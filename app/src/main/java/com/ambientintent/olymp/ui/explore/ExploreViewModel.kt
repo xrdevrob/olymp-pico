@@ -40,6 +40,10 @@ class ExploreViewModel(
     private var followMap = true
 
     fun onEvent(event: ExploreEvent) {
+        // While Explore sinks the carousel (exploreRequested until ExploreFront), the carousel stays
+        // put: its bar is still on screen, but switching country or mountain then would explore a
+        // different mountain than the one sinking.
+        if (_state.value.exploreRequested && event.changesCarousel()) return
         // Anything that takes over the hike view stops playback; the user's own scrub pauses it.
         when (event) {
             is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
@@ -220,4 +224,10 @@ class ExploreViewModel(
                 .onFailure { e -> _state.update { it.copy(loading = false, error = e.message ?: e.toString()) } }
         }
     }
+}
+
+private fun ExploreEvent.changesCarousel() = when (this) {
+    is ExploreEvent.SelectCountry, is ExploreEvent.RotateBy, is ExploreEvent.BringToFront,
+    is ExploreEvent.TapItem, ExploreEvent.RequestExplore -> true
+    else -> false
 }
