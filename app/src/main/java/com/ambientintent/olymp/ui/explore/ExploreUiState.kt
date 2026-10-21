@@ -34,7 +34,9 @@ data class ExploreUiState(
     val playing: Boolean = false,
     /** Planned departure, minutes after midnight in the trailhead's time zone. */
     val departureMinutes: Int = HikePlanUseCase.DEFAULT_DEPARTURE_MIN,
+    /** Plan for [focusedMountain]'s hike at [departureMinutes]. */
     val plan: HikePlanUseCase.Plan? = null,
+    /** The planner window was asked for (the screen opens it, then clears this). */
     val planOpen: Boolean = false,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
     val revealedPlace: Int? = null,
@@ -49,6 +51,10 @@ data class ExploreUiState(
 
     val frontIndex: Int
         get() = if (mountains.isEmpty()) 0 else Math.floorMod(rotation, mountains.size)
+
+    /** The mountain the planner window shows: the hike being explored, else the carousel's front. */
+    val focusedMountain: Mountain?
+        get() = if (mode == ExploreMode.Carousel) frontMountain else activeMountain
 
     val activeMountain: Mountain?
         get() {

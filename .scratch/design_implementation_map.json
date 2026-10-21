@@ -178,13 +178,12 @@
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
-        "LandscapeState",
-        "PlanSheet"
+        "PlannerLauncher"
       ],
       "evidence": [
         "onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }",
-        "onDismiss = { onEvent(ExploreEvent.ShowPlan(false)) }",
-        "state.planOpen && visible && plan != null"
+        "navigator.openWindowContainer(PLANNER_WINDOW_ID, PLANNER_WINDOW_ID)",
+        "onEvent(ExploreEvent.ShowPlan(false))"
       ],
       "design_refs": [
         "action:open-plan",
@@ -1225,12 +1224,12 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/planner/components/PlannerContent.kt",
       "symbols": [
-        "PlanSheet"
+        "PlannerContent"
       ],
       "evidence": [
-        "Sheet(",
+        "LazyColumn(",
         "R.string.plan_title, mountain.name.text(), hike.name.text()"
       ],
       "design_refs": [
@@ -1238,21 +1237,21 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
-        "Column(Modifier.width(620.dp), verticalArrangement = Arrangement.spacedBy(14.dp))"
+        "Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp))"
       ],
       "design_refs": [
         "node:plan-body"
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1269,9 +1268,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1284,9 +1283,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Warning"
       ],
       "evidence": [
@@ -1302,9 +1301,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1317,9 +1316,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1332,9 +1331,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1347,9 +1346,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Warning"
       ],
       "evidence": [
@@ -1362,9 +1361,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
         "HorizontalDivider()"
@@ -1374,9 +1373,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
         "Text(stringResource(R.string.plan_start)",
@@ -1389,9 +1388,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1404,9 +1403,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet",
+        "PlanDetails",
         "Fact"
       ],
       "evidence": [
@@ -1419,9 +1418,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
         "R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable"
@@ -1431,9 +1430,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
         "R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert"
@@ -1443,9 +1442,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
         "R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error"
@@ -1455,9 +1454,9 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
       "symbols": [
-        "PlanSheet"
+        "PlanDetails"
       ],
       "evidence": [
         "R.string.plan_sunset_note"

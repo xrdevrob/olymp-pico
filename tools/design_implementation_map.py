@@ -55,9 +55,11 @@ add(UI + "ExploreScreen.kt", ["CarouselState", "CreditsSheet"],
     ["onOpenCredits = { creditsOpen = true }", "onDismiss = { creditsOpen = false }"], ["action:open-credits", "action:close-credits"])
 add(UI + "ExploreScreen.kt", ["LandscapeState", "VolumeBar", "ControlStrip"],
     ["VolumeBar {", "ControlStrip("], ["node:control-strip"])
-add(UI + "ExploreScreen.kt", ["LandscapeState", "PlanSheet"],
-    ["onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }", "onDismiss = { onEvent(ExploreEvent.ShowPlan(false)) }",
-     "state.planOpen && visible && plan != null"], ["action:open-plan", "action:close-plan"])
+# The plan sheet became the planner window (a second WindowContainer beside the map, see
+# ui/planner): opened from either bar, closed with the window's own close control.
+add(UI + "ExploreScreen.kt", ["PlannerLauncher"],
+    ["onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }", "navigator.openWindowContainer(PLANNER_WINDOW_ID, PLANNER_WINDOW_ID)",
+     "onEvent(ExploreEvent.ShowPlan(false))"], ["action:open-plan", "action:close-plan"])
 add(UI + "ExploreScreen.kt", ["LandscapeState"],
     ["onBack = { onEvent(ExploreEvent.BackToCarousel) }", "if (failed && visible) onEvent(ExploreEvent.LandscapeFailed)"],
     ["transition:t-back", "transition:t-landscape-failed"])
@@ -168,27 +170,28 @@ add(CSt, ["StyleToggle"], ["if (hike.styles.size > 1)", "SegmentControl(modifier
 add(C + "Compass.kt", ["Compass"], ["IconButton(", "Canvas(Modifier.size(26.dp))", "DEG_PER_DP = 0.75f", "onClick = onResetNorth"], ["node:map-compass"])
 add(C + "ElevationProfile.kt", ["ElevationProfile"], [".height(56.dp)", "detectTapGestures { onScrub((it.x / size.width).coerceIn(0f, 1f)) }"], ["node:elevation-profile"])
 
-PS = C + "PlanSheet.kt"
-add(PS, ["PlanSheet"], ["Sheet(", "R.string.plan_title, mountain.name.text(), hike.name.text()"], ["node:plan-sheet"])
-add(PS, ["PlanSheet"], ["Column(Modifier.width(620.dp), verticalArrangement = Arrangement.spacedBy(14.dp))"], ["node:plan-body"])
-add(PS, ["PlanSheet", "Fact"], ["R.string.plan_grade", "R.string.plan_grade_value_estimated", "R.string.plan_grade_value,", "modifier = Modifier.width(140.dp)"],
+PS = C + "PlanDetails.kt"
+PC = UI.replace("explore/", "planner/") + "components/PlannerContent.kt"
+add(PC, ["PlannerContent"], ["LazyColumn(", "R.string.plan_title, mountain.name.text(), hike.name.text()"], ["node:plan-sheet"])
+add(PS, ["PlanDetails"], ["Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp))"], ["node:plan-body"])
+add(PS, ["PlanDetails", "Fact"], ["R.string.plan_grade", "R.string.plan_grade_value_estimated", "R.string.plan_grade_value,", "modifier = Modifier.width(140.dp)"],
     ["node:plan-grade-row", "node:plan-grade-label", "node:plan-grade-value", "node:plan-grade-value-estimated"])
-add(PS, ["PlanSheet", "Fact"], ["Fact(stringResource(R.string.plan_season), months(facts.bestMonths))"], ["node:plan-season-row", "node:plan-season-label", "node:plan-season-value"])
-add(PS, ["PlanSheet", "Warning"], ["if (!plan.inSeason) Warning(stringResource(R.string.plan_out_of_season))", "R.drawable.ic_exclamation_mark_fill", "modifier = Modifier.size(20.dp)"],
+add(PS, ["PlanDetails", "Fact"], ["Fact(stringResource(R.string.plan_season), months(facts.bestMonths))"], ["node:plan-season-row", "node:plan-season-label", "node:plan-season-value"])
+add(PS, ["PlanDetails", "Warning"], ["if (!plan.inSeason) Warning(stringResource(R.string.plan_out_of_season))", "R.drawable.ic_exclamation_mark_fill", "modifier = Modifier.size(20.dp)"],
     ["node:plan-season-warning", "node:plan-season-icon", "node:plan-season-text", "asset:icon-alert"])
-add(PS, ["PlanSheet", "Fact"], ["Fact(stringResource(R.string.plan_access), facts.access.text())"], ["node:plan-access-row", "node:plan-access-label", "node:plan-access-value"])
-add(PS, ["PlanSheet", "Fact"], ["facts.lift?.let { Fact(stringResource(R.string.plan_lift), it.text()) }"], ["node:plan-lift-row", "node:plan-lift-label", "node:plan-lift-value"])
-add(PS, ["PlanSheet", "Fact"], ["facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }"], ["node:plan-stops-row", "node:plan-stops-label", "node:plan-stops-value"])
-add(PS, ["PlanSheet", "Warning"], ["facts.note?.let { Warning(it.text()) }"], ["node:plan-note-warning", "node:plan-note-icon", "node:plan-note-text"])
-add(PS, ["PlanSheet"], ["HorizontalDivider()"], ["node:plan-divider"])
-add(PS, ["PlanSheet"], ["Text(stringResource(R.string.plan_start)", "value = clock(plan.departure),"],
+add(PS, ["PlanDetails", "Fact"], ["Fact(stringResource(R.string.plan_access), facts.access.text())"], ["node:plan-access-row", "node:plan-access-label", "node:plan-access-value"])
+add(PS, ["PlanDetails", "Fact"], ["facts.lift?.let { Fact(stringResource(R.string.plan_lift), it.text()) }"], ["node:plan-lift-row", "node:plan-lift-label", "node:plan-lift-value"])
+add(PS, ["PlanDetails", "Fact"], ["facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }"], ["node:plan-stops-row", "node:plan-stops-label", "node:plan-stops-value"])
+add(PS, ["PlanDetails", "Warning"], ["facts.note?.let { Warning(it.text()) }"], ["node:plan-note-warning", "node:plan-note-icon", "node:plan-note-text"])
+add(PS, ["PlanDetails"], ["HorizontalDivider()"], ["node:plan-divider"])
+add(PS, ["PlanDetails"], ["Text(stringResource(R.string.plan_start)", "value = clock(plan.departure),"],
     ["node:plan-start-row", "node:plan-start-label", "node:departure-stepper"])
-add(PS, ["PlanSheet", "Fact"], ["R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)"], ["node:plan-arrive-row", "node:plan-arrive-label", "node:plan-arrive-value"])
-add(PS, ["PlanSheet", "Fact"], ["plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }"], ["node:plan-sunset-row", "node:plan-sunset-label", "node:plan-sunset-value"])
-add(PS, ["PlanSheet"], ["R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable"], ["node:plan-daylight-ok"])
-add(PS, ["PlanSheet"], ["R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert"], ["node:plan-daylight-tight"])
-add(PS, ["PlanSheet"], ["R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error"], ["node:plan-daylight-dark"])
-add(PS, ["PlanSheet"], ["R.string.plan_sunset_note"], ["node:plan-sunset-note"])
+add(PS, ["PlanDetails", "Fact"], ["R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)"], ["node:plan-arrive-row", "node:plan-arrive-label", "node:plan-arrive-value"])
+add(PS, ["PlanDetails", "Fact"], ["plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }"], ["node:plan-sunset-row", "node:plan-sunset-label", "node:plan-sunset-value"])
+add(PS, ["PlanDetails"], ["R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable"], ["node:plan-daylight-ok"])
+add(PS, ["PlanDetails"], ["R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert"], ["node:plan-daylight-tight"])
+add(PS, ["PlanDetails"], ["R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error"], ["node:plan-daylight-dark"])
+add(PS, ["PlanDetails"], ["R.string.plan_sunset_note"], ["node:plan-sunset-note"])
 
 LU = C + "LandscapeUnavailable.kt"
 add(LU, ["LandscapeUnavailable"], ["modifier.widthIn(max = 560.dp).padding(32.dp)", "verticalArrangement = Arrangement.spacedBy(16.dp)"], ["node:unavailable-root"])

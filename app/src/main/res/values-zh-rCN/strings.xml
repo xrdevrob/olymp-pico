@@ -82,4 +82,11 @@
     <string name="months_range">%1$s至%2$s</string>
     <string name="months_separator">、</string>
     <string name="waypoint_pin">%1$s：%2$s</string>
+    <string name="planner_empty">选择一座山峰来规划路线。</string>
+    <string name="planner_preview_hint">探索此路线，即可在地图上行走。</string>
+    <string name="planner_progress">已走 %1$s / %2$s · %3$s</string>
+    <string name="planner_route_heading">路线</string>
+    <string name="planner_plan_heading">计划</string>
+    <string name="planner_waypoint_meta">%1$s · %2$s</string>
+    <string name="planner_reached">已到达</string>
 </resources>

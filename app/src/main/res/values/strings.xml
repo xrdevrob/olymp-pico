@@ -86,4 +86,11 @@
     <string name="months_range">%1$s – %2$s</string>
     <string name="months_separator">", "</string>
     <string name="waypoint_pin">%1$s: %2$s</string>
+    <string name="planner_empty">Choose a mountain to plan its hike.</string>
+    <string name="planner_preview_hint">Explore this hike to walk it on the map.</string>
+    <string name="planner_progress">%1$s of %2$s walked · %3$s</string>
+    <string name="planner_route_heading">Route</string>
+    <string name="planner_plan_heading">Plan</string>
+    <string name="planner_waypoint_meta">%1$s · %2$s</string>
+    <string name="planner_reached">Reached</string>
 </resources>

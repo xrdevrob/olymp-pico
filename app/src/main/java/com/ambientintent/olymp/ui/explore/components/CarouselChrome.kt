@@ -57,6 +57,7 @@ internal fun CarouselBar(
     onSelectIndex: (Int) -> Unit,
     onExplore: () -> Unit,
     onOpenCredits: () -> Unit,
+    onOpenPlan: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -67,6 +68,9 @@ internal fun CarouselBar(
         val creditsLabel = stringResource(R.string.credits_open)
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits) {
             Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = creditsLabel)
+        }
+        IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan, enabled = mountain.hike != null) {
+            Icon(painter = painterResource(R.drawable.ic_rectangle_list), contentDescription = stringResource(R.string.plan_open))
         }
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(200.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

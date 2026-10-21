@@ -23,73 +23,65 @@ import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Stepper
 import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.design.windows.Sheet
 import java.time.LocalTime
 import java.time.Month
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import kotlin.math.abs
 
-/** Hike facts and start-time planning for the open hike. */
+/** Hike facts and start-time planning: the planner window's Plan section. */
 @Composable
-internal fun PlanSheet(
-    mountain: Mountain,
+internal fun PlanDetails(
     hike: Hike,
     plan: HikePlanUseCase.Plan,
     estimatedGrade: Boolean,
     onStepDeparture: (Int) -> Unit,
-    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Sheet(
-        leadingAction = null,
-        trailingAction = { SheetCloseButton(onClose = onDismiss) },
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.plan_title, mountain.name.text(), hike.name.text())) },
-    ) {
-        Column(Modifier.width(620.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            val facts = hike.facts
-            if (facts != null) {
-                Fact(
-                    stringResource(R.string.plan_grade),
-                    stringResource(
-                        if (estimatedGrade) R.string.plan_grade_value_estimated else R.string.plan_grade_value,
-                        facts.difficulty,
-                        stringResource(gradeName(facts.difficulty)),
-                    ),
-                )
-                Fact(stringResource(R.string.plan_season), months(facts.bestMonths))
-                if (!plan.inSeason) Warning(stringResource(R.string.plan_out_of_season))
-                Fact(stringResource(R.string.plan_access), facts.access.text())
-                facts.lift?.let { Fact(stringResource(R.string.plan_lift), it.text()) }
-                facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }
-                facts.note?.let { Warning(it.text()) }
-                HorizontalDivider()
-            }
-            // Planner: departure → arrival, against today's sunset at the trailhead.
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(stringResource(R.string.plan_start), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
-                // The default step icons are faint on the sheet's glass; full-contrast ones read as enabled.
-                Stepper(
-                    value = clock(plan.departure),
-                    onStep = onStepDeparture,
-                    decreaseIcon = { StepIcon(R.drawable.ic_minus) },
-                    increaseIcon = { StepIcon(R.drawable.ic_plus) },
-                )
-            }
-            Fact(stringResource(R.string.plan_arrive), stringResource(R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)))
-            plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }
-            plan.daylightMarginMinutes?.let { margin ->
-                val (text, color) = when (plan.daylight) {
-                    Daylight.Comfortable -> stringResource(R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable
-                    Daylight.Tight -> stringResource(R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert
-                    Daylight.AfterDark -> stringResource(R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error
-                }
-                Status(text, color)
-            }
-            Text(stringResource(R.string.plan_sunset_note), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        val facts = hike.facts
+        if (facts != null) {
+            Fact(
+                stringResource(R.string.plan_grade),
+                stringResource(
+                    if (estimatedGrade) R.string.plan_grade_value_estimated else R.string.plan_grade_value,
+                    facts.difficulty,
+                    stringResource(gradeName(facts.difficulty)),
+                ),
+            )
+            Fact(stringResource(R.string.plan_season), months(facts.bestMonths))
+            if (!plan.inSeason) Warning(stringResource(R.string.plan_out_of_season))
+            Fact(stringResource(R.string.plan_access), facts.access.text())
+            facts.lift?.let { Fact(stringResource(R.string.plan_lift), it.text()) }
+            facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }
+            facts.note?.let { Warning(it.text()) }
+            HorizontalDivider()
         }
+        // Planner: departure → arrival, against today's sunset at the trailhead.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(R.string.plan_start), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
+            // The default step icons are faint on the sheet's glass; full-contrast ones read as enabled.
+            Stepper(
+                value = clock(plan.departure),
+                onStep = onStepDeparture,
+                decreaseIcon = { StepIcon(R.drawable.ic_minus) },
+                increaseIcon = { StepIcon(R.drawable.ic_plus) },
+            )
+        }
+        Fact(stringResource(R.string.plan_arrive), stringResource(R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)))
+        plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }
+        plan.daylightMarginMinutes?.let { margin ->
+            val (text, color) = when (plan.daylight) {
+                Daylight.Comfortable -> stringResource(R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable
+                Daylight.Tight -> stringResource(R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert
+                Daylight.AfterDark -> stringResource(R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error
+            }
+            Status(text, color)
+        }
+        Text(stringResource(R.string.plan_sunset_note), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
     }
 }
+
 
 @Composable
 private fun StepIcon(icon: Int) {
@@ -100,7 +92,7 @@ private fun StepIcon(icon: Int) {
 private fun Fact(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(label, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelTertiary, modifier = Modifier.width(140.dp))
-        Text(value, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary)
+        Text(value, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary, modifier = Modifier.weight(1f))
     }
 }
 
@@ -109,7 +101,7 @@ private fun Fact(label: String, value: String) {
 private fun Status(text: String, tint: Color) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(painter = painterResource(R.drawable.ic_clock), contentDescription = null, modifier = Modifier.size(20.dp), tint = tint)
-        Text(text, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
+        Text(text, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary, modifier = Modifier.weight(1f))
     }
 }
 
@@ -123,7 +115,7 @@ private fun Warning(text: String) {
             modifier = Modifier.size(20.dp),
             tint = PicoTheme.colorScheme.alert,
         )
-        Text(text, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary)
+        Text(text, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary, modifier = Modifier.weight(1f))
     }
 }
 

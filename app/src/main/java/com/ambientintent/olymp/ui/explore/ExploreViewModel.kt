@@ -100,7 +100,6 @@ class ExploreViewModel(
                     mode = ExploreMode.Hike(mountain.id),
                     progress = hikeProgress(hike, 0f),
                     mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
-                    plan = planHike(hike, it.departureMinutes),
                 )
             }
 
@@ -145,10 +144,10 @@ class ExploreViewModel(
             }
 
             is ExploreEvent.StepDeparture -> _state.update {
-                val hike = it.activeMountain?.hike ?: return@update it
+                if (it.focusedMountain?.hike == null) return@update it
                 val departure = (it.departureMinutes + event.steps * HikePlanUseCase.DEPARTURE_STEP_MIN)
                     .coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)
-                it.copy(departureMinutes = departure, plan = planHike(hike, departure))
+                it.copy(departureMinutes = departure)
             }
 
             is ExploreEvent.ShowPlace -> _state.update {
@@ -160,14 +159,27 @@ class ExploreViewModel(
             ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }
 
             is ExploreEvent.ShowPlan -> _state.update {
-                it.copy(planOpen = event.open && it.mode is ExploreMode.Hike && it.plan != null)
+                it.copy(planOpen = event.open && it.focusedMountain?.hike != null)
             }
 
             ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
 
             ExploreEvent.Retry -> load()
         }
+        refreshPlan()
     }
+
+    /** Keeps [ExploreUiState.plan] on the focused hike and departure, recomputed only when either changes. */
+    private fun refreshPlan() {
+        val s = _state.value
+        val hike = s.focusedMountain?.hike
+        val key = hike?.id to s.departureMinutes
+        if (key == planKey && (hike == null) == (s.plan == null)) return
+        planKey = key
+        _state.update { it.copy(plan = hike?.let { h -> planHike(h, it.departureMinutes) }) }
+    }
+
+    private var planKey: Pair<String?, Int>? = null
 
     /** Replays launch-script events in order, honouring [ExploreEvent.Wait] pauses. */
     private fun replay(events: List<ExploreEvent>) {
@@ -219,6 +231,7 @@ class ExploreViewModel(
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
                     _state.update { it.copy(loading = false, catalogues = catalogues) }
+                    refreshPlan()
                     replay(startupEvents)
                 }
                 .onFailure { e -> _state.update { it.copy(loading = false, error = e.message ?: e.toString()) } }

@@ -2,6 +2,7 @@ package com.ambientintent.olymp.ui.explore
 
 import com.ambientintent.olymp.FakeCatalogueRepository
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +64,29 @@ class ExploreViewModelTest {
         assertEquals(ExploreMode.Carousel, vm.state.value.mode)
         assertNull(vm.state.value.progress)
         assertEquals("Säntis", vm.state.value.frontMountain?.name?.en)
+    }
+
+    @Test
+    fun `the planner follows the carousel front, then the explored hike`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        val matterhorn = vm.state.value.plan
+        assertNotNull(matterhorn) // planned from the carousel, before exploring
+
+        vm.onEvent(ExploreEvent.BringToFront(4)) // Säntis
+        val saentis = vm.state.value.plan
+        assertNotNull(saentis)
+        assertFalse(saentis == matterhorn)
+
+        vm.onEvent(ExploreEvent.ShowPlan(true))
+        assertEquals(true, vm.state.value.planOpen) // the planner window can open from the carousel
+
+        vm.onEvent(ExploreEvent.StepDeparture(2))
+        val later = vm.state.value.plan!!
+        assertEquals(saentis!!.departure.plusMinutes(2L * HikePlanUseCase.DEPARTURE_STEP_MIN), later.departure)
+
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(later, vm.state.value.plan) // same hike, same departure
     }
 
     @Test

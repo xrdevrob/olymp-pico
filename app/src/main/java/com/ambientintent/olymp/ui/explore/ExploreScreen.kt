@@ -42,7 +42,6 @@ import com.ambientintent.olymp.ui.explore.components.CreditsSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
-import com.ambientintent.olymp.ui.explore.components.PlanSheet
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
 import com.ambientintent.olymp.ui.explore.components.rememberLandscapePreloader
@@ -64,6 +63,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.ambientintent.olymp.ui.place.PlaceStageSession
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
+import com.ambientintent.olymp.ui.planner.PLANNER_WINDOW_ID
 import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
@@ -83,8 +83,8 @@ internal const val HANDOVER_HOLD_MS = 1200L
 
 @Composable
 fun ExploreScreen(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val vm: ExploreViewModel = viewModel(factory = ExploreViewModelFactory(context))
+    val app = LocalContext.current.applicationContext
+    val vm: ExploreViewModel = viewModel(viewModelStoreOwner = ExploreViewModelFactory.Shared, factory = ExploreViewModelFactory(app))
     val state by vm.state.collectAsStateWithLifecycle()
     // While the place Stage is open this volume is minimised and stops recomposing, so follow the
     // place directly: when it is dismissed (e.g. leaving the hike), the Stage dissolves and closes.
@@ -104,6 +104,7 @@ internal fun ExploreContent(
 ) {
     val preloader = rememberLandscapePreloader()
     var creditsOpen by remember { mutableStateOf(false) }
+    PlannerLauncher(open = state.planOpen, onEvent = onEvent)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP
         when {
@@ -195,6 +196,7 @@ private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) ->
         onSelectIndex = { onEvent(ExploreEvent.BringToFront(it)) },
         onExplore = { onEvent(ExploreEvent.RequestExplore) },
         onOpenCredits = onOpenCredits,
+        onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
     )
 }
 
@@ -358,16 +360,16 @@ private fun AnimatedContentScope.LandscapeState(
     val visible = transition.targetState == EnterExitState.Visible
 
     PlaceStageLauncher(place = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible }, onEvent = onEvent)
-    val plan = state.plan
-    if (state.planOpen && visible && plan != null) {
-        PlanSheet(
-            mountain = mountain,
-            hike = hike,
-            plan = plan,
-            estimatedGrade = state.country == Country.China,
-            onStepDeparture = { onEvent(ExploreEvent.StepDeparture(it)) },
-            onDismiss = { onEvent(ExploreEvent.ShowPlan(false)) },
-        )
+}
+
+/** Opens the planner window (or brings it to the front) when asked for; it is a window of its own beside the map. */
+@Composable
+private fun PlannerLauncher(open: Boolean, onEvent: (ExploreEvent) -> Unit) {
+    val navigator = LocalSpatialNavigator.current
+    LaunchedEffect(open) {
+        if (!open) return@LaunchedEffect
+        navigator.openWindowContainer(PLANNER_WINDOW_ID, PLANNER_WINDOW_ID) // tagged: reused, not duplicated
+        onEvent(ExploreEvent.ShowPlan(false))
     }
 }
 

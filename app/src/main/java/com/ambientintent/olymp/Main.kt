@@ -6,6 +6,7 @@ import com.ambientintent.olymp.ui.explore.ExploreScreen
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PlaceStageScreen
+import com.ambientintent.olymp.ui.planner.plannerWindow
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.foundation.dsl.DefaultWindowContainer
 import com.pico.spatial.ui.foundation.dsl.SpatialAppScope
@@ -28,6 +29,7 @@ fun mainApp(scope: SpatialAppScope) =
                 )
             }
         }
+        plannerWindow() // the trip planner: a second window linked to the map
         // A place's scene around the viewer at life size; opened from the hike view (Mixed: the
         // room stays visible until the scene covers it).
         Stage(id = PLACE_STAGE_ID) {

@@ -3,6 +3,8 @@ package com.ambientintent.olymp.ui.explore
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
 import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
 import com.ambientintent.olymp.domain.model.Country
@@ -12,7 +14,18 @@ import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import com.ambientintent.olymp.ui.explore.components.AnimClock
 import java.io.File
 
+/**
+ * Keeps one [ExploreViewModel] for the whole app. Each window (the map volume and the planner)
+ * runs in its own activity, so an activity-scoped ViewModel would give each window its own state;
+ * screens pass [ExploreViewModelFactory.Shared] as the owner, which links them: the planner follows
+ * the map, and the map follows the planner.
+ */
 class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
+    object Shared : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+    }
+
+
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         val app = context.applicationContext
