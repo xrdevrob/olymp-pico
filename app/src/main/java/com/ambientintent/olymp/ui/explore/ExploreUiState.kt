@@ -39,6 +39,9 @@ data class ExploreUiState(
     val plan: HikePlanUseCase.Plan? = null,
     /** The planner window was asked for (the screen opens it, then clears this). */
     val planOpen: Boolean = false,
+    /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
+    val summited: Set<String> = emptySet(),
+    val passportOpen: Boolean = false,
     /** Play the hike reached the finish: its popover celebrates, and counts down to its scene. */
     val arrival: Arrival? = null,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
@@ -86,11 +89,19 @@ data class StoryUiState(
  * The summit moment. [finish] is the finish milestone's index; [secondsLeft] counts down to opening
  * its place scene around the viewer, null once the viewer chose to stay (or the finish has no scene).
  */
-data class Arrival(val finish: Int, val secondsLeft: Int?)
+data class Arrival(
+    val finish: Int,
+    val secondsLeft: Int?,
+    /** The passport after this arrival: stamps out of all summits, and whether this one is new. */
+    val stamped: Int = 0,
+    val total: Int = 0,
+    val newStamp: Boolean = false,
+)
 
 sealed interface ExploreEvent {
     /** Arrival: stop the countdown and stay on the map. */
     data object StayOnMap : ExploreEvent
+    data class ShowPassport(val open: Boolean) : ExploreEvent
     data class SelectCountry(val country: Country) : ExploreEvent
     /** Rotate by whole items, e.g. ±1 from a swipe. */
     data class RotateBy(val steps: Int) : ExploreEvent

@@ -58,6 +58,9 @@ internal fun CarouselBar(
     onExplore: () -> Unit,
     onOpenCredits: () -> Unit,
     onOpenPlan: () -> Unit,
+    /** Summit passport: this mountain's hike was walked to the finish. */
+    summited: Boolean = false,
+    onOpenPassport: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -72,15 +75,29 @@ internal fun CarouselBar(
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan, enabled = mountain.hike != null) {
             Icon(painter = painterResource(R.drawable.ic_rectangle_list), contentDescription = stringResource(R.string.plan_open))
         }
+        IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPassport) {
+            Icon(painter = painterResource(R.drawable.ic_mountain), contentDescription = stringResource(R.string.passport_title))
+        }
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(200.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = mountain.name.text(),
-                style = PicoTheme.typography.headlineSmall,
-                color = PicoTheme.colorScheme.labelPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = mountain.name.text(),
+                    style = PicoTheme.typography.headlineSmall,
+                    color = PicoTheme.colorScheme.labelPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (summited) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_check_circle_fill),
+                        contentDescription = stringResource(R.string.passport_stamped),
+                        modifier = Modifier.size(20.dp),
+                        tint = PicoTheme.colorScheme.passable,
+                    )
+                }
+            }
             Text(
                 text = stringResource(R.string.carousel_mountain_meta, mountain.region.text(), meters(mountain.summitM)),
                 style = PicoTheme.typography.bodyMedium,

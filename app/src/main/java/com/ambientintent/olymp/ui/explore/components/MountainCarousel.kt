@@ -66,6 +66,8 @@ private const val BAND_FRACTION = 0.55f // ring band width, of the pedestal
 // Stage meshes from tools/build_stage.py (1 unit across); keep these ratios in sync with it.
 private const val RING_ASSET = "models/stage-ring.glb"
 private const val PEDESTAL_ASSET = "models/stage-pedestal.glb"
+// Summit passport: a mountain whose hike was walked to the finish stands on a gold pedestal.
+private const val PEDESTAL_SUMMITED_ASSET = "models/stage-pedestal-summited.glb"
 private const val RING_HEIGHT_RATIO = 0.006f
 private const val PEDESTAL_HEIGHT_RATIO = 0.035f
 private const val MIN_SCALE = 0.72f
@@ -103,6 +105,9 @@ private class RingMotion(var position: Float) {
 
 /** One mountain on the ring: the item carries position and opacity, its children the pedestal and puck. */
 private class Item(val item: Entity, val pedestal: Entity, val puckHolder: Entity) {
+    /** The pedestal's two looks; one is switched on (see [MountainCarousel]'s summited). */
+    var glass: Entity? = null
+    var gold: Entity? = null
     var puck: Entity? = null
     var puckAsset: String? = null
     var puckDiameterM = 0.16f
@@ -142,6 +147,8 @@ internal fun MountainCarousel(
     interactive: Boolean,
     onTapItem: (Int) -> Unit,
     onRotateBy: (Int) -> Unit,
+    /** Ids of summited mountains (the summit passport): their pedestals are gold. */
+    summited: Set<String> = emptySet(),
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -168,6 +175,16 @@ internal fun MountainCarousel(
             motion.step(currentRotation.toFloat(), ((now - last) / 1000f).coerceAtMost(0.05f))
             last = now
             apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
+        }
+    }
+
+    // Summit passport: gold pedestals for summited mountains.
+    LaunchedEffect(ready, summited, mountains) {
+        if (!ready) return@LaunchedEffect
+        scene.items.forEachIndexed { i, item ->
+            val gold = mountains.getOrNull(i)?.id in summited && item.gold != null
+            item.gold?.enabled = gold
+            item.glass?.enabled = !gold
         }
     }
 
@@ -245,20 +262,22 @@ internal fun MountainCarousel(
                 }
                 group.addChild(ring)
                 val pedestalModel = Entity.loadSuspend("asset://$PEDESTAL_ASSET")
+                val goldModel = Entity.loadSuspend("asset://$PEDESTAL_SUMMITED_ASSET")
                 scene.items = mountains.map {
                     val item = Entity().apply {
                         components.set(OpacityControllerComponent(1f))
                         components.set(InteractableComponent())
                         components.set(HoverEffectComponent())
                     }
-                    val pedestal = (pedestalModel.clone(Entity.CloneOptions()) ?: Entity()).apply {
-                        components.set(OpacityControllerComponent(1f))
-                    }
+                    // The pedestal holds both looks, so a new stamp turns it gold without reloading.
+                    val pedestal = Entity().apply { components.set(OpacityControllerComponent(1f)) }
+                    val glass = pedestalModel?.clone(Entity.CloneOptions())?.also { pedestal.addChild(it) }
+                    val gold = goldModel?.clone(Entity.CloneOptions())?.also { it.enabled = false; pedestal.addChild(it) }
                     val holder = Entity()
                     item.addChild(pedestal)
                     item.addChild(holder)
                     group.addChild(item)
-                    Item(item, pedestal, holder)
+                    Item(item, pedestal, holder).also { it.glass = glass; it.gold = gold }
                 }
                 scene.items.forEachIndexed { i, item ->
                     mountains[i].hike?.let { hike ->

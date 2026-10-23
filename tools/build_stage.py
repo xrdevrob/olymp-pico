@@ -23,6 +23,8 @@ PEDESTAL_HEIGHT = 0.035
 GLASS_LINEAR = [1.0, 1.0, 1.0]
 # Hiker: OlympColors.trailBlue (#2F7BFF) in linear RGB; spheres are 1 unit across.
 HIKER_BLUE_LINEAR = [0.028, 0.198, 1.0]
+# Summited pedestal: warm gold (sRGB ~#F2C46B) in linear RGB.
+SUMMIT_GOLD_LINEAR = [0.888, 0.552, 0.147]
 SPHERE_RINGS, SPHERE_SEGMENTS = 16, 32
 
 
@@ -119,6 +121,9 @@ def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float,
 
 def main() -> None:
     write_glb(OUT / "stage-pedestal.glb", "pedestal", annulus(0.0, 0.5, PEDESTAL_HEIGHT), alpha=0.55, roughness=0.3)
+    # Summit passport: the pedestal of a mountain whose hike was walked to the finish, in warm gold.
+    write_glb(OUT / "stage-pedestal-summited.glb", "pedestal-summited", annulus(0.0, 0.5, PEDESTAL_HEIGHT), alpha=0.8,
+              roughness=0.25, color=SUMMIT_GOLD_LINEAR, emissive=[c * 0.18 for c in SUMMIT_GOLD_LINEAR])
     write_glb(OUT / "stage-ring.glb", "ring", annulus(0.5 * RING_INNER_RATIO, 0.5, RING_HEIGHT), alpha=0.42, roughness=0.5)
     blue = HIKER_BLUE_LINEAR
     write_glb(OUT / "hiker-core.glb", "hiker-core", sphere(), alpha=1.0, roughness=0.22, color=blue,

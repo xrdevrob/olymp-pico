@@ -1,6 +1,7 @@
 package com.ambientintent.olymp.ui.explore
 
 import com.ambientintent.olymp.FakeCatalogueRepository
+import com.ambientintent.olymp.data.repository.InMemoryPassportRepository
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
@@ -204,7 +205,7 @@ class ExploreViewModelTest {
         val finish = s.activeMountain!!.hike!!.milestones.lastIndex
         assertEquals(1f, s.progress?.fraction)
         assertEquals(finish, s.selectedWaypoint)
-        assertEquals(Arrival(finish, 4), s.arrival) // the Hörnlihütte has a scene
+        assertEquals(4, s.arrival?.secondsLeft) // the Hörnlihütte has a scene
         assertNull(s.revealedPlace)
         assertEquals(true, s.mapRotationDeg != 0f)
 
@@ -213,6 +214,26 @@ class ExploreViewModelTest {
         advanceUntilIdle()
         assertEquals(finish, vm.state.value.revealedPlace) // stepped into the summit scene
         assertNull(vm.state.value.arrival)
+    }
+
+    @Test
+    fun `walking a hike to its finish stamps the summit passport, once`() = runTest {
+        val passport = InMemoryPassportRepository(setOf("eiger"))
+        val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
+        advanceUntilIdle()
+        assertEquals(setOf("eiger"), vm.state.value.summited) // loaded from the device
+        playToFinish(vm)
+        val first = vm.state.value.arrival!!
+        assertEquals(true, first.newStamp)
+        assertEquals(2, first.stamped)
+        assertEquals(10, first.total)
+        assertEquals(setOf("eiger", "matterhorn"), passport.load()) // saved
+
+        vm.onEvent(ExploreEvent.TogglePlay) // again: already stamped
+        while (vm.state.value.playing) advanceTimeBy(100)
+        val again = vm.state.value.arrival!!
+        assertFalse(again.newStamp)
+        assertEquals(2, again.stamped)
     }
 
     @Test

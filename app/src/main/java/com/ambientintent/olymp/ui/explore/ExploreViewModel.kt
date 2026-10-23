@@ -6,6 +6,9 @@ import com.ambientintent.olymp.domain.usecase.CarouselLayoutUseCase
 import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
+import com.ambientintent.olymp.domain.usecase.PassportUseCase
+import com.ambientintent.olymp.data.repository.PassportRepository
+import com.ambientintent.olymp.data.repository.InMemoryPassportRepository
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
 import kotlinx.coroutines.Job
@@ -27,6 +30,8 @@ class ExploreViewModel(
     private val playback: HikePlaybackUseCase = HikePlaybackUseCase(),
     private val planHike: HikePlanUseCase = HikePlanUseCase(),
     private val storyPlayback: StoryPlaybackUseCase = StoryPlaybackUseCase(),
+    private val passport: PassportRepository = InMemoryPassportRepository(),
+    private val tallyPassport: PassportUseCase = PassportUseCase(),
     /** Events replayed once the catalogue has loaded (debug launch scripts). */
     private val startupEvents: List<ExploreEvent> = emptyList(),
 ) : ViewModel() {
@@ -182,6 +187,8 @@ class ExploreViewModel(
             ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
 
             ExploreEvent.StayOnMap -> Unit // the countdown already stopped above
+
+            is ExploreEvent.ShowPassport -> _state.update { it.copy(passportOpen = event.open) }
             ExploreEvent.Retry -> load()
 
             ExploreEvent.StartStory -> {
@@ -264,8 +271,19 @@ class ExploreViewModel(
             // scene never opens by surprise.
             val finish = hike.milestones.lastIndex.takeIf { it >= 0 } ?: return@launch
             val hasScene = hike.milestones[finish].splat != null
+            // Walking a hike to its finish stamps the summit passport.
+            val mountainId = (start.mode as ExploreMode.Hike).mountainId
+            val newStamp = mountainId !in _state.value.summited
+            passport.stamp(mountainId)
+            val summited = _state.value.summited + mountainId
+            val tally = tallyPassport(_state.value.catalogues, summited)
             _state.update {
-                it.copy(playing = false, selectedWaypoint = finish, arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }))
+                it.copy(
+                    playing = false,
+                    selectedWaypoint = finish,
+                    summited = summited,
+                    arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }, tally.stamped, tally.total, newStamp),
+                )
             }
             if (hasScene) arrivalJob = viewModelScope.launch {
                 for (left in ARRIVAL_COUNTDOWN_S downTo 1) {
@@ -373,7 +391,7 @@ class ExploreViewModel(
         viewModelScope.launch {
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
-                    _state.update { it.copy(loading = false, catalogues = catalogues) }
+                    _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load()) }
                     refreshPlan()
                     replay(startupEvents)
                 }

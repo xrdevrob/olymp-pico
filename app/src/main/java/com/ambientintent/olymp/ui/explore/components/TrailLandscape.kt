@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -48,6 +49,7 @@ import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.ViewCoordinateSpace
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
+import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.SpatialPopup
@@ -306,6 +308,9 @@ internal fun TrailLandscape(
                                     onViewPlace = if (milestone.splat != null) ({ onShowPlace(index) }) else null,
                                     arrivalSummary = arrived?.let {
                                         stringResource(R.string.arrival_summary, km(hike.distanceKm), meters(hike.ascentM), duration(walkingMinutes))
+                                    },
+                                    arrivalStamp = arrived?.takeIf { it.total > 0 }?.let {
+                                        stringResource(if (it.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, it.stamped, it.total)
                                     },
                                     countdown = arrived?.secondsLeft,
                                     onStayOnMap = onStayOnMap,
@@ -627,6 +632,8 @@ private fun WaypointPopover(
     onViewPlace: (() -> Unit)?,
     /** Arrival only: what the hike took, and seconds left before its scene opens (null: no countdown). */
     arrivalSummary: String? = null,
+    /** Arrival only: the summit passport line ("Stamp 3 of 10"). */
+    arrivalStamp: String? = null,
     countdown: Int? = null,
     onStayOnMap: () -> Unit = {},
 ) {
@@ -661,6 +668,17 @@ private fun WaypointPopover(
             }
             if (arrivalSummary != null) {
                 Text(arrivalSummary, style = PicoTheme.typography.bodyLarge, color = PicoTheme.colorScheme.labelSecondary)
+                arrivalStamp?.let {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_check_circle_fill),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = PicoTheme.colorScheme.passable,
+                        )
+                        Text(it, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
+                    }
+                }
             } else {
                 Text(
                     stringResource(R.string.waypoint_distance, km(distanceKm)),

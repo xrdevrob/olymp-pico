@@ -105,4 +105,13 @@
     <string name="arrival_summary">%1$s · 爬升 %2$s · 步行 %3$s</string>
     <string name="arrival_stand_here">身临其境（%1$d）</string>
     <string name="arrival_stay">留在地图</string>
+    <string name="passport_title">登顶护照</string>
+    <string name="passport_tally">已登顶 %1$d / %2$d 座</string>
+    <string name="passport_hint">用“播放路线”走完一条路线，即可为该山峰盖章。</string>
+    <string name="passport_complete">所有山峰均已盖章，恭喜！</string>
+    <string name="passport_row">%1$s · %2$s</string>
+    <string name="passport_stamped">已登顶</string>
+    <string name="passport_open_stamp">尚未登顶</string>
+    <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
+    <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
 </resources>

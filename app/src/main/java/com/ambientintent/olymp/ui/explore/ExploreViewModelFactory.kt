@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
+import com.ambientintent.olymp.data.repository.PreferencesPassportRepository
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
@@ -40,9 +41,13 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         AnimClock.scale = lines.firstNotNullOfOrNull { l ->
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()
         }?.coerceIn(1f, 50f) ?: 1f
+        val passport = PreferencesPassportRepository(app.getSharedPreferences("passport", Context.MODE_PRIVATE))
+        // `passport-reset`: start the demo with an empty passport.
+        if (lines.any { it.trim() == "passport-reset" }) passport.clear()
         return ExploreViewModel(
             LoadCatalogueUseCase(repository),
             HikeProgressUseCase(),
+            passport = passport,
             startupEvents = lines.mapNotNull(::parseDebugEvent),
         ) as T
     }
@@ -76,6 +81,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
                 "rotate-map" -> arg?.toFloatOrNull()?.let { ExploreEvent.RotateMap(it) }
                 "play" -> ExploreEvent.TogglePlay
+                "passport" -> ExploreEvent.ShowPassport(true)
                 "plan" -> ExploreEvent.ShowPlan(true)
                 "place" -> arg?.toIntOrNull()?.let { ExploreEvent.ShowPlace(it) }
                 "depart" -> arg?.toIntOrNull()?.let { ExploreEvent.StepDeparture(it) }

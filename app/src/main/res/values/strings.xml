@@ -109,4 +109,13 @@
     <string name="arrival_summary">%1$s · ↑ %2$s · %3$s walking</string>
     <string name="arrival_stand_here">Stand here (%1$d)</string>
     <string name="arrival_stay">Stay on map</string>
+    <string name="passport_title">Summit passport</string>
+    <string name="passport_tally">%1$d of %2$d summits</string>
+    <string name="passport_hint">Walk a hike to its finish with Play the hike to stamp its summit.</string>
+    <string name="passport_complete">Every summit stamped. Congratulations!</string>
+    <string name="passport_row">%1$s · %2$s</string>
+    <string name="passport_stamped">Summited</string>
+    <string name="passport_open_stamp">Not yet summited</string>
+    <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
+    <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
 </resources>
