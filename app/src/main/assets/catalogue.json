@@ -3462,9 +3462,9 @@
          "format": "spz",
          "camera": {
           "position": [
-           0.0261,
-           -0.4748,
-           2.2988
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -3472,13 +3472,12 @@
            -1.0
           ]
          },
-         "metresPerUnit": 62.154,
-         "dome": "models/rigi-kulm-kaltbad-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
-          "title": "File:Rigi Kaltbad-03ASD.jpg",
-          "author": "Asurnipal",
+          "title": "File:Rigi Kaltbad im September 2022.jpg",
+          "author": "Daniel Reust",
           "license": "CC BY-SA 4.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad-03ASD.jpg"
+          "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad_im_September_2022.jpg"
          }
         }
        }
