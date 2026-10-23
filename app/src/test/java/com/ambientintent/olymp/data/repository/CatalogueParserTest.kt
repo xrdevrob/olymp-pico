@@ -12,6 +12,21 @@ import org.junit.Test
 class CatalogueParserTest {
 
     @Test
+    fun `every hike has a soundscape whose loops ship and are credited`() {
+        val hikes = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike }
+        val credited = CatalogueParser.parseSounds(com.ambientintent.olymp.bundledCatalogueText).map { it.asset }.toSet()
+        hikes.forEach { hike ->
+            val ambience = hike.ambience
+            assertNotNull("${hike.id} has no soundscape", ambience)
+            (listOf(ambience!!.bed) + ambience.accents.map { it.asset }).forEach { asset ->
+                assertTrue("$asset is not in the app's assets", java.io.File("src/main/assets/$asset").isFile)
+                assertTrue("$asset has no credit", asset in credited)
+            }
+            ambience.accents.forEach { assertTrue(it.milestone in hike.milestones.indices) }
+        }
+    }
+
+    @Test
     fun `every place scene ships its file, in a format the place view can show`() {
         val scenes = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.mapNotNull { it.splat }
         assertTrue(scenes.size >= 9)

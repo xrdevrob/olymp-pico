@@ -114,4 +114,6 @@
     <string name="passport_open_stamp">尚未登顶</string>
     <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
     <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
+    <string name="credits_sounds_heading">声音</string>
+    <string name="credits_sounds_body">来自维基共享资源的现场录音，制作为循环音效：</string>
 </resources>

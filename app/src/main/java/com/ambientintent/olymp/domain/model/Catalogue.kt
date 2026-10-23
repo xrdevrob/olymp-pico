@@ -55,6 +55,8 @@ data class Hike(
     val facts: HikeFacts? = null,
     /** A historic event told on this hike's landscape (Story mode), if there is one. */
     val story: Story? = null,
+    /** Soundscape on the map and in the place scenes; null for a silent hike. */
+    val ambience: Ambience? = null,
 )
 
 /**
@@ -146,3 +148,12 @@ data class PhotoCredit(val title: String, val author: String, val license: Strin
 data class ModelPoint(val x: Float, val y: Float, val z: Float)
 
 data class ProfilePoint(val distanceKm: Double, val elevationM: Int)
+
+/** A hike's soundscape: a quiet [bed] over the whole map, and [accents] anchored to waypoints. */
+data class Ambience(val bed: String, val accents: List<SoundAccent>)
+
+/** A sound heard from a waypoint on the map ([milestone] index), and around the viewer in its place scene. */
+data class SoundAccent(val asset: String, val milestone: Int)
+
+/** A field recording's credit (Wikimedia Commons). */
+data class SoundCredit(val asset: String, val what: String, val author: String, val license: String, val url: String)

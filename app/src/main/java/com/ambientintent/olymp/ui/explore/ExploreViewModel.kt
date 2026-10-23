@@ -391,7 +391,8 @@ class ExploreViewModel(
         viewModelScope.launch {
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
-                    _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load()) }
+                    val sounds = runCatching { loadCatalogue.sounds() }.getOrDefault(emptyList())
+                    _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load(), soundCredits = sounds) }
                     refreshPlan()
                     replay(startupEvents)
                 }

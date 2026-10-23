@@ -12,13 +12,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Milestone
+import com.ambientintent.olymp.domain.model.SoundCredit
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.Sheet
 
 /** Data sources and their required attributions (see docs/DATA.md). */
 @Composable
-internal fun CreditsSheet(versionName: String, places: List<Milestone>, onDismiss: () -> Unit) {
+internal fun CreditsSheet(versionName: String, places: List<Milestone>, sounds: List<SoundCredit> = emptyList(), onDismiss: () -> Unit) {
     Sheet(
         leadingAction = null,
         trailingAction = { SheetCloseButton(onClose = onDismiss) },
@@ -33,6 +34,7 @@ internal fun CreditsSheet(versionName: String, places: List<Milestone>, onDismis
             Credit(R.string.credits_copernicus_heading, R.string.credits_copernicus_body)
             Credit(R.string.credits_osm_heading, R.string.credits_osm_body)
             if (places.isNotEmpty()) PlaceCredits(places)
+            if (sounds.isNotEmpty()) SoundCredits(sounds)
             Text(
                 text = stringResource(R.string.credits_version, versionName),
                 style = PicoTheme.typography.labelSmall,
@@ -47,6 +49,22 @@ private fun Credit(heading: Int, body: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
         Text(stringResource(body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
+    }
+}
+
+/** Recordists of the field recordings the soundscapes are made from. */
+@Composable
+private fun SoundCredits(sounds: List<SoundCredit>) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.credits_sounds_heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
+        Text(stringResource(R.string.credits_sounds_body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
+        sounds.forEach { sound ->
+            Text(
+                text = stringResource(R.string.credits_place_line, sound.what, sound.author, sound.license),
+                style = PicoTheme.typography.bodyMedium,
+                color = PicoTheme.colorScheme.labelSecondary,
+            )
+        }
     }
 }
 

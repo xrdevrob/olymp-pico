@@ -43,6 +43,7 @@ import com.ambientintent.olymp.ui.theme.OlympColors
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.explore.HANDOVER_HOLD_MS
+import com.ambientintent.olymp.ui.place.PlaceStageSession
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
@@ -111,6 +112,9 @@ private const val RISE_FADE_SHARE = 0.08f
 private const val MARKERS_FROM = 0.7f
 private const val MIN_MARKER_SCALE = 0.001f
 private const val TICK_MS = 16L
+// Soundscape levels on the map: a quiet bed under clearer accents.
+private const val BED_VOLUME = 0.35f
+private const val ACCENT_VOLUME = 0.7f
 // Critically damped turn spring (per second squared), like Compose's StiffnessLow without bounce.
 private const val TURN_STIFFNESS = 200f
 // Fixed so the header row (kind label + close) can't stretch the popover across the volume.
@@ -154,6 +158,8 @@ private class LandscapeScene {
     var entering = false
     /** Markers are shown (the terrain under them has risen); see [applyTransform]. */
     var markersOn = false
+    /** The hike's soundscape on the map (wind over it, accents at their waypoints). */
+    val sounds = Soundscape()
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
     var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
@@ -268,6 +274,17 @@ internal fun TrailLandscape(
                 buildHiker(hiker, scene)
                 scene.markers += hiker
                 scene.hiker = hiker
+                // Soundscape: the bed from above the map's centre, accents from their waypoints, in
+                // the map's frame, so they turn with it and sound from where they are on the terrain.
+                hike.ambience?.let { ambience ->
+                    scene.sounds.addObject(root, ambience.bed, Vector3(0f, size.y * 0.6f, 0f), BED_VOLUME)
+                    ambience.accents.forEach { accent ->
+                        hike.milestones.getOrNull(accent.milestone)?.let { m ->
+                            val p = modelPosition(m.model, size)
+                            scene.sounds.addObject(root, accent.asset, Vector3(p.x, p.y + size.y * 0.1f, p.z), ACCENT_VOLUME)
+                        }
+                    }
+                }
                 scene.root = root
                 scene.model = model
                 scene.modelAsset = landscapeAsset
@@ -408,6 +425,9 @@ internal fun TrailLandscape(
             scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
+            // Heard while the map is up, fading with its rise and sink; quiet while a place scene
+            // (which has its own soundscape) is open and this volume is minimised.
+            scene.sounds.setLevel(if (PlaceStageSession.isOpen.value) 0f else scene.appear)
         }
     }
 
@@ -431,7 +451,10 @@ internal fun TrailLandscape(
     }
 
     DisposableEffect(scene) {
-        onDispose { scene.root?.destroy(true) }
+        onDispose {
+            scene.sounds.release()
+            scene.root?.destroy(true)
+        }
     }
 }
 

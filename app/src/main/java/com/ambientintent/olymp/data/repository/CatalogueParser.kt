@@ -1,6 +1,9 @@
 package com.ambientintent.olymp.data.repository
 
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.SoundCredit
+import com.ambientintent.olymp.domain.model.SoundAccent
+import com.ambientintent.olymp.domain.model.Ambience
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.HikeFacts
@@ -26,6 +29,10 @@ import kotlinx.serialization.json.Json
 object CatalogueParser {
     private val json = Json { ignoreUnknownKeys = true }
 
+    /** The field recordings' credits (the catalogue's "sounds"). */
+    fun parseSounds(text: String): List<SoundCredit> =
+        json.decodeFromString<CatalogueFile>(text).sounds.map { SoundCredit(it.asset, it.what, it.author, it.license, it.url) }
+
     fun parse(text: String): List<CountryCatalogue> {
         val file = json.decodeFromString<CatalogueFile>(text)
         require(file.schemaVersion == 1) { "Unsupported catalogue schema ${file.schemaVersion}" }
@@ -33,7 +40,7 @@ object CatalogueParser {
     }
 
     @Serializable
-    private data class CatalogueFile(val schemaVersion: Int, val countries: List<CountryDto>)
+    private data class CatalogueFile(val schemaVersion: Int, val countries: List<CountryDto>, val sounds: List<SoundCreditDto> = emptyList())
 
     @Serializable
     private data class CountryDto(
@@ -101,6 +108,7 @@ object CatalogueParser {
         val timeZone: String,
         val facts: FactsDto,
         val story: StoryDto? = null,
+        val ambience: AmbienceDto? = null,
     ) {
         fun toDomain() = Hike(
             id = id,
@@ -123,8 +131,18 @@ object CatalogueParser {
             timeZone = timeZone,
             facts = facts.toDomain(),
             story = story?.toDomain(),
+            ambience = ambience?.let { a -> Ambience(a.bed, a.accents.map { SoundAccent(it.asset, it.milestone) }) },
         )
     }
+
+    @Serializable
+    private data class AmbienceDto(val bed: String, val accents: List<AccentDto> = emptyList())
+
+    @Serializable
+    private data class AccentDto(val asset: String, val milestone: Int)
+
+    @Serializable
+    private data class SoundCreditDto(val asset: String, val what: String, val author: String, val license: String, val url: String)
 
     @Serializable
     private data class StoryDto(

@@ -118,4 +118,6 @@
     <string name="passport_open_stamp">Not yet summited</string>
     <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
     <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
+    <string name="credits_sounds_heading">Sounds</string>
+    <string name="credits_sounds_body">Field recordings from Wikimedia Commons, made into loops:</string>
 </resources>

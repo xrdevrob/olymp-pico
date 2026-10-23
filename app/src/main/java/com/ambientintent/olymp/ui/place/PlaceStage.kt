@@ -48,6 +48,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.pico.spatial.ui.platform.containers.minimizeWindowContainer
 import com.pico.spatial.ui.platform.containers.restoreWindowContainer
 import com.ambientintent.olymp.ui.planner.PLANNER_WINDOW_ID
+import com.ambientintent.olymp.ui.explore.components.Soundscape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -77,6 +78,9 @@ private const val HOLD_PER_LOAD = 3.0f
 private const val HOLD_MIN_MS = 1200L
 private const val HOLD_MAX_MS = 9000L
 private const val TAG = "PlaceStage"
+// Place soundscape levels: the bed around the viewer, accents a little clearer.
+private const val PLACE_BED_VOLUME = 0.55f
+private const val PLACE_ACCENT_VOLUME = 0.75f
 private const val PERFORMANCE_MODE = true
 private val PanelPosition = Vector3(0f, 1.0f, -1.1f)
 
@@ -88,6 +92,8 @@ private class PlaceScene {
     /** Debug A/B: the scene as a panorama sphere instead of its splat (and surround). */
     var alternative: Entity? = null
     var showAlternative = false
+    /** The place's sounds around the viewer, faded with the surround. */
+    val sounds = Soundscape()
     /** The photo's camera in asset units: the scene settles about it. */
     var eye = Vector3(0f, 0f, 0f)
 }
@@ -139,7 +145,10 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
         // The planner window too, if it is open: the place surrounds the viewer, with no windows in it.
         plannerMinimised = context.minimizeWindowContainer(PLANNER_WINDOW_ID)
         Log.i(TAG, "place stage open; volume minimised=$minimised, planner minimised=$plannerMinimised")
-        onDispose { returnToVolume(context) }
+        onDispose {
+            scene.sounds.release()
+            returnToVolume(context)
+        }
     }
     LaunchedEffect(args) { if (args == null) leave() }
     val closeRequested by PlaceStageSession.closeRequested.collectAsState()
@@ -210,6 +219,10 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
                     scene.alternative = sphere
                 }
             }
+            // Soundscape: the hike's bed and this place's accents, all around the viewer.
+            args.sounds.forEachIndexed { i, sound ->
+                scene.sounds.addAmbient(root, sound, if (i == 0) PLACE_BED_VOLUME else PLACE_ACCENT_VOLUME)
+            }
             scene.root = root
             scene.splat = splat
             apply(scene, 0f, 0f)
@@ -262,6 +275,7 @@ private fun placeAtLifeSize(root: Entity, args: PlaceStageArgs) {
  * the viewer's eye, which keeps what they look at in place.
  */
 private fun apply(scene: PlaceScene, surroundShown: Float, sceneShown: Float) {
+    scene.sounds.setLevel(surroundShown)
     // Debug A/B: show one or the other. A splat at opacity 0 still hides what is behind it, so the
     // hidden side is switched off.
     val alt = scene.showAlternative && scene.alternative != null

@@ -188,6 +188,7 @@ internal fun ExploreContent(
         CreditsSheet(
             versionName = BuildConfig.VERSION_NAME,
             places = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.filter { it.splat != null },
+            sounds = state.soundCredits,
             onDismiss = { creditsOpen = false },
         )
     }
@@ -397,7 +398,13 @@ private fun AnimatedContentScope.LandscapeState(
     val hike = mountain.hike ?: return
     val visible = transition.targetState == EnterExitState.Visible
 
-    PlaceStageLauncher(place = state.revealedPlace?.let { hike.milestones.getOrNull(it) }.takeIf { visible }, onEvent = onEvent)
+    val placeIndex = state.revealedPlace
+    PlaceStageLauncher(
+        place = placeIndex?.let { hike.milestones.getOrNull(it) }.takeIf { visible },
+        // The place's soundscape: the hike's bed, and the accents anchored to this waypoint.
+        sounds = hike.ambience?.let { a -> listOf(a.bed) + a.accents.filter { it.milestone == placeIndex }.map { it.asset } }.orEmpty(),
+        onEvent = onEvent,
+    )
 }
 
 /** Opens the planner window (or brings it to the front) when asked for; it is a window of its own beside the map. */
@@ -416,11 +423,11 @@ private fun PlannerLauncher(open: Boolean, onEvent: (ExploreEvent) -> Unit) {
  * the Stage closes, the place view ends here too.
  */
 @Composable
-private fun PlaceStageLauncher(place: Milestone?, onEvent: (ExploreEvent) -> Unit) {
+private fun PlaceStageLauncher(place: Milestone?, sounds: List<String>, onEvent: (ExploreEvent) -> Unit) {
     val navigator = LocalSpatialNavigator.current
     val name = place?.name?.text()
     LaunchedEffect(place) {
-        val args = place?.let { PlaceStageArgs.of(it, name.orEmpty()) } ?: return@LaunchedEffect
+        val args = place?.let { PlaceStageArgs.of(it, name.orEmpty(), sounds) } ?: return@LaunchedEffect
         val result = navigator.openStage(PLACE_STAGE_ID, StageStyle.Mixed, args.toBundle())
         if (result !is OpenStageResult.Allowed) onEvent(ExploreEvent.HidePlace)
     }

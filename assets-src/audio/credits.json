@@ -1,0 +1,37 @@
+{
+  "cowbells": {
+    "title": "File:457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav",
+    "author": "florianreichelt",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:457569_florianreichelt_peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav",
+    "what": "Cowbells, Swiss Alps"
+  },
+  "choughs": {
+    "title": "File:Pyrrhocorax graculus - Alpine Chough XC482782.mp3",
+    "author": "Pascal Christe",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pyrrhocorax_graculus_-_Alpine_Chough_XC482782.mp3",
+    "what": "Alpine choughs"
+  },
+  "alpine-wind": {
+    "title": "File:20221229 - Abisko Turiststation at night - Wind and snow.wav",
+    "author": "Fabricio Cardenas",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:20221229_-_Abisko_Turiststation_at_night_-_Wind_and_snow.wav",
+    "what": "Mountain wind"
+  },
+  "pine-wind": {
+    "title": "File:Wind in Swedish pine forest at 25 mps.ogg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg",
+    "what": "Wind in pines"
+  },
+  "temple-bell": {
+    "title": "File:Bonsyou5599.ogg",
+    "author": "Jnn",
+    "license": "CC BY 2.1 jp",
+    "url": "https://commons.wikimedia.org/wiki/File:Bonsyou5599.ogg",
+    "what": "Temple bell"
+  }
+}

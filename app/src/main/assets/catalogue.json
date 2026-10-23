@@ -1920,6 +1920,15 @@
         "https://en.wikipedia.org/wiki/First_ascent_of_the_Matterhorn",
         "https://www.gutenberg.org/ebooks/41234"
        ]
+      },
+      "ambience": {
+       "bed": "audio/alpine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/choughs.ogg",
+         "milestone": 1
+        }
+       ]
       }
      }
     },
@@ -2648,7 +2657,16 @@
       "northXZ": [
        0.797075,
        -0.603881
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/alpine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/cowbells.ogg",
+         "milestone": 3
+        }
+       ]
+      }
      }
     },
     {
@@ -3376,7 +3394,16 @@
       "northXZ": [
        -0.546346,
        0.83756
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/alpine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/choughs.ogg",
+         "milestone": 1
+        }
+       ]
+      }
      }
     },
     {
@@ -4117,7 +4144,16 @@
       "northXZ": [
        -0.695723,
        0.71831
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/alpine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/cowbells.ogg",
+         "milestone": 2
+        }
+       ]
+      }
      }
     },
     {
@@ -4833,7 +4869,20 @@
       "northXZ": [
        -0.3752,
        -0.926944
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/alpine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/cowbells.ogg",
+         "milestone": 0
+        },
+        {
+         "asset": "audio/choughs.ogg",
+         "milestone": 2
+        }
+       ]
+      }
      }
     }
    ]
@@ -5566,7 +5615,16 @@
       "northXZ": [
        0.0,
        -1.0
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/pine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/temple-bell.ogg",
+         "milestone": 0
+        }
+       ]
+      }
      }
     },
     {
@@ -6291,7 +6349,16 @@
       "northXZ": [
        0.0,
        -1.0
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/pine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/temple-bell.ogg",
+         "milestone": 3
+        }
+       ]
+      }
      }
     },
     {
@@ -7029,7 +7096,16 @@
       "northXZ": [
        0.0,
        -1.0
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/pine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/temple-bell.ogg",
+         "milestone": 4
+        }
+       ]
+      }
      }
     },
     {
@@ -7753,7 +7829,16 @@
       "northXZ": [
        0.0,
        -1.0
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/pine-wind.ogg",
+       "accents": [
+        {
+         "asset": "audio/temple-bell.ogg",
+         "milestone": 3
+        }
+       ]
+      }
      }
     },
     {
@@ -8443,10 +8528,51 @@
       "northXZ": [
        0.0,
        -1.0
-      ]
+      ],
+      "ambience": {
+       "bed": "audio/alpine-wind.ogg",
+       "accents": []
+      }
      }
     }
    ]
+  }
+ ],
+ "sounds": [
+  {
+   "asset": "audio/cowbells.ogg",
+   "what": "Cowbells, Swiss Alps",
+   "author": "florianreichelt",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:457569_florianreichelt_peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav"
+  },
+  {
+   "asset": "audio/choughs.ogg",
+   "what": "Alpine choughs",
+   "author": "Pascal Christe",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pyrrhocorax_graculus_-_Alpine_Chough_XC482782.mp3"
+  },
+  {
+   "asset": "audio/alpine-wind.ogg",
+   "what": "Mountain wind",
+   "author": "Fabricio Cardenas",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:20221229_-_Abisko_Turiststation_at_night_-_Wind_and_snow.wav"
+  },
+  {
+   "asset": "audio/pine-wind.ogg",
+   "what": "Wind in pines",
+   "author": "W.carter",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg"
+  },
+  {
+   "asset": "audio/temple-bell.ogg",
+   "what": "Temple bell",
+   "author": "Jnn",
+   "license": "CC BY 2.1 jp",
+   "url": "https://commons.wikimedia.org/wiki/File:Bonsyou5599.ogg"
   }
  ]
 }

@@ -1,6 +1,7 @@
 package com.ambientintent.olymp.ui.explore
 
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.SoundCredit
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.ModelPoint
@@ -41,6 +42,8 @@ data class ExploreUiState(
     val planOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
     val summited: Set<String> = emptySet(),
+    /** Credits for the soundscapes' field recordings. */
+    val soundCredits: List<SoundCredit> = emptyList(),
     val passportOpen: Boolean = false,
     /** Play the hike reached the finish: its popover celebrates, and counts down to its scene. */
     val arrival: Arrival? = null,
