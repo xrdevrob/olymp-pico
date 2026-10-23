@@ -12,6 +12,18 @@ import org.junit.Test
 class CatalogueParserTest {
 
     @Test
+    fun `every place scene ships its file, in a format the place view can show`() {
+        val scenes = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.mapNotNull { it.splat }
+        assertTrue(scenes.size >= 9)
+        scenes.forEach { scene ->
+            assertTrue("${scene.asset}: unknown format ${scene.format}", scene.format in setOf("spz", "panorama"))
+            assertTrue("${scene.asset} is not in the app's assets", java.io.File("src/main/assets/${scene.asset}").isFile)
+            scene.dome?.let { assertTrue("$it is not in the app's assets", java.io.File("src/main/assets/$it").isFile) }
+            assertTrue(scene.credit.url.startsWith("https://commons.wikimedia.org/"))
+        }
+    }
+
+    @Test
     fun `every waypoint has its own Chinese name`() {
         val milestones = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }
         assertTrue(milestones.isNotEmpty())
