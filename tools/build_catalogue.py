@@ -170,10 +170,11 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         for m in route["milestones"]
         if m["kind"] != "distance"
     ]
-    splat = finish_splat(entry["id"])
-    if splat:
-        assert milestones[-1]["kind"] == "finish", entry["id"]
-        milestones[-1]["splat"] = splat
+    for which, index in (("finish", -1), ("start", 0)):
+        splat = milestone_splat(entry["id"], which)
+        if splat:
+            assert milestones[index]["kind"] == which, entry["id"]
+            milestones[index]["splat"] = splat
     return {
         "id": entry["id"],
         "nameEn": extra.get("hikeNameEn") or route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
@@ -303,9 +304,9 @@ def story_entry(story: dict, data: dict, frame: dict, size: list[float]) -> dict
     }
 
 
-def finish_splat(hike_id: str) -> dict | None:
-    """Destination splat for the finish milestone (tools/splats/splats.py), if one was built."""
-    side_path = SPLAT_SIDECARS / f"{hike_id}-finish.json"
+def milestone_splat(hike_id: str, which: str) -> dict | None:
+    """Place splat for the hike's finish or start milestone (tools/splats), if one was built."""
+    side_path = SPLAT_SIDECARS / f"{hike_id}-{which}.json"
     if not side_path.exists():
         return None
     side = json.loads(side_path.read_text())

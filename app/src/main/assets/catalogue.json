@@ -2703,7 +2703,30 @@
          0.1471,
          0.924,
          0.4984
-        ]
+        ],
+        "splat": {
+         "asset": "splats/pilatus-tomlishorn-start.spz",
+         "format": "spz",
+         "camera": {
+          "position": [
+           0.0,
+           0.0,
+           0.0
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 1.0,
+         "credit": {
+          "title": "File:Pilatus 360 Panorama.jpg",
+          "author": "Tschubby",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Pilatus_360_Panorama.jpg"
+         }
+        }
        },
        {
         "kind": "finish",

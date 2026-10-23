@@ -9,7 +9,8 @@ No surround dome: the world itself surrounds the viewer.
         [--frame opencv|rub|auto] [--metres-per-unit X] [--gaussians 500000] [--credit-json credit.json] [--variant name] [--activate]
 
 Outputs (staging, always):  assets-src/raw/worlds/<hike>/<variant>.spz and .json
-With --activate:            app/src/main/assets/splats/<hike>-finish.spz and assets-src/splats/<hike>-finish.json
+With --activate:            app/src/main/assets/splats/<hike>-<milestone>.spz and assets-src/splats/<hike>-<milestone>.json
+                            (--milestone finish, the default, or start)
 """
 
 from __future__ import annotations
@@ -121,6 +122,7 @@ def main() -> None:
     ap.add_argument("--credit-json", type=Path, help="photo/panorama credit {title, author, license, url}")
     ap.add_argument("--place", default=None)
     ap.add_argument("--variant", default=None)
+    ap.add_argument("--milestone", choices=["finish", "start"], default="finish", help="which waypoint the scene belongs to")
     ap.add_argument("--activate", action="store_true")
     args = ap.parse_args()
 
@@ -145,11 +147,12 @@ def main() -> None:
     out = STAGING / args.hike / f"{variant}.spz"
     nbytes = so.save_spz(s, out)
     credit = json.loads(args.credit_json.read_text()) if args.credit_json else None
-    old = SIDECAR_DIR / f"{args.hike}-finish.json"
+    scene = f"{args.hike}-{args.milestone}"
+    old = SIDECAR_DIR / f"{scene}.json"
     old_side = json.loads(old.read_text()) if old.exists() else {}
     side = {
         "hike": args.hike, "place": args.place or old_side.get("place"),
-        "asset": f"splats/{args.hike}-finish.spz", "format": "spz", "bytes": nbytes,
+        "asset": f"splats/{scene}.spz", "format": "spz", "bytes": nbytes,
         "gaussians": {"input": n_in, "final": len(s)},
         "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
         "source": {"file": args.input.name, "inputFrame": frame, "metresPerUnit": k, "variant": variant},
@@ -162,10 +165,11 @@ def main() -> None:
     print(f"{args.hike}/{variant}: {n_in} -> {len(s)} Gaussians, {nbytes / 1024:.0f} KB, farthest {farthest:.0f} m")
 
     if args.activate:
-        shutil.copy(out, ASSET_DIR / f"{args.hike}-finish.spz")
+        shutil.copy(out, ASSET_DIR / f"{scene}.spz")
         old.write_text(json.dumps(side, indent=2, ensure_ascii=False) + "\n")
-        dome = ROOT / f"app/src/main/assets/models/{args.hike}-dome.glb"
-        dome.unlink(missing_ok=True)  # the world surrounds the viewer
+        if args.milestone == "finish":  # finish scenes' domes are named after the hike
+            dome = ROOT / f"app/src/main/assets/models/{args.hike}-dome.glb"
+            dome.unlink(missing_ok=True)  # the world surrounds the viewer
         print("activated; now run tools/build_catalogue.py")
 
 
