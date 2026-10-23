@@ -43,13 +43,34 @@ JPEG_QUALITY = 86
 LIT_COMPENSATION = 1.25
 
 
-def from_world(folder: Path) -> tuple[Image.Image, dict]:
+def from_world(folder: Path, seam_deg: float) -> tuple[Image.Image, dict]:
     Image.MAX_IMAGE_PIXELS = None
     img = Image.open(folder / "pano.jpg").convert("RGB")
     if img.size != (PANO_W, PANO_H):
         img = img.resize((PANO_W, PANO_H), Image.LANCZOS)
+    if seam_deg > 0:
+        img = soften_seam(img, seam_deg)
     return img, json.loads((folder / "credit.json").read_text())
 
+
+def soften_seam(img: Image.Image, deg: float) -> Image.Image:
+    """Even out colour and brightness across the panorama's ends (behind the viewer) over [deg]
+    degrees each side. For strips that fall short of a full circle: the missing wedge cannot be
+    recovered, but each side keeps its own detail and the tonal jump at the cut disappears, so it
+    reads as terrain meeting terrain rather than a line."""
+    a = np.asarray(img, np.float32)
+    n = int(round(PANO_W * deg / 360.0))
+    edge = max(8, n // 16)
+    blur = lambda x: np.asarray(Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(24)), np.float32)
+    left_mean = blur(np.repeat(a[:, :edge].mean(1, keepdims=True), 2, 1))[:, :1]
+    right_mean = blur(np.repeat(a[:, -edge:].mean(1, keepdims=True), 2, 1))[:, :1]
+    offset = (right_mean - left_mean) / 2                       # per row, per channel
+    t = (np.arange(n, dtype=np.float32) + 0.5) / n              # 0 at the seam .. 1 inside
+    fade = (0.5 * (1 + np.cos(np.pi * t)))[None, :, None]       # 1 at the seam .. 0 inside
+    out = a.copy()
+    out[:, :n] += offset * fade
+    out[:, -n:] -= offset * fade[:, ::-1]
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 def from_photo(scene: str) -> tuple[Image.Image, dict, dict]:
     side = json.loads((SIDECARS / f"{scene}.json").read_text())
@@ -73,11 +94,12 @@ def main() -> None:
     ap.add_argument("folder", nargs="?", type=Path, help="world: the prepared panorama's folder")
     ap.add_argument("--place", default=None)
     ap.add_argument("--debug", action="store_true", help="A/B alternative in the debug build only")
+    ap.add_argument("--seam", type=float, default=0.0, help="world: crossfade the panorama's ends over this many degrees")
     args = ap.parse_args()
 
     forward, photo_camera = [0.0, 0.0, -1.0], None
     if args.source == "world":
-        img, credit = from_world(args.folder)
+        img, credit = from_world(args.folder, args.seam)
     else:
         img, credit, photo_camera = from_photo(args.scene)
         forward = photo_camera["forward"]
