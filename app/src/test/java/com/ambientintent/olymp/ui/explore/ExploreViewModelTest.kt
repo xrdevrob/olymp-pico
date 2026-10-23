@@ -184,26 +184,53 @@ class ExploreViewModelTest {
         assertEquals(opening, vm.state.value.mapRotationDeg, 1e-3f)
     }
 
-    @Test
-    fun `play walks the hiker to the finish, follows with the map and opens the finish waypoint`() = runTest {
-        val vm = viewModel()
-        advanceUntilIdle()
+    /** Plays the Matterhorn hike to the finish, stopping before the arrival countdown ends. */
+    private fun kotlinx.coroutines.test.TestScope.playToFinish(vm: ExploreViewModel) {
         vm.onEvent(ExploreEvent.ExploreFront)
         vm.onEvent(ExploreEvent.TogglePlay)
         assertEquals(true, vm.state.value.playing)
-
         advanceTimeBy(5_000)
         val midway = vm.state.value.progress!!.fraction
         assertEquals(true, midway > 0f && midway < 1f)
+        while (vm.state.value.playing) advanceTimeBy(100)
+    }
 
+    @Test
+    fun `play walks to the finish, which celebrates and counts down to its scene`() = runTest {
+        val vm = viewModel()
         advanceUntilIdle()
+        playToFinish(vm)
         val s = vm.state.value
-        assertFalse(s.playing)
+        val finish = s.activeMountain!!.hike!!.milestones.lastIndex
         assertEquals(1f, s.progress?.fraction)
-        // The Hörnlihütte has a scene, but it surrounds the viewer: it opens only on request.
-        assertEquals(s.activeMountain!!.hike!!.milestones.lastIndex, s.selectedWaypoint)
+        assertEquals(finish, s.selectedWaypoint)
+        assertEquals(Arrival(finish, 4), s.arrival) // the Hörnlihütte has a scene
         assertNull(s.revealedPlace)
         assertEquals(true, s.mapRotationDeg != 0f)
+
+        advanceTimeBy(2_500)
+        assertEquals(2, vm.state.value.arrival?.secondsLeft)
+        advanceUntilIdle()
+        assertEquals(finish, vm.state.value.revealedPlace) // stepped into the summit scene
+        assertNull(vm.state.value.arrival)
+    }
+
+    @Test
+    fun `staying on the map, or any other action, stops the arrival countdown`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        playToFinish(vm)
+        vm.onEvent(ExploreEvent.StayOnMap)
+        assertNull(vm.state.value.arrival?.secondsLeft)
+        advanceUntilIdle()
+        assertNull(vm.state.value.revealedPlace)
+
+        vm.onEvent(ExploreEvent.TogglePlay) // play again from the start
+        while (vm.state.value.playing) advanceTimeBy(100)
+        assertEquals(4, vm.state.value.arrival?.secondsLeft)
+        vm.onEvent(ExploreEvent.RotateMap(30f))
+        advanceUntilIdle()
+        assertNull(vm.state.value.revealedPlace)
     }
 
     @Test

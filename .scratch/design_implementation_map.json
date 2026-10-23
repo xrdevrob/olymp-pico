@@ -396,7 +396,7 @@
         "ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()",
         "FOLLOW_EASE = 0.035f",
         "FRAME_MS = 16L",
-        "_state.update { it.copy(playing = false, selectedWaypoint = finish) }"
+        "it.copy(playing = false, selectedWaypoint = finish, arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }))"
       ],
       "design_refs": [
         "action:toggle-play"
@@ -915,7 +915,7 @@
         "WaypointPopover"
       ],
       "evidence": [
-        "Text(kindLabel, style = PicoTheme.typography.labelSmall"
+        "style = if (arrivalSummary != null) PicoTheme.typography.titleSmall else PicoTheme.typography.labelSmall"
       ],
       "design_refs": [
         "node:popover-kind"
@@ -963,7 +963,7 @@
         "WaypointPopover"
       ],
       "evidence": [
-        "Button(colors = OlympButtons.colors(), onClick = it) { Text(stringResource(R.string.place_view)) }"
+        "Text(if (countdown != null) stringResource(R.string.arrival_stand_here, countdown) else stringResource(R.string.place_view))"
       ],
       "design_refs": [
         "node:place-view-button"

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -39,6 +40,7 @@ import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.ambientintent.olymp.ui.theme.OlympButtons
+import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.explore.HANDOVER_HOLD_MS
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
@@ -186,6 +188,10 @@ internal fun TrailLandscape(
     onRotateMap: (Float) -> Unit,
     /** Opens a milestone's place scene (immersive, see PlaceStage). */
     onShowPlace: (Int) -> Unit,
+    /** The summit moment: the finish's popover celebrates and counts down to its scene. */
+    arrival: Arrival? = null,
+    walkingMinutes: Int = 0,
+    onStayOnMap: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -290,13 +296,19 @@ internal fun TrailLandscape(
                         val pinLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
                         if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
+                                val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
-                                    kindLabel = kindLabel,
+                                    kindLabel = if (arrived != null) stringResource(R.string.arrival_label) else kindLabel,
                                     name = milestone.name.text(),
                                     elevationM = milestone.elevationM,
                                     distanceKm = milestone.distanceKm,
                                     onDismiss = onDismissWaypoint,
                                     onViewPlace = if (milestone.splat != null) ({ onShowPlace(index) }) else null,
+                                    arrivalSummary = arrived?.let {
+                                        stringResource(R.string.arrival_summary, km(hike.distanceKm), meters(hike.ascentM), duration(walkingMinutes))
+                                    },
+                                    countdown = arrived?.secondsLeft,
+                                    onStayOnMap = onStayOnMap,
                                 )
                             }
                         }
@@ -613,6 +625,10 @@ private fun WaypointPopover(
     distanceKm: Double,
     onDismiss: () -> Unit,
     onViewPlace: (() -> Unit)?,
+    /** Arrival only: what the hike took, and seconds left before its scene opens (null: no countdown). */
+    arrivalSummary: String? = null,
+    countdown: Int? = null,
+    onStayOnMap: () -> Unit = {},
 ) {
     SpatialPopup(
         onDismissRequest = onDismiss,
@@ -626,7 +642,13 @@ private fun WaypointPopover(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(kindLabel, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, modifier = Modifier.weight(1f))
+                // On arrival the label is the moment's headline.
+                Text(
+                    kindLabel,
+                    style = if (arrivalSummary != null) PicoTheme.typography.titleSmall else PicoTheme.typography.labelSmall,
+                    color = if (arrivalSummary != null) PicoTheme.colorScheme.labelPrimary else PicoTheme.colorScheme.labelTertiary,
+                    modifier = Modifier.weight(1f),
+                )
                 SheetCloseButton(onClose = onDismiss)
             }
             Text(name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -637,12 +659,27 @@ private fun WaypointPopover(
                     color = PicoTheme.colorScheme.labelSecondary,
                 )
             }
-            Text(
-                stringResource(R.string.waypoint_distance, km(distanceKm)),
-                style = PicoTheme.typography.bodyLarge,
-                color = PicoTheme.colorScheme.labelSecondary,
-            )
-            onViewPlace?.let { Button(colors = OlympButtons.colors(), onClick = it) { Text(stringResource(R.string.place_view)) } }
+            if (arrivalSummary != null) {
+                Text(arrivalSummary, style = PicoTheme.typography.bodyLarge, color = PicoTheme.colorScheme.labelSecondary)
+            } else {
+                Text(
+                    stringResource(R.string.waypoint_distance, km(distanceKm)),
+                    style = PicoTheme.typography.bodyLarge,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                )
+            }
+            onViewPlace?.let { view ->
+                Column(Modifier.padding(top = 4.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(colors = OlympButtons.colors(), onClick = view, modifier = if (countdown != null) Modifier.fillMaxWidth() else Modifier) {
+                        Text(if (countdown != null) stringResource(R.string.arrival_stand_here, countdown) else stringResource(R.string.place_view))
+                    }
+                    if (countdown != null) {
+                        Button(colors = OlympButtons.colors(), onClick = onStayOnMap, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.arrival_stay))
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -101,4 +101,8 @@
     <string name="story_source">据温珀《阿尔卑斯攀登记》（1871）改写</string>
     <string name="place_mode_3d">三维</string>
     <string name="place_mode_panorama">全景</string>
+    <string name="arrival_label">已到达</string>
+    <string name="arrival_summary">%1$s · 爬升 %2$s · 步行 %3$s</string>
+    <string name="arrival_stand_here">身临其境（%1$d）</string>
+    <string name="arrival_stay">留在地图</string>
 </resources>

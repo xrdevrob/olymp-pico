@@ -46,6 +46,15 @@ class ExploreViewModel(
         // put: its bar is still on screen, but switching country or mountain then would explore a
         // different mountain than the one sinking.
         if (_state.value.exploreRequested && event.changesCarousel()) return
+        // The arrival countdown only runs while the viewer just watches: anything they do stops it.
+        if (_state.value.arrival?.secondsLeft != null && event.keepsArrivalCountdown().not()) stopArrivalCountdown()
+        // Leaving the finish (or the hike) ends the arrival altogether.
+        when (event) {
+            is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel, ExploreEvent.TogglePlay,
+            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.StartStory, is ExploreEvent.ShowPlace ->
+                if (_state.value.arrival != null) _state.update { it.copy(arrival = null) }
+            else -> Unit
+        }
         // Anything that takes over the hike view stops playback; the user's own scrub pauses it.
         when (event) {
             is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
@@ -172,6 +181,7 @@ class ExploreViewModel(
 
             ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
 
+            ExploreEvent.StayOnMap -> Unit // the countdown already stopped above
             ExploreEvent.Retry -> load()
 
             ExploreEvent.StartStory -> {
@@ -249,11 +259,31 @@ class ExploreViewModel(
                     )
                 }
             }
-            // Arrival: open the finish waypoint. Its scene surrounds the viewer, so it opens only
-            // when they choose "View in 3D" there.
-            val finish = hike.milestones.lastIndex.takeIf { it >= 0 }
-            _state.update { it.copy(playing = false, selectedWaypoint = finish) }
+            // Arrival, the summit moment: the finish popover celebrates and counts down to its scene
+            // around the viewer. The countdown is visible and any action stops it, so the immersive
+            // scene never opens by surprise.
+            val finish = hike.milestones.lastIndex.takeIf { it >= 0 } ?: return@launch
+            val hasScene = hike.milestones[finish].splat != null
+            _state.update {
+                it.copy(playing = false, selectedWaypoint = finish, arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }))
+            }
+            if (hasScene) arrivalJob = viewModelScope.launch {
+                for (left in ARRIVAL_COUNTDOWN_S downTo 1) {
+                    _state.update { s -> s.copy(arrival = s.arrival?.copy(secondsLeft = left)) }
+                    delay((1000 * AnimClock.scale).toLong())
+                }
+                arrivalJob = null
+                onEvent(ExploreEvent.ShowPlace(finish))
+            }
         }
+    }
+
+    private var arrivalJob: Job? = null
+
+    private fun stopArrivalCountdown() {
+        arrivalJob?.cancel()
+        arrivalJob = null
+        _state.update { s -> s.copy(arrival = s.arrival?.copy(secondsLeft = null)) }
     }
 
     private fun stopPlayback() {
@@ -357,3 +387,12 @@ private fun ExploreEvent.changesCarousel() = when (this) {
     is ExploreEvent.TapItem, ExploreEvent.RequestExplore -> true
     else -> false
 }
+
+/** Events that leave the arrival countdown running: the map turning on its own, script pauses. */
+private fun ExploreEvent.keepsArrivalCountdown() = when (this) {
+    is ExploreEvent.Wait, is ExploreEvent.ShowPlace -> true
+    else -> false
+}
+
+/** Seconds the summit moment counts down before stepping into the finish's scene. */
+private const val ARRIVAL_COUNTDOWN_S = 4

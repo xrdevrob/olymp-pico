@@ -105,4 +105,8 @@
     <string name="story_source">Retold from Whymper, Scrambles Amongst the Alps (1871)</string>
     <string name="place_mode_3d">3D</string>
     <string name="place_mode_panorama">Panorama</string>
+    <string name="arrival_label">You made it</string>
+    <string name="arrival_summary">%1$s · ↑ %2$s · %3$s walking</string>
+    <string name="arrival_stand_here">Stand here (%1$d)</string>
+    <string name="arrival_stay">Stay on map</string>
 </resources>

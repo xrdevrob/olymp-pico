@@ -39,6 +39,8 @@ data class ExploreUiState(
     val plan: HikePlanUseCase.Plan? = null,
     /** The planner window was asked for (the screen opens it, then clears this). */
     val planOpen: Boolean = false,
+    /** Play the hike reached the finish: its popover celebrates, and counts down to its scene. */
+    val arrival: Arrival? = null,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
     val revealedPlace: Int? = null,
     /** Explore was asked for: the carousel plays its morph, then sends [ExploreEvent.ExploreFront]. */
@@ -80,7 +82,15 @@ data class StoryUiState(
     val playing: Boolean = false,
 )
 
+/**
+ * The summit moment. [finish] is the finish milestone's index; [secondsLeft] counts down to opening
+ * its place scene around the viewer, null once the viewer chose to stay (or the finish has no scene).
+ */
+data class Arrival(val finish: Int, val secondsLeft: Int?)
+
 sealed interface ExploreEvent {
+    /** Arrival: stop the countdown and stay on the map. */
+    data object StayOnMap : ExploreEvent
     data class SelectCountry(val country: Country) : ExploreEvent
     /** Rotate by whole items, e.g. ±1 from a swipe. */
     data class RotateBy(val steps: Int) : ExploreEvent

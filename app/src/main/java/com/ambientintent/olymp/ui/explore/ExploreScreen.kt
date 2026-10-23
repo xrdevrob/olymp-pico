@@ -367,6 +367,9 @@ private fun LandscapeLayer(
             onLoadFailed = { failed = true },
             onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
             onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
+            arrival = state.arrival.takeIf { visible },
+            walkingMinutes = state.progress?.totalMinutes ?: 0,
+            onStayOnMap = { onEvent(ExploreEvent.StayOnMap) },
         )
     }
 }

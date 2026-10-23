@@ -78,7 +78,7 @@ add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectWaypoint -> _st
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }"], ["action:dismiss-waypoint"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }"], ["action:rotate-map"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ResetMapNorth -> _state.update", "((it.mapRotationDeg % 360f) + 540f) % 360f - 180f"], ["action:reset-map-north"])
-add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "_state.update { it.copy(playing = false, selectedWaypoint = finish) }"], ["action:toggle-play"])
+add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "it.copy(playing = false, selectedWaypoint = finish, arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }))"], ["action:toggle-play"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.StepDeparture -> _state.update", "HikePlanUseCase.DEPARTURE_STEP_MIN", "coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)"], ["action:step-departure"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.ShowPlace -> _state.update", "it.copy(revealedPlace = event.index, selectedWaypoint = null)"], ["action:show-place"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }"], ["action:hide-place"])
@@ -136,11 +136,11 @@ add(PL, ["PlacePanel"], ["R.string.place_credit, args.creditAuthor, args.creditL
 add(PL, ["PlacePanel"], ["Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
 add(TL, ["WaypointPopover"], ["SpatialPopup(", "VerticalPlacement.above(offset = (-8).dp)", "defaultMinWidth = 220.dp"], ["node:waypoint-popover"])
 add(TL, ["WaypointPopover"], ["Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)"], ["node:popover-body"])
-add(TL, ["WaypointPopover"], ["Text(kindLabel, style = PicoTheme.typography.labelSmall"], ["node:popover-kind"])
+add(TL, ["WaypointPopover"], ["style = if (arrivalSummary != null) PicoTheme.typography.titleSmall else PicoTheme.typography.labelSmall"], ["node:popover-kind"])
 add(TL, ["WaypointPopover"], ["Text(name, style = PicoTheme.typography.titleMedium"], ["node:popover-name"])
 add(TL, ["WaypointPopover"], ["R.string.waypoint_elevation, meters(it)"], ["node:popover-elevation"])
 add(TL, ["WaypointPopover"], ["R.string.waypoint_distance, km(distanceKm)"], ["node:popover-distance"])
-add(TL, ["WaypointPopover"], ["Button(colors = OlympButtons.colors(), onClick = it) { Text(stringResource(R.string.place_view)) }"], ["node:place-view-button"])
+add(TL, ["WaypointPopover"], ["Text(if (countdown != null) stringResource(R.string.arrival_stand_here, countdown) else stringResource(R.string.place_view))"], ["node:place-view-button"])
 
 CSt = C + "ControlStrip.kt"
 add(CSt, ["ControlStrip"], ["modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)",
