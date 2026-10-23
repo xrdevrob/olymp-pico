@@ -42,6 +42,7 @@ import com.ambientintent.olymp.ui.explore.components.CreditsSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
+import com.ambientintent.olymp.ui.explore.components.StoryBar
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
 import com.ambientintent.olymp.ui.explore.components.rememberLandscapePreloader
@@ -165,7 +166,7 @@ internal fun ExploreContent(
                     VolumeBar {
                         when (val mode = state.mode) {
                             ExploreMode.Carousel -> CarouselBarContent(state, onEvent, onOpenCredits = { creditsOpen = true })
-                            is ExploreMode.Hike -> HikeStrip(state, mode, compact, onEvent)
+                            is ExploreMode.Hike -> if (state.story != null) StoryStrip(state, mode, compact, onEvent) else HikeStrip(state, mode, compact, onEvent)
                             else -> Unit
                         }
                     }
@@ -220,6 +221,25 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         playing = state.playing,
         onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
         onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
+        onOpenStory = { onEvent(ExploreEvent.StartStory) },
+    )
+}
+
+@Composable
+private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit) {
+    val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
+    val story = mountain.hike?.story ?: return
+    val told = state.story ?: return
+    StoryBar(
+        mountain = mountain,
+        story = story,
+        chapter = told.chapter,
+        playing = told.playing,
+        compact = compact,
+        onExit = { onEvent(ExploreEvent.ExitStory) },
+        onStep = { onEvent(ExploreEvent.StoryStep(it)) },
+        onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
+        onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
     )
 }
 
@@ -338,7 +358,9 @@ private fun LandscapeLayer(
             visible = { (live().mode as? ExploreMode.Hike)?.mountainId == mountain.id },
             // Staged at the angle the hike opens at, so it rises without turning.
             rotationDeg = { if (live().mode is ExploreMode.Hike) live().mapRotationDeg else opening },
-            position = { live().progress?.position },
+            position = { live().story?.position ?: live().progress?.position },
+            // Story mode: which chapter is told and how far the party has come (null: the trail view).
+            storyAt = { live().story?.let { it.chapter to it.fraction } },
             selectedWaypoint = state.selectedWaypoint.takeIf { visible },
             onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
             onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },

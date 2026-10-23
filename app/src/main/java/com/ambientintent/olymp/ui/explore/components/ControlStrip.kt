@@ -20,6 +20,7 @@ import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
+import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
@@ -48,6 +49,8 @@ internal fun ControlStrip(
     playing: Boolean,
     onTogglePlay: () -> Unit,
     onOpenPlan: () -> Unit,
+    /** Opens the hike's story; null for hikes without one. */
+    onOpenStory: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -74,6 +77,9 @@ internal fun ControlStrip(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+            }
+            if (onOpenStory != null && hike.story != null) {
+                Button(colors = OlympButtons.colors(), onClick = onOpenStory) { Text(hike.story.title.text(), maxLines = 1) }
             }
             val planLabel = stringResource(R.string.plan_open)
             IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan) {

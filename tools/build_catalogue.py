@@ -19,6 +19,7 @@ import numpy as np
 
 from hike_data import bilinear, climb, elevation_grid, load_hike_data, route_profile, route_xz, tile_to_lonlat
 from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
+from hike_stories import STORIES
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "assets-src/models/manifest.json"
@@ -199,6 +200,106 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "routeModel": route_model_points(data, entry["frame"], size),
         # Geographic north as a unit vector in the landscape model's x/z plane (for the compass).
         "northXZ": entry["frame"]["northXZ"],
+        **({"story": story_entry(STORIES[entry["id"]], data, entry["frame"], size)} if entry["id"] in STORIES else {}),
+    }
+
+
+STORY_SAMPLES = 160
+RIDGE_SEARCH_M = 120.0  # half-width searched either side of the straight line for the crest
+RIDGE_PULL_M = 90.0     # how strongly the trace prefers the straight line over a higher point off it
+
+
+def trace_ridge(data: dict, start, end, steps: int = 60) -> np.ndarray:
+    """Crest between two tile points: at each step along the straight line, the highest point across
+    it (within RIDGE_SEARCH_M, mildly pulled towards the line), then lightly smoothed."""
+    grid = elevation_grid(data)
+    tile_w, tile_d = data["tile"]["horizontalMeters"]
+    a, b = np.asarray(start, float), np.asarray(end, float)
+    v = b - a
+    along = v * [tile_w, tile_d]
+    across = np.array([-along[1], along[0]]) / np.hypot(*along)
+    offsets = np.linspace(-RIDGE_SEARCH_M, RIDGE_SEARCH_M, 49)
+    pts = []
+    for t in np.linspace(0.0, 1.0, steps):
+        p = a + v * t
+        cand = p + np.outer(offsets, across / [tile_w, tile_d])
+        score = bilinear(grid, cand[:, 0], cand[:, 1]) + 5.0 * np.exp(-(offsets / RIDGE_PULL_M) ** 2)
+        # Ends stay exactly on the given points.
+        pts.append(a if t == 0.0 else b if t == 1.0 else cand[int(np.argmax(score))])
+    pts = np.array(pts)
+    smooth = pts.copy()
+    smooth[1:-1] = (pts[:-2] + 2 * pts[1:-1] + pts[2:]) / 4.0
+    return smooth
+
+
+def story_entry(story: dict, data: dict, frame: dict, size: list[float]) -> dict:
+    """Story route, chapters, pins and the fall line for one hike (tools/hike_stories.py)."""
+    grid = elevation_grid(data)
+    tile_w, tile_d = data["tile"]["horizontalMeters"]
+    xs, zs, _ = route_xz(data)
+    trail = np.stack([xs, zs], axis=1)
+    hut, summit = trail[-1], [data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]]
+    up = trace_ridge(data, hut, summit)
+    legs = {"approach": trail, "up": up, "down": up[::-1], "out": trail[::-1]}
+    # One polyline through all legs, with each leg's index range.
+    points, ranges = [], {}
+    for name in ("approach", "up", "down", "out"):
+        start = len(points)
+        points.extend(legs[name] if not points else legs[name][1:])
+        ranges[name] = (start, len(points) - 1)
+    points = np.array(points)
+    dist = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(points[:, 0]) * tile_w, np.diff(points[:, 1]) * tile_d))])
+    elev = bilinear(grid, points[:, 0], points[:, 1])
+
+    def station(leg: str, where) -> int:
+        lo, hi = ranges[leg]
+        if where == "start":
+            return lo
+        if where == "end":
+            return hi
+        # First point on the leg at or past the elevation, in the leg's direction of travel.
+        rising = elev[hi] > elev[lo]
+        for i in range(lo, hi + 1):
+            if (elev[i] >= where) if rising else (elev[i] <= where):
+                return i
+        raise AssertionError((leg, where))
+
+    stations = {name: station(leg, where) for name, leg, where in story["stations"]}
+    fraction = {name: round(float(dist[i] / dist[-1]), 4) for name, i in stations.items()}
+    assert list(fraction.values()) == sorted(fraction.values()), fraction
+
+    def model(p) -> list[float]:
+        return model_point(data, frame, size, p[0], p[1], bilinear(grid, p[0], p[1]))
+
+    targets = np.linspace(0.0, dist[-1], STORY_SAMPLES)
+    route = [model((np.interp(t, dist, points[:, 0]), np.interp(t, dist, points[:, 1]))) for t in targets]
+
+    # The fall: straight down the north face from its station until the glacier's elevation.
+    fall = story["fall"]
+    start = points[stations[fall["from"]]]
+    north = np.asarray(data["tile"]["localNorth"], float)
+    line = [start]
+    while bilinear(grid, *line[-1]) > fall["toElevation"]:
+        line.append(line[-1] + north * [20.0 / tile_w, 20.0 / tile_d])
+        assert len(line) < 200, "fall line never reaches the glacier"
+    places = {name: points[i] for name, i in stations.items()} | {"glacier": line[-1]}
+
+    chapters = story["chapters"]
+    for c in chapters:
+        for key in ("timeEn", "timeZh", "titleEn", "titleZh", "bodyEn", "bodyZh"):
+            assert c[key] and len(c[key]) <= (420 if key.startswith("body") else 40), (story["id"], key)
+    return {
+        "id": story["id"],
+        "titleEn": story["titleEn"],
+        "titleZh": story["titleZh"],
+        "routeModel": route,
+        "chapters": [{**{k: v for k, v in c.items() if k != "at"}, "at": fraction[c["at"]]} for c in chapters],
+        "pins": [
+            {"kind": kind, "nameEn": en, "nameZh": zh, "fromChapter": chapter, "model": model(places[name])}
+            for name, chapter, kind, en, zh in story["pins"]
+        ],
+        "lines": [{"fromChapter": fall["fromChapter"], "model": [model(p) for p in line]}],
+        "sources": story["sources"],
     }
 
 

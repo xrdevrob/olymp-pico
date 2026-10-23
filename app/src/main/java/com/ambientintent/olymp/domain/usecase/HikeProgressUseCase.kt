@@ -48,16 +48,7 @@ class HikeProgressUseCase {
         if (hike.distanceKm <= 0.0) 0f else (milestone.distanceKm / hike.distanceKm).toFloat().coerceIn(0f, 1f)
 
     /** Route samples are evenly spaced by distance, so a fraction maps linearly onto them. */
-    internal fun positionAt(route: List<ModelPoint>, fraction: Float): ModelPoint? {
-        if (route.isEmpty()) return null
-        val t = fraction * (route.size - 1)
-        val i = t.toInt().coerceAtMost(route.size - 2).coerceAtLeast(0)
-        if (route.size == 1) return route[0]
-        val a = route[i]
-        val b = route[i + 1]
-        val k = t - i
-        return ModelPoint(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k)
-    }
+    internal fun positionAt(route: List<ModelPoint>, fraction: Float): ModelPoint? = routePositionAt(route, fraction)
 
     internal fun elevationAt(hike: Hike, distanceKm: Double): Int {
         val p = hike.profile
@@ -101,4 +92,16 @@ class HikeProgressUseCase {
         val vertical = ascentM / 400.0 * 60.0 + descentM / 800.0 * 60.0
         return max(horizontal, vertical) + min(horizontal, vertical) / 2.0
     }
+}
+
+/** Position [fraction] (0..1) of the way along [route], whose samples are evenly spaced by distance. */
+internal fun routePositionAt(route: List<ModelPoint>, fraction: Float): ModelPoint? {
+    if (route.isEmpty()) return null
+    if (route.size == 1) return route[0]
+    val t = fraction.coerceIn(0f, 1f) * (route.size - 1)
+    val i = t.toInt().coerceIn(0, route.size - 2)
+    val a = route[i]
+    val b = route[i + 1]
+    val k = t - i
+    return ModelPoint(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k)
 }

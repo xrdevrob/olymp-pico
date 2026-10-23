@@ -33,6 +33,9 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.StoryPinKind
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
 import com.ambientintent.olymp.ui.theme.OlympColors
@@ -111,6 +114,15 @@ private const val MAP_DRAG_DEG_PER_DP = 0.35f
 
 
 private fun waypointId(index: Int) = "waypoint-$index"
+private fun storyPinId(index: Int) = "story-pin-$index"
+
+// Story mode: a dot every few route samples traces where the party has been; dots in world metres.
+private const val STORY_DOT_EVERY = 2
+private const val STORY_DOT_DIAMETER_M = 0.0045f
+private const val STORY_DOT_LIFT_M = 0.002f
+
+/** A dot of the story's path: shown once the party has passed [at], or from [fromChapter] on. */
+private class StoryDot(val entity: Entity, val at: Float?, val fromChapter: Int)
 
 /** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
 private class LandscapeScene {
@@ -126,6 +138,9 @@ private class LandscapeScene {
     var turnVelocity = 0f
     var hitBox: Entity? = null
     val markers = mutableListOf<Entity>()
+    val storyDots = mutableListOf<StoryDot>()
+    /** Story mode: chapter told and the party's place on the story route; null in the trail view. */
+    var storyAt: Pair<Int, Float>? = null
     var fit = 1f
     var appear = 0f
     /** Entering: fully opaque from the first (flat) frame; exiting fades out at the end of the sink. */
@@ -159,6 +174,8 @@ internal fun TrailLandscape(
      *  hiker position, read on every tick of the map's own timer. */
     rotationDeg: () -> Float,
     position: () -> ModelPoint?,
+    /** Story mode (chapter, 0..1 along the story route), or null for the trail view; read per tick. */
+    storyAt: () -> Pair<Int, Float>?,
     selectedWaypoint: Int?,
     onSelectWaypoint: (Int) -> Unit,
     onDismissWaypoint: () -> Unit,
@@ -178,6 +195,8 @@ internal fun TrailLandscape(
     // to the map and would float, full size, at the view's default spot.
     var markersShown by remember(hike.id) { mutableStateOf(false) }
     var readyAt by remember(hike.id) { mutableStateOf(0L) }
+    // Chapter told in story mode (null: trail view), for the pins and waypoints shown.
+    var storyChapter by remember(hike.id) { mutableStateOf<Int?>(null) }
 
     Box(
         modifier
@@ -226,6 +245,12 @@ internal fun TrailLandscape(
                         scene.markers += it
                     }
                 }
+                hike.story?.pins?.forEachIndexed { index, pin ->
+                    attachments.entity(storyPinId(index))?.let {
+                        root.addChild(placeMarker(it, pin.model, size))
+                        scene.markers += it
+                    }
+                }
                 // The hiker: a glossy blue ball hovering over the trail, pulsing, with a soft shadow below.
                 val hiker = Entity()
                 root.addChild(placeMarker(hiker, position() ?: hike.route.first(), size))
@@ -260,7 +285,7 @@ internal fun TrailLandscape(
                             MilestoneKind.Waypoint -> stringResource(R.string.waypoint_n, number)
                         }
                         val pinLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
-                        if (markersShown) WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) }) {
+                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 WaypointPopover(
                                     kindLabel = kindLabel,
@@ -274,8 +299,43 @@ internal fun TrailLandscape(
                         }
                     }
                 }
+                hike.story?.pins?.forEachIndexed { index, pin ->
+                    AttachmentPanel(id = storyPinId(index)) {
+                        val chapter = storyChapter
+                        if (markersShown && chapter != null && chapter >= pin.fromChapter) {
+                            StoryPinMarker(name = pin.name.text(), loss = pin.kind == StoryPinKind.Loss)
+                        }
+                    }
+                }
             },
         )
+    }
+
+    // Story mode's path dots, made once the map is up (only hikes with a story have them).
+    LaunchedEffect(ready) {
+        val story = hike.story
+        val root = scene.root
+        if (!ready || story == null || root == null) return@LaunchedEffect
+        suspend fun template(name: String) = runCatching { Entity.loadSuspend(uriString = "asset://models/$name.glb") }.getOrNull()
+        val path = template("story-dot") ?: return@LaunchedEffect
+        val loss = template("story-dot-loss") ?: path
+        fun dot(model: Entity, p: ModelPoint, at: Float?, fromChapter: Int) {
+            val sphere = model.clone(Entity.CloneOptions()) ?: return
+            val d = STORY_DOT_DIAMETER_M
+            sphere.components[TransformComponent::class.java]?.apply {
+                setScaleVector(Vector3(d, d, d))
+                setPosition(Vector3(0f, STORY_DOT_LIFT_M + d / 2f, 0f))
+            }
+            val holder = Entity()
+            holder.addChild(sphere)
+            holder.enabled = false
+            root.addChild(placeMarker(holder, p, scene.size))
+            scene.storyDots += StoryDot(holder, at, fromChapter)
+        }
+        val last = story.route.lastIndex.coerceAtLeast(1)
+        story.route.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(path, p, i / last.toFloat(), 0) }
+        story.lines.forEach { line -> line.model.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(loss, p, null, line.fromChapter) } }
+        applyTransform(scene)
     }
 
     // Rise while [visible], sink when it turns false. It is polled on a timer, not taken from
@@ -301,6 +361,7 @@ internal fun TrailLandscape(
     // which slows to about 1 Hz in a volume; the latest state is read directly, not via recomposition.
     val currentRotation by rememberUpdatedState(rotationDeg)
     val currentPosition by rememberUpdatedState(position)
+    val currentStoryAt by rememberUpdatedState(storyAt)
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
@@ -320,6 +381,8 @@ internal fun TrailLandscape(
                 scene.hiker?.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
             }
             animateHiker(scene, now)
+            scene.storyAt = currentStoryAt()
+            if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
             applyTransform(scene)
@@ -401,6 +464,13 @@ private fun applyTransform(scene: LandscapeScene) {
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
         }
     }
+    // Story dots: the path behind the party, and lines from their chapter on; none in the trail view.
+    val story = scene.storyAt
+    scene.storyDots.forEach { dot ->
+        val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f } ?: (story.first >= dot.fromChapter))
+        dot.entity.enabled = markersOn && passed
+        dot.entity.components[TransformComponent::class.java]?.setScaleVector(Vector3(show / s, show / sy, show / s))
+    }
 }
 
 /**
@@ -462,6 +532,28 @@ private fun modelPosition(p: ModelPoint, size: Vector3) =
 private fun placeMarker(panel: Entity, p: ModelPoint, size: Vector3): Entity {
     panel.components[TransformComponent::class.java]?.setPosition(modelPosition(p, size))
     return panel
+}
+
+/**
+ * A story place: a glass label on a stem, with a peach dot (a red one where the party was lost).
+ * Laid out like [WaypointMarker], with the stem's foot at the centre on the terrain point.
+ */
+@Composable
+private fun StoryPinMarker(name: String, loss: Boolean) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(
+            Modifier.background(PicoTheme.colorScheme.fillSecondary, RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Canvas(Modifier.size(10.dp)) { drawCircle(color = if (loss) OlympColors.gradeSteep else OlympColors.waypointPeach) }
+            Text(name, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+        }
+        Canvas(Modifier.size(width = 2.dp, height = STEM_DP.dp)) {
+            drawRect(color = OlympColors.trailOutline, alpha = 0.85f)
+        }
+        Spacer(Modifier.size(32.dp + STEM_DP.dp))
+    }
 }
 
 /**

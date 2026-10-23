@@ -126,6 +126,13 @@ def main() -> None:
     write_glb(OUT / "hiker-halo.glb", "hiker-halo", sphere(), alpha=0.6, roughness=0.6, color=blue,
               emissive=[c * 0.5 for c in blue])
     write_glb(OUT / "hiker-shadow.glb", "hiker-shadow", sphere(), alpha=0.32, roughness=1.0, color=[0.0, 0.0, 0.02])
+    # Story mode: dots tracing the party's path (white) and the fall (red), lit so they read on snow and rock.
+    white = [0.95, 0.93, 0.9]
+    write_glb(OUT / "story-dot.glb", "story-dot", sphere(), alpha=1.0, roughness=0.5, color=white,
+              emissive=[c * 0.35 for c in white], blend=False)
+    red = [0.8, 0.07, 0.05]
+    write_glb(OUT / "story-dot-loss.glb", "story-dot-loss", sphere(), alpha=1.0, roughness=0.5, color=red,
+              emissive=[c * 0.35 for c in red], blend=False)
 
 
 if __name__ == "__main__":

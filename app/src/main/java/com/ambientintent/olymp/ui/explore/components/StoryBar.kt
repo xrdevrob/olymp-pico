@@ -1,0 +1,134 @@
+package com.ambientintent.olymp.ui.explore.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.Story
+import com.ambientintent.olymp.ui.theme.OlympButtons
+import com.ambientintent.olymp.ui.theme.OlympColors
+import com.pico.spatial.ui.design.Icon
+import com.pico.spatial.ui.design.IconButton
+import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.design.Text
+import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
+
+private const val CHAPTER_DOT_DP = 12f
+private const val CHAPTER_HIT_DP = 32f
+// Room for the longest chapter, so the bar keeps its size from chapter to chapter.
+private const val BODY_MIN_LINES = 4
+
+/**
+ * Story mode's bar, in place of the hike's control strip: the chapter being told, with previous,
+ * play and next, and one dot per chapter to jump to it.
+ */
+@Composable
+internal fun StoryBar(
+    mountain: Mountain,
+    story: Story,
+    chapter: Int,
+    playing: Boolean,
+    compact: Boolean,
+    onExit: () -> Unit,
+    onStep: (Int) -> Unit,
+    onGoTo: (Int) -> Unit,
+    onTogglePlay: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val current = story.chapters[chapter]
+    Column(
+        modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onExit) {
+                Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.story_exit))
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.story_heading, mountain.name.text(), story.title.text()),
+                    style = PicoTheme.typography.titleMedium,
+                    color = PicoTheme.colorScheme.labelPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(R.string.story_chapter_of, chapter + 1, story.chapters.size, current.time.text()),
+                    style = PicoTheme.typography.labelSmall,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    maxLines = 1,
+                )
+            }
+            IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(-1) }, enabled = chapter > 0) {
+                Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.story_previous))
+            }
+            IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
+                Icon(
+                    painter = painterResource(if (playing) R.drawable.ic_player_pause else R.drawable.ic_player_play),
+                    contentDescription = stringResource(if (playing) R.string.story_pause else R.string.story_play),
+                )
+            }
+            IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(1) }, enabled = chapter < story.chapters.lastIndex) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_left),
+                    contentDescription = stringResource(R.string.story_next),
+                    modifier = Modifier.rotate(180f),
+                )
+            }
+        }
+        Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(current.title.text(), style = PicoTheme.typography.titleLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+            Text(
+                current.body.text(),
+                style = PicoTheme.typography.bodyLarge,
+                color = PicoTheme.colorScheme.labelSecondary,
+                minLines = BODY_MIN_LINES,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                story.chapters.indices.forEach { index -> ChapterDot(index, chapter, onGoTo) }
+                Box(Modifier.weight(1f))
+                Text(
+                    stringResource(R.string.story_source),
+                    style = PicoTheme.typography.labelSmall,
+                    color = PicoTheme.colorScheme.labelTertiary,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+/** A chapter's dot: filled once told, ringed when it is the current one. */
+@Composable
+private fun ChapterDot(index: Int, current: Int, onGoTo: (Int) -> Unit) {
+    val label = stringResource(R.string.story_go_to, index + 1)
+    Box(
+        Modifier.size(CHAPTER_HIT_DP.dp).spatialHoverEffect().clickable { onGoTo(index) }.semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        val told = index <= current
+        val fill = if (told) OlympColors.waypointPeach else OlympColors.placeholderStone
+        Canvas(Modifier.size(CHAPTER_DOT_DP.dp)) {
+            drawCircle(color = fill)
+            if (index == current) drawCircle(color = OlympColors.trailOutline, radius = size.minDimension / 2f + 3.dp.toPx(), style = Stroke(1.5.dp.toPx()))
+        }
+    }
+}

@@ -258,4 +258,54 @@ class ExploreViewModelTest {
         vm.onEvent(ExploreEvent.StepDeparture(-100))
         assertEquals(4 * 60, vm.state.value.departureMinutes)
     }
+
+    @Test
+    fun `the Matterhorn story walks the party chapter by chapter and ends with the hike`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn
+        vm.onEvent(ExploreEvent.StartStory)
+        val story = vm.state.value.activeMountain?.hike?.story!!
+        assertEquals(0, vm.state.value.story?.chapter)
+        assertEquals(false, vm.state.value.story?.playing)
+
+        vm.onEvent(ExploreEvent.StoryStep(1))
+        assertEquals(1, vm.state.value.story?.chapter)
+        advanceTimeBy(10_000)
+        assertEquals(story.chapters[1].at, vm.state.value.story!!.fraction, 1e-4f)
+
+        vm.onEvent(ExploreEvent.StoryGoTo(99)) // clamped to the last chapter
+        assertEquals(story.chapters.lastIndex, vm.state.value.story?.chapter)
+
+        vm.onEvent(ExploreEvent.ExitStory)
+        assertNull(vm.state.value.story)
+        assertNotNull(vm.state.value.progress)
+    }
+
+    @Test
+    fun `story play reads each chapter and moves on, and leaving the hike stops it`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.StartStory)
+        vm.onEvent(ExploreEvent.StoryTogglePlay)
+        assertEquals(true, vm.state.value.story?.playing)
+        advanceTimeBy(21_000) // longer than any chapter's reading time
+        assertEquals(1, vm.state.value.story?.chapter)
+
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        assertNull(vm.state.value.story)
+        advanceUntilIdle()
+        assertNull(vm.state.value.story)
+    }
+
+    @Test
+    fun `hikes without a story ignore it`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.BringToFront(1)) // Eiger
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.StartStory)
+        assertNull(vm.state.value.story)
+    }
 }

@@ -14,6 +14,11 @@ import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.PhotoCredit
 import com.ambientintent.olymp.domain.model.PlaceSplat
 import com.ambientintent.olymp.domain.model.ProfilePoint
+import com.ambientintent.olymp.domain.model.Story
+import com.ambientintent.olymp.domain.model.StoryChapter
+import com.ambientintent.olymp.domain.model.StoryLine
+import com.ambientintent.olymp.domain.model.StoryPin
+import com.ambientintent.olymp.domain.model.StoryPinKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -95,6 +100,7 @@ object CatalogueParser {
         val startLatLon: List<Double>,
         val timeZone: String,
         val facts: FactsDto,
+        val story: StoryDto? = null,
     ) {
         fun toDomain() = Hike(
             id = id,
@@ -116,8 +122,64 @@ object CatalogueParser {
             startLon = startLatLon[1],
             timeZone = timeZone,
             facts = facts.toDomain(),
+            story = story?.toDomain(),
         )
     }
+
+    @Serializable
+    private data class StoryDto(
+        val id: String,
+        val titleEn: String,
+        val titleZh: String,
+        val routeModel: List<List<Float>>,
+        val chapters: List<StoryChapterDto>,
+        val pins: List<StoryPinDto> = emptyList(),
+        val lines: List<StoryLineDto> = emptyList(),
+        val sources: List<String> = emptyList(),
+    ) {
+        fun toDomain() = Story(
+            id = id,
+            title = LocalizedText(titleEn, titleZh),
+            route = routeModel.map { it.toModelPoint() }.also { require(it.size >= 2) { "Story $id needs a route" } },
+            chapters = chapters.map { it.toDomain() }.also { list ->
+                require(list.isNotEmpty() && list.zipWithNext().all { (a, b) -> a.at <= b.at }) { "Story $id chapters must run forward" }
+            },
+            pins = pins.map { it.toDomain() },
+            lines = lines.map { line -> StoryLine(line.fromChapter, line.model.map { it.toModelPoint() }) },
+            sources = sources,
+        )
+    }
+
+    @Serializable
+    private data class StoryChapterDto(
+        val timeEn: String,
+        val timeZh: String,
+        val titleEn: String,
+        val titleZh: String,
+        val bodyEn: String,
+        val bodyZh: String,
+        val at: Float,
+    ) {
+        fun toDomain() = StoryChapter(
+            time = LocalizedText(timeEn, timeZh),
+            title = LocalizedText(titleEn, titleZh),
+            body = LocalizedText(bodyEn, bodyZh),
+            at = at.coerceIn(0f, 1f),
+        )
+    }
+
+    @Serializable
+    private data class StoryPinDto(val kind: String, val nameEn: String, val nameZh: String, val fromChapter: Int, val model: List<Float>) {
+        fun toDomain() = StoryPin(
+            kind = if (kind == "loss") StoryPinKind.Loss else StoryPinKind.Place,
+            name = LocalizedText(nameEn, nameZh),
+            fromChapter = fromChapter,
+            model = model.toModelPoint(),
+        )
+    }
+
+    @Serializable
+    private data class StoryLineDto(val fromChapter: Int, val model: List<List<Float>>)
 
     @Serializable
     private data class FactsDto(

@@ -53,7 +53,38 @@ data class Hike(
     /** IANA time zone of the trailhead, e.g. "Europe/Zurich". */
     val timeZone: String = "UTC",
     val facts: HikeFacts? = null,
+    /** A historic event told on this hike's landscape (Story mode), if there is one. */
+    val story: Story? = null,
 )
+
+/**
+ * A historic event played out on a hike's landscape: a party moves along [route] (model points,
+ * evenly spaced by distance) and stops at each chapter; pins and lines appear from a chapter on.
+ */
+data class Story(
+    val id: String,
+    val title: LocalizedText,
+    val route: List<ModelPoint>,
+    val chapters: List<StoryChapter>,
+    val pins: List<StoryPin>,
+    val lines: List<StoryLine>,
+    val sources: List<String>,
+)
+
+data class StoryChapter(
+    val time: LocalizedText,
+    val title: LocalizedText,
+    val body: LocalizedText,
+    /** Where the party stands during this chapter: 0..1 along [Story.route]. */
+    val at: Float,
+)
+
+enum class StoryPinKind { Place, Loss }
+
+data class StoryPin(val kind: StoryPinKind, val name: LocalizedText, val fromChapter: Int, val model: ModelPoint)
+
+/** An extra path (e.g. a fall) drawn from [fromChapter] on. */
+data class StoryLine(val fromChapter: Int, val model: List<ModelPoint>)
 
 /** Practical facts for planning; optional texts are null when they do not apply. */
 data class HikeFacts(

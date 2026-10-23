@@ -51,7 +51,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
-         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`.
+         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`,
+         * `story`, `chapter <index>`, `story-play`, `story-exit`.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
@@ -76,6 +77,10 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "plan" -> ExploreEvent.ShowPlan(true)
                 "place" -> arg?.toIntOrNull()?.let { ExploreEvent.ShowPlace(it) }
                 "depart" -> arg?.toIntOrNull()?.let { ExploreEvent.StepDeparture(it) }
+                "story" -> ExploreEvent.StartStory
+                "chapter" -> arg?.toIntOrNull()?.let { ExploreEvent.StoryGoTo(it) }
+                "story-play" -> ExploreEvent.StoryTogglePlay
+                "story-exit" -> ExploreEvent.ExitStory
                 "style" -> MapStyleId.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
                     ?.let { ExploreEvent.SelectMapStyle(it) }
                 else -> null

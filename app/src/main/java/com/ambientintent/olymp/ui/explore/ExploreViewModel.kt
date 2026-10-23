@@ -7,6 +7,7 @@ import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
+import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import com.ambientintent.olymp.ui.explore.components.AnimClock
@@ -25,6 +26,7 @@ class ExploreViewModel(
     private val hikeProgress: HikeProgressUseCase,
     private val playback: HikePlaybackUseCase = HikePlaybackUseCase(),
     private val planHike: HikePlanUseCase = HikePlanUseCase(),
+    private val storyPlayback: StoryPlaybackUseCase = StoryPlaybackUseCase(),
     /** Events replayed once the catalogue has loaded (debug launch scripts). */
     private val startupEvents: List<ExploreEvent> = emptyList(),
 ) : ViewModel() {
@@ -49,6 +51,12 @@ class ExploreViewModel(
             is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
             ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry -> stopPlayback()
             is ExploreEvent.RotateMap, ExploreEvent.ResetMapNorth -> followMap = false
+            else -> Unit
+        }
+        // Leaving the hike view ends its story; the story's own controls take over from hike playback.
+        when (event) {
+            ExploreEvent.BackToCarousel, ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.ExitStory -> stopStory()
+            ExploreEvent.StartStory -> stopPlayback()
             else -> Unit
         }
         // Moving on from a place closes its 3D view.
@@ -165,6 +173,35 @@ class ExploreViewModel(
             ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
 
             ExploreEvent.Retry -> load()
+
+            ExploreEvent.StartStory -> {
+                val story = _state.value.activeMountain?.hike?.story
+                if (_state.value.mode is ExploreMode.Hike && story != null) {
+                    val at = story.chapters.first().at
+                    followMap = true
+                    _state.update {
+                        it.copy(
+                            story = StoryUiState(chapter = 0, fraction = at, position = storyPlayback.positionAt(story, at)),
+                            selectedWaypoint = null,
+                        )
+                    }
+                }
+            }
+
+            is ExploreEvent.StoryGoTo -> goToChapter(event.chapter)
+
+            is ExploreEvent.StoryStep -> _state.value.story?.let { goToChapter(it.chapter + event.steps) }
+
+            ExploreEvent.StoryTogglePlay -> _state.value.story?.let { story ->
+                if (story.playing) {
+                    storyPlayJob?.cancel()
+                    _state.update { s -> s.copy(story = s.story?.copy(playing = false)) }
+                } else {
+                    startStoryPlay()
+                }
+            }
+
+            ExploreEvent.ExitStory -> Unit // handled with the other exits above
         }
         refreshPlan()
     }
@@ -223,6 +260,82 @@ class ExploreViewModel(
         playJob?.cancel()
         playJob = null
         if (_state.value.playing) _state.update { it.copy(playing = false) }
+    }
+
+    private var storyTravelJob: Job? = null
+    private var storyPlayJob: Job? = null
+
+    /**
+     * Shows [chapter] and walks the party there along the story route, the map turning to keep it
+     * in view. A user's own step stops Play.
+     */
+    private fun goToChapter(chapter: Int, fromPlay: Boolean = false): Job? {
+        val s = _state.value
+        val story = s.activeMountain?.hike?.story ?: return null
+        val current = s.story ?: return null
+        val target = chapter.coerceIn(story.chapters.indices)
+        if (!fromPlay) {
+            storyPlayJob?.cancel()
+            storyPlayJob = null
+        }
+        _state.update { it.copy(story = it.story?.copy(chapter = target, playing = fromPlay && it.story.playing)) }
+        val from = current.fraction
+        val to = story.chapters[target].at
+        val durationMs = storyPlayback.travelMs(from, to)
+        followMap = true
+        storyTravelJob?.cancel()
+        return viewModelScope.launch {
+            var elapsed = 0L
+            while (true) {
+                delay(FRAME_MS)
+                elapsed += FRAME_MS
+                val t = (elapsed / (durationMs * AnimClock.scale)).toFloat().coerceAtMost(1f)
+                val fraction = from + (to - from) * storyPlayback.ease(t)
+                val position = storyPlayback.positionAt(story, fraction)
+                // A chapter that reveals a line (the fall) turns its far end to the viewer instead.
+                val focus = story.lines.firstOrNull { it.fromChapter == target }?.model?.lastOrNull() ?: position
+                _state.update { st ->
+                    val target = focus?.takeIf { followMap }
+                        ?.let { playback.followRotationDeg(it, hike(st)?.northX ?: 0f, hike(st)?.northZ ?: 0f, st.mapRotationDeg) }
+                    st.copy(
+                        story = st.story?.copy(fraction = fraction, position = position),
+                        mapRotationDeg = target?.let { st.mapRotationDeg + (it - st.mapRotationDeg) * FOLLOW_EASE } ?: st.mapRotationDeg,
+                    )
+                }
+                if (t >= 1f) break
+            }
+        }.also { storyTravelJob = it }
+    }
+
+    private fun hike(s: ExploreUiState) = s.activeMountain?.hike
+
+    /** Play: read the current chapter, move on, and repeat until the last one has been read. */
+    private fun startStoryPlay() {
+        val story = _state.value.activeMountain?.hike?.story ?: return
+        val start = _state.value.story ?: return
+        // Playing from the end starts the story over.
+        val first = if (start.chapter == story.chapters.lastIndex) 0 else start.chapter
+        _state.update { it.copy(story = it.story?.copy(playing = true)) }
+        storyPlayJob = viewModelScope.launch {
+            var chapter = first
+            if (chapter != start.chapter) goToChapter(chapter, fromPlay = true)?.join()
+            while (true) {
+                storyTravelJob?.join()
+                delay((storyPlayback.readMs(story.chapters[chapter]) * AnimClock.scale).toLong())
+                if (chapter == story.chapters.lastIndex) break
+                chapter++
+                goToChapter(chapter, fromPlay = true)
+            }
+            _state.update { it.copy(story = it.story?.copy(playing = false)) }
+        }
+    }
+
+    private fun stopStory() {
+        storyPlayJob?.cancel()
+        storyTravelJob?.cancel()
+        storyPlayJob = null
+        storyTravelJob = null
+        if (_state.value.story != null) _state.update { it.copy(story = null) }
     }
 
     private fun load() {

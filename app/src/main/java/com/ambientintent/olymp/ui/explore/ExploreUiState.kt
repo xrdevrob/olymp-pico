@@ -3,6 +3,7 @@ package com.ambientintent.olymp.ui.explore
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.MapStyleId
+import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
@@ -42,6 +43,8 @@ data class ExploreUiState(
     val revealedPlace: Int? = null,
     /** Explore was asked for: the carousel plays its morph, then sends [ExploreEvent.ExploreFront]. */
     val exploreRequested: Boolean = false,
+    /** Story mode on the explored hike; null while the hike view shows the trail. */
+    val story: StoryUiState? = null,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -66,6 +69,16 @@ data class ExploreUiState(
             return mountains.firstOrNull { it.id == id }
         }
 }
+
+data class StoryUiState(
+    /** Chapter being told (index into the story's chapters). */
+    val chapter: Int,
+    /** The party's place along the story route (0..1); travels towards the chapter's `at`. */
+    val fraction: Float,
+    val position: ModelPoint?,
+    /** Play advances to the next chapter by itself once this one has been read. */
+    val playing: Boolean = false,
+)
 
 sealed interface ExploreEvent {
     data class SelectCountry(val country: Country) : ExploreEvent
@@ -96,4 +109,10 @@ sealed interface ExploreEvent {
     data class ShowPlace(val index: Int) : ExploreEvent
     data object HidePlace : ExploreEvent
     data object Retry : ExploreEvent
+    /** Open the explored hike's story at its first chapter. */
+    data object StartStory : ExploreEvent
+    data class StoryGoTo(val chapter: Int) : ExploreEvent
+    data class StoryStep(val steps: Int) : ExploreEvent
+    data object StoryTogglePlay : ExploreEvent
+    data object ExitStory : ExploreEvent
 }
