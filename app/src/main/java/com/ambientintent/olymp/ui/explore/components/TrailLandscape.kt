@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -34,8 +35,6 @@ import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.StoryPinKind
-import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
 import com.ambientintent.olymp.ui.theme.OlympColors
@@ -67,6 +66,7 @@ import com.pico.spatial.core.ecs.CollisionComponent
 import androidx.compose.ui.platform.LocalContext
 import kotlin.math.sqrt
 import kotlinx.coroutines.delay
+import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.math.PI
 import androidx.compose.animation.core.AnimationVector1D
@@ -78,6 +78,9 @@ import androidx.compose.runtime.rememberUpdatedState
 private const val BADGE_DP = 32f
 private const val HIT_TARGET_DP = 56f
 private const val STEM_DP = 40f
+// Story pins near each other: extra stem per tier, and how near counts (model fractions).
+private const val STORY_TIER_DP = 44f
+private const val STORY_PIN_NEAR = 0.08f
 // Hiker ball (world metres): diameter, gap between terrain and ball, bob and pulse.
 private const val HIKER_DIAMETER_M = 0.018f
 private const val HIKER_HOVER_M = 0.01f
@@ -299,11 +302,12 @@ internal fun TrailLandscape(
                         }
                     }
                 }
+                val pinTiers = hike.story?.pins?.let { storyPinTiers(it.map { p -> p.model }) }.orEmpty()
                 hike.story?.pins?.forEachIndexed { index, pin ->
                     AttachmentPanel(id = storyPinId(index)) {
                         val chapter = storyChapter
                         if (markersShown && chapter != null && chapter >= pin.fromChapter) {
-                            StoryPinMarker(name = pin.name.text(), loss = pin.kind == StoryPinKind.Loss)
+                            StoryPinMarker(name = pin.name.text(), loss = pin.kind == StoryPinKind.Loss, tier = pinTiers.getOrElse(index) { 0 })
                         }
                     }
                 }
@@ -535,24 +539,46 @@ private fun placeMarker(panel: Entity, p: ModelPoint, size: Vector3): Entity {
 }
 
 /**
+ * Stem tier per story pin: a pin within [STORY_PIN_NEAR] (model fractions, across the map) of a pin
+ * on a lower tier goes one tier up, so labels of neighbouring places stack apart instead of overlapping.
+ */
+private fun storyPinTiers(points: List<ModelPoint>): List<Int> {
+    val tiers = IntArray(points.size)
+    points.indices.sortedBy { points[it].y }.forEachIndexed { done, i ->
+        val taken = points.indices.sortedBy { points[it].y }.take(done)
+            .filter { j -> hypot(points[i].x - points[j].x, points[i].z - points[j].z) < STORY_PIN_NEAR }
+            .map { tiers[it] }.toSet()
+        tiers[i] = generateSequence(0) { it + 1 }.first { it !in taken }
+    }
+    return tiers.toList()
+}
+
+/**
  * A story place: a glass label on a stem, with a peach dot (a red one where the party was lost).
  * Laid out like [WaypointMarker], with the stem's foot at the centre on the terrain point.
  */
 @Composable
-private fun StoryPinMarker(name: String, loss: Boolean) {
+private fun StoryPinMarker(name: String, loss: Boolean, tier: Int) {
+    val stem = STEM_DP + tier * STORY_TIER_DP
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(
-            Modifier.background(PicoTheme.colorScheme.fillSecondary, RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Canvas(Modifier.size(10.dp)) { drawCircle(color = if (loss) OlympColors.gradeSteep else OlympColors.waypointPeach) }
-            Text(name, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
+        // A dark pill with light text reads against any room; drawn like the waypoint badge,
+        // behind its content (no app-authored surface).
+        val pill = PicoTheme.colorScheme.fillPrimary
+        Box(contentAlignment = Alignment.Center) {
+            Canvas(Modifier.matchParentSize()) { drawRoundRect(color = pill, cornerRadius = CornerRadius(size.height / 2)) }
+            Row(
+                Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Canvas(Modifier.size(10.dp)) { drawCircle(color = if (loss) OlympColors.gradeSteep else OlympColors.waypointPeach) }
+                Text(name, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimaryLight, maxLines = 1)
+            }
         }
-        Canvas(Modifier.size(width = 2.dp, height = STEM_DP.dp)) {
+        Canvas(Modifier.size(width = 2.dp, height = stem.dp)) {
             drawRect(color = OlympColors.trailOutline, alpha = 0.85f)
         }
-        Spacer(Modifier.size(32.dp + STEM_DP.dp))
+        Spacer(Modifier.size(32.dp + stem.dp))
     }
 }
 
