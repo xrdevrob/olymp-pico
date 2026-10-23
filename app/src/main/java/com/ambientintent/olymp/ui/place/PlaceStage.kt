@@ -3,6 +3,10 @@ package com.ambientintent.olymp.ui.place
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
+import androidx.compose.foundation.layout.width
+import com.pico.spatial.ui.design.SegmentItem
+import com.pico.spatial.ui.design.SegmentControl
+import com.ambientintent.olymp.BuildConfig
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.tween
@@ -81,6 +85,9 @@ private class PlaceScene {
     var root: Entity? = null
     var surround: Entity? = null
     var splat: Entity? = null
+    /** Debug A/B: the scene as a panorama sphere instead of its splat (and surround). */
+    var alternative: Entity? = null
+    var showAlternative = false
     /** The photo's camera in asset units: the scene settles about it. */
     var eye = Vector3(0f, 0f, 0f)
 }
@@ -106,6 +113,11 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
     var ready by remember { mutableStateOf(false) }
     var loadMs by remember { mutableStateOf(0L) }
     var leaving by remember { mutableStateOf(false) }
+    // Debug builds: a panorama sphere of this splat scene, if one was built (tools/splats/panorama.py
+    // --debug), to compare the two on a headset.
+    val alternativeAsset = remember(args) { if (BuildConfig.DEBUG && args != null && !args.panorama) debugPanorama(context, args.asset) else null }
+    var showAlternative by remember { mutableStateOf(alternativeAsset != null && PlaceStageSession.debugPreferPanorama) }
+    scene.showAlternative = showAlternative
 
     val leave: () -> Unit = {
         if (!leaving) {
@@ -150,7 +162,8 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
         modifier = Modifier.fillMaxSize(),
         initial = { content, attachments ->
             val loadStart = SystemClock.uptimeMillis()
-            val resource = runCatching {
+            // A panorama scene is the surround alone: a high-resolution sphere around the viewer.
+            val resource = if (args.panorama) null else runCatching {
                 withContext(Dispatchers.IO) { GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS) }
             }.getOrElse {
                 leave()
@@ -161,7 +174,7 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
             placeAtLifeSize(root, args)
             content.addEntity(root)
             scene.eye = args.cameraPosition.let { Vector3(it[0], it[1], it[2]) }
-            args.dome?.let { dome ->
+            (if (args.panorama) args.asset else args.dome)?.let { dome ->
                 runCatching { Entity.loadSuspend(uriString = "asset://$dome") }
                     .onFailure { Log.w(TAG, "surround failed to load: $dome", it) }
                     .getOrNull()?.let { surroundEntity ->
@@ -171,15 +184,31 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
                     scene.surround = surroundEntity
                 }
             }
-            val splat = Entity().apply {
-                components.set(OpacityControllerComponent(0f))
-                root.addChild(this)
-                addChild(
-                    Entity().apply {
-                        components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = resource; enablePerformanceMode = PERFORMANCE_MODE })
-                        components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
-                    },
-                )
+            val splat = resource?.let { res ->
+                Entity().apply {
+                    components.set(OpacityControllerComponent(0f))
+                    root.addChild(this)
+                    addChild(
+                        Entity().apply {
+                            components.set(GaussianSplattingComponent().apply { gaussianSplattingResource = res; enablePerformanceMode = PERFORMANCE_MODE })
+                            components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(SPLAT_FLIP_X_DEG, 0f, 0f))
+                        },
+                    )
+                }
+            }
+            alternativeAsset?.let { alt ->
+                runCatching { Entity.loadSuspend(uriString = "asset://$alt") }.getOrNull()?.let { sphere ->
+                    sphere.components.set(OpacityControllerComponent(0f))
+                    sphere.enabled = false
+                    // Panorama spheres are in metres around the viewer; undo the scene's scale.
+                    val k = args.metresPerUnit
+                    sphere.components[TransformComponent::class.java]?.apply {
+                        setPosition(scene.eye)
+                        setScaleVector(Vector3(1f / k, 1f / k, 1f / k))
+                    }
+                    root.addChild(sphere)
+                    scene.alternative = sphere
+                }
             }
             scene.root = root
             scene.splat = splat
@@ -194,7 +223,17 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
         },
         attachments = {
             AttachmentPanel(id = PANEL_ID) {
-                PlacePanel(args, enabled = ready && !leaving, onBack = leave)
+                PlacePanel(
+                    args,
+                    enabled = ready && !leaving,
+                    onBack = leave,
+                    alternative = showAlternative.takeIf { alternativeAsset != null && ready },
+                    onAlternative = { on ->
+                        showAlternative = on
+                        scene.showAlternative = on
+                        apply(scene, surround.value, place.value)
+                    },
+                )
             }
         },
     )
@@ -223,6 +262,15 @@ private fun placeAtLifeSize(root: Entity, args: PlaceStageArgs) {
  * the viewer's eye, which keeps what they look at in place.
  */
 private fun apply(scene: PlaceScene, surroundShown: Float, sceneShown: Float) {
+    // Debug A/B: show one or the other. A splat at opacity 0 still hides what is behind it, so the
+    // hidden side is switched off.
+    val alt = scene.showAlternative && scene.alternative != null
+    scene.alternative?.let {
+        it.enabled = alt
+        it.components[OpacityControllerComponent::class.java]?.opacity = surroundShown
+    }
+    scene.surround?.enabled = !alt
+    scene.splat?.enabled = !alt
     scene.surround?.components[OpacityControllerComponent::class.java]?.opacity = surroundShown
     val splat = scene.splat ?: return
     splat.components[OpacityControllerComponent::class.java]?.opacity = sceneShown
@@ -243,9 +291,24 @@ private fun returnToVolume(context: Context) {
     Log.i(TAG, "place stage closed; volume restored=$restored")
 }
 
-/** In front of the viewer, below eye level: what this is, the photo credit, and the way back. */
+/** models/<scene>-pano.glb from the debug build's assets, for the splat scene at [splatAsset]. */
+private fun debugPanorama(context: Context, splatAsset: String): String? {
+    val name = splatAsset.substringAfterLast('/').removeSuffix(".spz") + "-pano.glb"
+    return "models/$name".takeIf { runCatching { context.assets.list("models")?.contains(name) }.getOrNull() == true }
+}
+
+/**
+ * In front of the viewer, below eye level: what this is, the photo credit, and the way back.
+ * Debug builds with a panorama alternative ([alternative] not null) also get a 3D | Panorama switch.
+ */
 @Composable
-private fun PlacePanel(args: PlaceStageArgs, enabled: Boolean, onBack: () -> Unit) {
+private fun PlacePanel(
+    args: PlaceStageArgs,
+    enabled: Boolean,
+    onBack: () -> Unit,
+    alternative: Boolean? = null,
+    onAlternative: (Boolean) -> Unit = {},
+) {
     Row(
         Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -259,6 +322,12 @@ private fun PlacePanel(args: PlaceStageArgs, enabled: Boolean, onBack: () -> Uni
                 color = PicoTheme.colorScheme.labelSecondary,
                 maxLines = 1,
             )
+        }
+        alternative?.let { pano ->
+            SegmentControl(modifier = Modifier.width(220.dp)) {
+                SegmentItem(selected = !pano, onClick = { onAlternative(false) }, title = { Text(stringResource(R.string.place_mode_3d)) })
+                SegmentItem(selected = pano, onClick = { onAlternative(true) }, title = { Text(stringResource(R.string.place_mode_panorama)) })
+            }
         }
         Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }
     }

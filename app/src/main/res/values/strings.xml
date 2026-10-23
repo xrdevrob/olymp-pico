@@ -103,4 +103,6 @@
     <string name="story_pause">Pause the story</string>
     <string name="story_go_to">Chapter %1$d</string>
     <string name="story_source">Retold from Whymper, Scrambles Amongst the Alps (1871)</string>
+    <string name="place_mode_3d">3D</string>
+    <string name="place_mode_panorama">Panorama</string>
 </resources>

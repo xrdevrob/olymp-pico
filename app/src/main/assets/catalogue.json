@@ -2705,8 +2705,8 @@
          0.4984
         ],
         "splat": {
-         "asset": "splats/pilatus-tomlishorn-start.spz",
-         "format": "spz",
+         "asset": "models/pilatus-tomlishorn-start-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
            0.0,
@@ -3481,8 +3481,8 @@
          0.4025
         ],
         "splat": {
-         "asset": "splats/rigi-kulm-kaltbad-finish.spz",
-         "format": "spz",
+         "asset": "models/rigi-kulm-kaltbad-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
            0.0,
@@ -4927,13 +4927,13 @@
          0.2375
         ],
         "splat": {
-         "asset": "splats/huangshan-front-mountain-finish.spz",
-         "format": "spz",
+         "asset": "models/huangshan-front-mountain-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
-           -0.0033,
-           -0.4508,
-           0.8554
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -4941,8 +4941,7 @@
            -1.0
           ]
          },
-         "metresPerUnit": 160.746,
-         "dome": "models/huangshan-front-mountain-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
           "title": "File:光明顶风光 - panoramio.jpg",
           "author": "江上清风1961",

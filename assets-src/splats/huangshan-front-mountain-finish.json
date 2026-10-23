@@ -1,59 +1,18 @@
 {
   "hike": "huangshan-front-mountain",
   "place": "Bright Summit (Guangmingding)",
-  "asset": "splats/huangshan-front-mountain-finish.spz",
-  "format": "spz",
-  "spzVersion": 3,
-  "bytes": 8803475,
-  "shDegree": 0,
-  "antialiased": false,
-  "gaussians": {
-    "raw": 1179648,
-    "afterPrune": 1138886,
-    "final": 783991
-  },
-  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "asset": "models/huangshan-front-mountain-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 901324,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
-    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-    "rotation": [
-      [
-        1.0,
-        0.0,
-        0.0
-      ],
-      [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      [
-        0.0,
-        0.0,
-        -1.0
-      ]
-    ],
-    "scale": 0.006221,
-    "translation": [
-      -0.00325,
-      -0.45081,
-      0.85538
-    ],
-    "depthRemap": {
-      "nearM": 26.29,
-      "power": 1.0,
-      "capM": 1051.64,
-      "farthestBeforeM": 349.0,
-      "farthestAfterM": 349.0,
-      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-    },
-    "skyCutM": null
+    "scale": 1.0
   },
   "camera": {
     "position": [
-      -0.0033,
-      -0.4508,
-      0.8554
+      0.0,
+      0.0,
+      0.0
     ],
     "forward": [
       0.0,
@@ -64,84 +23,36 @@
       0.0,
       1.0,
       0.0
-    ],
-    "verticalFovDeg": 71.3,
-    "horizontalFovDeg": 87.44
-  },
-  "contentBounds": {
-    "min": [
-      -1.2641,
-      -0.5,
-      -0.5078
-    ],
-    "max": [
-      1.2641,
-      0.5,
-      0.5078
-    ],
-    "note": "opacity-weighted 1-99 % extent"
-  },
-  "fullBounds": {
-    "min": [
-      -1.3393000364303589,
-      -0.6384000182151794,
-      -0.539900004863739
-    ],
-    "max": [
-      1.3567999601364136,
-      0.5440000295639038,
-      0.8328999876976013
     ]
   },
-  "merge": {
-    "cellRad": 0.000553,
-    "nearRefM": 78.82
-  },
-  "params": {
-    "alphaMin": 0.04,
-    "nearQuantile": 0.05,
-    "depthPower": 1.0,
-    "farMaxFactor": 40.0,
-    "nearCropQuantile": 0.0,
-    "hiddenVisibility": 0.0,
-    "sky": "keep",
-    "skyQuantile": 0.97,
-    "pitchDeg": 0.0,
-    "rollDeg": 0.0,
-    "budgetKB": 12000,
-    "spzVersion": 3,
-    "nearGamma": 0.5,
-    "detailPower": 0.5,
-    "depthStep": 0.06,
-    "spreadBoost": 4.0,
-    "alphaGain": 1.5,
-    "maxCellFactor": 4.0,
-    "radialKeep": 0.3,
-    "frameMargin": 0.02,
-    "edgeFeather": 0.07
-  },
-  "generator": {
-    "generator": "sharp",
-    "checkpoint": "sharp_2572gikvuh.pt",
-    "focalPx": 1907.403188743997,
-    "imageSize": [
-      3648,
-      2736
-    ]
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "photo",
+    "photoCamera": {
+      "position": [
+        -0.0033,
+        -0.4508,
+        0.8554
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verticalFovDeg": 71.3,
+      "horizontalFovDeg": 87.44
+    }
   },
   "credit": {
     "title": "File:光明顶风光 - panoramio.jpg",
     "author": "江上清风1961",
     "license": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
-  },
-  "dome": {
-    "asset": "models/huangshan-front-mountain-dome.glb",
-    "radiusM": 600.0
-  },
-  "slim": {
-    "dropShare": 0.25,
-    "from": 1045321,
-    "metric": "opacity x on-screen area from the viewpoint"
   }
 }

@@ -128,7 +128,7 @@ TL = C + "TrailLandscape.kt"
 PL = UI.replace("ui/explore/", "ui/place/") + "PlaceStage.kt"
 add(TL, ["TrailLandscape"], ["SpatialView(", "onLoadFailed()", "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
     "buildHiker(hiker, scene)", "WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
-add(PL, ["PlaceStageScreen"], ["GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = resource",
+add(PL, ["PlaceStageScreen"], ["GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = res",
     "AttachmentPanel(id = PANEL_ID)"], ["node:place-view"])
 add(PL, ["PlacePanel"], ["Modifier.padding(horizontal = 20.dp, vertical = 14.dp)", "horizontalArrangement = Arrangement.spacedBy(16.dp)"], ["node:place-credit", "node:place-credit-text"])
 add(PL, ["PlacePanel"], ["Text(args.name, style = PicoTheme.typography.titleMedium"], ["node:place-name"])

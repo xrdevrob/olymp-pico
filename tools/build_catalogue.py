@@ -314,6 +314,14 @@ def milestone_splat(hike_id: str, which: str) -> dict | None:
     credit = side["credit"]
     assert all(credit.get(k) for k in ("title", "author", "license", "url")), hike_id
     assert credit["url"].startswith("https://commons.wikimedia.org/"), hike_id
+    if side["format"] == "panorama":
+        # A panorama sphere around the viewer (tools/splats/panorama.py), in metres; no splat.
+        return {
+            "asset": side["asset"], "format": "panorama",
+            "camera": {"position": side["camera"]["position"], "forward": side["camera"]["forward"]},
+            "metresPerUnit": 1.0,
+            "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
+        }
     return {
         "asset": side["asset"], "format": side["format"],
         # For the life-size immersive view: where the photo was taken from (scene units) and the

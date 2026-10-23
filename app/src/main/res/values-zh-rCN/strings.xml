@@ -99,4 +99,6 @@
     <string name="story_pause">暂停故事</string>
     <string name="story_go_to">第 %1$d 章</string>
     <string name="story_source">据温珀《阿尔卑斯攀登记》（1871）改写</string>
+    <string name="place_mode_3d">三维</string>
+    <string name="place_mode_panorama">全景</string>
 </resources>

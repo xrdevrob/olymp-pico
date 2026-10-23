@@ -1,25 +1,12 @@
 {
   "hike": "pilatus-tomlishorn",
   "place": "Pilatus Kulm",
-  "asset": "splats/pilatus-tomlishorn-start.spz",
-  "format": "spz",
-  "bytes": 26001535,
-  "gaussians": {
-    "input": 5657458,
-    "final": 1853154
-  },
+  "asset": "models/pilatus-tomlishorn-start-pano.glb",
+  "format": "panorama",
+  "bytes": 3073308,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
-  "source": {
-    "file": "world-clean.spz",
-    "inputFrame": "opencv",
-    "metresPerUnit": 0.9,
-    "variant": "start-sharp360"
-  },
   "transform": {
-    "scale": 1.0,
-    "depthRemap": {
-      "farthestAfterM": 233.4
-    }
+    "scale": 1.0
   },
   "camera": {
     "position": [
@@ -38,15 +25,15 @@
       0.0
     ]
   },
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "world"
+  },
   "credit": {
     "title": "File:Pilatus 360 Panorama.jpg",
     "author": "Tschubby",
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Pilatus_360_Panorama.jpg"
-  },
-  "slim": {
-    "dropShare": 0.25,
-    "from": 2470872,
-    "metric": "opacity x on-screen area from the viewpoint"
   }
 }

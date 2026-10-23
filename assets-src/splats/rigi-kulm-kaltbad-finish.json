@@ -1,25 +1,12 @@
 {
   "hike": "rigi-kulm-kaltbad",
   "place": "Rigi Kaltbad",
-  "asset": "splats/rigi-kulm-kaltbad-finish.spz",
-  "format": "spz",
-  "bytes": 21204165,
-  "gaussians": {
-    "input": 5712124,
-    "final": 1240342
-  },
+  "asset": "models/rigi-kulm-kaltbad-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 9694744,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
-  "source": {
-    "file": "world.spz",
-    "inputFrame": "opencv",
-    "metresPerUnit": 4.2,
-    "variant": "sharp360"
-  },
   "transform": {
-    "scale": 1.0,
-    "depthRemap": {
-      "farthestAfterM": 1221.7
-    }
+    "scale": 1.0
   },
   "camera": {
     "position": [
@@ -38,15 +25,15 @@
       0.0
     ]
   },
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "world"
+  },
   "credit": {
     "title": "File:Rigi Kaltbad im September 2022.jpg",
     "author": "Daniel Reust",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kaltbad_im_September_2022.jpg"
-  },
-  "slim": {
-    "dropShare": 0.5,
-    "from": 2480684,
-    "metric": "opacity x on-screen area from the viewpoint"
   }
 }

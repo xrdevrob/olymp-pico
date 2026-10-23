@@ -17,6 +17,8 @@ data class PlaceStageArgs(
     val cameraForward: FloatArray,
     val metresPerUnit: Float,
     val dome: String?,
+    /** [asset] is a panorama sphere (a GLB around the viewer), not a splat. */
+    val panorama: Boolean,
     val creditAuthor: String,
     val creditLicense: String,
 ) {
@@ -27,6 +29,7 @@ data class PlaceStageArgs(
         putFloatArray(KEY_FORWARD, cameraForward)
         putFloat(KEY_METRES, metresPerUnit)
         putString(KEY_DOME, dome)
+        putBoolean(KEY_PANORAMA, panorama)
         putString(KEY_AUTHOR, creditAuthor)
         putString(KEY_LICENSE, creditLicense)
     }
@@ -38,6 +41,7 @@ data class PlaceStageArgs(
         private const val KEY_FORWARD = "forward"
         private const val KEY_METRES = "metresPerUnit"
         private const val KEY_DOME = "dome"
+        private const val KEY_PANORAMA = "panorama"
         private const val KEY_AUTHOR = "author"
         private const val KEY_LICENSE = "license"
 
@@ -50,6 +54,7 @@ data class PlaceStageArgs(
                 cameraForward = splat.cameraForward.toFloatArray(),
                 metresPerUnit = splat.metresPerUnit,
                 dome = splat.dome,
+                panorama = splat.format == "panorama",
                 creditAuthor = splat.credit.author,
                 creditLicense = splat.credit.license,
             )
@@ -64,6 +69,7 @@ data class PlaceStageArgs(
                 cameraForward = bundle.getFloatArray(KEY_FORWARD)?.takeIf { it.size == 3 } ?: return null,
                 metresPerUnit = bundle.getFloat(KEY_METRES, 0f).takeIf { it > 0f } ?: return null,
                 dome = bundle.getString(KEY_DOME),
+                panorama = bundle.getBoolean(KEY_PANORAMA),
                 creditAuthor = bundle.getString(KEY_AUTHOR).orEmpty(),
                 creditLicense = bundle.getString(KEY_LICENSE).orEmpty(),
             )

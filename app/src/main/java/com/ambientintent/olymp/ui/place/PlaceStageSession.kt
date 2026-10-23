@@ -17,6 +17,10 @@ object PlaceStageSession {
     /** The volume asks the Stage to leave (it dissolves, then closes). */
     val closeRequested: StateFlow<Boolean> = closing.asStateFlow()
 
+    /** Debug launch scripts (`place-panorama`): open splat scenes on their panorama alternative. */
+    @Volatile
+    var debugPreferPanorama = false
+
     fun requestClose() {
         if (open.value) closing.value = true
     }
