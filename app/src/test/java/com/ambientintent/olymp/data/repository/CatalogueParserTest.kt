@@ -12,6 +12,31 @@ import org.junit.Test
 class CatalogueParserTest {
 
     @Test
+    fun `Taishan tells its story up the stairway, with a field guide that follows it`() {
+        val hike = bundledCatalogue.flatMap { it.mountains }.first { it.id == "taishan" }.hike!!
+        val story = hike.story!!
+        assertEquals(7, story.chapters.size)
+        assertEquals(0f, story.chapters.first().at)
+        assertEquals(1f, story.chapters.last().at, 1e-4f) // ends on the summit
+        assertTrue(story.lines.isEmpty())
+        assertTrue(story.credit.en.isNotBlank() && story.credit.zh.isNotBlank())
+        val guide = hike.guide!!
+        assertTrue(guide.sections.size >= 5)
+        guide.sections.forEach { section ->
+            assertTrue(section.body.zh.isNotBlank() && section.facts.isNotEmpty())
+            section.chapter?.let { assertTrue("${section.id} links a missing chapter", it in story.chapters.indices) }
+        }
+        assertTrue(guide.sources.all { it.startsWith("https://") })
+    }
+
+    @Test
+    fun `every story credits where it is retold from`() {
+        bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.story }.forEach {
+            assertTrue("${it.id} has no credit", it.credit.en.isNotBlank())
+        }
+    }
+
+    @Test
     fun `every hike has a soundscape whose loops ship and are credited`() {
         val hikes = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike }
         val credited = CatalogueParser.parseSounds(com.ambientintent.olymp.bundledCatalogueText).map { it.asset }.toSet()

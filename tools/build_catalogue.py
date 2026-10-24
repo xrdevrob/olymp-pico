@@ -20,6 +20,7 @@ import numpy as np
 from hike_data import bilinear, climb, elevation_grid, load_hike_data, route_profile, route_xz, tile_to_lonlat
 from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
 from hike_stories import STORIES
+from hike_guides import GUIDES
 from hike_sounds import SOUNDSCAPES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -204,7 +205,27 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "northXZ": entry["frame"]["northXZ"],
         **({"story": story_entry(STORIES[entry["id"]], data, entry["frame"], size)} if entry["id"] in STORIES else {}),
         **({"ambience": ambience(entry["id"], milestones)} if entry["id"] in SOUNDSCAPES else {}),
+        **({"guide": guide_entry(entry["id"])} if entry["id"] in GUIDES else {}),
     }
+
+
+def guide_entry(hike_id: str) -> dict:
+    """The hike's field guide (hike_guides.py); a section's chapter must exist in the hike's story."""
+    guide = GUIDES[hike_id]
+    chapters = len(STORIES[hike_id]["chapters"]) if hike_id in STORIES else 0
+    sections = []
+    for s in guide["sections"]:
+        assert len(s["titleEn"]) <= 24 and s["titleZh"], (hike_id, s["id"])
+        assert 0 < len(s["bodyEn"]) <= 360 and s["bodyZh"], (hike_id, s["id"])
+        assert s.get("chapter") is None or 0 <= s["chapter"] < chapters, (hike_id, s["id"])
+        sections.append({
+            "id": s["id"], "titleEn": s["titleEn"], "titleZh": s["titleZh"],
+            **({"chapter": s["chapter"]} if s.get("chapter") is not None else {}),
+            "bodyEn": s["bodyEn"], "bodyZh": s["bodyZh"],
+            "facts": [{"labelEn": a, "labelZh": b, "valueEn": c, "valueZh": d} for a, b, c, d in s["facts"]],
+        })
+    assert guide["sources"] and all(u.startswith("https://") for u in guide["sources"]), hike_id
+    return {"sections": sections, "sources": guide["sources"]}
 
 
 STORY_SAMPLES = 160
@@ -241,12 +262,19 @@ def story_entry(story: dict, data: dict, frame: dict, size: list[float]) -> dict
     tile_w, tile_d = data["tile"]["horizontalMeters"]
     xs, zs, _ = route_xz(data)
     trail = np.stack([xs, zs], axis=1)
-    hut, summit = trail[-1], [data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]]
-    up = trace_ridge(data, hut, summit)
-    legs = {"approach": trail, "up": up, "down": up[::-1], "out": trail[::-1]}
+    used = {leg for _, leg, _ in story["stations"]}
+    if used <= {"hike"}:
+        # A story along the hike itself (e.g. Taishan's stairway): one leg, the trail.
+        legs, order = {"hike": trail}, ("hike",)
+    else:
+        # The Matterhorn kind: the hike in, a ridge traced to the summit and back, the hike out.
+        hut, summit = trail[-1], [data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]]
+        up = trace_ridge(data, hut, summit)
+        legs = {"approach": trail, "up": up, "down": up[::-1], "out": trail[::-1]}
+        order = ("approach", "up", "down", "out")
     # One polyline through all legs, with each leg's index range.
     points, ranges = [], {}
-    for name in ("approach", "up", "down", "out"):
+    for name in order:
         start = len(points)
         points.extend(legs[name] if not points else legs[name][1:])
         ranges[name] = (start, len(points) - 1)
@@ -277,15 +305,19 @@ def story_entry(story: dict, data: dict, frame: dict, size: list[float]) -> dict
     targets = np.linspace(0.0, dist[-1], STORY_SAMPLES)
     route = [model((np.interp(t, dist, points[:, 0]), np.interp(t, dist, points[:, 1]))) for t in targets]
 
-    # The fall: straight down the north face from its station until the glacier's elevation.
-    fall = story["fall"]
-    start = points[stations[fall["from"]]]
-    north = np.asarray(data["tile"]["localNorth"], float)
-    line = [start]
-    while bilinear(grid, *line[-1]) > fall["toElevation"]:
-        line.append(line[-1] + north * [20.0 / tile_w, 20.0 / tile_d])
-        assert len(line) < 200, "fall line never reaches the glacier"
-    places = {name: points[i] for name, i in stations.items()} | {"glacier": line[-1]}
+    # The fall (Matterhorn): straight down the north face from its station to the glacier's elevation.
+    places = {name: points[i] for name, i in stations.items()}
+    lines = []
+    if "fall" in story:
+        fall = story["fall"]
+        start = points[stations[fall["from"]]]
+        north = np.asarray(data["tile"]["localNorth"], float)
+        line = [start]
+        while bilinear(grid, *line[-1]) > fall["toElevation"]:
+            line.append(line[-1] + north * [20.0 / tile_w, 20.0 / tile_d])
+            assert len(line) < 200, "fall line never reaches the glacier"
+        places["glacier"] = line[-1]
+        lines.append({"fromChapter": fall["fromChapter"], "model": [model(p) for p in line]})
 
     chapters = story["chapters"]
     for c in chapters:
@@ -301,7 +333,9 @@ def story_entry(story: dict, data: dict, frame: dict, size: list[float]) -> dict
             {"kind": kind, "nameEn": en, "nameZh": zh, "fromChapter": chapter, "model": model(places[name])}
             for name, chapter, kind, en, zh in story["pins"]
         ],
-        "lines": [{"fromChapter": fall["fromChapter"], "model": [model(p) for p in line]}],
+        "lines": lines,
+        "creditEn": story["creditEn"],
+        "creditZh": story["creditZh"],
         "sources": story["sources"],
     }
 

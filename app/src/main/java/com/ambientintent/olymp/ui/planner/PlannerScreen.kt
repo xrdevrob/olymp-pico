@@ -31,6 +31,11 @@ fun PlannerScreen(modifier: Modifier = Modifier) {
             if (state.selectedWaypoint != index) vm.onEvent(ExploreEvent.SelectWaypoint(index))
         },
         onStepDeparture = { vm.onEvent(ExploreEvent.StepDeparture(it)) },
+        // A guide section shows its place on the map by telling its story chapter there.
+        onShowChapter = { chapter ->
+            if (state.story == null) vm.onEvent(ExploreEvent.StartStory)
+            vm.onEvent(ExploreEvent.StoryGoTo(chapter))
+        },
         modifier = modifier,
     )
 }

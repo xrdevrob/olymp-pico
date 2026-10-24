@@ -396,7 +396,7 @@
         "ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()",
         "FOLLOW_EASE = 0.035f",
         "FRAME_MS = 16L",
-        "arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }, tally.stamped, tally.total, newStamp)"
+        "arrival = stamp.copy(secondsLeft = ARRIVAL_COUNTDOWN_S.takeIf { hasScene })"
       ],
       "design_refs": [
         "action:toggle-play"

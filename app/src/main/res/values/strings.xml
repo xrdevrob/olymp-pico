@@ -102,7 +102,6 @@
     <string name="story_play">Play the story</string>
     <string name="story_pause">Pause the story</string>
     <string name="story_go_to">Chapter %1$d</string>
-    <string name="story_source">Retold from Whymper, Scrambles Amongst the Alps (1871)</string>
     <string name="place_mode_3d">3D</string>
     <string name="place_mode_panorama">Panorama</string>
     <string name="arrival_label">You made it</string>
@@ -111,7 +110,7 @@
     <string name="arrival_stay">Stay on map</string>
     <string name="passport_title">Summit passport</string>
     <string name="passport_tally">%1$d of %2$d summits</string>
-    <string name="passport_hint">Walk a hike to its finish with Play the hike to stamp its summit.</string>
+    <string name="passport_hint">Walk a hike to its finish, or follow its story to the end, to stamp its summit.</string>
     <string name="passport_complete">Every summit stamped. Congratulations!</string>
     <string name="passport_row">%1$s · %2$s</string>
     <string name="passport_stamped">Summited</string>
@@ -120,4 +119,10 @@
     <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
     <string name="credits_sounds_heading">Sounds</string>
     <string name="credits_sounds_body">Field recordings from Wikimedia Commons, made into loops:</string>
+    <string name="guide_tab">Field guide</string>
+    <string name="plan_tab">Plan</string>
+    <string name="guide_show_on_map">Show on the map</string>
+    <string name="guide_explore_first">Explore the hike to see this on the map.</string>
+    <string name="guide_sources">Sources: %1$s</string>
+    <string name="carousel_story">" · Story: %1$s"</string>
 </resources>

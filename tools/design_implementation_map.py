@@ -78,7 +78,7 @@ add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectWaypoint -> _st
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }"], ["action:dismiss-waypoint"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }"], ["action:rotate-map"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ResetMapNorth -> _state.update", "((it.mapRotationDeg % 360f) + 540f) % 360f - 180f"], ["action:reset-map-north"])
-add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }, tally.stamped, tally.total, newStamp)"], ["action:toggle-play"])
+add(VM, ["ExploreViewModel", "startPlayback", "stopPlayback"], ["ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()", "FOLLOW_EASE = 0.035f", "FRAME_MS = 16L", "arrival = stamp.copy(secondsLeft = ARRIVAL_COUNTDOWN_S.takeIf { hasScene })"], ["action:toggle-play"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.StepDeparture -> _state.update", "HikePlanUseCase.DEPARTURE_STEP_MIN", "coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)"], ["action:step-departure"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.ShowPlace -> _state.update", "it.copy(revealedPlace = event.index, selectedWaypoint = null)"], ["action:show-place"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }"], ["action:hide-place"])

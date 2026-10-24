@@ -99,7 +99,9 @@ internal fun CarouselBar(
                 }
             }
             Text(
-                text = stringResource(R.string.carousel_mountain_meta, mountain.region.text(), meters(mountain.summitM)),
+                // A mountain with a story says so: it is the way into what the place means.
+                text = stringResource(R.string.carousel_mountain_meta, mountain.region.text(), meters(mountain.summitM)) +
+                    (mountain.hike?.story?.let { stringResource(R.string.carousel_story, it.title.text()) } ?: ""),
                 style = PicoTheme.typography.bodyMedium,
                 color = PicoTheme.colorScheme.labelSecondary,
                 maxLines = 1,

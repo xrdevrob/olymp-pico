@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.Story
+import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Icon
@@ -46,6 +47,7 @@ internal fun StoryBar(
     story: Story,
     chapter: Int,
     playing: Boolean,
+    stamp: Arrival?,
     compact: Boolean,
     onExit: () -> Unit,
     onStep: (Int) -> Unit,
@@ -104,9 +106,19 @@ internal fun StoryBar(
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 story.chapters.indices.forEach { index -> ChapterDot(index, chapter, onGoTo) }
-                Box(Modifier.weight(1f))
+                Box(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                    if (stamp != null) {
+                        Text(
+                            stringResource(if (stamp.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, stamp.stamped, stamp.total),
+                            style = PicoTheme.typography.labelMedium,
+                            color = PicoTheme.colorScheme.labelPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
                 Text(
-                    stringResource(R.string.story_source),
+                    story.credit.text(),
                     style = PicoTheme.typography.labelSmall,
                     color = PicoTheme.colorScheme.labelTertiary,
                     maxLines = 1,

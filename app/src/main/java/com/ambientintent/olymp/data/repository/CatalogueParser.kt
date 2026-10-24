@@ -17,6 +17,9 @@ import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.PhotoCredit
 import com.ambientintent.olymp.domain.model.PlaceSplat
 import com.ambientintent.olymp.domain.model.ProfilePoint
+import com.ambientintent.olymp.domain.model.Guide
+import com.ambientintent.olymp.domain.model.GuideFact
+import com.ambientintent.olymp.domain.model.GuideSection
 import com.ambientintent.olymp.domain.model.Story
 import com.ambientintent.olymp.domain.model.StoryChapter
 import com.ambientintent.olymp.domain.model.StoryLine
@@ -109,6 +112,7 @@ object CatalogueParser {
         val facts: FactsDto,
         val story: StoryDto? = null,
         val ambience: AmbienceDto? = null,
+        val guide: GuideDto? = null,
     ) {
         fun toDomain() = Hike(
             id = id,
@@ -132,8 +136,36 @@ object CatalogueParser {
             facts = facts.toDomain(),
             story = story?.toDomain(),
             ambience = ambience?.let { a -> Ambience(a.bed, a.accents.map { SoundAccent(it.asset, it.milestone) }) },
+            guide = guide?.toDomain(),
         )
     }
+
+    @Serializable
+    private data class GuideDto(val sections: List<GuideSectionDto>, val sources: List<String> = emptyList()) {
+        fun toDomain() = Guide(sections.map { it.toDomain() }.also { require(it.isNotEmpty()) { "A guide needs a section" } }, sources)
+    }
+
+    @Serializable
+    private data class GuideSectionDto(
+        val id: String,
+        val titleEn: String,
+        val titleZh: String,
+        val chapter: Int? = null,
+        val bodyEn: String,
+        val bodyZh: String,
+        val facts: List<GuideFactDto> = emptyList(),
+    ) {
+        fun toDomain() = GuideSection(
+            id = id,
+            title = LocalizedText(titleEn, titleZh),
+            chapter = chapter,
+            body = LocalizedText(bodyEn, bodyZh),
+            facts = facts.map { GuideFact(LocalizedText(it.labelEn, it.labelZh), LocalizedText(it.valueEn, it.valueZh)) },
+        )
+    }
+
+    @Serializable
+    private data class GuideFactDto(val labelEn: String, val labelZh: String, val valueEn: String, val valueZh: String)
 
     @Serializable
     private data class AmbienceDto(val bed: String, val accents: List<AccentDto> = emptyList())
@@ -153,6 +185,8 @@ object CatalogueParser {
         val chapters: List<StoryChapterDto>,
         val pins: List<StoryPinDto> = emptyList(),
         val lines: List<StoryLineDto> = emptyList(),
+        val creditEn: String = "",
+        val creditZh: String = "",
         val sources: List<String> = emptyList(),
     ) {
         fun toDomain() = Story(
@@ -164,6 +198,7 @@ object CatalogueParser {
             },
             pins = pins.map { it.toDomain() },
             lines = lines.map { line -> StoryLine(line.fromChapter, line.model.map { it.toModelPoint() }) },
+            credit = LocalizedText(creditEn, creditZh.ifEmpty { creditEn }),
             sources = sources,
         )
     }

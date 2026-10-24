@@ -86,6 +86,8 @@ data class StoryUiState(
     val position: ModelPoint?,
     /** Play advances to the next chapter by itself once this one has been read. */
     val playing: Boolean = false,
+    /** Set once the story has been followed to its last chapter, which stamps the summit passport. */
+    val stamp: Arrival? = null,
 )
 
 /**

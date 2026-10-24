@@ -57,7 +57,23 @@ data class Hike(
     val story: Story? = null,
     /** Soundscape on the map and in the place scenes; null for a silent hike. */
     val ambience: Ambience? = null,
+    /** What to know about the mountain, in the planner window; null when there is no guide yet. */
+    val guide: Guide? = null,
 )
+
+/** A field guide: short sections, each linked to the story chapter it belongs to, if any. */
+data class Guide(val sections: List<GuideSection>, val sources: List<String>)
+
+data class GuideSection(
+    val id: String,
+    val title: LocalizedText,
+    /** The story chapter this section belongs to (index into [Story.chapters]), or null. */
+    val chapter: Int?,
+    val body: LocalizedText,
+    val facts: List<GuideFact>,
+)
+
+data class GuideFact(val label: LocalizedText, val value: LocalizedText)
 
 /**
  * A historic event played out on a hike's landscape: a party moves along [route] (model points,
@@ -70,6 +86,8 @@ data class Story(
     val chapters: List<StoryChapter>,
     val pins: List<StoryPin>,
     val lines: List<StoryLine>,
+    /** Where the retelling comes from, shown under each chapter. */
+    val credit: LocalizedText,
     val sources: List<String>,
 )
 

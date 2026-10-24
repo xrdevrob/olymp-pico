@@ -272,17 +272,12 @@ class ExploreViewModel(
             val finish = hike.milestones.lastIndex.takeIf { it >= 0 } ?: return@launch
             val hasScene = hike.milestones[finish].splat != null
             // Walking a hike to its finish stamps the summit passport.
-            val mountainId = (start.mode as ExploreMode.Hike).mountainId
-            val newStamp = mountainId !in _state.value.summited
-            passport.stamp(mountainId)
-            val summited = _state.value.summited + mountainId
-            val tally = tallyPassport(_state.value.catalogues, summited)
+            val stamp = stampSummit((start.mode as ExploreMode.Hike).mountainId, finish)
             _state.update {
                 it.copy(
                     playing = false,
                     selectedWaypoint = finish,
-                    summited = summited,
-                    arrival = Arrival(finish, ARRIVAL_COUNTDOWN_S.takeIf { hasScene }, tally.stamped, tally.total, newStamp),
+                    arrival = stamp.copy(secondsLeft = ARRIVAL_COUNTDOWN_S.takeIf { hasScene }),
                 )
             }
             if (hasScene) arrivalJob = viewModelScope.launch {
@@ -297,6 +292,16 @@ class ExploreViewModel(
     }
 
     private var arrivalJob: Job? = null
+
+    /** Stamps [mountainId] in the passport and returns the tally for the finish at [finish]. */
+    private fun stampSummit(mountainId: String, finish: Int): Arrival {
+        val newStamp = mountainId !in _state.value.summited
+        passport.stamp(mountainId)
+        val summited = _state.value.summited + mountainId
+        val tally = tallyPassport(_state.value.catalogues, summited)
+        _state.update { it.copy(summited = summited) }
+        return Arrival(finish, null, tally.stamped, tally.total, newStamp)
+    }
 
     private fun stopArrivalCountdown() {
         arrivalJob?.cancel()
@@ -351,6 +356,12 @@ class ExploreViewModel(
                     )
                 }
                 if (t >= 1f) break
+            }
+            // Following the story to its end stamps the summit, as walking the hike does.
+            val mode = _state.value.mode
+            if (target == story.chapters.lastIndex && mode is ExploreMode.Hike && _state.value.story?.stamp == null) {
+                val stamp = stampSummit(mode.mountainId, hike(s)?.milestones?.lastIndex ?: 0)
+                _state.update { it.copy(story = it.story?.copy(stamp = stamp)) }
             }
         }.also { storyTravelJob = it }
     }

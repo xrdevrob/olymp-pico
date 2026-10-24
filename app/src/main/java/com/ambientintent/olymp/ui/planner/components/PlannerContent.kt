@@ -12,7 +12,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -34,6 +41,8 @@ import com.pico.spatial.ui.design.HorizontalDivider
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.ListItem
 import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.design.SegmentControl
+import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 
 /**
@@ -45,6 +54,7 @@ internal fun PlannerContent(
     state: ExploreUiState,
     onSelectWaypoint: (Int) -> Unit,
     onStepDeparture: (Int) -> Unit,
+    onShowChapter: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val mountain = state.focusedMountain
@@ -57,6 +67,16 @@ internal fun PlannerContent(
     }
     val exploring = state.mode is ExploreMode.Hike
     val progress = state.progress.takeIf { exploring }
+    val guide = hike.guide
+    var showGuide by rememberSaveable(hike.id) { mutableStateOf(guide != null) }
+    var section by rememberSaveable(hike.id) { mutableIntStateOf(0) }
+    // The guide follows the story: each chapter opens the section that belongs to it.
+    val chapter = state.story?.chapter
+    LaunchedEffect(guide, chapter) {
+        val follow = chapter?.let { guide?.sectionFor(it) } ?: return@LaunchedEffect
+        showGuide = true
+        section = follow
+    }
     LazyColumn(
         modifier.fillMaxSize().padding(horizontal = 24.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -79,6 +99,27 @@ internal fun PlannerContent(
                     style = PicoTheme.typography.bodyMedium,
                     color = PicoTheme.colorScheme.labelSecondary,
                 )
+            }
+        }
+        if (guide != null) {
+            item {
+                SegmentControl(modifier = Modifier.width(320.dp).padding(bottom = 12.dp)) {
+                    SegmentItem(selected = showGuide, onClick = { showGuide = true }, title = { Text(stringResource(R.string.guide_tab)) })
+                    SegmentItem(selected = !showGuide, onClick = { showGuide = false }, title = { Text(stringResource(R.string.plan_tab)) })
+                }
+            }
+            if (showGuide) {
+                item {
+                    FieldGuide(
+                        guide = guide,
+                        selected = section,
+                        exploring = exploring,
+                        onSelect = { section = it },
+                        onShowChapter = onShowChapter,
+                        modifier = Modifier.padding(bottom = 24.dp),
+                    )
+                }
+                return@LazyColumn
             }
         }
         item { SectionHeading(stringResource(R.string.planner_route_heading)) }

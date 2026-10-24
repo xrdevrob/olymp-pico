@@ -248,6 +248,7 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         story = story,
         chapter = told.chapter,
         playing = told.playing,
+        stamp = told.stamp,
         compact = compact,
         onExit = { onEvent(ExploreEvent.ExitStory) },
         onStep = { onEvent(ExploreEvent.StoryStep(it)) },

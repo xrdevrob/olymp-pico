@@ -348,6 +348,28 @@ class ExploreViewModelTest {
     }
 
     @Test
+    fun `following a story to its last chapter stamps the summit passport`() = runTest {
+        val passport = InMemoryPassportRepository()
+        val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn
+        vm.onEvent(ExploreEvent.StartStory)
+        vm.onEvent(ExploreEvent.StoryStep(1))
+        advanceTimeBy(10_000)
+        assertNull(vm.state.value.story?.stamp)
+        assertEquals(emptySet<String>(), passport.load())
+
+        vm.onEvent(ExploreEvent.StoryGoTo(99))
+        advanceTimeBy(10_000) // the party arrives
+        val stamp = vm.state.value.story?.stamp
+        assertNotNull(stamp)
+        assertEquals(true, stamp!!.newStamp)
+        assertEquals(1, stamp.stamped)
+        assertEquals(setOf("matterhorn"), passport.load())
+        assertEquals(setOf("matterhorn"), vm.state.value.summited)
+    }
+
+    @Test
     fun `hikes without a story ignore it`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()

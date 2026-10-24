@@ -15,6 +15,8 @@ STORIES = {
     "matterhorn-hoernliweg": {
         "id": "matterhorn-1865",
         "titleEn": "First ascent, 1865",
+        "creditEn": "Retold from Whymper, Scrambles Amongst the Alps (1871)",
+        "creditZh": "据温珀《阿尔卑斯攀登记》（1871）改写",
         "titleZh": "1865 年首次登顶",
         # Route stations, in route order: (name, leg, elevation m). Legs: "approach" (the hike,
         # Schwarzsee → Hörnlihütte), "up" (hut → summit on the Hörnli ridge), "down" (summit → hut
@@ -116,6 +118,109 @@ STORIES = {
         "sources": [
             "https://en.wikipedia.org/wiki/First_ascent_of_the_Matterhorn",
             "https://www.gutenberg.org/ebooks/41234",
+        ],
+    },
+    "taishan-red-gate": {
+        "id": "taishan-emperors",
+        "titleEn": "The Emperors' Mountain",
+        "titleZh": "帝王之山",
+        "creditEn": "From the histories of Mount Tai and its feng and shan rites",
+        "creditZh": "据泰山及封禅史料改写",
+        # Stations along the hike itself (Red Gate → Jade Emperor Peak), by elevation on the way up.
+        "stations": [
+            ("gate", "hike", "start"),
+            ("qin", "hike", 420),
+            ("midway", "hike", 840),
+            ("pine", "hike", 1000),
+            ("bends", "hike", 1150),
+            ("southgate", "hike", 1450),
+            ("summit", "hike", "end"),
+        ],
+        "chapters": [
+            {
+                "at": "gate",
+                "timeEn": "Today", "timeZh": "今天",
+                "titleEn": "The Eastern Mountain", "titleZh": "东岳",
+                "bodyEn": "Of China's Five Great Mountains, Taishan is the eastern one, where the sun rises. "
+                          "For over two thousand years, to climb it was to come closest to Heaven. The way up "
+                          "starts here at the Red Gate: about 6,600 stone steps to the South Gate to Heaven.",
+                "bodyZh": "在中国五岳之中，泰山居东，是太阳升起的地方。两千多年来，登泰山就是离天最近的地方。"
+                          "登山之路从红门开始，到南天门约有六千六百级石阶。",
+            },
+            {
+                "at": "qin",
+                "timeEn": "219 BCE", "timeZh": "公元前 219 年",
+                "titleEn": "The first emperor", "titleZh": "始皇帝",
+                "bodyEn": "Qin Shi Huang, who has just united China, climbs to the summit to perform the feng "
+                          "sacrifice to Heaven: a ruler's claim that his reign is just. He has the unity of "
+                          "his empire proclaimed in stone. Emperor Wu of Han follows in 110 BCE.",
+                "bodyZh": "刚刚统一中国的秦始皇登上泰山之巅，举行祭天的“封”礼，向上天宣告自己统治的正当。"
+                          "他命人刻石，昭告天下一统。公元前 110 年，汉武帝也来到这里封禅。",
+            },
+            {
+                "at": "midway",
+                "timeEn": "c. 500 BCE · 736 CE", "timeZh": "约公元前 500 年 · 公元 736 年",
+                "titleEn": "The sage and the poet", "titleZh": "圣人与诗人",
+                "bodyEn": "Halfway up, at the Midway Gate to Heaven. Confucius, tradition says, climbed Taishan "
+                          "and found the world small. Centuries later a young Du Fu, travelling in Shandong, "
+                          "looks up and writes that one day he will stand on top and see all other mountains "
+                          "below.",
+                "bodyZh": "这里是半山的中天门。相传孔子登泰山而小天下。数百年后，游历山东的青年杜甫仰望泰山，"
+                          "写下“会当凌绝顶，一览众山小”。",
+            },
+            {
+                "at": "pine",
+                "timeEn": "219 BCE", "timeZh": "公元前 219 年",
+                "titleEn": "The pine of the fifth rank", "titleZh": "五大夫松",
+                "bodyEn": "On his way down, Qin Shi Huang is caught in a storm and shelters under a pine. In "
+                          "thanks he grants the tree an official rank, wudafu. Pines replanted about 250 "
+                          "years ago stand in its place today.",
+                "bodyZh": "下山途中，秦始皇遇到暴风雨，在一棵松树下避雨。为表感谢，他封这棵树为“五大夫”。"
+                          "如今这里的松树是约二百五十年前补种的。",
+            },
+            {
+                "at": "bends",
+                "timeEn": "666 · 1008 CE", "timeZh": "公元 666 年 · 1008 年",
+                "titleEn": "The ladder to Heaven", "titleZh": "通天之梯",
+                "bodyEn": "Ahead are the Eighteen Bends: 1,827 steep steps to the South Gate to Heaven. Emperor "
+                          "Gaozong of Tang climbs here in 666, with envoys from many lands; Emperor Zhenzong of "
+                          "Song in 1008.",
+                "bodyZh": "前方就是十八盘：一千八百二十七级陡峭的台阶，直通南天门。唐高宗于公元 666 年率各国使节"
+                          "登临封禅；公元 1008 年，宋真宗也来到这里。",
+            },
+            {
+                "at": "southgate",
+                "timeEn": "Today", "timeZh": "今天",
+                "titleEn": "Through the South Gate", "titleZh": "穿过南天门",
+                "bodyEn": "Through the South Gate to Heaven the climb ends and a street of temples begins. Near "
+                          "the summit stands the Bixia Temple, dedicated to Bixia Yuanjun, the goddess of the "
+                          "mountain, still the most visited shrine on Taishan.",
+                "bodyZh": "穿过南天门，攀登结束，一条庙宇林立的天街出现在眼前。峰顶附近是碧霞祠，供奉泰山女神"
+                          "碧霞元君，至今仍是泰山香火最盛的地方。",
+            },
+            {
+                "at": "summit",
+                "timeEn": "Today", "timeZh": "今天",
+                "titleEn": "Jade Emperor Peak", "titleZh": "玉皇顶",
+                "bodyEn": "The summit. Before the Jade Emperor Temple stands the Wordless Stele: legend says an "
+                          "emperor found no words worthy of the mountain and left it blank. Visitors still "
+                          "climb through the night to watch the sun rise from the east.",
+                "bodyZh": "这里就是峰顶。玉皇庙前立着无字碑：相传有位皇帝觉得任何文字都配不上泰山，便留下了空白。"
+                          "至今仍有人连夜登山，只为在东方看日出。",
+            },
+        ],
+        "pins": [
+            ("summit", 0, "place", "Jade Emperor Peak · 1,545 m", "玉皇顶 · 1,545 米"),
+            ("midway", 2, "place", "Midway Gate to Heaven", "中天门"),
+            ("pine", 3, "place", "Fifth Rank Pine", "五大夫松"),
+            ("bends", 4, "place", "Eighteen Bends", "十八盘"),
+            ("southgate", 5, "place", "South Gate to Heaven", "南天门"),
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Tai",
+            "https://en.wikipedia.org/wiki/Feng_Shan",
+            "https://zh.wikipedia.org/wiki/泰山",
+            "https://en.wikipedia.org/wiki/Du_Fu",
         ],
     },
 }
