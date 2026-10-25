@@ -3,7 +3,6 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -88,7 +87,7 @@ internal fun TimelinePlaceMarker(
                 Modifier
                     .clip(RoundedCornerShape(50))
                     .spatialHoverEffect()
-                    .hoverable(source)
+                    // clickable reports hover on [source] too: the peek reads it, the effect stays the system's.
                     .clickable(interactionSource = source, indication = null) {
                         if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
                     }
