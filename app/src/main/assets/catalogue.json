@@ -1518,6 +1518,11 @@
         {
          "at": 0.0,
          "year": 1858,
+         "focus": [
+          0.814,
+          0.8265,
+          0.4992
+         ],
          "timeEn": "1857–1863",
          "timeZh": "1857–1863 年",
          "titleEn": "The unclimbed mountain",
@@ -1536,6 +1541,11 @@
         {
          "at": 0.1541,
          "year": 1865,
+         "focus": [
+          0.5334,
+          0.5815,
+          0.5149
+         ],
          "timeEn": "13 July 1865",
          "timeZh": "1865 年 7 月 13 日",
          "titleEn": "Whymper tries the Swiss side",
@@ -1546,6 +1556,11 @@
         {
          "at": 0.2521,
          "year": 1865,
+         "focus": [
+          0.7114,
+          0.9968,
+          0.4991
+         ],
          "timeEn": "14 July 1865",
          "timeZh": "1865 年 7 月 14 日",
          "titleEn": "First on top",
@@ -1564,6 +1579,11 @@
         {
          "at": 0.2634,
          "year": 1865,
+         "focus": [
+          0.6914,
+          0.9231,
+          0.5038
+         ],
          "timeEn": "14 July 1865",
          "timeZh": "1865 年 7 月 14 日",
          "titleEn": "The fall",
@@ -1582,6 +1602,11 @@
         {
          "at": 0.2747,
          "year": 1865,
+         "focus": [
+          0.7114,
+          0.9968,
+          0.4991
+         ],
          "timeEn": "17 July 1865",
          "timeZh": "1865 年 7 月 17 日",
          "titleEn": "From Italy, three days later",
@@ -1608,6 +1633,11 @@
         {
          "at": 0.2747,
          "year": 1871,
+         "focus": [
+          0.7114,
+          0.9968,
+          0.4991
+         ],
          "timeEn": "22 August 1871",
          "timeZh": "1871 年 8 月 22 日",
          "titleEn": "The first woman on top",
@@ -1618,6 +1648,11 @@
         {
          "at": 0.3182,
          "year": 1879,
+         "focus": [
+          0.746,
+          0.7702,
+          0.5706
+         ],
          "timeEn": "3 September 1879",
          "timeZh": "1879 年 9 月 3 日",
          "titleEn": "The Zmutt ridge",
@@ -1644,6 +1679,11 @@
         {
          "at": 0.4739,
          "year": 1880,
+         "focus": [
+          0.4708,
+          0.5386,
+          0.5007
+         ],
          "timeEn": "1880",
          "timeZh": "1880 年",
          "titleEn": "A hut at the foot of the ridge",
@@ -1662,6 +1702,11 @@
         {
          "at": 0.5913,
          "year": 1911,
+         "focus": [
+          0.6821,
+          0.7585,
+          0.4662
+         ],
          "timeEn": "9 September 1911",
          "timeZh": "1911 年 9 月 9 日",
          "titleEn": "The last ridge",
@@ -1680,6 +1725,11 @@
         {
          "at": 0.624,
          "year": 1917,
+         "focus": [
+          0.6484,
+          0.8179,
+          0.5154
+         ],
          "timeEn": "1917",
          "timeZh": "1917 年",
          "titleEn": "A shelter at 4,003 m",
@@ -1706,6 +1756,11 @@
         {
          "at": 0.6524,
          "year": 1931,
+         "focus": [
+          0.6805,
+          0.6791,
+          0.5559
+         ],
          "timeEn": "31 July 1931",
          "timeZh": "1931 年 7 月 31 日",
          "titleEn": "The north face",
@@ -1724,6 +1779,11 @@
         {
          "at": 0.7713,
          "year": 2015,
+         "focus": [
+          0.4708,
+          0.5386,
+          0.5007
+         ],
          "timeEn": "14 July 2015",
          "timeZh": "2015 年 7 月 14 日",
          "titleEn": "150 years",
@@ -1743,6 +1803,11 @@
         {
          "at": 1.0,
          "year": 2026,
+         "focus": [
+          0.0538,
+          0.2829,
+          0.5046
+         ],
          "timeEn": "Today",
          "timeZh": "今天",
          "titleEn": "Walk it yourself",

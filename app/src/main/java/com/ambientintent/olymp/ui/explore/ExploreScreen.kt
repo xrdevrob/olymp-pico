@@ -258,7 +258,6 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             onStep = { onEvent(ExploreEvent.StoryStep(it)) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
             onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
-            onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
         )
         return
     }
@@ -404,6 +403,9 @@ private fun LandscapeLayer(
             arrival = state.arrival.takeIf { visible },
             walkingMinutes = state.progress?.totalMinutes ?: 0,
             onStayOnMap = { onEvent(ExploreEvent.StayOnMap) },
+            onStoryGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
+            onOpenPicture = { onEvent(ExploreEvent.ShowPlan(true)) },
+            onExitStory = { onEvent(ExploreEvent.ExitStory) },
         )
     }
 }

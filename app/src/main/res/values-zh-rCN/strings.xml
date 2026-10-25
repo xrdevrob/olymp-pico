@@ -133,4 +133,6 @@
     <string name="timeline_picture_credit">%1$s · %2$s</string>
     <string name="credits_pictures_heading">图片</string>
     <string name="credits_pictures_body">时间轴中的历史与现代图片，来自维基共享资源（公有领域或自由许可）：</string>
+    <string name="timeline_place">%1$s · %2$s</string>
+    <string name="timeline_open_picture">查看图片</string>
 </resources>

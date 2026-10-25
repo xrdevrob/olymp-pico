@@ -137,4 +137,6 @@
     <string name="timeline_picture_credit">%1$s · %2$s</string>
     <string name="credits_pictures_heading">Pictures</string>
     <string name="credits_pictures_body">Historic and present-day pictures in the timelines, from Wikimedia Commons (public domain or free licences):</string>
+    <string name="timeline_place">%1$s · %2$s</string>
+    <string name="timeline_open_picture">Open the picture</string>
 </resources>

@@ -387,7 +387,7 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
         for key in ("dateEn", "dateZh", "titleEn", "titleZh", "bodyEn", "bodyZh"):
             assert e[key] and len(e[key]) <= (420 if key.startswith("body") else 40), (timeline["id"], i, key)
         chapters.append({
-            "at": round(float(dist[k] / total), 4), "year": e["year"],
+            "at": round(float(dist[k] / total), 4), "year": e["year"], "focus": model(foci[i]),
             "timeEn": e["dateEn"], "timeZh": e["dateZh"],
             "titleEn": e["titleEn"], "titleZh": e["titleZh"],
             "bodyEn": e["bodyEn"], "bodyZh": e["bodyZh"],

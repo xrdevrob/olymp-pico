@@ -10,6 +10,23 @@ class StoryPlaybackUseCase {
 
     fun positionAt(story: Story, fraction: Float): ModelPoint? = routePositionAt(story.route, fraction)
 
+    /** A place on a timeline's map and the events (chapter indices, in order) that happened there. */
+    data class Place(val model: ModelPoint, val chapters: List<Int>)
+
+    /** A timeline's events grouped by place, in order of each place's first event. */
+    fun places(story: Story): List<Place> {
+        val places = mutableListOf<Place>()
+        story.chapters.forEachIndexed { i, chapter ->
+            val at = chapter.focus ?: return@forEachIndexed
+            val k = places.indexOfFirst { abs(it.model.x - at.x) + abs(it.model.y - at.y) + abs(it.model.z - at.z) < SAME_PLACE }
+            if (k >= 0) places[k] = places[k].copy(chapters = places[k].chapters + i) else places += Place(at, listOf(i))
+        }
+        return places
+    }
+
+    /** Clicking a place: its next event after [current], or its first one again. */
+    fun nextAt(place: Place, current: Int): Int = place.chapters.firstOrNull { it > current } ?: place.chapters.first()
+
     /** Travel time between two points of the story route: the whole route in about 40 s, each leg 1.5–6 s. */
     fun travelMs(fromFraction: Float, toFraction: Float): Long =
         (abs(toFraction - fromFraction) * FULL_ROUTE_MS).toLong().coerceIn(MIN_TRAVEL_MS, MAX_TRAVEL_MS)
@@ -31,5 +48,7 @@ class StoryPlaybackUseCase {
         private const val MS_PER_CHARACTER = 45L
         private const val MIN_READ_MS = 8_000L
         private const val MAX_READ_MS = 20_000L
+        // Model fractions: events this close share a pin.
+        private const val SAME_PLACE = 1e-3f
     }
 }

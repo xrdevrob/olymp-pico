@@ -37,6 +37,7 @@ import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.StoryPinKind
+import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
 import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
 import com.ambientintent.olymp.ui.theme.OlympColors
@@ -126,6 +127,7 @@ private const val MAP_DRAG_DEG_PER_DP = 0.35f
 
 private fun waypointId(index: Int) = "waypoint-$index"
 private fun storyPinId(index: Int) = "story-pin-$index"
+private fun timelinePlaceId(index: Int) = "timeline-place-$index"
 
 // Story mode: a dot every few route samples traces where the party has been; dots in world metres.
 private const val STORY_DOT_EVERY = 2
@@ -200,6 +202,10 @@ internal fun TrailLandscape(
     arrival: Arrival? = null,
     walkingMinutes: Int = 0,
     onStayOnMap: () -> Unit = {},
+    /** Timelines: move to an event, open its picture, or leave for the trail. */
+    onStoryGoTo: (Int) -> Unit = {},
+    onOpenPicture: () -> Unit = {},
+    onExitStory: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -214,6 +220,9 @@ internal fun TrailLandscape(
     var readyAt by remember(hike.id) { mutableStateOf(0L) }
     // Chapter told in story mode (null: trail view), for the pins and waypoints shown.
     var storyChapter by remember(hike.id) { mutableStateOf<Int?>(null) }
+    // A timeline's places, each a pin with its events' years (in place of a story's named pins).
+    val timeline = hike.story?.takeIf { it.timeline }
+    val places = remember(hike.id) { timeline?.let { StoryPlaybackUseCase().places(it) }.orEmpty() }
 
     Box(
         modifier
@@ -262,7 +271,13 @@ internal fun TrailLandscape(
                         scene.markers += it
                     }
                 }
-                hike.story?.pins?.forEachIndexed { index, pin ->
+                places.forEachIndexed { index, place ->
+                    attachments.entity(timelinePlaceId(index))?.let {
+                        root.addChild(placeMarker(it, place.model, size))
+                        scene.markers += it
+                    }
+                }
+                if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
                     attachments.entity(storyPinId(index))?.let {
                         root.addChild(placeMarker(it, pin.model, size))
                         scene.markers += it
@@ -336,8 +351,26 @@ internal fun TrailLandscape(
                         }
                     }
                 }
+                val placeTiers = storyPinTiers(places.map { it.model })
+                if (timeline != null) places.forEachIndexed { index, place ->
+                    AttachmentPanel(id = timelinePlaceId(index)) {
+                        val chapter = storyChapter
+                        if (markersShown && chapter != null) {
+                            TimelinePlaceMarker(
+                                story = timeline,
+                                place = place,
+                                chapter = chapter,
+                                tier = placeTiers.getOrElse(index) { 0 },
+                                onGoTo = onStoryGoTo,
+                                onOpenPicture = onOpenPicture,
+                                onShowPlace = onShowPlace,
+                                onWalk = onExitStory,
+                            )
+                        }
+                    }
+                }
                 val pinTiers = hike.story?.pins?.let { storyPinTiers(it.map { p -> p.model }) }.orEmpty()
-                hike.story?.pins?.forEachIndexed { index, pin ->
+                if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
                     AttachmentPanel(id = storyPinId(index)) {
                         val chapter = storyChapter
                         if (markersShown && chapter != null && chapter >= pin.fromChapter) {

@@ -99,8 +99,9 @@ data class StoryChapter(
     val body: LocalizedText,
     /** Where the party stands during this chapter: 0..1 along [Story.route]. */
     val at: Float,
-    /** Timeline events: the year, for the scrubber. */
+    /** Timeline events: the year, for the scrubber, and the place on the map the event happened. */
     val year: Int? = null,
+    val focus: ModelPoint? = null,
     /** A picture of the event, and one of the same view today (then and now). */
     val image: HistoryImage? = null,
     val now: HistoryImage? = null,

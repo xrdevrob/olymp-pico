@@ -31,15 +31,12 @@ import com.ambientintent.olymp.domain.model.Story
 import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
-import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 
 private const val EVENT_DOT_DP = 10f
-// Room for the longest event, so the bar keeps its size while scrubbing.
-private const val BODY_MIN_LINES = 3
 
 /**
  * Where each event sits on the scrubber (0..1): half by its year, half by its order, so the decades
@@ -57,9 +54,9 @@ internal fun nearestEvent(positions: List<Float>, x: Float): Int =
     positions.indices.minByOrNull { kotlin.math.abs(positions[it] - x) } ?: 0
 
 /**
- * The timeline's bar, in place of the hike's control strip: the event's year, title and text, a
- * scrubber across the years (drag it, and the map adds each event's pins and routes), and ways on:
- * the place as it looks today, or the trail itself at the last stop.
+ * The timeline's bar, in place of the hike's control strip, kept small so the map stays the view:
+ * the event's date and title and a scrubber across the years (drag it, and the map adds each
+ * event's places and routes). What happened is told in a card above its place on the map.
  */
 @Composable
 internal fun TimelineBar(
@@ -73,7 +70,6 @@ internal fun TimelineBar(
     onStep: (Int) -> Unit,
     onGoTo: (Int) -> Unit,
     onTogglePlay: () -> Unit,
-    onShowPlace: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val current = story.chapters[chapter]
@@ -85,14 +81,25 @@ internal fun TimelineBar(
             IconButton(colors = OlympButtons.iconColors(), onClick = onExit) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.timeline_exit))
             }
-            Text(
-                text = stringResource(R.string.story_heading, mountain.name.text(), story.title.text()),
-                style = PicoTheme.typography.titleMedium,
-                color = PicoTheme.colorScheme.labelPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.story_heading, mountain.name.text(), story.title.text()),
+                    style = PicoTheme.typography.labelSmall,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(current.time.text(), style = PicoTheme.typography.titleMedium, color = OlympColors.waypointPeach, maxLines = 1)
+                    Text(
+                        current.title.text(),
+                        style = PicoTheme.typography.titleMedium,
+                        color = PicoTheme.colorScheme.labelPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
             IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(-1) }, enabled = chapter > 0) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.timeline_previous))
             }
@@ -111,42 +118,14 @@ internal fun TimelineBar(
             }
         }
         Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(current.time.text(), style = PicoTheme.typography.headlineSmall, color = OlympColors.waypointPeach, maxLines = 1)
+            TimelineScrubber(story = story, chapter = chapter, onGoTo = onGoTo)
+            stamp?.let {
                 Text(
-                    current.title.text(),
-                    style = PicoTheme.typography.titleLarge,
+                    stringResource(if (it.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, it.stamped, it.total),
+                    style = PicoTheme.typography.labelMedium,
                     color = PicoTheme.colorScheme.labelPrimary,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
-            }
-            Text(
-                current.body.text(),
-                style = PicoTheme.typography.bodyLarge,
-                color = PicoTheme.colorScheme.labelSecondary,
-                minLines = BODY_MIN_LINES,
-            )
-            TimelineScrubber(story = story, chapter = chapter, onGoTo = onGoTo)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                current.place?.let { place ->
-                    Button(colors = OlympButtons.colors(), onClick = { onShowPlace(place) }) { Text(stringResource(R.string.timeline_see_today)) }
-                }
-                if (current.today) {
-                    Button(colors = OlympButtons.colors(), onClick = onExit) { Text(stringResource(R.string.timeline_walk_it)) }
-                }
-                Box(Modifier.weight(1f)) {
-                    if (stamp != null) {
-                        Text(
-                            stringResource(if (stamp.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, stamp.stamped, stamp.total),
-                            style = PicoTheme.typography.labelMedium,
-                            color = PicoTheme.colorScheme.labelPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                Text(story.credit.text(), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, maxLines = 1)
             }
         }
     }

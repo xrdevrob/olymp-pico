@@ -32,6 +32,19 @@ class StoryPlaybackUseCaseTest {
     }
 
     @Test
+    fun `timeline events share a pin by place, and clicking it steps through them`() {
+        val s = story!!
+        val places = playback.places(s)
+        assertEquals(s.chapters.indices.toList(), places.flatMap { it.chapters }.sorted())
+        // The summit holds the first ascent, Carrel's climb from Italy and Lucy Walker.
+        val summit = places.single { s.chapters[it.chapters.first()].title.en == "First on top" }
+        assertEquals(listOf(2, 4, 5), summit.chapters)
+        assertEquals(4, playback.nextAt(summit, 2))
+        assertEquals(2, playback.nextAt(summit, 5)) // past the last, back to the first
+        assertEquals(2, playback.nextAt(summit, 0))
+    }
+
+    @Test
     fun `travel and reading times stay within bounds`() {
         assertEquals(1_500L, playback.travelMs(0.5f, 0.51f))
         assertEquals(6_000L, playback.travelMs(0f, 1f))

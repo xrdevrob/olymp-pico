@@ -1,0 +1,184 @@
+package com.ambientintent.olymp.ui.explore.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.Story
+import com.ambientintent.olymp.domain.model.StoryChapter
+import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
+import com.ambientintent.olymp.ui.theme.OlympButtons
+import com.ambientintent.olymp.ui.theme.OlympColors
+import com.pico.spatial.ui.design.Button
+import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.design.windows.SpatialPopup
+import com.pico.spatial.ui.design.Text
+import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
+import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
+import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
+
+private val CARD_WIDTH = 380.dp
+private const val CARD_BODY_LINES = 6
+private const val THUMB_WIDTH_DP = 132
+private const val THUMB_HEIGHT_DP = 88
+private const val PIN_STEM_DP = 56f
+private const val PIN_TIER_DP = 44f
+
+/**
+ * A place on a timeline's map: a small pill with the years of the events told there so far. Looking
+ * at it shows what happened; clicking it moves the timeline there. The place of the event being told
+ * carries a small card above it with the event, its picture and where to go from it; closing the
+ * card leaves just the pill, and clicking the pill brings the card back.
+ */
+@Composable
+internal fun TimelinePlaceMarker(
+    story: Story,
+    place: StoryPlaybackUseCase.Place,
+    chapter: Int,
+    tier: Int,
+    onGoTo: (Int) -> Unit,
+    onOpenPicture: () -> Unit,
+    onShowPlace: (Int) -> Unit,
+    onWalk: () -> Unit,
+) {
+    val told = place.chapters.filter { it <= chapter }
+    if (told.isEmpty()) return
+    val here = chapter in place.chapters
+    val latest = story.chapters[if (here) chapter else told.last()]
+    var closed by remember(chapter) { mutableStateOf(false) }
+    val source = remember { MutableInteractionSource() }
+    val hovered by source.collectIsHoveredAsState()
+    val years = told.mapNotNull { story.chapters[it].year }.distinct().joinToString(" · ")
+    val label = stringResource(R.string.timeline_place, years, latest.title.text())
+    val stem = PIN_STEM_DP + tier * PIN_TIER_DP
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(contentAlignment = Alignment.Center) {
+            // The current place's pill is peach; others are the dark map pill.
+            val pill = if (here) OlympColors.waypointPeach else PicoTheme.colorScheme.fillPrimary
+            val ink = if (here) OlympColors.waypointInk else PicoTheme.colorScheme.labelPrimaryLight
+            Canvas(Modifier.matchParentSize()) { drawRoundRect(color = pill, cornerRadius = CornerRadius(size.height / 2)) }
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .spatialHoverEffect()
+                    .hoverable(source)
+                    .clickable(interactionSource = source, indication = null) {
+                        if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
+                    }
+                    .semantics { contentDescription = label }
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(years, style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
+                // Looking at a place names what happened there, without opening anything.
+                if (hovered && (!here || closed)) {
+                    Text(latest.title.text(), style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
+                }
+            }
+            if (here && !closed) {
+                EventCard(
+                    event = latest,
+                    onClose = { closed = true },
+                    onOpenPicture = onOpenPicture,
+                    onShowPlace = onShowPlace,
+                    onWalk = onWalk,
+                )
+            }
+        }
+        Canvas(Modifier.size(width = 2.dp, height = stem.dp)) { drawRect(color = OlympColors.trailOutline, alpha = 0.85f) }
+        Spacer(Modifier.size(32.dp + stem.dp))
+    }
+}
+
+/** The event being told, above its place: date, title, a few lines, its picture and where to go on. */
+@Composable
+private fun EventCard(
+    event: StoryChapter,
+    onClose: () -> Unit,
+    onOpenPicture: () -> Unit,
+    onShowPlace: (Int) -> Unit,
+    onWalk: () -> Unit,
+) {
+    SpatialPopup(
+        onDismissRequest = onClose,
+        popupPositionProvider = rememberSpatialPopupPositionProvider(verticalPlacement = VerticalPlacement.above(offset = (-8).dp)),
+        defaultMinWidth = 240.dp,
+    ) {
+        Column(
+            Modifier.width(CARD_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    event.time.text(),
+                    style = PicoTheme.typography.labelLarge,
+                    color = OlympColors.waypointPeach,
+                    modifier = Modifier.weight(1f),
+                )
+                SheetCloseButton(onClose = onClose)
+            }
+            Text(event.title.text(), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 2)
+            Text(
+                event.body.text(),
+                style = PicoTheme.typography.bodyMedium,
+                color = PicoTheme.colorScheme.labelSecondary,
+                maxLines = CARD_BODY_LINES,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(end = 8.dp),
+            )
+            Row(Modifier.padding(top = 4.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                event.image?.let { picture ->
+                    // A thumbnail; the picture itself opens, large, in the companion window.
+                    val thumb by rememberAssetImage(picture.asset, sampleSize = 4)
+                    val open = stringResource(R.string.timeline_open_picture)
+                    Box(
+                        Modifier
+                            .size(THUMB_WIDTH_DP.dp, THUMB_HEIGHT_DP.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .spatialHoverEffect()
+                            .clickable(onClick = onOpenPicture)
+                            .semantics { contentDescription = open },
+                    ) {
+                        thumb?.let { Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
+                    }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    event.place?.let { place ->
+                        Button(colors = OlympButtons.colors(), onClick = { onShowPlace(place) }) { Text(stringResource(R.string.timeline_see_today)) }
+                    }
+                    if (event.today) {
+                        Button(colors = OlympButtons.colors(), onClick = onWalk) { Text(stringResource(R.string.timeline_walk_it)) }
+                    }
+                }
+            }
+        }
+    }
+}
