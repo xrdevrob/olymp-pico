@@ -89,6 +89,8 @@ data class Story(
     /** Where the retelling comes from, shown under each chapter. */
     val credit: LocalizedText,
     val sources: List<String>,
+    /** A timeline: the mountain's history as dated events, scrubbed by year, rather than one event. */
+    val timeline: Boolean = false,
 )
 
 data class StoryChapter(
@@ -97,14 +99,32 @@ data class StoryChapter(
     val body: LocalizedText,
     /** Where the party stands during this chapter: 0..1 along [Story.route]. */
     val at: Float,
+    /** Timeline events: the year, for the scrubber. */
+    val year: Int? = null,
+    /** A picture of the event, and one of the same view today (then and now). */
+    val image: HistoryImage? = null,
+    val now: HistoryImage? = null,
+    /** A milestone whose place scene shows how it looks today. */
+    val place: Int? = null,
+    /** The last stop, today: it leads on to the hike itself. */
+    val today: Boolean = false,
+)
+
+/** A historic picture bundled with the app, with its credit (all are free to reuse with attribution). */
+data class HistoryImage(
+    val asset: String,
+    val caption: LocalizedText,
+    val author: String,
+    val license: String,
+    val url: String,
 )
 
 enum class StoryPinKind { Place, Loss }
 
 data class StoryPin(val kind: StoryPinKind, val name: LocalizedText, val fromChapter: Int, val model: ModelPoint)
 
-/** An extra path (e.g. a fall) drawn from [fromChapter] on. */
-data class StoryLine(val fromChapter: Int, val model: List<ModelPoint>)
+/** An extra path drawn from [fromChapter] on: a climbing route, or a fall ([loss]). */
+data class StoryLine(val fromChapter: Int, val model: List<ModelPoint>, val loss: Boolean = true)
 
 /** Practical facts for planning; optional texts are null when they do not apply. */
 data class HikeFacts(

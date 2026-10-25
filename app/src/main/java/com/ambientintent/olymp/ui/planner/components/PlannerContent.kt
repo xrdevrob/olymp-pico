@@ -101,6 +101,13 @@ internal fun PlannerContent(
                 )
             }
         }
+        // While a timeline is open, this window shows its event as a picture.
+        val timeline = hike.story?.takeIf { it.timeline && exploring }
+        val event = state.story?.chapter?.let { timeline?.chapters?.getOrNull(it) }
+        if (event != null) {
+            item { TimelineCompanion(event) }
+            return@LazyColumn
+        }
         if (guide != null) {
             item {
                 SegmentControl(modifier = Modifier.width(320.dp).padding(bottom = 12.dp)) {

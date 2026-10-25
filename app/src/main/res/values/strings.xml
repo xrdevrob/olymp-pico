@@ -125,4 +125,16 @@
     <string name="guide_explore_first">Explore the hike to see this on the map.</string>
     <string name="guide_sources">Sources: %1$s</string>
     <string name="carousel_story">" · Story: %1$s"</string>
+    <string name="timeline_exit">Back to the trail</string>
+    <string name="timeline_previous">Earlier</string>
+    <string name="timeline_next">Later</string>
+    <string name="timeline_play">Play through the years</string>
+    <string name="timeline_see_today">See it today</string>
+    <string name="timeline_walk_it">Walk the trail</string>
+    <string name="timeline_scrubber">Timeline: drag to move through the years</string>
+    <string name="timeline_then">Then</string>
+    <string name="timeline_now">Now</string>
+    <string name="timeline_picture_credit">%1$s · %2$s</string>
+    <string name="credits_pictures_heading">Pictures</string>
+    <string name="credits_pictures_body">Historic and present-day pictures in the timelines, from Wikimedia Commons (public domain or free licences):</string>
 </resources>

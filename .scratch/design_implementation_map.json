@@ -239,7 +239,7 @@
         "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.ExploreFront -> _state.update",
+        "ExploreEvent.ExploreFront -> {",
         "progress = hikeProgress(hike, 0f)",
         "mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),"
       ],

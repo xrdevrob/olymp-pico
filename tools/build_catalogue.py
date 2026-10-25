@@ -17,10 +17,11 @@ from pathlib import Path
 
 import numpy as np
 
-from hike_data import bilinear, climb, elevation_grid, load_hike_data, route_profile, route_xz, tile_to_lonlat
+from hike_data import bilinear, climb, elevation_grid, load_hike_data, lonlat_to_tile, route_profile, route_xz, tile_to_lonlat
 from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
 from hike_stories import STORIES
 from hike_guides import GUIDES
+from hike_timelines import TIMELINES
 from hike_sounds import SOUNDSCAPES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -203,7 +204,8 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "routeModel": route_model_points(data, entry["frame"], size),
         # Geographic north as a unit vector in the landscape model's x/z plane (for the compass).
         "northXZ": entry["frame"]["northXZ"],
-        **({"story": story_entry(STORIES[entry["id"]], data, entry["frame"], size)} if entry["id"] in STORIES else {}),
+        **({"story": timeline_entry(TIMELINES[entry["id"]], data, entry["frame"], size, milestones)} if entry["id"] in TIMELINES
+           else {"story": story_entry(STORIES[entry["id"]], data, entry["frame"], size)} if entry["id"] in STORIES else {}),
         **({"ambience": ambience(entry["id"], milestones)} if entry["id"] in SOUNDSCAPES else {}),
         **({"guide": guide_entry(entry["id"])} if entry["id"] in GUIDES else {}),
     }
@@ -254,6 +256,159 @@ def trace_ridge(data: dict, start, end, steps: int = 60) -> np.ndarray:
     smooth = pts.copy()
     smooth[1:-1] = (pts[:-2] + 2 * pts[1:-1] + pts[2:]) / 4.0
     return smooth
+
+
+RIDGE_STEP_M = 20.0
+RIDGE_CONE_DEG = 20.0
+
+
+def compass(data: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Unit north and east in tile metres (x, z)."""
+    north = np.asarray(data["tile"]["localNorth"], float)
+    north /= np.hypot(*north)
+    return north, np.array([north[1], -north[0]])
+
+
+def ridge_from_summit(data: dict, bearing: float, to_elevation: float) -> np.ndarray:
+    """A ridge from the summit, in tile coordinates: each step goes where the terrain drops least,
+    heading within RIDGE_CONE_DEG of [bearing], until it is down to [to_elevation]."""
+    grid = elevation_grid(data)
+    tile_w, tile_d = data["tile"]["horizontalMeters"]
+    north, east = compass(data)
+    p = np.array([data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]], float)
+    line, heading = [p], float(bearing)
+    for _ in range(400):
+        best = None
+        for turn in np.linspace(-25.0, 25.0, 11):
+            h = heading + turn
+            if abs((h - bearing + 180.0) % 360.0 - 180.0) > RIDGE_CONE_DEG:
+                continue
+            r = np.radians(h)
+            q = p + (north * np.cos(r) + east * np.sin(r)) * RIDGE_STEP_M / [tile_w, tile_d]
+            e = float(bilinear(grid, q[0], q[1]))
+            if best is None or e > best[0]:
+                best = (e, q, h)
+        elev, p, heading = best
+        line.append(p)
+        if elev <= to_elevation:
+            return np.array(line)
+        assert 0.0 < p[0] < 1.0 and 0.0 < p[1] < 1.0, ("ridge leaves the tile", bearing)
+    raise AssertionError(("ridge never reaches", to_elevation))
+
+
+def fall_line(data: dict, start, bearing: float, to_elevation: float) -> np.ndarray:
+    """Straight from [start] along [bearing] (tile coordinates) until the terrain is down to [to_elevation]."""
+    grid = elevation_grid(data)
+    tile_w, tile_d = data["tile"]["horizontalMeters"]
+    north, east = compass(data)
+    r = np.radians(bearing)
+    step = (north * np.cos(r) + east * np.sin(r)) * RIDGE_STEP_M / [tile_w, tile_d]
+    line = [np.asarray(start, float)]
+    while bilinear(grid, *line[-1]) > to_elevation:
+        line.append(line[-1] + step)
+        assert len(line) < 400, ("line never reaches", to_elevation)
+    return np.array(line)
+
+
+HISTORY_CREDITS = Path(__file__).resolve().parent.parent / "assets-src/images/history/credits.json"
+
+
+def picture(spec: tuple[str, str, str]) -> dict:
+    """A timeline picture (history_images.py) with its caption and credit."""
+    key, en, zh = spec
+    credit = json.loads(HISTORY_CREDITS.read_text())[key]
+    assert (HISTORY_CREDITS.parents[3] / "app/src/main/assets" / credit["asset"]).is_file(), key
+    return {"asset": credit["asset"], "captionEn": en, "captionZh": zh,
+            "author": credit["author"], "license": credit["license"], "url": credit["url"]}
+
+
+def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], milestones: list[dict]) -> dict:
+    """A mountain's history (hike_timelines.py) in the story format: one chapter per dated event, the
+    party gliding from place to place, routes as lines and places as pins from their event on."""
+    grid = elevation_grid(data)
+    tile_w, tile_d = data["tile"]["horizontalMeters"]
+    summit = np.array([data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]], float)
+    xs, zs, _ = route_xz(data)
+    trail = np.stack([xs, zs], axis=1)
+    ridges = {k: ridge_from_summit(data, r["bearing"], r["to"]) for k, r in timeline["ridges"].items()}
+
+    def on_ridge(line: np.ndarray, elevation: float) -> np.ndarray:
+        e = bilinear(grid, line[:, 0], line[:, 1])
+        return line[int(np.argmax(e <= elevation))]
+
+    faces = {}
+    for name, f in timeline["faces"].items():
+        top = on_ridge(fall_line(data, summit, f["bearing"], f["from"]), f["from"])
+        faces[name] = fall_line(data, top, f["bearing"], f["to"])
+
+    def resolve(where) -> np.ndarray:
+        if isinstance(where, str):
+            if where == "summit":
+                return summit
+            if where in ("start", "finish"):
+                return trail[0] if where == "start" else trail[-1]
+            if where in places:
+                return places[where]
+            where = timeline["places"][where]
+        if where[0] == "ridge":
+            return on_ridge(ridges[where[1]], where[2])
+        if where[0] == "face":
+            return on_ridge(faces[where[1]], where[2])
+        return np.array(lonlat_to_tile(data, where[1], where[0]))
+
+    places: dict[str, np.ndarray] = {}
+    for name, where in timeline["places"].items():
+        places[name] = resolve(where)
+    # The 1865 fall: from its place on the Hörnli ridge straight down the north face to the glacier.
+    routes = {**ridges, **faces, "fall": fall_line(data, places["fall"], 0.0, 3150)}
+    places["glacier"] = routes["fall"][-1]
+
+    def model(p) -> list[float]:
+        return model_point(data, frame, size, p[0], p[1], bilinear(grid, p[0], p[1]))
+
+    events = timeline["events"]
+    foci = [resolve(e["place"]) for e in events]
+    # The party glides from each event's place to the next, over the terrain.
+    path, at = [foci[0]], [0]
+    for a, b in zip(foci, foci[1:]):
+        hop = max(2, int(np.hypot(*((b - a) * [tile_w, tile_d])) / RIDGE_STEP_M))
+        path.extend(a + (b - a) * t for t in np.linspace(0.0, 1.0, hop + 1)[1:])
+        at.append(len(path) - 1)
+    path = np.array(path)
+    dist = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(path[:, 0]) * tile_w, np.diff(path[:, 1]) * tile_d))])
+    total = max(dist[-1], 1.0)
+    targets = np.linspace(0.0, dist[-1], STORY_SAMPLES)
+    route = [model((np.interp(t, dist, path[:, 0]), np.interp(t, dist, path[:, 1]))) for t in targets]
+
+    years = [e["year"] for e in events]
+    assert years == sorted(years), timeline["id"]
+    chapters, pins, lines = [], [], []
+    for i, (e, k) in enumerate(zip(events, at)):
+        for key in ("dateEn", "dateZh", "titleEn", "titleZh", "bodyEn", "bodyZh"):
+            assert e[key] and len(e[key]) <= (420 if key.startswith("body") else 40), (timeline["id"], i, key)
+        chapters.append({
+            "at": round(float(dist[k] / total), 4), "year": e["year"],
+            "timeEn": e["dateEn"], "timeZh": e["dateZh"],
+            "titleEn": e["titleEn"], "titleZh": e["titleZh"],
+            "bodyEn": e["bodyEn"], "bodyZh": e["bodyZh"],
+            **({"image": picture(e["image"])} if "image" in e else {}),
+            **({"now": picture(e["now_image"])} if "now_image" in e else {}),
+            **({"place": len(milestones) - 1} if e.get("now") else {}),
+            **({"today": True} if e.get("today") else {}),
+        })
+        for where, kind, en, zh in e.get("pins", []):
+            pins.append({"kind": kind, "nameEn": en, "nameZh": zh, "fromChapter": i, "model": model(resolve(where))})
+        for name in e.get("routes", []):
+            line = routes[name]
+            lines.append({"fromChapter": i, "kind": "loss" if name == "fall" else "route",
+                          "model": [model(p) for p in line[:: max(1, len(line) // 60)]]})
+    return {
+        "id": timeline["id"], "timeline": True,
+        "titleEn": timeline["titleEn"], "titleZh": timeline["titleZh"],
+        "routeModel": route, "chapters": chapters, "pins": pins, "lines": lines,
+        "creditEn": timeline["creditEn"], "creditZh": timeline["creditZh"],
+        "sources": timeline["sources"],
+    }
 
 
 def story_entry(story: dict, data: dict, frame: dict, size: list[float]) -> dict:

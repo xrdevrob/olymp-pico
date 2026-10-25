@@ -1,0 +1,92 @@
+{
+  "matterhorn-whymper-theodul": {
+    "asset": "images/history/matterhorn-whymper-theodul.jpg",
+    "author": "Edward Whymper",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Page_117_-_Scrambles_amongst_the_Alps_-_Whymper.jpg"
+  },
+  "matterhorn-dore-summit": {
+    "asset": "images/history/matterhorn-dore-summit.jpg",
+    "author": "Gustave Doré, Eugène Cicéri",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Ascension_du_mont_Cervin,_14_juillet_1865,_arriv%C3%A9e_au_sommet_-_estampe_-_Gustave_Dor%C3%A9_pinx._;_Eug%C3%A8ne_Cic%C3%A9ri_lith._-_btv1b53100091n.jpg"
+  },
+  "matterhorn-dore-fall": {
+    "asset": "images/history/matterhorn-dore-fall.jpg",
+    "author": "Gustave Doré, Eugène Cicéri",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Ascension_du_mont_Cervin,_14_juillet_1865,_La_chute_-_estampe_-_Gustave_Dor%C3%A9_pinx._;_Eug%C3%A8ne_Cic%C3%A9ri_lith._-_btv1b531000906.jpg"
+  },
+  "matterhorn-italian-1886": {
+    "asset": "images/history/matterhorn-italian-1886.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Phot._du_Mont-Cervin_du_c%C3%B4t%C3%A9_italien,_don_E._Reclus_en_1886_-_btv1b8528926p.jpg"
+  },
+  "matterhorn-breuil-now": {
+    "asset": "images/history/matterhorn-breuil-now.jpg",
+    "author": "Tenam2",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cervin_Breuil.JPG"
+  },
+  "matterhorn-mummery": {
+    "asset": "images/history/matterhorn-mummery.jpg",
+    "author": "Maurice Paillon",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:MumeryOK.jpg"
+  },
+  "matterhorn-zmutt-now": {
+    "asset": "images/history/matterhorn-zmutt-now.jpg",
+    "author": "Freesolo Adventures",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Matterhorn%27s_Zmutt_Ridge_(27049392841).jpg"
+  },
+  "matterhorn-hoernli-hut": {
+    "asset": "images/history/matterhorn-hoernli-hut.jpg",
+    "author": "Tiia Monto",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnli_Hut_2019.jpg"
+  },
+  "matterhorn-furggen": {
+    "asset": "images/history/matterhorn-furggen.jpg",
+    "author": "Giustino",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_south_and_east_face.jpg"
+  },
+  "matterhorn-solvay-1964": {
+    "asset": "images/history/matterhorn-solvay-1964.jpg",
+    "author": "Herbert Maeder",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_Die_Solvay-Schutzh%C3%BCtte_am_H%C3%B6rnligrat_des_Matterhorns_-_KB-019453.tif"
+  },
+  "matterhorn-solvay-now": {
+    "asset": "images/history/matterhorn-solvay-now.jpg",
+    "author": "Whgler",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Solvayh%C3%BCtte_von_H%C3%B6rnlih%C3%BCtte.jpg"
+  },
+  "matterhorn-north-face": {
+    "asset": "images/history/matterhorn-north-face.jpg",
+    "author": "duo",
+    "license": "CC BY-SA 2.0 fr",
+    "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_-_North_face_(2).jpg"
+  },
+  "matterhorn-2015": {
+    "asset": "images/history/matterhorn-2015.jpg",
+    "author": "Alexis Courthoud",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cervino_con_le_frecce_tricolori_per_il_150%C2%B0_anniversario_della_prima_ascesa.jpg"
+  },
+  "matterhorn-photochrom": {
+    "asset": "images/history/matterhorn-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Gornergrat_Railway_and_Matterhorn,_Valais,_Alps_of,_Switzerland-LCCN2001703299.jpg"
+  },
+  "matterhorn-riffelberg-now": {
+    "asset": "images/history/matterhorn-riffelberg-now.jpg",
+    "author": "Andrew Bossi",
+    "license": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:3818_-_Riffelberg_-_Matterhorn_viewed_from_Gornergratbahn.JPG"
+  }
+}

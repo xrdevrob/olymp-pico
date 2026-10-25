@@ -30,6 +30,18 @@ class CatalogueParserTest {
     }
 
     @Test
+    fun `every timeline picture ships, with its credit`() {
+        val pictures = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.story?.chapters.orEmpty() }
+            .flatMap { listOfNotNull(it.image, it.now) }
+        assertTrue(pictures.size >= 10)
+        pictures.forEach {
+            assertTrue("${it.asset} is not in the app's assets", java.io.File("src/main/assets/${it.asset}").isFile)
+            assertTrue(it.author.isNotBlank() && it.license.isNotBlank())
+            assertTrue(it.url.startsWith("https://commons.wikimedia.org/"))
+        }
+    }
+
+    @Test
     fun `every story credits where it is retold from`() {
         bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.story }.forEach {
             assertTrue("${it.id} has no credit", it.credit.en.isNotBlank())

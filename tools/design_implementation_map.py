@@ -67,7 +67,7 @@ add(UI + "ExploreScreen.kt", ["LandscapeState"],
 VM = UI + "ExploreViewModel.kt"
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.SelectCountry -> _state.update", "rotation = 0,"], ["action:set-country"])
 add(VM, ["ExploreViewModel", "onEvent"], ["is ExploreEvent.BringToFront -> _state.update", "CarouselLayoutUseCase.rotationToFront"], ["action:rotate-to-item"])
-add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ExploreFront -> _state.update", "progress = hikeProgress(hike, 0f)", "mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),"], ["action:enter-landscape"])
+add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.ExploreFront -> {", "progress = hikeProgress(hike, 0f)", "mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),"], ["action:enter-landscape"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.BackToCarousel -> _state.update", "mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false"], ["action:back"])
 add(VM, ["ExploreViewModel", "onEvent"], ["ExploreEvent.LandscapeFailed -> _state.update", "ExploreMode.Unavailable(mode.mountainId)"], ["action:landscape-failed"])
 add(VM, ["ExploreViewModel", "load"], [".onFailure { e -> _state.update { it.copy(loading = false, error ="], ["action:catalogue-failed", "transition:t-catalogue-failed"])

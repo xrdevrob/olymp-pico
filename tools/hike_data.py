@@ -105,6 +105,20 @@ def tile_to_lonlat(data: dict, x, z) -> tuple[float, float]:
     return float(lon), float(lat)
 
 
+def lonlat_to_tile(data: dict, lon: float, lat: float) -> tuple[float, float]:
+    """Normalized tile coordinates (x, z) of a WGS-84 point; the inverse of [tile_to_lonlat]."""
+    from pyproj import Transformer
+
+    tile = data["tile"]
+    ref = tile["georeference"]
+    w, d = tile["horizontalMeters"]
+    o, xa, za = np.asarray(ref["origin"], float), np.asarray(ref["xAxis"], float), np.asarray(ref["zAxis"], float)
+    crs = ref.get("crs", "EPSG:2056")
+    e, n = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform(lon, lat)
+    fx, fz = np.linalg.solve(np.stack([xa, za], axis=1), np.array([e, n]) - o[:2])
+    return (float(fx / w), float(fz / d)) if "crs" in ref else (float(fx / w + 0.5), float(fz / d + 0.5))
+
+
 def route_profile(data: dict) -> tuple[np.ndarray, np.ndarray]:
     """Smoothed (distance m, elevation m) along the route, sampled every 5 m."""
     grid = elevation_grid(data)

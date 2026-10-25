@@ -12,20 +12,23 @@ class StoryPlaybackUseCaseTest {
     private val story = bundledCatalogue.flatMap { it.mountains }.first { it.id == "matterhorn" }.hike?.story
 
     @Test
-    fun `the Matterhorn story climbs to the summit and comes back down`() {
+    fun `the Matterhorn timeline runs through the years, from ridge to ridge`() {
         val s = assertNotNull(story).let { story!! }
-        assertEquals(7, s.chapters.size)
-        val summit = s.chapters.first { it.title.en == "The summit" }
-        val top = playback.positionAt(s, summit.at)!!
-        // The summit is the highest point of the route, and the party ends where it set out.
-        assertEquals(s.route.maxOf { it.y }, top.y, 0.01f)
-        val start = playback.positionAt(s, 0f)!!
-        val end = playback.positionAt(s, 1f)!!
-        assertEquals(start.x, end.x, 0.01f)
-        assertEquals(start.z, end.z, 0.01f)
-        // The fall's pins appear with its chapter.
-        assertTrue(s.pins.filter { it.fromChapter == 4 }.all { it.kind.name == "Loss" })
-        assertEquals(4, s.lines.single().fromChapter)
+        assertTrue(s.timeline)
+        assertEquals(13, s.chapters.size)
+        val years = s.chapters.map { it.year!! }
+        assertEquals(years.sorted(), years)
+        // The first ascent looks at the summit, the highest point the party visits.
+        val first = s.chapters.first { it.title.en == "First on top" }
+        assertEquals(s.route.maxOf { it.y }, playback.positionAt(s, first.at)!!.y, 0.01f)
+        // Four ridges and the north face are climbing routes; the 1865 fall is the only loss.
+        assertEquals(5, s.lines.count { !it.loss })
+        val fall = s.chapters.indexOfFirst { it.title.en == "The fall" }
+        assertEquals(fall, s.lines.single { it.loss }.fromChapter)
+        assertTrue(s.pins.filter { it.fromChapter == fall }.all { it.kind.name == "Loss" })
+        // It ends today, at the trail, with the hut's scene one stop before.
+        assertTrue(s.chapters.last().today)
+        assertEquals(1, s.chapters[s.chapters.lastIndex - 1].place)
     }
 
     @Test

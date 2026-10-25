@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.HistoryImage
 import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.domain.model.SoundCredit
 import com.pico.spatial.ui.design.PicoTheme
@@ -19,7 +20,13 @@ import com.pico.spatial.ui.design.windows.Sheet
 
 /** Data sources and their required attributions (see docs/DATA.md). */
 @Composable
-internal fun CreditsSheet(versionName: String, places: List<Milestone>, sounds: List<SoundCredit> = emptyList(), onDismiss: () -> Unit) {
+internal fun CreditsSheet(
+    versionName: String,
+    places: List<Milestone>,
+    sounds: List<SoundCredit> = emptyList(),
+    pictures: List<HistoryImage> = emptyList(),
+    onDismiss: () -> Unit,
+) {
     Sheet(
         leadingAction = null,
         trailingAction = { SheetCloseButton(onClose = onDismiss) },
@@ -35,6 +42,7 @@ internal fun CreditsSheet(versionName: String, places: List<Milestone>, sounds: 
             Credit(R.string.credits_osm_heading, R.string.credits_osm_body)
             if (places.isNotEmpty()) PlaceCredits(places)
             if (sounds.isNotEmpty()) SoundCredits(sounds)
+            if (pictures.isNotEmpty()) PictureCredits(pictures)
             Text(
                 text = stringResource(R.string.credits_version, versionName),
                 style = PicoTheme.typography.labelSmall,
@@ -49,6 +57,22 @@ private fun Credit(heading: Int, body: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
         Text(stringResource(body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
+    }
+}
+
+/** Artists and photographers of the timelines' pictures. */
+@Composable
+private fun PictureCredits(pictures: List<HistoryImage>) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.credits_pictures_heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
+        Text(stringResource(R.string.credits_pictures_body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
+        pictures.forEach { picture ->
+            Text(
+                text = stringResource(R.string.credits_place_line, picture.caption.text(), picture.author, picture.license),
+                style = PicoTheme.typography.bodyMedium,
+                color = PicoTheme.colorScheme.labelSecondary,
+            )
+        }
     }
 }
 

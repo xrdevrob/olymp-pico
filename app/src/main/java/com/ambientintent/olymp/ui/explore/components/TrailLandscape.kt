@@ -357,6 +357,7 @@ internal fun TrailLandscape(
         suspend fun template(name: String) = runCatching { Entity.loadSuspend(uriString = "asset://models/$name.glb") }.getOrNull()
         val path = template("story-dot") ?: return@LaunchedEffect
         val loss = template("story-dot-loss") ?: path
+        val climb = template("story-dot-route") ?: path
         fun dot(model: Entity, p: ModelPoint, at: Float?, fromChapter: Int) {
             val sphere = model.clone(Entity.CloneOptions()) ?: return
             val d = STORY_DOT_DIAMETER_M
@@ -370,9 +371,13 @@ internal fun TrailLandscape(
             root.addChild(placeMarker(holder, p, scene.size))
             scene.storyDots += StoryDot(holder, at, fromChapter)
         }
+        // A timeline's party only moves the view from place to place: no path behind it, only its routes.
         val last = story.route.lastIndex.coerceAtLeast(1)
-        story.route.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(path, p, i / last.toFloat(), 0) }
-        story.lines.forEach { line -> line.model.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(loss, p, null, line.fromChapter) } }
+        if (!story.timeline) story.route.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(path, p, i / last.toFloat(), 0) }
+        story.lines.forEach { line ->
+            val template = if (line.loss) loss else climb
+            line.model.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(template, p, null, line.fromChapter) }
+        }
         applyTransform(scene)
     }
 

@@ -113,16 +113,20 @@ class ExploreViewModel(
 
             is ExploreEvent.Wait -> Unit
 
-            ExploreEvent.ExploreFront -> _state.update {
-                val mountain = it.frontMountain
-                val hike = mountain?.hike
-                if (it.mode != ExploreMode.Carousel || hike == null) it
-                else it.copy(
-                    exploreRequested = false,
-                    mode = ExploreMode.Hike(mountain.id),
-                    progress = hikeProgress(hike, 0f),
-                    mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
-                )
+            ExploreEvent.ExploreFront -> {
+                _state.update {
+                    val mountain = it.frontMountain
+                    val hike = mountain?.hike
+                    if (it.mode != ExploreMode.Carousel || hike == null) it
+                    else it.copy(
+                        exploreRequested = false,
+                        mode = ExploreMode.Hike(mountain.id),
+                        progress = hikeProgress(hike, 0f),
+                        mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
+                    )
+                }
+                // A mountain with a timeline opens on its history; the trail is its last stop.
+                if (_state.value.activeMountain?.hike?.story?.timeline == true) onEvent(ExploreEvent.StartStory)
             }
 
             ExploreEvent.BackToCarousel -> _state.update {

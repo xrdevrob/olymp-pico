@@ -20,6 +20,7 @@ import com.ambientintent.olymp.domain.model.ProfilePoint
 import com.ambientintent.olymp.domain.model.Guide
 import com.ambientintent.olymp.domain.model.GuideFact
 import com.ambientintent.olymp.domain.model.GuideSection
+import com.ambientintent.olymp.domain.model.HistoryImage
 import com.ambientintent.olymp.domain.model.Story
 import com.ambientintent.olymp.domain.model.StoryChapter
 import com.ambientintent.olymp.domain.model.StoryLine
@@ -188,6 +189,7 @@ object CatalogueParser {
         val creditEn: String = "",
         val creditZh: String = "",
         val sources: List<String> = emptyList(),
+        val timeline: Boolean = false,
     ) {
         fun toDomain() = Story(
             id = id,
@@ -197,9 +199,10 @@ object CatalogueParser {
                 require(list.isNotEmpty() && list.zipWithNext().all { (a, b) -> a.at <= b.at }) { "Story $id chapters must run forward" }
             },
             pins = pins.map { it.toDomain() },
-            lines = lines.map { line -> StoryLine(line.fromChapter, line.model.map { it.toModelPoint() }) },
+            lines = lines.map { line -> StoryLine(line.fromChapter, line.model.map { it.toModelPoint() }, loss = line.kind == "loss") },
             credit = LocalizedText(creditEn, creditZh.ifEmpty { creditEn }),
             sources = sources,
+            timeline = timeline,
         )
     }
 
@@ -212,13 +215,35 @@ object CatalogueParser {
         val bodyEn: String,
         val bodyZh: String,
         val at: Float,
+        val year: Int? = null,
+        val image: HistoryImageDto? = null,
+        val now: HistoryImageDto? = null,
+        val place: Int? = null,
+        val today: Boolean = false,
     ) {
         fun toDomain() = StoryChapter(
             time = LocalizedText(timeEn, timeZh),
             title = LocalizedText(titleEn, titleZh),
             body = LocalizedText(bodyEn, bodyZh),
             at = at.coerceIn(0f, 1f),
+            year = year,
+            image = image?.toDomain(),
+            now = now?.toDomain(),
+            place = place,
+            today = today,
         )
+    }
+
+    @Serializable
+    private data class HistoryImageDto(
+        val asset: String,
+        val captionEn: String,
+        val captionZh: String,
+        val author: String,
+        val license: String,
+        val url: String,
+    ) {
+        fun toDomain() = HistoryImage(asset, LocalizedText(captionEn, captionZh), author, license, url)
     }
 
     @Serializable
@@ -232,7 +257,7 @@ object CatalogueParser {
     }
 
     @Serializable
-    private data class StoryLineDto(val fromChapter: Int, val model: List<List<Float>>)
+    private data class StoryLineDto(val fromChapter: Int, val model: List<List<Float>>, val kind: String = "loss")
 
     @Serializable
     private data class FactsDto(

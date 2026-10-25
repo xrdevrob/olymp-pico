@@ -45,6 +45,7 @@ import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
 import com.ambientintent.olymp.ui.explore.components.StoryBar
+import com.ambientintent.olymp.ui.explore.components.TimelineBar
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
 import com.ambientintent.olymp.ui.explore.components.rememberLandscapePreloader
@@ -189,6 +190,8 @@ internal fun ExploreContent(
             versionName = BuildConfig.VERSION_NAME,
             places = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.filter { it.splat != null },
             sounds = state.soundCredits,
+            pictures = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.story?.chapters.orEmpty() }
+                .flatMap { listOfNotNull(it.image, it.now) }.distinctBy { it.asset },
             onDismiss = { creditsOpen = false },
         )
     }
@@ -243,6 +246,22 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
     val story = mountain.hike?.story ?: return
     val told = state.story ?: return
+    if (story.timeline) {
+        TimelineBar(
+            mountain = mountain,
+            story = story,
+            chapter = told.chapter,
+            playing = told.playing,
+            stamp = told.stamp,
+            compact = compact,
+            onExit = { onEvent(ExploreEvent.ExitStory) },
+            onStep = { onEvent(ExploreEvent.StoryStep(it)) },
+            onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
+            onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
+            onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
+        )
+        return
+    }
     StoryBar(
         mountain = mountain,
         story = story,

@@ -138,6 +138,10 @@ def main() -> None:
     red = [0.8, 0.07, 0.05]
     write_glb(OUT / "story-dot-loss.glb", "story-dot-loss", sphere(), alpha=1.0, roughness=0.5, color=red,
               emissive=[c * 0.35 for c in red], blend=False)
+    # Timelines: climbing routes in amber, distinct from the white trail and the red fall on snow.
+    amber = [0.95, 0.52, 0.12]
+    write_glb(OUT / "story-dot-route.glb", "story-dot-route", sphere(), alpha=1.0, roughness=0.5, color=amber,
+              emissive=[c * 0.45 for c in amber], blend=False)
 
 
 if __name__ == "__main__":

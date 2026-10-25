@@ -121,4 +121,16 @@
     <string name="guide_explore_first">探索此路线后即可在地图上查看。</string>
     <string name="guide_sources">资料来源：%1$s</string>
     <string name="carousel_story">" · 故事：%1$s"</string>
+    <string name="timeline_exit">返回步道</string>
+    <string name="timeline_previous">更早</string>
+    <string name="timeline_next">更晚</string>
+    <string name="timeline_play">按年份播放</string>
+    <string name="timeline_see_today">看看今天</string>
+    <string name="timeline_walk_it">走这条步道</string>
+    <string name="timeline_scrubber">时间轴：拖动以穿越年代</string>
+    <string name="timeline_then">当年</string>
+    <string name="timeline_now">现在</string>
+    <string name="timeline_picture_credit">%1$s · %2$s</string>
+    <string name="credits_pictures_heading">图片</string>
+    <string name="credits_pictures_body">时间轴中的历史与现代图片，来自维基共享资源（公有领域或自由许可）：</string>
 </resources>
