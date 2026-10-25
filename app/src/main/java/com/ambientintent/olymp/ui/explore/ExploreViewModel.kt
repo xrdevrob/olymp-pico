@@ -352,7 +352,9 @@ class ExploreViewModel(
                 // A chapter that reveals a line (the fall) turns its far end to the viewer instead.
                 val focus = story.lines.firstOrNull { it.fromChapter == target }?.model?.lastOrNull() ?: position
                 _state.update { st ->
-                    val target = focus?.takeIf { followMap }
+                    // A timeline keeps the map still: its places are spread over the whole map, and
+                    // turning to each would swing the view (and the tile's cut edges) around.
+                    val target = focus?.takeIf { followMap && !story.timeline }
                         ?.let { playback.followRotationDeg(it, hike(st)?.northX ?: 0f, hike(st)?.northZ ?: 0f, st.mapRotationDeg) }
                     st.copy(
                         story = st.story?.copy(fraction = fraction, position = position),

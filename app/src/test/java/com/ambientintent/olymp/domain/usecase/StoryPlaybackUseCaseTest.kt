@@ -45,6 +45,22 @@ class StoryPlaybackUseCaseTest {
     }
 
     @Test
+    fun `the Eiger timeline runs from 1858 to the trail under the north face`() {
+        val s = bundledCatalogue.flatMap { it.mountains }.first { it.id == "eiger" }.hike!!.story!!
+        assertTrue(s.timeline)
+        val years = s.chapters.map { it.year!! }
+        assertEquals(years.sorted(), years)
+        assertEquals(1858, years.first())
+        // The west flank, the Mittellegi ridge and the north face; no falls drawn.
+        assertEquals(3, s.lines.size)
+        assertTrue(s.lines.none { it.loss })
+        val last = s.chapters.last()
+        assertTrue(last.today)
+        assertEquals(3, last.place) // Alpiglen's scene: the north face from below
+        assertEquals(s.chapters.indices.toList(), playback.places(s).flatMap { it.chapters }.sorted())
+    }
+
+    @Test
     fun `travel and reading times stay within bounds`() {
         assertEquals(1_500L, playback.travelMs(0.5f, 0.51f))
         assertEquals(6_000L, playback.travelMs(0f, 1f))

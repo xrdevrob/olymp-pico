@@ -88,5 +88,77 @@
     "author": "Andrew Bossi",
     "license": "CC BY-SA 2.5",
     "url": "https://commons.wikimedia.org/wiki/File:3818_-_Riffelberg_-_Matterhorn_viewed_from_Gornergratbahn.JPG"
+  },
+  "eiger-wengernalp": {
+    "asset": "images/history/eiger-wengernalp.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Wengern_Alp,_Monch_and_Eiger,_Bernese_Oberland,_Switzerland-LCCN2001701270.jpg"
+  },
+  "eiger-station-gletscher": {
+    "asset": "images/history/eiger-station-gletscher.jpg",
+    "author": "SBB Historic",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_VARIA_00002_052_Jungfraubahn_Station_Eigergletscher.tiff"
+  },
+  "eiger-station-wand": {
+    "asset": "images/history/eiger-station-wand.jpg",
+    "author": "SBB Historic",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_VARIA_00002_061_Jungfraubahn_Station_Eigerwand.tiff"
+  },
+  "eiger-mittellegi-1921": {
+    "asset": "images/history/eiger-mittellegi-1921.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Erstbesteiger_Mittellegigrat_Brawand_Maki_Steuri_Amatter_1921.jpg"
+  },
+  "eiger-mittellegi-now": {
+    "asset": "images/history/eiger-mittellegi-now.jpg",
+    "author": "Pmau",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ar%C3%AAte_de_Mittellegi_-_img_35668.jpg"
+  },
+  "eiger-maki-1925": {
+    "asset": "images/history/eiger-maki-1925.jpg",
+    "author": "Bain News Service",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Aritsune_Maki_%26_other_Jap(anese)_alpinists_LCCN2014718564.jpg"
+  },
+  "eiger-nordwand-1919": {
+    "asset": "images/history/eiger-nordwand-1919.jpg",
+    "author": "Walter Mittelholzer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Eiger,_Eiger_Nordwand,_Schreckhorn_v._N._W._aus_3800_m-Inlandfl%C3%BCge-LBS_MH01-000288.tif"
+  },
+  "eiger-heckmair-route": {
+    "asset": "images/history/eiger-heckmair-route.jpg",
+    "author": "Kauk0r, after Terra3",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Heckmair-Route.jpg"
+  },
+  "eiger-rockfall-2006": {
+    "asset": "images/history/eiger-rockfall-2006.jpg",
+    "author": "Hadi",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Eiger_Felsabbruch20060721.JPG"
+  },
+  "eiger-express": {
+    "asset": "images/history/eiger-express.jpg",
+    "author": "Blanky75",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eiger_Express_neben_Eiger.jpg"
+  },
+  "eiger-scheidegg-photochrom": {
+    "asset": "images/history/eiger-scheidegg-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Scheidegg,_Mount_Eiger_and_M%C3%B6nch,_Bernese_Oberland,_Switzerland-LCCN2001702407.jpg"
+  },
+  "eiger-scheidegg-now": {
+    "asset": "images/history/eiger-scheidegg-now.jpg",
+    "author": "Fischer.H",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eiger_und_M%C3%B6nch_IMG_9989.jpg"
   }
 }

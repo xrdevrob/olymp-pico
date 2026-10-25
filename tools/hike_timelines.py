@@ -202,4 +202,157 @@ TIMELINES = {
             "https://www.gutenberg.org/ebooks/41234",
         ],
     },
+    "eiger-trail": {
+        "id": "eiger-history",
+        "titleEn": "The Eiger's story",
+        "titleZh": "艾格峰的故事",
+        "creditEn": "From the histories of the Eiger and the Jungfrau Railway",
+        "creditZh": "据艾格峰及少女峰铁路史料改写",
+        "summit": (46.5776, 8.0053),
+        "ridges": {
+            "west": {"bearing": 265, "to": 2450},       # the west flank, the 1858 route
+            "mittellegi": {"bearing": 60, "to": 3200},  # NE, the Mittellegi ridge, down past the hut (the tile ends soon after)
+        },
+        "faces": {
+            "north": {"bearing": 330, "from": 3800, "to": 2200},  # the Nordwand
+            "east": {"bearing": 110, "from": 3700, "to": 3000},
+        },
+        "places": {
+            "hut": (46.58333, 8.0225),          # Mittellegi hut, 3,355 m
+            "eigerwand": (46.58111, 8.00361),   # Eigerwand station, windows in the north face
+            "bivouac": ("face", "north", 3300), # Death Bivouac, high on the face
+            "kurz": ("face", "north", 2800),    # where the 1936 party was caught, above the railway's gallery
+            "rockfall": ("face", "east", 3300),
+        },
+        "events": [
+            {
+                "year": 1858, "place": "summit",
+                "dateEn": "11 August 1858", "dateZh": "1858 年 8 月 11 日",
+                "titleEn": "First on top", "titleZh": "首次登顶",
+                "image": ("eiger-wengernalp", "The Eiger and Mönch from the Wengernalp, about 1895", "约 1895 年从文根阿尔卑望艾格峰与僧侣峰"),
+                "bodyEn": "The Irishman Charles Barrington and the Grindelwald guides Christian Almer and Peter "
+                          "Bohren climb the west flank, close to the edge of the north face. The guides let "
+                          "Barrington be first on the summit.",
+                "bodyZh": "爱尔兰人查尔斯·巴林顿与格林德瓦向导克里斯蒂安·阿尔默和彼得·博伦沿西坡攀登，"
+                          "一路紧贴北壁边缘。两位向导让巴林顿第一个登上峰顶。",
+                "routes": ["west"],
+            },
+            {
+                "year": 1898, "place": "start",
+                "dateEn": "1898", "dateZh": "1898 年",
+                "titleEn": "A railway into the mountain", "titleZh": "通往山体的铁路",
+                "image": ("eiger-station-gletscher", "Eigergletscher station, about 1905", "约 1905 年的艾格冰川站"),
+                "bodyEn": "The Jungfrau Railway opens as far as Eigergletscher, at the foot of the west flank. "
+                          "From here it tunnels into the Eiger itself; in 1899 six workers are killed in an "
+                          "explosion.",
+                "bodyZh": "少女峰铁路通车至艾格冰川站，就在西坡脚下。铁路从这里开始钻入艾格峰山体；1899 年，"
+                          "一次爆炸夺去了六名工人的生命。",
+            },
+            {
+                "year": 1903, "place": "eigerwand",
+                "dateEn": "28 June 1903", "dateZh": "1903 年 6 月 28 日",
+                "titleEn": "Windows in the wall", "titleZh": "岩壁上的窗",
+                "image": ("eiger-station-wand", "A gallery in the tunnel at Eigerwand station, about 1905", "约 1905 年艾格墙站的隧道通道"),
+                "bodyEn": "Eigerwand station opens inside the north face, with windows cut through the rock. "
+                          "The tunnel goes on to reach the Jungfraujoch in 1912, sixteen years after work "
+                          "began.",
+                "bodyZh": "艾格墙站在北壁内部开通，岩石上凿出了观景窗。隧道继续向前，于 1912 年抵达少女峰山口，"
+                          "距开工已过去十六年。",
+            },
+            {
+                "year": 1921, "place": ("ridge", "mittellegi", 3500),
+                "dateEn": "10 September 1921", "dateZh": "1921 年 9 月 10 日",
+                "titleEn": "The Mittellegi ridge", "titleZh": "米特尔莱吉山脊",
+                "image": ("eiger-mittellegi-1921", "Brawand, Maki, Steuri and Amatter, 1921", "布拉万德、槙有恒、施托伊里与阿马特，1921 年"),
+                "now_image": ("eiger-mittellegi-now", "The Mittellegi ridge today", "今天的米特尔莱吉山脊"),
+                "bodyEn": "The long north-east ridge had only ever been climbed down, with ropes. The Japanese "
+                          "climber Yuko Maki and the guides Fritz Amatter, Samuel Brawand and Fritz Steuri "
+                          "climb it up for the first time.",
+                "bodyZh": "这条漫长的东北山脊此前只被人借助绳索下降过。日本登山家槙有恒与向导弗里茨·阿马特、"
+                          "萨穆埃尔·布拉万德和弗里茨·施托伊里首次从下往上登了上去。",
+                "routes": ["mittellegi"],
+            },
+            {
+                "year": 1924, "place": "hut",
+                "dateEn": "1924", "dateZh": "1924 年",
+                "titleEn": "Maki's hut", "titleZh": "槙有恒的小屋",
+                "image": ("eiger-maki-1925", "Yuko Maki (Aritsune Maki) with Japanese climbers, 1925", "槙有恒与日本登山者，1925 年"),
+                "bodyEn": "Maki pays for a hut on the ridge at 3,355 m to mark the climb. The Mittellegi hut is "
+                          "still the highest hut in the canton of Bern.",
+                "bodyZh": "槙有恒出资在山脊海拔 3,355 米处建了一座小屋，纪念这次攀登。米特尔莱吉小屋至今仍是"
+                          "伯尔尼州海拔最高的小屋。",
+            },
+            {
+                "year": 1935, "place": "bivouac",
+                "dateEn": "August 1935", "dateZh": "1935 年 8 月",
+                "titleEn": "The murderous wall", "titleZh": "杀人墙",
+                "image": ("eiger-nordwand-1919", "The north face from the air, 1919", "1919 年从空中俯瞰北壁"),
+                "bodyEn": "Max Sedlmayr and Karl Mehringer try the north face and are caught by a storm high on "
+                          "the wall. A pilot later spots one of them frozen at a ledge now called Death "
+                          "Bivouac. Since then more than sixty climbers have died on the face.",
+                "bodyZh": "马克斯·塞德尔迈尔和卡尔·梅林格尝试攀登北壁，在高处遭遇风暴。后来一名飞行员发现其中"
+                          "一人冻死在一处岩台上，那里如今被称为“死亡营地”。此后已有六十多名登山者丧生于北壁。",
+            },
+            {
+                "year": 1936, "place": "kurz",
+                "dateEn": "July 1936", "dateZh": "1936 年 7 月",
+                "titleEn": "Toni Kurz", "titleZh": "托尼·库尔茨",
+                "bodyEn": "Four young climbers retreat in a storm. Three are killed; Toni Kurz hangs on a rope "
+                          "through the night. Rescuers reach the face through the railway tunnel but cannot "
+                          "get to him, and he dies within sight of them.",
+                "bodyZh": "四名年轻登山者在风暴中撤退，其中三人遇难；托尼·库尔茨悬在绳上熬过了一整夜。救援者从"
+                          "铁路隧道到达岩壁，却无法够到他，他在众人眼前死去。",
+            },
+            {
+                "year": 1938, "place": ("face", "north", 3600),
+                "dateEn": "24 July 1938", "dateZh": "1938 年 7 月 24 日",
+                "titleEn": "The north face", "titleZh": "北壁",
+                "image": ("eiger-heckmair-route", "The 1938 route up the north face", "1938 年的北壁路线"),
+                "bodyEn": "Anderl Heckmair, Ludwig Vörg, Heinrich Harrer and Fritz Kasparek reach the summit up "
+                          "the north face, the last great problem of the Alps. Harrer later tells its story in "
+                          "The White Spider.",
+                "bodyZh": "安德尔·赫克迈尔、路德维希·弗尔格、海因里希·哈勒和弗里茨·卡斯帕雷克沿北壁登顶，"
+                          "攻克了阿尔卑斯最后的难题。哈勒后来在《白蜘蛛》中讲述了这段经历。",
+                "routes": ["north"],
+            },
+            {
+                "year": 2006, "place": "rockfall",
+                "dateEn": "July 2006", "dateZh": "2006 年 7 月",
+                "titleEn": "The mountain moves", "titleZh": "山在移动",
+                "image": ("eiger-rockfall-2006", "Rock falling from the east side, July 2006", "2006 年 7 月，东侧岩石崩落"),
+                "bodyEn": "About 700,000 cubic metres of rock break away from the Eiger's east side and crash "
+                          "down towards the glacier below.",
+                "bodyZh": "约 70 万立方米的岩石从艾格峰东侧崩落，坠向下方的冰川。",
+            },
+            {
+                "year": 2020, "place": "start",
+                "dateEn": "5 December 2020", "dateZh": "2020 年 12 月 5 日",
+                "titleEn": "The Eiger Express", "titleZh": "艾格快线",
+                "image": ("eiger-express", "The Eiger Express beside the Eiger", "艾格峰旁的艾格快线"),
+                "bodyEn": "A new gondola from Grindelwald reaches Eigergletscher, where the railway first stopped "
+                          "in 1898. The trip to the Jungfraujoch is now much shorter.",
+                "bodyZh": "一条新的缆车线路从格林德瓦直达艾格冰川站——正是 1898 年铁路最早的终点。如今前往"
+                          "少女峰山口的时间大大缩短。",
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Walk under the wall", "titleZh": "在岩壁下行走",
+                "image": ("eiger-scheidegg-photochrom", "The Eiger and Mönch from Kleine Scheidegg, about 1895", "约 1895 年从小沙伊德格望艾格峰与僧侣峰"),
+                "now_image": ("eiger-scheidegg-now", "The same view today", "今天的同一景色"),
+                "bodyEn": "The Eiger Trail runs from Eigergletscher to Alpiglen along the foot of the north "
+                          "face. Look up: everything in this story happened above you.",
+                "bodyZh": "艾格步道从艾格冰川站沿北壁脚下通往阿尔匹格伦。抬头看：这个故事里的一切都发生在你的"
+                          "头顶上方。",
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Eiger",
+            "https://en.wikipedia.org/wiki/North_face_of_the_Eiger",
+            "https://en.wikipedia.org/wiki/Jungfrau_Railway",
+            "https://en.wikipedia.org/wiki/Mittellegi_Hut",
+            "https://en.wikipedia.org/wiki/Toni_Kurz",
+            "https://en.wikipedia.org/wiki/Eiger_Express",
+        ],
+    },
 }

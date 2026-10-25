@@ -269,13 +269,21 @@ def compass(data: dict) -> tuple[np.ndarray, np.ndarray]:
     return north, np.array([north[1], -north[0]])
 
 
-def ridge_from_summit(data: dict, bearing: float, to_elevation: float) -> np.ndarray:
+def summit_xz(data: dict, timeline: dict | None = None) -> np.ndarray:
+    """The summit in tile coordinates: the tile's own, or a timeline's (lat, lon) where the tile has none."""
+    if timeline and "summit" in timeline:
+        lat, lon = timeline["summit"]
+        return np.array(lonlat_to_tile(data, lon, lat))
+    return np.array([data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]], float)
+
+
+def ridge_from_summit(data: dict, bearing: float, to_elevation: float, summit: np.ndarray | None = None) -> np.ndarray:
     """A ridge from the summit, in tile coordinates: each step goes where the terrain drops least,
     heading within RIDGE_CONE_DEG of [bearing], until it is down to [to_elevation]."""
     grid = elevation_grid(data)
     tile_w, tile_d = data["tile"]["horizontalMeters"]
     north, east = compass(data)
-    p = np.array([data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]], float)
+    p = summit_xz(data) if summit is None else summit
     line, heading = [p], float(bearing)
     for _ in range(400):
         best = None
@@ -327,10 +335,10 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
     party gliding from place to place, routes as lines and places as pins from their event on."""
     grid = elevation_grid(data)
     tile_w, tile_d = data["tile"]["horizontalMeters"]
-    summit = np.array([data["summit"]["coordinate"]["x"], data["summit"]["coordinate"]["z"]], float)
+    summit = summit_xz(data, timeline)
     xs, zs, _ = route_xz(data)
     trail = np.stack([xs, zs], axis=1)
-    ridges = {k: ridge_from_summit(data, r["bearing"], r["to"]) for k, r in timeline["ridges"].items()}
+    ridges = {k: ridge_from_summit(data, r["bearing"], r["to"], summit) for k, r in timeline["ridges"].items()}
 
     def on_ridge(line: np.ndarray, elevation: float) -> np.ndarray:
         e = bilinear(grid, line[:, 0], line[:, 1])
@@ -359,9 +367,11 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
     places: dict[str, np.ndarray] = {}
     for name, where in timeline["places"].items():
         places[name] = resolve(where)
-    # The 1865 fall: from its place on the Hörnli ridge straight down the north face to the glacier.
-    routes = {**ridges, **faces, "fall": fall_line(data, places["fall"], 0.0, 3150)}
-    places["glacier"] = routes["fall"][-1]
+    routes = {**ridges, **faces}
+    if "fall" in places:
+        # The Matterhorn's 1865 fall: from its place on the Hörnli ridge straight down the north face.
+        routes["fall"] = fall_line(data, places["fall"], 0.0, 3150)
+        places["glacier"] = routes["fall"][-1]
 
     def model(p) -> list[float]:
         return model_point(data, frame, size, p[0], p[1], bilinear(grid, p[0], p[1]))

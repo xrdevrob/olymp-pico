@@ -49,6 +49,19 @@ PICTURES = {
     "matterhorn-2015": {"title": "File:Cervino con le frecce tricolori per il 150° anniversario della prima ascesa.jpg"},
     "matterhorn-photochrom": {"title": "File:Gornergrat Railway and Matterhorn, Valais, Alps of, Switzerland-LCCN2001703299.jpg", "author": "Photoglob Co."},
     "matterhorn-riffelberg-now": {"title": "File:3818 - Riffelberg - Matterhorn viewed from Gornergratbahn.JPG"},
+    "eiger-wengernalp": {"title": "File:Wengern Alp, Monch and Eiger, Bernese Oberland, Switzerland-LCCN2001701270.jpg", "author": "Photoglob Co."},
+    "eiger-station-gletscher": {"title": "File:SBB Historic - F VARIA 00002 052 Jungfraubahn Station Eigergletscher.tiff", "author": "SBB Historic"},
+    "eiger-station-wand": {"title": "File:SBB Historic - F VARIA 00002 061 Jungfraubahn Station Eigerwand.tiff", "author": "SBB Historic"},
+    "eiger-mittellegi-1921": {"title": "File:Erstbesteiger Mittellegigrat Brawand Maki Steuri Amatter 1921.jpg", "author": "Unknown photographer"},
+    "eiger-mittellegi-now": {"title": "File:Arête de Mittellegi - img 35668.jpg"},
+    "eiger-maki-1925": {"title": "File:Aritsune Maki & other Jap(anese) alpinists LCCN2014718564.jpg", "author": "Bain News Service"},
+    "eiger-nordwand-1919": {"title": "File:ETH-BIB-Eiger, Eiger Nordwand, Schreckhorn v. N. W. aus 3800 m-Inlandflüge-LBS MH01-000288.tif", "author": "Walter Mittelholzer"},
+    "eiger-heckmair-route": {"title": "File:Heckmair-Route.jpg", "author": "Kauk0r, after Terra3"},
+    "eiger-rockfall-2006": {"title": "File:Eiger Felsabbruch20060721.JPG", "author": "Hadi"},
+    "eiger-express": {"title": "File:Eiger Express neben Eiger.jpg"},
+    "eiger-scheidegg-photochrom": {"title": "File:Scheidegg, Mount Eiger and Mönch, Bernese Oberland, Switzerland-LCCN2001702407.jpg", "author": "Photoglob Co."},
+    "eiger-scheidegg-now": {"title": "File:Eiger und Mönch IMG 9989.jpg"},
+
 }
 
 
