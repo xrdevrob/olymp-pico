@@ -1,0 +1,103 @@
+"""Railways and cable cars for the timelines, from OpenStreetMap (© OpenStreetMap contributors, ODbL).
+
+Each line is the shortest path through the matching OSM ways between a start and an end point
+(sidings and yards are left out), so a line made of many ways comes out as one polyline.
+
+    uv run --project tools python tools/osm_lines.py
+
+Writes assets-src/osm/<hike>.json: {line: [[lat, lon], ...]}, read by build_catalogue.py.
+"""
+
+from __future__ import annotations
+
+import heapq
+import json
+import math
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets-src/osm"
+OVERPASS = "https://overpass-api.de/api/interpreter"
+USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline line build)"
+
+# hike -> bbox (south, west, north, east) and lines: tag filter, start and end (lat, lon).
+LINES = {
+    "rigi-kulm-kaltbad": {
+        "bbox": (47.02, 8.42, 47.07, 8.56),
+        "lines": {
+            # The Vitznau–Rigi railway (timetable 603) and the Arth–Rigi railway (602), both to Rigi Kulm.
+            "vitznau-rigi": {"tags": {"railway": "rail", "ref": "603"}, "from": (47.0299, 8.4799), "to": (47.0552, 8.4854)},
+            "arth-rigi": {"tags": {"railway": "rail", "ref": "602"}, "from": (47.0377, 8.5036), "to": (47.0551, 8.4854)},
+        },
+    },
+    "pilatus-tomlishorn": {
+        "bbox": (46.95, 8.23, 47.0, 8.29),
+        "lines": {
+            # The Pilatus railway from Alpnachstad, and the Dragon Ride cable car from Fräkmüntegg.
+            "pilatus-railway": {"tags": {"railway": "narrow_gauge", "ref": "473"}, "from": (46.9598, 8.2774), "to": (46.9792, 8.2554)},
+            "dragon-ride": {"tags": {"aerialway": "cable_car"}, "from": (46.9905, 8.2514), "to": (46.9797, 8.2557)},
+        },
+    },
+}
+
+
+def overpass(bbox) -> list[dict]:
+    s, w, n, e = bbox
+    q = f'[out:json][timeout:90];(way["railway"]({s},{w},{n},{e});way["aerialway"]({s},{w},{n},{e}););out tags geom;'
+    req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": USER_AGENT})
+    return json.loads(urllib.request.urlopen(req, timeout=120).read())["elements"]
+
+
+def metres(a, b) -> float:
+    dy = (a[0] - b[0]) * 111_320.0
+    dx = (a[1] - b[1]) * 111_320.0 * math.cos(math.radians(a[0]))
+    return math.hypot(dx, dy)
+
+
+def shortest_line(ways: list[dict], start, end) -> list[list[float]]:
+    """Dijkstra over the ways' points, from the point nearest [start] to the one nearest [end]."""
+    graph: dict[tuple, list[tuple]] = {}
+    for way in ways:
+        pts = [(round(p["lat"], 7), round(p["lon"], 7)) for p in way["geometry"]]
+        for a, b in zip(pts, pts[1:]):
+            d = metres(a, b)
+            graph.setdefault(a, []).append((b, d))
+            graph.setdefault(b, []).append((a, d))
+    src = min(graph, key=lambda p: metres(p, start))
+    dst = min(graph, key=lambda p: metres(p, end))
+    dist, prev, todo = {src: 0.0}, {}, [(0.0, src)]
+    while todo:
+        d, p = heapq.heappop(todo)
+        if p == dst:
+            break
+        if d > dist[p]:
+            continue
+        for q, w in graph[p]:
+            if d + w < dist.get(q, math.inf):
+                dist[q], prev[q] = d + w, p
+                heapq.heappush(todo, (d + w, q))
+    assert dst in dist, ("no path", start, end)
+    path = [dst]
+    while path[-1] != src:
+        path.append(prev[path[-1]])
+    return [list(p) for p in reversed(path)]
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for hike, spec in LINES.items():
+        elements = overpass(spec["bbox"])
+        out = {}
+        for name, line in spec["lines"].items():
+            ways = [el for el in elements
+                    if all(el["tags"].get(k) == v for k, v in line["tags"].items()) and "service" not in el["tags"]]
+            out[name] = shortest_line(ways, line["from"], line["to"])
+            length = sum(metres(a, b) for a, b in zip(out[name], out[name][1:]))
+            print(f"{hike} {name}: {len(ways)} ways, {len(out[name])} points, {length / 1000:.1f} km")
+        (OUT / f"{hike}.json").write_text(json.dumps(out) + "\n")
+
+
+if __name__ == "__main__":
+    main()

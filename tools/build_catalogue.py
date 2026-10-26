@@ -318,6 +318,9 @@ def fall_line(data: dict, start, bearing: float, to_elevation: float) -> np.ndar
     return np.array(line)
 
 
+OSM_LINES = Path(__file__).resolve().parent.parent / "assets-src/osm"
+# Tile margin (fraction) for pins of off-map places and the ends of clipped lines.
+EDGE_MARGIN = 0.03
 HISTORY_CREDITS = Path(__file__).resolve().parent.parent / "assets-src/images/history/credits.json"
 
 
@@ -338,16 +341,22 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
     summit = summit_xz(data, timeline)
     xs, zs, _ = route_xz(data)
     trail = np.stack([xs, zs], axis=1)
-    ridges = {k: ridge_from_summit(data, r["bearing"], r["to"], summit) for k, r in timeline["ridges"].items()}
+    ridges = {k: ridge_from_summit(data, r["bearing"], r["to"], summit) for k, r in timeline.get("ridges", {}).items()}
 
     def on_ridge(line: np.ndarray, elevation: float) -> np.ndarray:
         e = bilinear(grid, line[:, 0], line[:, 1])
         return line[int(np.argmax(e <= elevation))]
 
     faces = {}
-    for name, f in timeline["faces"].items():
+    for name, f in timeline.get("faces", {}).items():
         top = on_ridge(fall_line(data, summit, f["bearing"], f["from"]), f["from"])
         faces[name] = fall_line(data, top, f["bearing"], f["to"])
+
+    def on_tile(p: np.ndarray) -> np.ndarray:
+        """A place off the map (a valley station, say) is pinned where the way to it leaves the map."""
+        c = np.array([0.5, 0.5])
+        reach = np.max(np.abs(p - c)) / (0.5 - EDGE_MARGIN)
+        return c + (p - c) / reach if reach > 1.0 else p
 
     def resolve(where) -> np.ndarray:
         if isinstance(where, str):
@@ -362,12 +371,19 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
             return on_ridge(ridges[where[1]], where[2])
         if where[0] == "face":
             return on_ridge(faces[where[1]], where[2])
-        return np.array(lonlat_to_tile(data, where[1], where[0]))
+        return on_tile(np.array(lonlat_to_tile(data, where[1], where[0])))
 
     places: dict[str, np.ndarray] = {}
     for name, where in timeline["places"].items():
         places[name] = resolve(where)
     routes = {**ridges, **faces}
+    # Railways and cable cars (tools/osm_lines.py), kept to the part on the map.
+    if timeline.get("osm"):
+        for name, line in json.loads((OSM_LINES / f"{timeline['osm']}.json").read_text()).items():
+            pts = np.array([lonlat_to_tile(data, lon, lat) for lat, lon in line])
+            inside = np.all((pts > EDGE_MARGIN) & (pts < 1.0 - EDGE_MARGIN), axis=1)
+            assert inside.sum() >= 2, (timeline["id"], name, "not on the map")
+            routes[name] = pts[inside]
     if "fall" in places:
         # The Matterhorn's 1865 fall: from its place on the Hörnli ridge straight down the north face.
         routes["fall"] = fall_line(data, places["fall"], 0.0, 3150)

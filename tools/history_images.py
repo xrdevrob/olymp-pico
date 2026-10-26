@@ -28,7 +28,8 @@ CREDITS = ROOT / "assets-src/images/history/credits.json"
 CACHE = ROOT / "assets-src/raw/images"
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline image build)"
-WIDTH = 2000
+# One of the standard thumbnail widths Commons asks clients to use (https://w.wiki/GHai).
+WIDTH = 1920
 MAX_SIDE = 1600
 JPEG_QUALITY = 85
 
@@ -62,20 +63,54 @@ PICTURES = {
     "eiger-scheidegg-photochrom": {"title": "File:Scheidegg, Mount Eiger and Mönch, Bernese Oberland, Switzerland-LCCN2001702407.jpg", "author": "Photoglob Co."},
     "eiger-scheidegg-now": {"title": "File:Eiger und Mönch IMG 9989.jpg"},
 
+    "rigi-felsenkapelle": {"title": "File:Felsenkapelle Rigi Kaltbad 2016-09-26 13.38.14.jpg"},
+    "rigi-kloesterli-1818": {"title": "File:Maria zum Schnee, Nach der Natur gez. v. Hauser, 1818.jpg", "author": "Hauser"},
+    "rigi-kloesterli-now": {"title": "File:Rigi Kloesterli Chapel in Winter.JPG"},
+    "rigi-staffel-1839": {"title": "File:CH-NB - Rigi, Staffel - Collection Gugelmann - GS-GUGE-BLEULER-1-28.tif", "author": "Johann Heinrich Bleuler"},
+    "rigi-turner-red": {"title": "File:J. M. W. Turner - The Red Rigi - Google Art Project.jpg", "author": "J. M. W. Turner"},
+    "rigi-turner-blue": {"title": "File:Blue Rigi painting.jpg", "author": "J. M. W. Turner"},
+    "rigi-victoria-1868": {"title": "File:Queen Victoria, Rigi from Pension Wallis, Lucerne (1868).jpg", "author": "Queen Victoria"},
+    "rigi-vitznau-photochrom": {"title": "File:Vitznau, railway, Rigi, Switzerland-LCCN2001703167.jpg", "author": "Photoglob Co."},
+    "rigi-steam-now": {"title": "File:CH.LU.Viznau Freibergen Vitznau–Rigi-Railway 2021-05-23 Lok-7 02 16x9-R 15360x8640.jpg", "author": "Roy Egloff"},
+    "rigi-kulm-1880": {"title": "File:Johann Heinrich Müller, 1825-1894 E02a Rigi Kulm.JPG", "author": "Johann Heinrich Müller"},
+    "rigi-kulm-station-now": {"title": "File:Bahnhof Rigi-Kulm im Winter.jpg"},
+    "rigi-kulm-photochrom": {"title": "File:Kulm, view of the Alps, Rigi, Switzerland-LCCN2001703158.jpg", "author": "Photoglob Co."},
+    "rigi-electric": {"title": "File:Arth-Rigi-Bahn-bei-Rigi-Kulm.jpg"},
+    "rigi-spa": {"title": "File:Spa at Rigi Kaltbad in winter.jpg"},
+    "rigi-hotel-photochrom": {"title": "File:Hotel Rigi Kulm and the Alps, Rigi, Switzerland-LCCN2001703160.jpg", "author": "Photoglob Co."},
+    "rigi-hotel-now": {"title": "File:Restaurant Rigi Kulm Hotel.jpg"},
+    # The scan has a colour chart along the bottom: keep the print only.
+    "pilatus-lake-1754": {"title": "File:Zentralbibliothek Zürich - Prospect in welchem der Berühmte Pilatus-See liget Vuë du fameux Lac de Pilate et des Environs - 991151654699705501.jpg",
+                          "author": "Unknown artist", "crop": (0.0, 0.0, 1.0, 0.76)},
+    "pilatus-dragons-1661": {"title": "File:Pilatus-Drachen 1661.jpg", "author": "Johann Leopold Cysat"},
+    "pilatus-mittaggupfi": {"title": "File:Mittagguepfi.JPG"},
+    "pilatus-gessner": {"title": "File:Conrad Gessner.jpg", "author": "Johann Theodor de Bry"},
+    "pilatus-lake-1747": {"title": "File:Pilatussee 1747.tif", "author": "Unknown artist"},
+    "pilatus-lake-now": {"title": "File:Pilatussee.jpg"},
+    "pilatus-klimsen-1966": {"title": "File:Klimsenhorn 1966.jpg"},
+    "pilatus-bellevue-photochrom": {"title": "File:Pilatus Photochrom.tiff", "author": "Photoglob Zürich"},
+    "pilatus-steam-1889": {"title": "File:SBB Historic - F 111 00001 004 - Dampftriebwagen der Pilatusbahn.tiff", "author": "Giorgio Sommer"},
+    "pilatus-railcar-now": {"title": "File:PB Bhe 2v2.jpg"},
+    "pilatus-kulm-photochrom": {"title": "File:Kulm and Esel, Pilatus, Switzerland-LCCN2001703140.jpg", "author": "Photoglob Co."},
+    "pilatus-kulm-now": {"title": "File:Hotel Pilatus-Kulm – facade and terrace.jpg"},
+    "pilatus-aerial-1964": {"title": "File:ETH-BIB-Pilatus, Kulm, Klimsenhorn-LBS H1-025686.tif", "author": "Werner Friedli"},
+    "pilatus-dragon-ride": {"title": "File:55-PB-Gondel.jpg"},
+    "pilatus-tomlishorn-photochrom": {"title": "File:Tomlishorn, II., Pilatus, Switzerland-LCCN2001703144.jpg", "author": "Photoglob Co."},
+    "pilatus-tomlishorn-now": {"title": "File:Pilatus Tomlishorn.jpg"},
 }
 
 
 def fetch(req: urllib.request.Request) -> bytes:
     """GET with backoff: Commons answers 429 when asked too often."""
-    for attempt in range(6):
+    for attempt in range(8):
         try:
             return urllib.request.urlopen(req).read()
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 5:
+            if e.code != 429 or attempt == 7:
                 raise
-            time.sleep(10 * (attempt + 1))
+            time.sleep(30 * (attempt + 1))
         except urllib.error.URLError:
-            if attempt == 5:
+            if attempt == 7:
                 raise
             time.sleep(5 * (attempt + 1))
     raise RuntimeError("unreachable")
@@ -86,15 +121,19 @@ def info(title: str, key: str) -> dict:
     if cached.exists():
         return json.loads(cached.read_text())
     q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
-                                "iiprop": "url|extmetadata", "iiurlwidth": WIDTH,
+                                "iiprop": "url|user|extmetadata", "iiurlwidth": WIDTH,
                                 "iiextmetadatafilter": "LicenseShortName|Artist"})
     req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": USER_AGENT})
     page = next(iter(json.loads(fetch(req))["query"]["pages"].values()))
     ii = page["imageinfo"][0]
     meta = ii["extmetadata"]
     artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()
+    artist = " ".join(artist.split())
+    # Some files put notes in the author field; a name is short, so fall back to the uploader.
+    if not artist or len(artist) > 80:
+        artist = ii.get("user", "")
     out = {"thumb": ii.get("thumburl") or ii["url"], "page": ii["descriptionurl"],
-           "license": meta["LicenseShortName"]["value"], "author": " ".join(artist.split())}
+           "license": meta["LicenseShortName"]["value"], "author": artist}
     CACHE.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps(out, ensure_ascii=False))
     return out
@@ -105,8 +144,12 @@ def build(key: str, spec: dict) -> dict:
     raw = CACHE / f"{key}.img"
     if not raw.exists():
         raw.write_bytes(fetch(urllib.request.Request(meta["thumb"], headers={"User-Agent": USER_AGENT})))
-        time.sleep(1)
+        time.sleep(4)
     img = Image.open(io.BytesIO(raw.read_bytes())).convert("RGB")
+    if "crop" in spec:
+        # (left, top, right, bottom) as fractions of the picture.
+        l, t, r, b = spec["crop"]
+        img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
     img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{key}.jpg"

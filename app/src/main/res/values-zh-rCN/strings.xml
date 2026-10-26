@@ -46,7 +46,7 @@
     <string name="credits_copernicus_heading">中国高程数据</string>
     <string name="credits_copernicus_body">包含经修改的 Copernicus DEM 数据：© DLR e.V. 2010–2014 及 © Airbus Defence and Space GmbH 2014–2018，由欧盟和欧洲航天局在 COPERNICUS 计划下提供；保留所有权利。</string>
     <string name="credits_osm_heading">中国步道数据</string>
-    <string name="credits_osm_body">© OpenStreetMap 贡献者。步道数据依据开放数据库许可协议（ODbL）提供（openstreetmap.org/copyright）。</string>
+    <string name="credits_osm_body">© OpenStreetMap 贡献者。步道、铁路和缆车数据依据开放数据库许可协议（ODbL）提供（openstreetmap.org/copyright）。</string>
     <string name="credits_places_heading">地点三维场景</string>
     <string name="credits_places_body">三维场景根据以下照片和全景图生成（维基共享资源）：</string>
     <string name="credits_place_line">%1$s：%2$s，%3$s</string>

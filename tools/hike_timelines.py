@@ -355,4 +355,320 @@ TIMELINES = {
             "https://en.wikipedia.org/wiki/Eiger_Express",
         ],
     },
+    "rigi-kulm-kaltbad": {
+        "id": "rigi-history",
+        "titleEn": "The Rigi's story",
+        "titleZh": "瑞吉山的故事",
+        "creditEn": "From the histories of the Rigi, its railways and its hotels",
+        "creditZh": "据瑞吉山及其铁路、酒店史料改写",
+        "summit": (47.05671, 8.48531),
+        "osm": "rigi-kulm-kaltbad",
+        "places": {
+            "kaltbad": (47.04449, 8.46690),
+            "kloesterli": (47.04264, 8.48715),
+            "kanzeli": (47.04574, 8.45563),
+            "staffel": (47.0526, 8.4776),
+            "lake": (47.0120, 8.4600),       # Lake Lucerne below Vitznau, off the map
+            "vitznau": (47.0167, 8.4833),    # off the map: pinned at its edge
+            "goldau": (47.0478, 8.5480),     # Arth-Goldau, off the map
+        },
+        "events": [
+            {
+                "year": 1479, "place": "summit",
+                "dateEn": "1479", "dateZh": "1479 年",
+                "titleEn": "Queen of the Mountains", "titleZh": "群山之后",
+                "bodyEn": "The chronicler Albrecht von Bonstetten reads the mountain's name as Regina montium, "
+                          "queen of the mountains. Standing alone between Lake Lucerne and Lake Zug, the Rigi "
+                          "looks out over half of Switzerland.",
+                "bodyZh": "编年史家阿尔布雷希特·冯·邦施泰滕将山名解读为 Regina montium——群山之后。瑞吉山独立"
+                          "于琉森湖与楚格湖之间，可以眺望半个瑞士。",
+            },
+            {
+                "year": 1585, "place": "kaltbad",
+                "dateEn": "1585", "dateZh": "1585 年",
+                "titleEn": "A healing spring", "titleZh": "疗愈之泉",
+                "bodyEn": "A spring at Kaltbad, the cold bath, is said to heal; it is first mentioned in 1540. "
+                          "In 1585 a chapel and a hermitage are built beside it, and the first visitors come "
+                          "to bathe.",
+                "bodyZh": "卡尔特巴德（意为“冷浴”）的泉水据说能治病，最早的记载见于 1540 年。1585 年，"
+                          "泉边建起了礼拜堂和隐修所，第一批访客前来沐浴。",
+                "image": ("rigi-felsenkapelle", "The rock chapel at Kaltbad today (built later, about 1779)", "今天卡尔特巴德的岩石礼拜堂（约 1779 年后建）"),
+            },
+            {
+                "year": 1689, "place": "kloesterli",
+                "dateEn": "1689", "dateZh": "1689 年",
+                "titleEn": "Pilgrims in the snow", "titleZh": "雪中朝圣",
+                "bodyEn": "The pilgrimage chapel of Maria zum Schnee, Our Lady of the Snow, is consecrated at "
+                          "Rigi Klösterli. Around 15,000 pilgrims a year climb to it.",
+                "bodyZh": "“雪中圣母”朝圣礼拜堂在瑞吉克洛斯特利落成。每年约有一万五千名朝圣者登山前来。",
+                "image": ("rigi-kloesterli-1818", "Maria zum Schnee, drawn by Hauser, 1818", "雪中圣母礼拜堂，豪泽绘，1818 年"),
+                "now_image": ("rigi-kloesterli-now", "The chapel in winter today", "今天冬天的礼拜堂"),
+            },
+            {
+                "year": 1775, "place": "summit",
+                "dateEn": "1775", "dateZh": "1775 年",
+                "titleEn": "Goethe on the summit", "titleZh": "歌德登顶",
+                "bodyEn": "On his first journey through Switzerland, the young Goethe climbs the Rigi and writes "
+                          "in his diary of the splendour of the world all around.",
+                "bodyZh": "年轻的歌德第一次游历瑞士时登上瑞吉山，在日记中写下了四周世界的壮丽。",
+            },
+            {
+                "year": 1816, "place": "summit",
+                "dateEn": "6 August 1816", "dateZh": "1816 年 8 月 6 日",
+                "titleEn": "An inn on the summit", "titleZh": "峰顶客栈",
+                "bodyEn": "The first inn opens on Rigi Kulm, so that travellers can sleep at the top and be up "
+                          "for the sunrise. Watching it from here becomes the thing to do on a Swiss tour.",
+                "bodyZh": "瑞吉峰顶的第一家客栈开业，旅人可以在山顶过夜、早起看日出。在这里看日出从此成为"
+                          "瑞士之旅的必备节目。",
+                "image": ("rigi-staffel-1839", "Rigi Staffel, painted by J. H. Bleuler, 1839", "瑞吉施塔弗尔，J. H. 布洛伊勒绘，1839 年"),
+            },
+            {
+                "year": 1842, "place": "lake",
+                "dateEn": "1842", "dateZh": "1842 年",
+                "titleEn": "Turner's Rigi", "titleZh": "透纳的瑞吉山",
+                "bodyEn": "J. M. W. Turner paints the Rigi from across Lake Lucerne in three watercolours: in "
+                          "the blue of morning, the dark before sunrise and the red of evening.",
+                "bodyZh": "J. M. W. 透纳隔着琉森湖画下三幅瑞吉山水彩：清晨的蓝、日出前的暗与黄昏的红。",
+                "image": ("rigi-turner-red", "The Red Rigi, J. M. W. Turner, 1842", "《红色瑞吉山》，J. M. W. 透纳，1842 年"),
+                "now_image": ("rigi-turner-blue", "The Blue Rigi, J. M. W. Turner, 1842", "《蓝色瑞吉山》，J. M. W. 透纳，1842 年"),
+            },
+            {
+                "year": 1868, "place": "kanzeli",
+                "dateEn": "1868", "dateZh": "1868 年",
+                "titleEn": "A queen at the Känzeli", "titleZh": "女王在坎策利",
+                "bodyEn": "Queen Victoria spends the late summer in Lucerne and paints the Rigi from her "
+                          "window. She is said to have ridden up on horseback to the Känzeli viewpoint.",
+                "bodyZh": "维多利亚女王在琉森度过夏末，从窗口画下了瑞吉山。据说她曾骑马登上坎策利观景台。",
+                "image": ("rigi-victoria-1868", "The Rigi from Lucerne, painted by Queen Victoria, 1868", "从琉森望瑞吉山，维多利亚女王绘，1868 年"),
+            },
+            {
+                "year": 1871, "place": "vitznau",
+                "dateEn": "21 May 1871", "dateZh": "1871 年 5 月 21 日",
+                "titleEn": "A railway up a mountain", "titleZh": "登山铁路",
+                "bodyEn": "The Rigi railway opens from Vitznau on the lake: the first mountain railway in "
+                          "Europe, its steam engines climbing on a toothed rack. In 1873 it reaches the summit.",
+                "bodyZh": "瑞吉铁路从湖畔的菲茨瑙开通，这是欧洲第一条登山铁路，蒸汽机车沿齿轨爬升。"
+                          "1873 年，铁路通到了峰顶。",
+                "routes": ["vitznau-rigi"],
+                "image": ("rigi-vitznau-photochrom", "The railway at Vitznau, about 1895", "约 1895 年菲茨瑙的登山铁路"),
+                "now_image": ("rigi-steam-now", "Steam locomotive 7 on the line today", "今天线路上的 7 号蒸汽机车"),
+            },
+            {
+                "year": 1875, "place": "goldau",
+                "dateEn": "4 June 1875", "dateZh": "1875 年 6 月 4 日",
+                "titleEn": "A second railway", "titleZh": "第二条铁路",
+                "bodyEn": "A rival line opens from Arth on the other side of the mountain, and three days later "
+                          "a grand hotel on the summit. Rigi Kulm has become a small town of hotels.",
+                "bodyZh": "一条竞争线路从山另一侧的阿尔特开通，三天后峰顶又开了一家大酒店。瑞吉峰顶俨然成了"
+                          "一座酒店小镇。",
+                "routes": ["arth-rigi"],
+                "image": ("rigi-kulm-1880", "Rigi Kulm with both railways, oil sketch by J. H. Müller, about 1880", "两条铁路交汇的瑞吉峰顶，J. H. 米勒油画速写，约 1880 年"),
+                "now_image": ("rigi-kulm-station-now", "Rigi Kulm station today, trains of both lines", "今天的瑞吉峰顶站，两条线路的列车"),
+            },
+            {
+                "year": 1880, "place": "summit",
+                "dateEn": "1880", "dateZh": "1880 年",
+                "titleEn": "Mark Twain and the sunrise", "titleZh": "马克·吐温与日出",
+                "bodyEn": "In A Tramp Abroad, Mark Twain climbs the Rigi to see the famous Alpine sunrise, the "
+                          "object of the whole journey. In his telling, he sleeps through it.",
+                "bodyZh": "在《浪迹海外》中，马克·吐温登上瑞吉山，专为一睹著名的阿尔卑斯日出。按他自己的说法，"
+                          "他把日出睡过去了。",
+                "image": ("rigi-kulm-photochrom", "The view of the Alps from Rigi Kulm, about 1895", "约 1895 年从瑞吉峰顶眺望阿尔卑斯"),
+            },
+            {
+                "year": 1907, "place": "staffel",
+                "dateEn": "1 May 1907", "dateZh": "1907 年 5 月 1 日",
+                "titleEn": "Electric", "titleZh": "电气化",
+                "bodyEn": "The Arth line becomes the first standard-gauge rack railway in the world to run on "
+                          "electricity. The Vitznau line follows in 1937.",
+                "bodyZh": "阿尔特线成为世界上第一条电气化的标准轨距齿轨铁路。菲茨瑙线于 1937 年跟进。",
+                "image": ("rigi-electric", "An Arth–Rigi railcar near the summit", "峰顶附近的阿尔特—瑞吉电动车厢"),
+            },
+            {
+                "year": 2012, "place": "kaltbad", "now": True,
+                "dateEn": "2012", "dateZh": "2012 年",
+                "titleEn": "Back to the bath", "titleZh": "重返浴场",
+                "bodyEn": "Kaltbad, car-free, opens a mineral bath designed by Mario Botta, near the spring "
+                          "where the Rigi's visitors first came to bathe.",
+                "bodyZh": "无车的卡尔特巴德开设了由马里奥·博塔设计的矿物温泉浴场，就在瑞吉山最早的访客前来沐浴"
+                          "的泉水附近。",
+                "image": ("rigi-spa", "The mineral bath at Kaltbad in winter", "冬天的卡尔特巴德矿物温泉"),
+            },
+            {
+                "year": 2026, "place": "start", "today": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Walk down from the summit", "titleZh": "从峰顶走下去",
+                "bodyEn": "The trail runs from Rigi Kulm past Staffel and the Känzeli to Kaltbad, beside the "
+                          "tracks of 1871, with the lakes and the Alps all around.",
+                "bodyZh": "步道从瑞吉峰顶出发，经过施塔弗尔和坎策利，到达卡尔特巴德，一路与 1871 年的铁轨"
+                          "相伴，四周是湖泊与阿尔卑斯群山。",
+                "image": ("rigi-hotel-photochrom", "Hotel Rigi Kulm and the Alps, about 1895", "约 1895 年的瑞吉峰顶酒店与阿尔卑斯"),
+                "now_image": ("rigi-hotel-now", "The hotel's restaurant on Rigi Kulm today", "今天瑞吉峰顶酒店的餐厅"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Rigi",
+            "https://de.wikipedia.org/wiki/Rigi",
+            "https://en.wikipedia.org/wiki/Vitznau%E2%80%93Rigi_railway_line",
+            "https://en.wikipedia.org/wiki/Arth%E2%80%93Rigi_railway_line",
+            "https://en.wikipedia.org/wiki/Rigi_Kulm_Hotel",
+            "https://en.wikisource.org/wiki/A_Tramp_Abroad/XXVIII",
+        ],
+    },
+    "pilatus-tomlishorn": {
+        "id": "pilatus-history",
+        "titleEn": "Pilatus: dragons and railways",
+        "titleZh": "皮拉图斯山：龙与铁路",
+        "creditEn": "From the histories of Pilatus, its legends and its railway",
+        "creditZh": "据皮拉图斯山及其传说、铁路史料改写",
+        "summit": (46.97887, 8.25432),           # Pilatus Kulm, by the Esel
+        "osm": "pilatus-tomlishorn",
+        "places": {
+            "lake": (46.97246, 8.20545),         # the Pilatussee on the Oberalp, off the map to the west
+            "mittaggupfi": (46.9733, 8.2183),    # off the map, west
+            "klimsen": (46.98325, 8.25012),      # Klimsenhorn saddle
+            "tomlishorn": (46.97389, 8.24111),
+            "alpnachstad": (46.95556, 8.27694),  # the railway's valley station, off the map
+            "fraek": (46.98779, 8.24970),        # Fräkmüntegg, where the cableways change
+        },
+        "events": [
+            {
+                "year": 1387, "place": "lake",
+                "dateEn": "1387", "dateZh": "1387 年",
+                "titleEn": "A forbidden mountain", "titleZh": "禁山",
+                "bodyEn": "Legend says Pontius Pilate's body lies in a small lake on the mountain, and that "
+                          "disturbing it brings storms down on Lucerne. Climbing is forbidden: in 1387 six "
+                          "clerics are jailed for trying.",
+                "bodyZh": "传说本丢·彼拉多的遗体沉在山上的一个小湖里，惊扰它就会给琉森带来风暴。登山因此被禁止："
+                          "1387 年，六名神职人员因试图登山而被投入监狱。",
+                "image": ("pilatus-lake-1754", "The famous Pilate's lake and its surroundings, about 1754", "著名的彼拉多湖及其周边，约 1754 年"),
+            },
+            {
+                "year": 1420, "place": "summit",
+                "dateEn": "Summer 1420", "dateZh": "1420 年夏",
+                "titleEn": "The dragon stone", "titleZh": "龙石",
+                "bodyEn": "A farmer near Rothenburg tells of a fiery dragon flying to Pilatus and dropping a "
+                          "stone. The dragon stone was kept as a healing stone; it is in Lucerne's natural "
+                          "history museum today.",
+                "bodyZh": "罗滕堡附近的一位农夫说，他看见一条火龙飞向皮拉图斯山，掉下了一块石头。这块龙石后来被"
+                          "当作疗愈之石保存，如今收藏在琉森自然博物馆。",
+                "image": ("pilatus-dragons-1661", "The dragons of Pilatus, drawn by J. L. Cysat, 1661", "皮拉图斯山的龙，J. L. 西扎特绘，1661 年"),
+            },
+            {
+                "year": 1518, "place": "mittaggupfi",
+                "dateEn": "1518", "dateZh": "1518 年",
+                "titleEn": "With the council's leave", "titleZh": "获准登山",
+                "bodyEn": "The scholar Joachim Vadian and his companions make one of the first recorded ascents, "
+                          "with permission from Lucerne and an escort to keep them away from the lake.",
+                "bodyZh": "学者约阿希姆·瓦迪安和同伴们完成了有记载的最早几次登山之一，事先获得琉森的许可，并有人"
+                          "护送，以免他们靠近那个湖。",
+                "image": ("pilatus-mittaggupfi", "The Mittaggüpfi above the Oberalp", "奥伯阿尔普上方的米塔格吕普菲峰"),
+            },
+            {
+                "year": 1555, "place": "summit",
+                "dateEn": "20 August 1555", "dateZh": "1555 年 8 月 20 日",
+                "titleEn": "A naturalist on top", "titleZh": "博物学家登顶",
+                "bodyEn": "The Zurich naturalist Conrad Gessner reaches the summit and writes a book about the "
+                          "mountain, one of the first written for the pleasure of climbing.",
+                "bodyZh": "苏黎世博物学家康拉德·格斯纳登上峰顶，并为这座山写了一本书，这是最早为登山之乐而写的"
+                          "书之一。",
+                "image": ("pilatus-gessner", "Conrad Gessner, engraved by J. T. de Bry", "康拉德·格斯纳，J. T. 德布里版画"),
+            },
+            {
+                "year": 1585, "place": "lake",
+                "dateEn": "1585", "dateZh": "1585 年",
+                "titleEn": "Testing the legend", "titleZh": "检验传说",
+                "bodyEn": "Lucerne's town pastor and town clerk lead a party up to the lake. They throw stones "
+                          "in and wade through it. No storm comes. In 1594 the lake is partly drained; it is a "
+                          "bog today.",
+                "bodyZh": "琉森的城市牧师和书记官带人上山来到湖边，往湖里扔石头、蹚水搅动。风暴并没有来。"
+                          "1594 年，湖水被部分排干，如今那里是一片沼泽。",
+                "image": ("pilatus-lake-1747", "Pilate's lake, 1747", "彼拉多湖，1747 年"),
+                "now_image": ("pilatus-lake-now", "The site of the lake today", "今天的湖址"),
+            },
+            {
+                "year": 1856, "place": "klimsen",
+                "dateEn": "1856", "dateZh": "1856 年",
+                "titleEn": "The first hotel", "titleZh": "第一家酒店",
+                "bodyEn": "Kaspar Blättler builds a hotel and a chapel on the Klimsen saddle, the first building "
+                          "for tourists on the mountain. In 1862 he lays the path up the Tomlishorn, with steps "
+                          "and railings.",
+                "bodyZh": "卡斯帕·布莱特勒在克利姆森鞍部建起一家酒店和一座礼拜堂，这是山上第一座为游客而建的"
+                          "建筑。1862 年，他又修了通往通姆利斯峰的步道，配有台阶和栏杆。",
+                "image": ("pilatus-klimsen-1966", "The Klimsen hotel in 1966, shortly before it was pulled down", "1966 年拆除前不久的克利姆森酒店"),
+            },
+            {
+                "year": 1868, "place": "summit",
+                "dateEn": "1868", "dateZh": "1868 年",
+                "titleEn": "Queen Victoria", "titleZh": "维多利亚女王",
+                "bodyEn": "The Hotel Bellevue has stood near the summit since 1860. According to its history, "
+                          "Queen Victoria stays there with her entourage in 1868.",
+                "bodyZh": "贝尔维尤酒店自 1860 年起就矗立在峰顶附近。据记载，维多利亚女王于 1868 年携随从在此"
+                          "下榻。",
+                "image": ("pilatus-bellevue-photochrom", "The summit and the old Hotel Bellevue, about 1895", "约 1895 年的峰顶与旧贝尔维尤酒店"),
+            },
+            {
+                "year": 1889, "place": "alpnachstad",
+                "dateEn": "4 June 1889", "dateZh": "1889 年 6 月 4 日",
+                "titleEn": "The steepest railway", "titleZh": "最陡的铁路",
+                "bodyEn": "The Pilatus railway opens from Alpnachstad: at up to 48 % the steepest rack railway "
+                          "in the world, with a toothed rack of Eduard Locher's design. It runs on steam until "
+                          "1937.",
+                "bodyZh": "皮拉图斯铁路从阿尔卑纳赫施塔德开通，最大坡度达 48%，是世界上最陡的齿轨铁路，采用"
+                          "爱德华·洛赫尔设计的齿轨。直到 1937 年，它一直由蒸汽驱动。",
+                "routes": ["pilatus-railway"],
+                "image": ("pilatus-steam-1889", "A steam railcar of the Pilatus railway, about 1889", "约 1889 年皮拉图斯铁路的蒸汽车厢"),
+                "now_image": ("pilatus-railcar-now", "A new railcar on the line today", "今天线路上的新车厢"),
+            },
+            {
+                "year": 1890, "place": "summit",
+                "dateEn": "1890", "dateZh": "1890 年",
+                "titleEn": "Hotel Pilatus-Kulm", "titleZh": "皮拉图斯峰顶酒店",
+                "bodyEn": "A year after the railway, the Hotel Pilatus-Kulm opens at the top station, between the "
+                          "Esel and the Oberhaupt.",
+                "bodyZh": "铁路开通一年后，皮拉图斯峰顶酒店在终点站开业，位于埃泽尔峰与奥伯豪普特峰之间。",
+                "image": ("pilatus-kulm-photochrom", "Pilatus Kulm and the Esel, about 1895", "约 1895 年的皮拉图斯峰顶与埃泽尔峰"),
+                "now_image": ("pilatus-kulm-now", "The hotel and its terrace today", "今天的酒店与露台"),
+            },
+            {
+                "year": 1956, "place": "fraek",
+                "dateEn": "1956", "dateZh": "1956 年",
+                "titleEn": "From Kriens by cable", "titleZh": "从克林斯乘缆车",
+                "bodyEn": "A cableway from Fräkmüntegg to the summit joins the gondola up from Kriens, on the "
+                          "edge of Lucerne. Pilatus can now be reached from the city without the railway.",
+                "bodyZh": "一条从弗雷克明特格到峰顶的空中缆车，与从琉森近郊克林斯上山的吊厢缆车相连。从此，"
+                          "不坐铁路也能从城里直达皮拉图斯山。",
+                "routes": ["dragon-ride"],
+                "image": ("pilatus-aerial-1964", "Pilatus Kulm and the Klimsenhorn from the air, 1964", "1964 年从空中俯瞰皮拉图斯峰顶与克利姆森峰"),
+            },
+            {
+                "year": 2015, "place": "fraek",
+                "dateEn": "April 2015", "dateZh": "2015 年 4 月",
+                "titleEn": "The Dragon Ride", "titleZh": "飞龙缆车",
+                "bodyEn": "A new cableway, named the Dragon Ride after the mountain's legends, replaces the one "
+                          "from 1956 between Fräkmüntegg and the summit.",
+                "bodyZh": "一条以山中传说命名为“飞龙”的新空中缆车，取代了 1956 年弗雷克明特格至峰顶的旧缆车。",
+                "image": ("pilatus-dragon-ride", "The Dragon Ride arriving at the summit, 2015", "2015 年抵达峰顶的飞龙缆车"),
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Walk to the Tomlishorn", "titleZh": "走向通姆利斯峰",
+                "bodyEn": "From the summit station, the path runs along the ridge to the Tomlishorn, the "
+                          "highest point of Pilatus, on the way Blättler laid out in 1862.",
+                "bodyZh": "从峰顶站出发，步道沿山脊通往皮拉图斯山的最高点通姆利斯峰，走的正是布莱特勒 1862 年"
+                          "修的路线。",
+                "image": ("pilatus-tomlishorn-photochrom", "The Tomlishorn, about 1895", "约 1895 年的通姆利斯峰"),
+                "now_image": ("pilatus-tomlishorn-now", "The Tomlishorn today", "今天的通姆利斯峰"),
+            },
+        ],
+        "sources": [
+            "https://de.wikipedia.org/wiki/Pilatus_(Bergmassiv)",
+            "https://de.wikipedia.org/wiki/Pilatussee",
+            "https://de.wikipedia.org/wiki/Luzerner_Drachenstein",
+            "https://de.wikipedia.org/wiki/Tomlishorn",
+            "https://de.wikipedia.org/wiki/Fr%C3%A4km%C3%BCntegg",
+            "https://en.wikipedia.org/wiki/Pilatus_Railway",
+        ],
+    },
 }

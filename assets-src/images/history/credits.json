@@ -160,5 +160,197 @@
     "author": "Fischer.H",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Eiger_und_M%C3%B6nch_IMG_9989.jpg"
+  },
+  "rigi-felsenkapelle": {
+    "asset": "images/history/rigi-felsenkapelle.jpg",
+    "author": "Chris j wood",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Felsenkapelle_Rigi_Kaltbad_2016-09-26_13.38.14.jpg"
+  },
+  "rigi-kloesterli-1818": {
+    "asset": "images/history/rigi-kloesterli-1818.jpg",
+    "author": "Hauser",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Maria_zum_Schnee,_Nach_der_Natur_gez._v._Hauser,_1818.jpg"
+  },
+  "rigi-kloesterli-now": {
+    "asset": "images/history/rigi-kloesterli-now.jpg",
+    "author": "Jonas Haller",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Rigi_Kloesterli_Chapel_in_Winter.JPG"
+  },
+  "rigi-staffel-1839": {
+    "asset": "images/history/rigi-staffel-1839.jpg",
+    "author": "Johann Heinrich Bleuler",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-NB_-_Rigi,_Staffel_-_Collection_Gugelmann_-_GS-GUGE-BLEULER-1-28.tif"
+  },
+  "rigi-turner-red": {
+    "asset": "images/history/rigi-turner-red.jpg",
+    "author": "J. M. W. Turner",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:J._M._W._Turner_-_The_Red_Rigi_-_Google_Art_Project.jpg"
+  },
+  "rigi-turner-blue": {
+    "asset": "images/history/rigi-turner-blue.jpg",
+    "author": "J. M. W. Turner",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_Rigi_painting.jpg"
+  },
+  "rigi-victoria-1868": {
+    "asset": "images/history/rigi-victoria-1868.jpg",
+    "author": "Queen Victoria",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Queen_Victoria,_Rigi_from_Pension_Wallis,_Lucerne_(1868).jpg"
+  },
+  "rigi-vitznau-photochrom": {
+    "asset": "images/history/rigi-vitznau-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Vitznau,_railway,_Rigi,_Switzerland-LCCN2001703167.jpg"
+  },
+  "rigi-steam-now": {
+    "asset": "images/history/rigi-steam-now.jpg",
+    "author": "Roy Egloff",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:CH.LU.Viznau_Freibergen_Vitznau%E2%80%93Rigi-Railway_2021-05-23_Lok-7_02_16x9-R_15360x8640.jpg"
+  },
+  "rigi-kulm-1880": {
+    "asset": "images/history/rigi-kulm-1880.jpg",
+    "author": "Johann Heinrich Müller",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_M%C3%BCller,_1825-1894_E02a_Rigi_Kulm.JPG"
+  },
+  "rigi-kulm-station-now": {
+    "asset": "images/history/rigi-kulm-station-now.jpg",
+    "author": "JoachimKohler-HB",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Rigi-Kulm_im_Winter.jpg"
+  },
+  "rigi-kulm-photochrom": {
+    "asset": "images/history/rigi-kulm-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Kulm,_view_of_the_Alps,_Rigi,_Switzerland-LCCN2001703158.jpg"
+  },
+  "rigi-electric": {
+    "asset": "images/history/rigi-electric.jpg",
+    "author": "Matthias Zepper",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Arth-Rigi-Bahn-bei-Rigi-Kulm.jpg"
+  },
+  "rigi-spa": {
+    "asset": "images/history/rigi-spa.jpg",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spa_at_Rigi_Kaltbad_in_winter.jpg"
+  },
+  "rigi-hotel-photochrom": {
+    "asset": "images/history/rigi-hotel-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Hotel_Rigi_Kulm_and_the_Alps,_Rigi,_Switzerland-LCCN2001703160.jpg"
+  },
+  "rigi-hotel-now": {
+    "asset": "images/history/rigi-hotel-now.jpg",
+    "author": "JoachimKohler-HB",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Restaurant_Rigi_Kulm_Hotel.jpg"
+  },
+  "pilatus-lake-1754": {
+    "asset": "images/history/pilatus-lake-1754.jpg",
+    "author": "Unknown artist",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Prospect_in_welchem_der_Ber%C3%BChmte_Pilatus-See_liget_Vu%C3%AB_du_fameux_Lac_de_Pilate_et_des_Environs_-_991151654699705501.jpg"
+  },
+  "pilatus-dragons-1661": {
+    "asset": "images/history/pilatus-dragons-1661.jpg",
+    "author": "Johann Leopold Cysat",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Pilatus-Drachen_1661.jpg"
+  },
+  "pilatus-mittaggupfi": {
+    "asset": "images/history/pilatus-mittaggupfi.jpg",
+    "author": "Thomas Küng (Thomaskueng at de.wikipedia)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mittagguepfi.JPG"
+  },
+  "pilatus-gessner": {
+    "asset": "images/history/pilatus-gessner.jpg",
+    "author": "Johann Theodor de Bry",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Conrad_Gessner.jpg"
+  },
+  "pilatus-lake-1747": {
+    "asset": "images/history/pilatus-lake-1747.jpg",
+    "author": "Unknown artist",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Pilatussee_1747.tif"
+  },
+  "pilatus-lake-now": {
+    "asset": "images/history/pilatus-lake-now.jpg",
+    "author": "Memch",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pilatussee.jpg"
+  },
+  "pilatus-klimsen-1966": {
+    "asset": "images/history/pilatus-klimsen-1966.jpg",
+    "author": "Anidaat",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Klimsenhorn_1966.jpg"
+  },
+  "pilatus-bellevue-photochrom": {
+    "asset": "images/history/pilatus-bellevue-photochrom.jpg",
+    "author": "Photoglob Zürich",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Photochrom.tiff"
+  },
+  "pilatus-steam-1889": {
+    "asset": "images/history/pilatus-steam-1889.jpg",
+    "author": "Giorgio Sommer",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_111_00001_004_-_Dampftriebwagen_der_Pilatusbahn.tiff"
+  },
+  "pilatus-railcar-now": {
+    "asset": "images/history/pilatus-railcar-now.jpg",
+    "author": "Au des Kolbo",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:PB_Bhe_2v2.jpg"
+  },
+  "pilatus-kulm-photochrom": {
+    "asset": "images/history/pilatus-kulm-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Kulm_and_Esel,_Pilatus,_Switzerland-LCCN2001703140.jpg"
+  },
+  "pilatus-kulm-now": {
+    "asset": "images/history/pilatus-kulm-now.jpg",
+    "author": "Punteador",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hotel_Pilatus-Kulm_%E2%80%93_facade_and_terrace.jpg"
+  },
+  "pilatus-aerial-1964": {
+    "asset": "images/history/pilatus-aerial-1964.jpg",
+    "author": "Werner Friedli",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Pilatus,_Kulm,_Klimsenhorn-LBS_H1-025686.tif"
+  },
+  "pilatus-dragon-ride": {
+    "asset": "images/history/pilatus-dragon-ride.jpg",
+    "author": "FkMohr",
+    "license": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:55-PB-Gondel.jpg"
+  },
+  "pilatus-tomlishorn-photochrom": {
+    "asset": "images/history/pilatus-tomlishorn-photochrom.jpg",
+    "author": "Photoglob Co.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomlishorn,_II.,_Pilatus,_Switzerland-LCCN2001703144.jpg"
+  },
+  "pilatus-tomlishorn-now": {
+    "asset": "images/history/pilatus-tomlishorn-now.jpg",
+    "author": "Paradise Chronicle",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
   }
 }
