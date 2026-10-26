@@ -49,6 +49,7 @@ private const val THUMB_WIDTH_DP = 132
 private const val THUMB_HEIGHT_DP = 88
 private const val PIN_STEM_DP = 56f
 private const val PIN_TIER_DP = 44f
+private const val MAX_PIN_YEARS = 3
 
 /**
  * A place on a timeline's map: a small pill with the years of the events told there so far. Looking
@@ -74,7 +75,9 @@ internal fun TimelinePlaceMarker(
     var closed by remember(chapter) { mutableStateOf(false) }
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
-    val years = told.mapNotNull { story.chapters[it].year }.distinct().joinToString(" · ")
+    // A busy place (a summit with a dozen events) shows its span rather than every year.
+    val toldYears = told.mapNotNull { story.chapters[it].year }.distinct()
+    val years = if (toldYears.size > MAX_PIN_YEARS) "${toldYears.first()}–${toldYears.last()}" else toldYears.joinToString(" · ")
     val label = stringResource(R.string.timeline_place, years, latest.title.text())
     val stem = PIN_STEM_DP + tier * PIN_TIER_DP
     Column(horizontalAlignment = Alignment.CenterHorizontally) {

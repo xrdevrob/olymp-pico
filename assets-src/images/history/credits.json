@@ -352,5 +352,89 @@
     "author": "Paradise Chronicle",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
+  },
+  "saentis-walser-1760": {
+    "asset": "images/history/saentis-walser-1760.jpg",
+    "author": "After Gabriel Walser",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_Der_Gletscher_auf_dem_Hohen-S%C3%A4ntis_-_KB-000170.tif"
+  },
+  "saentis-seealpsee-1830": {
+    "asset": "images/history/saentis-seealpsee-1830.jpg",
+    "author": "Unknown artist",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-NB_-_Grafiken_Orts-_und_Landschaftsansichten_-_GS-GRAF-ANSI-AI-21.tif"
+  },
+  "saentis-aerial-1919": {
+    "asset": "images/history/saentis-aerial-1919.jpg",
+    "author": "Walter Mittelholzer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:ETH-BIB-S%C3%A4ntisgipfel,_Lisengrat_v._W._aus_3200_m-Inlandfl%C3%BCge-LBS_MH01-001149.tif"
+  },
+  "saentis-inn-1895": {
+    "asset": "images/history/saentis-inn-1895.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis_-_KB-030350.tif"
+  },
+  "saentis-observatory-1895": {
+    "asset": "images/history/saentis-observatory-1895.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis_-_KB-030346.tif"
+  },
+  "saentis-iced": {
+    "asset": "images/history/saentis-iced.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_Berggasthaus_S%C3%A4ntis_und_vereiste_Wetterwarte_-_KB-035718.tif"
+  },
+  "saentis-hotel-1925": {
+    "asset": "images/history/saentis-hotel-1925.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis-Hotel_mit_Observatorium_-_KB-035940.tif"
+  },
+  "saentis-cable-1935": {
+    "asset": "images/history/saentis-cable-1935.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis-Schwebebahn,_Bergstation_-_KB-033103.tif"
+  },
+  "saentis-cable-now": {
+    "asset": "images/history/saentis-cable-now.jpg",
+    "author": "Toto 601",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_Schwebebahn_2020.jpg"
+  },
+  "saentis-tv-1958": {
+    "asset": "images/history/saentis-tv-1958.jpg",
+    "author": "Herbert Maeder",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis_Fernsehen_UKW_-_KB-021162.tif"
+  },
+  "saentis-tower": {
+    "asset": "images/history/saentis-tower.jpg",
+    "author": "Johannes D.",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_Sendeturm.JPG"
+  },
+  "saentis-old-station": {
+    "asset": "images/history/saentis-old-station.jpg",
+    "author": "JoachimKohler-HB",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Alte_Wetterstation_auf_dem_S%C3%A4ntis_(2013).jpg"
+  },
+  "saentis-lisengrat-1925": {
+    "asset": "images/history/saentis-lisengrat-1925.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntisgipfel_2504_m_vom_Lisengrat_aus_-_KB-035938.tif"
+  },
+  "saentis-lisengrat-now": {
+    "asset": "images/history/saentis-lisengrat-now.jpg",
+    "author": "Uwelino",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
   }
 }

@@ -373,7 +373,8 @@ class ExploreViewModelTest {
     fun `hikes without a story ignore it`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
-        vm.onEvent(ExploreEvent.BringToFront(4)) // Säntis
+        vm.onEvent(ExploreEvent.SelectCountry(Country.China))
+        vm.onEvent(ExploreEvent.BringToFront(0)) // Huangshan
         vm.onEvent(ExploreEvent.ExploreFront)
         vm.onEvent(ExploreEvent.StartStory)
         assertNull(vm.state.value.story)

@@ -671,4 +671,145 @@ TIMELINES = {
             "https://en.wikipedia.org/wiki/Pilatus_Railway",
         ],
     },
+    "saentis-tierwis": {
+        "id": "saentis-history",
+        "titleEn": "Säntis: the weather mountain",
+        "titleZh": "森蒂斯山：气象之山",
+        "creditEn": "From the histories of the Säntis, its weather station and its cable car",
+        "creditZh": "据森蒂斯山及其气象站、缆车史料改写",
+        "summit": (47.2494, 9.3433),
+        "osm": "saentis-tierwis",
+        "places": {
+            "valley": (47.2569, 9.3194),     # the cable car's valley station at Schwägalp
+            "lisengrat": (47.2442, 9.3535),  # the ridge to the east, off the map
+            "seealpsee": (47.2689, 9.4000),  # off the map, north-east
+        },
+        "events": [
+            {
+                "year": 1680, "place": "summit",
+                "dateEn": "14 December 1680", "dateZh": "1680 年 12 月 14 日",
+                "titleEn": "Up to see a comet", "titleZh": "登山看彗星",
+                "bodyEn": "Two clergymen and a naturalist from Zurich climb the Säntis in midwinter with a guide "
+                          "from Innerrhoden, to see a great comet from as high as they can.",
+                "bodyZh": "两位神职人员和一位苏黎世博物学家在隆冬时节，由一名内阿彭策尔向导带领登上森蒂斯山，"
+                          "只为在尽可能高的地方观看一颗大彗星。",
+                "image": ("saentis-walser-1760", "The glacier on the High Säntis, after Gabriel Walser, 1760s", "高森蒂斯山上的冰川，仿加布里埃尔·瓦尔泽，18 世纪 60 年代"),
+            },
+            {
+                "year": 1802, "place": "seealpsee",
+                "dateEn": "1802", "dateZh": "1802 年",
+                "titleEn": "A cairn on the top", "titleZh": "峰顶石堆",
+                "bodyEn": "Friends of the mountain build a stone cairn on the summit. Painters of the time show "
+                          "the Säntis rising above the Seealpsee in the valley below.",
+                "bodyZh": "登山爱好者在峰顶垒起一座石堆。当时的画家描绘森蒂斯山耸立在山谷中的泽阿尔卑湖之上。",
+                "image": ("saentis-seealpsee-1830", "The Seealpsee and the Säntis, about 1830", "约 1830 年的泽阿尔卑湖与森蒂斯山"),
+            },
+            {
+                "year": 1832, "place": "summit",
+                "dateEn": "4 July 1832", "dateZh": "1832 年 7 月 4 日",
+                "titleEn": "Struck by lightning", "titleZh": "遭遇雷击",
+                "bodyEn": "Surveying the summit for the first national map, the engineer Antoine-Joseph "
+                          "Buchwalder and his assistant are struck by lightning. The assistant dies on the "
+                          "spot.",
+                "bodyZh": "为绘制第一版全国地图测量峰顶时，工程师安托万-约瑟夫·布赫瓦尔德和助手遭到雷击，"
+                          "助手当场身亡。",
+                "image": ("saentis-aerial-1919", "The summit and the Lisengrat from the air, 1919", "1919 年从空中俯瞰峰顶与利森格拉特"),
+            },
+            {
+                "year": 1846, "place": "summit",
+                "dateEn": "1846", "dateZh": "1846 年",
+                "titleEn": "An inn at the top", "titleZh": "峰顶客栈",
+                "bodyEn": "A wooden shack serving drinks has stood near the summit since 1842. In 1846 a solid "
+                          "inn replaces it.",
+                "bodyZh": "自 1842 年起，峰顶附近就有一间卖饮料的木板小屋。1846 年，一座坚固的客栈取而代之。",
+                "image": ("saentis-inn-1895", "The inn and the weather station, 1895", "1895 年的客栈与气象站"),
+            },
+            {
+                "year": 1882, "place": "summit",
+                "dateEn": "1 September 1882", "dateZh": "1882 年 9 月 1 日",
+                "titleEn": "A weather station", "titleZh": "气象站",
+                "bodyEn": "A weather station starts work on the summit, staffed all year round. In 1887 a "
+                          "solid observatory is opened next to it.",
+                "bodyZh": "峰顶的气象站开始运行，全年有人值守。1887 年，旁边又建成了一座坚固的气象观测台。",
+                "image": ("saentis-observatory-1895", "The observatory, 1895", "1895 年的气象观测台"),
+            },
+            {
+                "year": 1905, "place": "summit",
+                "dateEn": "January 1905", "dateZh": "1905 年 1 月",
+                "titleEn": "Minus 32", "titleZh": "零下 32 度",
+                "bodyEn": "The station measures −32 °C, the coldest it has ever recorded. Wind and frost coat "
+                          "the buildings in thick ice.",
+                "bodyZh": "气象站测得零下 32 摄氏度，是有记录以来的最低温度。风与霜在建筑上裹满了厚厚的冰。",
+                "image": ("saentis-iced", "The inn and the iced-up weather station", "客栈与结满冰的气象站"),
+            },
+            {
+                "year": 1922, "place": "summit",
+                "dateEn": "21 February 1922", "dateZh": "1922 年 2 月 21 日",
+                "titleEn": "The Säntis murder", "titleZh": "森蒂斯谋杀案",
+                "bodyEn": "The weather observer Heinrich Haas and his wife Magdalena are shot at the station. "
+                          "When the weather reports stop, a search party climbs up and finds them four days "
+                          "later. The suspect takes his own life in March.",
+                "bodyZh": "气象员海因里希·哈斯和妻子马格达莱娜在气象站遭枪杀。天气报告中断后，搜救队上山，四天后"
+                          "发现了他们。嫌疑人于三月自杀。",
+                "image": ("saentis-hotel-1925", "The inn and the weather station in the 1920s", "20 世纪 20 年代的客栈与气象站"),
+            },
+            {
+                "year": 1935, "place": "valley",
+                "dateEn": "1935", "dateZh": "1935 年",
+                "titleEn": "The cable car", "titleZh": "空中缆车",
+                "bodyEn": "A cable car from Schwägalp to the summit opens after two years of building. A climb "
+                          "of hours becomes a ride of minutes.",
+                "bodyZh": "历时两年修建，从施韦格阿尔卑到峰顶的空中缆车开通。原本数小时的攀登变成了几分钟的乘坐。",
+                "routes": ["saentis-cable-car"],
+                "image": ("saentis-cable-1935", "The cable car's top station, 1935", "1935 年的缆车山顶站"),
+                "now_image": ("saentis-cable-now", "The cable car today", "今天的缆车"),
+            },
+            {
+                "year": 1958, "place": "summit",
+                "dateEn": "1958", "dateZh": "1958 年",
+                "titleEn": "Television on the top", "titleZh": "峰顶电视塔",
+                "bodyEn": "An 18 m transmitter tower is opened on the summit, bringing television and radio to "
+                          "eastern Switzerland. Between 1968 and 1976 the cable car is rebuilt.",
+                "bodyZh": "峰顶一座 18 米高的发射塔启用，为瑞士东部送去电视和广播信号。1968 至 1976 年间，"
+                          "缆车被全部重建。",
+                "image": ("saentis-tv-1958", "Television and radio antennas on the summit, 1958", "1958 年峰顶的电视和广播天线"),
+            },
+            {
+                "year": 1998, "place": "summit",
+                "dateEn": "1998", "dateZh": "1998 年",
+                "titleEn": "A 123 m tower", "titleZh": "123 米高塔",
+                "bodyEn": "The old mast comes down and a new tower, 123 m tall, takes its place. It is the "
+                          "landmark you see on the Säntis from far across the lowlands.",
+                "bodyZh": "旧天线塔被拆除，一座 123 米高的新塔取而代之。远在平原上望见的森蒂斯山地标，正是这座塔。",
+                "image": ("saentis-tower", "The transmitter tower on the summit", "峰顶的发射塔"),
+            },
+            {
+                "year": 1999, "place": "summit",
+                "dateEn": "1999", "dateZh": "1999 年",
+                "titleEn": "A year of records", "titleZh": "破纪录的一年",
+                "bodyEn": "In April, 8.16 m of snow is measured below the summit, the deepest ever recorded in "
+                          "Switzerland. On 26 December the storm Lothar blows at 230 km/h.",
+                "bodyZh": "四月，峰顶下方测得 8.16 米积雪，为瑞士有记录以来最深。12 月 26 日，风暴“洛塔尔”"
+                          "风速达到每小时 230 公里。",
+                "image": ("saentis-old-station", "The old weather station under ice, 2013", "2013 年冰封的旧气象站"),
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Walk up from Schwägalp", "titleZh": "从施韦格阿尔卑走上去",
+                "bodyEn": "The trail climbs from Schwägalp past Tierwis to the summit, under the cable car. On a "
+                          "clear day you can see six countries from the top.",
+                "bodyZh": "步道从施韦格阿尔卑出发，经过蒂尔维斯，在缆车下方一路通往峰顶。天气晴朗时，从山顶"
+                          "可以望见六个国家。",
+                "image": ("saentis-lisengrat-1925", "The summit from the Lisengrat, 1920s", "20 世纪 20 年代从利森格拉特望峰顶"),
+                "now_image": ("saentis-lisengrat-now", "The same view today", "今天的同一景色"),
+            },
+        ],
+        "sources": [
+            "https://de.wikipedia.org/wiki/S%C3%A4ntis",
+            "https://de.wikipedia.org/wiki/Luftseilbahn_Schw%C3%A4galp%E2%80%93S%C3%A4ntis",
+            "https://de.wikipedia.org/wiki/Sender_S%C3%A4ntis",
+            "https://en.wikipedia.org/wiki/S%C3%A4ntis",
+        ],
+    },
 }

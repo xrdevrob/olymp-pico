@@ -12648,6 +12648,1147 @@
        -0.3752,
        -0.926944
       ],
+      "story": {
+       "id": "saentis-history",
+       "timeline": true,
+       "titleEn": "Säntis: the weather mountain",
+       "titleZh": "森蒂斯山：气象之山",
+       "routeModel": [
+        [
+         0.909,
+         0.9994,
+         0.3892
+        ],
+        [
+         0.9115,
+         0.9641,
+         0.3751
+        ],
+        [
+         0.914,
+         0.9197,
+         0.361
+        ],
+        [
+         0.9165,
+         0.882,
+         0.3469
+        ],
+        [
+         0.919,
+         0.831,
+         0.3328
+        ],
+        [
+         0.9215,
+         0.8139,
+         0.3187
+        ],
+        [
+         0.924,
+         0.8024,
+         0.3046
+        ],
+        [
+         0.9265,
+         0.7949,
+         0.2905
+        ],
+        [
+         0.929,
+         0.7955,
+         0.2764
+        ],
+        [
+         0.9315,
+         0.7974,
+         0.2623
+        ],
+        [
+         0.934,
+         0.7935,
+         0.2482
+        ],
+        [
+         0.9365,
+         0.7883,
+         0.2341
+        ],
+        [
+         0.939,
+         0.7833,
+         0.22
+        ],
+        [
+         0.9415,
+         0.7481,
+         0.2059
+        ],
+        [
+         0.944,
+         0.7231,
+         0.1918
+        ],
+        [
+         0.9465,
+         0.7243,
+         0.1777
+        ],
+        [
+         0.9491,
+         0.7326,
+         0.1636
+        ],
+        [
+         0.9516,
+         0.7429,
+         0.1495
+        ],
+        [
+         0.9541,
+         0.7477,
+         0.1354
+        ],
+        [
+         0.9566,
+         0.7448,
+         0.1213
+        ],
+        [
+         0.9591,
+         0.7429,
+         0.1072
+        ],
+        [
+         0.9616,
+         0.7405,
+         0.0931
+        ],
+        [
+         0.9641,
+         0.7399,
+         0.079
+        ],
+        [
+         0.9666,
+         0.7454,
+         0.0649
+        ],
+        [
+         0.9691,
+         0.7434,
+         0.0508
+        ],
+        [
+         0.9684,
+         0.7457,
+         0.0546
+        ],
+        [
+         0.9659,
+         0.7442,
+         0.0687
+        ],
+        [
+         0.9634,
+         0.7397,
+         0.0828
+        ],
+        [
+         0.9609,
+         0.7415,
+         0.0969
+        ],
+        [
+         0.9584,
+         0.7425,
+         0.111
+        ],
+        [
+         0.9559,
+         0.7462,
+         0.1251
+        ],
+        [
+         0.9534,
+         0.747,
+         0.1392
+        ],
+        [
+         0.9509,
+         0.7407,
+         0.1533
+        ],
+        [
+         0.9484,
+         0.7289,
+         0.1674
+        ],
+        [
+         0.9459,
+         0.7238,
+         0.1815
+        ],
+        [
+         0.9434,
+         0.7239,
+         0.1956
+        ],
+        [
+         0.9409,
+         0.7651,
+         0.2097
+        ],
+        [
+         0.9384,
+         0.7878,
+         0.2238
+        ],
+        [
+         0.9359,
+         0.7905,
+         0.2379
+        ],
+        [
+         0.9334,
+         0.7934,
+         0.252
+        ],
+        [
+         0.9308,
+         0.7963,
+         0.2661
+        ],
+        [
+         0.9283,
+         0.795,
+         0.2802
+        ],
+        [
+         0.9258,
+         0.7963,
+         0.2943
+        ],
+        [
+         0.9233,
+         0.8044,
+         0.3084
+        ],
+        [
+         0.9208,
+         0.8181,
+         0.3225
+        ],
+        [
+         0.9183,
+         0.8377,
+         0.3367
+        ],
+        [
+         0.9158,
+         0.8913,
+         0.3508
+        ],
+        [
+         0.9133,
+         0.9334,
+         0.3649
+        ],
+        [
+         0.9108,
+         0.9721,
+         0.379
+        ],
+        [
+         0.9051,
+         0.9948,
+         0.3892
+        ],
+        [
+         0.8908,
+         0.9689,
+         0.3888
+        ],
+        [
+         0.8765,
+         0.9605,
+         0.3885
+        ],
+        [
+         0.8622,
+         0.9318,
+         0.3882
+        ],
+        [
+         0.8478,
+         0.9066,
+         0.3878
+        ],
+        [
+         0.8335,
+         0.868,
+         0.3875
+        ],
+        [
+         0.8192,
+         0.8486,
+         0.3872
+        ],
+        [
+         0.8049,
+         0.8302,
+         0.3868
+        ],
+        [
+         0.7906,
+         0.8216,
+         0.3865
+        ],
+        [
+         0.7763,
+         0.8108,
+         0.3862
+        ],
+        [
+         0.7619,
+         0.8116,
+         0.3858
+        ],
+        [
+         0.7476,
+         0.8129,
+         0.3855
+        ],
+        [
+         0.7333,
+         0.8093,
+         0.3852
+        ],
+        [
+         0.719,
+         0.7805,
+         0.3849
+        ],
+        [
+         0.7047,
+         0.7452,
+         0.3845
+        ],
+        [
+         0.6903,
+         0.7036,
+         0.3842
+        ],
+        [
+         0.676,
+         0.66,
+         0.3839
+        ],
+        [
+         0.6617,
+         0.625,
+         0.3835
+        ],
+        [
+         0.6474,
+         0.5784,
+         0.3832
+        ],
+        [
+         0.6331,
+         0.5623,
+         0.3829
+        ],
+        [
+         0.6187,
+         0.547,
+         0.3825
+        ],
+        [
+         0.6044,
+         0.5341,
+         0.3822
+        ],
+        [
+         0.5901,
+         0.5223,
+         0.3819
+        ],
+        [
+         0.5758,
+         0.5055,
+         0.3815
+        ],
+        [
+         0.5615,
+         0.4946,
+         0.3812
+        ],
+        [
+         0.5472,
+         0.4552,
+         0.3809
+        ],
+        [
+         0.5328,
+         0.407,
+         0.3805
+        ],
+        [
+         0.5185,
+         0.3661,
+         0.3802
+        ],
+        [
+         0.5042,
+         0.3305,
+         0.3799
+        ],
+        [
+         0.4899,
+         0.2687,
+         0.3796
+        ],
+        [
+         0.4756,
+         0.2388,
+         0.3792
+        ],
+        [
+         0.4612,
+         0.2285,
+         0.3789
+        ],
+        [
+         0.4469,
+         0.2156,
+         0.3786
+        ],
+        [
+         0.4326,
+         0.2011,
+         0.3782
+        ],
+        [
+         0.4183,
+         0.1856,
+         0.3779
+        ],
+        [
+         0.404,
+         0.176,
+         0.3776
+        ],
+        [
+         0.3897,
+         0.1702,
+         0.3772
+        ],
+        [
+         0.3753,
+         0.1643,
+         0.3769
+        ],
+        [
+         0.361,
+         0.1615,
+         0.3766
+        ],
+        [
+         0.3467,
+         0.1548,
+         0.3762
+        ],
+        [
+         0.3324,
+         0.1468,
+         0.3759
+        ],
+        [
+         0.3181,
+         0.1382,
+         0.3756
+        ],
+        [
+         0.3037,
+         0.1324,
+         0.3752
+        ],
+        [
+         0.2894,
+         0.1271,
+         0.3749
+        ],
+        [
+         0.2751,
+         0.1243,
+         0.3746
+        ],
+        [
+         0.2608,
+         0.1205,
+         0.3742
+        ],
+        [
+         0.2465,
+         0.1158,
+         0.3739
+        ],
+        [
+         0.2321,
+         0.1104,
+         0.3736
+        ],
+        [
+         0.2178,
+         0.1055,
+         0.3733
+        ],
+        [
+         0.2035,
+         0.1024,
+         0.3729
+        ],
+        [
+         0.1892,
+         0.1005,
+         0.3726
+        ],
+        [
+         0.1749,
+         0.1021,
+         0.3723
+        ],
+        [
+         0.1606,
+         0.0977,
+         0.3719
+        ],
+        [
+         0.1462,
+         0.0992,
+         0.3716
+        ],
+        [
+         0.1319,
+         0.1051,
+         0.3713
+        ],
+        [
+         0.136,
+         0.1034,
+         0.3714
+        ],
+        [
+         0.1503,
+         0.0982,
+         0.3717
+        ],
+        [
+         0.1646,
+         0.099,
+         0.372
+        ],
+        [
+         0.179,
+         0.1019,
+         0.3724
+        ],
+        [
+         0.1933,
+         0.1011,
+         0.3727
+        ],
+        [
+         0.2076,
+         0.1028,
+         0.373
+        ],
+        [
+         0.2219,
+         0.107,
+         0.3734
+        ],
+        [
+         0.2362,
+         0.1118,
+         0.3737
+        ],
+        [
+         0.2506,
+         0.1172,
+         0.374
+        ],
+        [
+         0.2649,
+         0.1212,
+         0.3743
+        ],
+        [
+         0.2792,
+         0.1248,
+         0.3747
+        ],
+        [
+         0.2935,
+         0.1281,
+         0.375
+        ],
+        [
+         0.3078,
+         0.1341,
+         0.3753
+        ],
+        [
+         0.3222,
+         0.1405,
+         0.3757
+        ],
+        [
+         0.3365,
+         0.1486,
+         0.376
+        ],
+        [
+         0.3508,
+         0.1568,
+         0.3763
+        ],
+        [
+         0.3651,
+         0.1632,
+         0.3767
+        ],
+        [
+         0.3794,
+         0.1659,
+         0.377
+        ],
+        [
+         0.3937,
+         0.1719,
+         0.3773
+        ],
+        [
+         0.4081,
+         0.1788,
+         0.3777
+        ],
+        [
+         0.4224,
+         0.19,
+         0.378
+        ],
+        [
+         0.4367,
+         0.2058,
+         0.3783
+        ],
+        [
+         0.451,
+         0.2198,
+         0.3787
+        ],
+        [
+         0.4653,
+         0.2295,
+         0.379
+        ],
+        [
+         0.4797,
+         0.2471,
+         0.3793
+        ],
+        [
+         0.494,
+         0.2913,
+         0.3796
+        ],
+        [
+         0.5083,
+         0.3367,
+         0.38
+        ],
+        [
+         0.5226,
+         0.3797,
+         0.3803
+        ],
+        [
+         0.5369,
+         0.4161,
+         0.3806
+        ],
+        [
+         0.5512,
+         0.4707,
+         0.381
+        ],
+        [
+         0.5656,
+         0.4968,
+         0.3813
+        ],
+        [
+         0.5799,
+         0.5099,
+         0.3816
+        ],
+        [
+         0.5942,
+         0.5256,
+         0.382
+        ],
+        [
+         0.6085,
+         0.5373,
+         0.3823
+        ],
+        [
+         0.6228,
+         0.5508,
+         0.3826
+        ],
+        [
+         0.6372,
+         0.5673,
+         0.383
+        ],
+        [
+         0.6515,
+         0.5876,
+         0.3833
+        ],
+        [
+         0.6658,
+         0.6351,
+         0.3836
+        ],
+        [
+         0.6801,
+         0.6702,
+         0.384
+        ],
+        [
+         0.6944,
+         0.7157,
+         0.3843
+        ],
+        [
+         0.7088,
+         0.7575,
+         0.3846
+        ],
+        [
+         0.7231,
+         0.7932,
+         0.3849
+        ],
+        [
+         0.7374,
+         0.8114,
+         0.3853
+        ],
+        [
+         0.7517,
+         0.8125,
+         0.3856
+        ],
+        [
+         0.766,
+         0.811,
+         0.3859
+        ],
+        [
+         0.7803,
+         0.8122,
+         0.3863
+        ],
+        [
+         0.7947,
+         0.8234,
+         0.3866
+        ],
+        [
+         0.809,
+         0.8352,
+         0.3869
+        ],
+        [
+         0.8233,
+         0.8533,
+         0.3873
+        ],
+        [
+         0.8376,
+         0.8804,
+         0.3876
+        ],
+        [
+         0.8519,
+         0.9084,
+         0.3879
+        ],
+        [
+         0.8663,
+         0.9416,
+         0.3883
+        ],
+        [
+         0.8806,
+         0.9635,
+         0.3886
+        ],
+        [
+         0.8949,
+         0.9791,
+         0.3889
+        ],
+        [
+         0.9088,
+         0.9995,
+         0.3894
+        ],
+        [
+         0.8979,
+         0.9892,
+         0.3987
+        ]
+       ],
+       "chapters": [
+        {
+         "at": 0.0,
+         "year": 1680,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "14 December 1680",
+         "timeZh": "1680 年 12 月 14 日",
+         "titleEn": "Up to see a comet",
+         "titleZh": "登山看彗星",
+         "bodyEn": "Two clergymen and a naturalist from Zurich climb the Säntis in midwinter with a guide from Innerrhoden, to see a great comet from as high as they can.",
+         "bodyZh": "两位神职人员和一位苏黎世博物学家在隆冬时节，由一名内阿彭策尔向导带领登上森蒂斯山，只为在尽可能高的地方观看一颗大彗星。",
+         "image": {
+          "asset": "images/history/saentis-walser-1760.jpg",
+          "captionEn": "The glacier on the High Säntis, after Gabriel Walser, 1760s",
+          "captionZh": "高森蒂斯山上的冰川，仿加布里埃尔·瓦尔泽，18 世纪 60 年代",
+          "author": "After Gabriel Walser",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_Der_Gletscher_auf_dem_Hohen-S%C3%A4ntis_-_KB-000170.tif"
+         }
+        },
+        {
+         "at": 0.1532,
+         "year": 1802,
+         "focus": [
+          0.97,
+          0.7426,
+          0.0457
+         ],
+         "timeEn": "1802",
+         "timeZh": "1802 年",
+         "titleEn": "A cairn on the top",
+         "titleZh": "峰顶石堆",
+         "bodyEn": "Friends of the mountain build a stone cairn on the summit. Painters of the time show the Säntis rising above the Seealpsee in the valley below.",
+         "bodyZh": "登山爱好者在峰顶垒起一座石堆。当时的画家描绘森蒂斯山耸立在山谷中的泽阿尔卑湖之上。",
+         "image": {
+          "asset": "images/history/saentis-seealpsee-1830.jpg",
+          "captionEn": "The Seealpsee and the Säntis, about 1830",
+          "captionZh": "约 1830 年的泽阿尔卑湖与森蒂斯山",
+          "author": "Unknown artist",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-NB_-_Grafiken_Orts-_und_Landschaftsansichten_-_GS-GRAF-ANSI-AI-21.tif"
+         }
+        },
+        {
+         "at": 0.3065,
+         "year": 1832,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "4 July 1832",
+         "timeZh": "1832 年 7 月 4 日",
+         "titleEn": "Struck by lightning",
+         "titleZh": "遭遇雷击",
+         "bodyEn": "Surveying the summit for the first national map, the engineer Antoine-Joseph Buchwalder and his assistant are struck by lightning. The assistant dies on the spot.",
+         "bodyZh": "为绘制第一版全国地图测量峰顶时，工程师安托万-约瑟夫·布赫瓦尔德和助手遭到雷击，助手当场身亡。",
+         "image": {
+          "asset": "images/history/saentis-aerial-1919.jpg",
+          "captionEn": "The summit and the Lisengrat from the air, 1919",
+          "captionZh": "1919 年从空中俯瞰峰顶与利森格拉特",
+          "author": "Walter Mittelholzer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:ETH-BIB-S%C3%A4ntisgipfel,_Lisengrat_v._W._aus_3200_m-Inlandfl%C3%BCge-LBS_MH01-001149.tif"
+         }
+        },
+        {
+         "at": 0.3065,
+         "year": 1846,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "1846",
+         "timeZh": "1846 年",
+         "titleEn": "An inn at the top",
+         "titleZh": "峰顶客栈",
+         "bodyEn": "A wooden shack serving drinks has stood near the summit since 1842. In 1846 a solid inn replaces it.",
+         "bodyZh": "自 1842 年起，峰顶附近就有一间卖饮料的木板小屋。1846 年，一座坚固的客栈取而代之。",
+         "image": {
+          "asset": "images/history/saentis-inn-1895.jpg",
+          "captionEn": "The inn and the weather station, 1895",
+          "captionZh": "1895 年的客栈与气象站",
+          "author": "Unknown photographer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis_-_KB-030350.tif"
+         }
+        },
+        {
+         "at": 0.3065,
+         "year": 1882,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "1 September 1882",
+         "timeZh": "1882 年 9 月 1 日",
+         "titleEn": "A weather station",
+         "titleZh": "气象站",
+         "bodyEn": "A weather station starts work on the summit, staffed all year round. In 1887 a solid observatory is opened next to it.",
+         "bodyZh": "峰顶的气象站开始运行，全年有人值守。1887 年，旁边又建成了一座坚固的气象观测台。",
+         "image": {
+          "asset": "images/history/saentis-observatory-1895.jpg",
+          "captionEn": "The observatory, 1895",
+          "captionZh": "1895 年的气象观测台",
+          "author": "Unknown photographer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis_-_KB-030346.tif"
+         }
+        },
+        {
+         "at": 0.3065,
+         "year": 1905,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "January 1905",
+         "timeZh": "1905 年 1 月",
+         "titleEn": "Minus 32",
+         "titleZh": "零下 32 度",
+         "bodyEn": "The station measures −32 °C, the coldest it has ever recorded. Wind and frost coat the buildings in thick ice.",
+         "bodyZh": "气象站测得零下 32 摄氏度，是有记录以来的最低温度。风与霜在建筑上裹满了厚厚的冰。",
+         "image": {
+          "asset": "images/history/saentis-iced.jpg",
+          "captionEn": "The inn and the iced-up weather station",
+          "captionZh": "客栈与结满冰的气象站",
+          "author": "Unknown photographer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_Berggasthaus_S%C3%A4ntis_und_vereiste_Wetterwarte_-_KB-035718.tif"
+         }
+        },
+        {
+         "at": 0.3065,
+         "year": 1922,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "21 February 1922",
+         "timeZh": "1922 年 2 月 21 日",
+         "titleEn": "The Säntis murder",
+         "titleZh": "森蒂斯谋杀案",
+         "bodyEn": "The weather observer Heinrich Haas and his wife Magdalena are shot at the station. When the weather reports stop, a search party climbs up and finds them four days later. The suspect takes his own life in March.",
+         "bodyZh": "气象员海因里希·哈斯和妻子马格达莱娜在气象站遭枪杀。天气报告中断后，搜救队上山，四天后发现了他们。嫌疑人于三月自杀。",
+         "image": {
+          "asset": "images/history/saentis-hotel-1925.jpg",
+          "captionEn": "The inn and the weather station in the 1920s",
+          "captionZh": "20 世纪 20 年代的客栈与气象站",
+          "author": "Unknown photographer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis-Hotel_mit_Observatorium_-_KB-035940.tif"
+         }
+        },
+        {
+         "at": 0.65,
+         "year": 1935,
+         "focus": [
+          0.1268,
+          0.1075,
+          0.3711
+         ],
+         "timeEn": "1935",
+         "timeZh": "1935 年",
+         "titleEn": "The cable car",
+         "titleZh": "空中缆车",
+         "bodyEn": "A cable car from Schwägalp to the summit opens after two years of building. A climb of hours becomes a ride of minutes.",
+         "bodyZh": "历时两年修建，从施韦格阿尔卑到峰顶的空中缆车开通。原本数小时的攀登变成了几分钟的乘坐。",
+         "image": {
+          "asset": "images/history/saentis-cable-1935.jpg",
+          "captionEn": "The cable car's top station, 1935",
+          "captionZh": "1935 年的缆车山顶站",
+          "author": "Unknown photographer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis-Schwebebahn,_Bergstation_-_KB-033103.tif"
+         },
+         "now": {
+          "asset": "images/history/saentis-cable-now.jpg",
+          "captionEn": "The cable car today",
+          "captionZh": "今天的缆车",
+          "author": "Toto 601",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_Schwebebahn_2020.jpg"
+         }
+        },
+        {
+         "at": 0.9936,
+         "year": 1958,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "1958",
+         "timeZh": "1958 年",
+         "titleEn": "Television on the top",
+         "titleZh": "峰顶电视塔",
+         "bodyEn": "An 18 m transmitter tower is opened on the summit, bringing television and radio to eastern Switzerland. Between 1968 and 1976 the cable car is rebuilt.",
+         "bodyZh": "峰顶一座 18 米高的发射塔启用，为瑞士东部送去电视和广播信号。1968 至 1976 年间，缆车被全部重建。",
+         "image": {
+          "asset": "images/history/saentis-tv-1958.jpg",
+          "captionEn": "Television and radio antennas on the summit, 1958",
+          "captionZh": "1958 年峰顶的电视和广播天线",
+          "author": "Herbert Maeder",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntis_Fernsehen_UKW_-_KB-021162.tif"
+         }
+        },
+        {
+         "at": 0.9936,
+         "year": 1998,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "1998",
+         "timeZh": "1998 年",
+         "titleEn": "A 123 m tower",
+         "titleZh": "123 米高塔",
+         "bodyEn": "The old mast comes down and a new tower, 123 m tall, takes its place. It is the landmark you see on the Säntis from far across the lowlands.",
+         "bodyZh": "旧天线塔被拆除，一座 123 米高的新塔取而代之。远在平原上望见的森蒂斯山地标，正是这座塔。",
+         "image": {
+          "asset": "images/history/saentis-tower.jpg",
+          "captionEn": "The transmitter tower on the summit",
+          "captionZh": "峰顶的发射塔",
+          "author": "Johannes D.",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_Sendeturm.JPG"
+         }
+        },
+        {
+         "at": 0.9936,
+         "year": 1999,
+         "focus": [
+          0.909,
+          0.9994,
+          0.3892
+         ],
+         "timeEn": "1999",
+         "timeZh": "1999 年",
+         "titleEn": "A year of records",
+         "titleZh": "破纪录的一年",
+         "bodyEn": "In April, 8.16 m of snow is measured below the summit, the deepest ever recorded in Switzerland. On 26 December the storm Lothar blows at 230 km/h.",
+         "bodyZh": "四月，峰顶下方测得 8.16 米积雪，为瑞士有记录以来最深。12 月 26 日，风暴“洛塔尔”风速达到每小时 230 公里。",
+         "image": {
+          "asset": "images/history/saentis-old-station.jpg",
+          "captionEn": "The old weather station under ice, 2013",
+          "captionZh": "2013 年冰封的旧气象站",
+          "author": "JoachimKohler-HB",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Alte_Wetterstation_auf_dem_S%C3%A4ntis_(2013).jpg"
+         }
+        },
+        {
+         "at": 1.0,
+         "year": 2026,
+         "focus": [
+          0.8979,
+          0.9892,
+          0.3987
+         ],
+         "timeEn": "Today",
+         "timeZh": "今天",
+         "titleEn": "Walk up from Schwägalp",
+         "titleZh": "从施韦格阿尔卑走上去",
+         "bodyEn": "The trail climbs from Schwägalp past Tierwis to the summit, under the cable car. On a clear day you can see six countries from the top.",
+         "bodyZh": "步道从施韦格阿尔卑出发，经过蒂尔维斯，在缆车下方一路通往峰顶。天气晴朗时，从山顶可以望见六个国家。",
+         "image": {
+          "asset": "images/history/saentis-lisengrat-1925.jpg",
+          "captionEn": "The summit from the Lisengrat, 1920s",
+          "captionZh": "20 世纪 20 年代从利森格拉特望峰顶",
+          "author": "Unknown photographer",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:CH-KBAR_-_S%C3%A4ntisgipfel_2504_m_vom_Lisengrat_aus_-_KB-035938.tif"
+         },
+         "now": {
+          "asset": "images/history/saentis-lisengrat-now.jpg",
+          "captionEn": "The same view today",
+          "captionZh": "今天的同一景色",
+          "author": "Uwelino",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Der_Gipfel_des_S%C3%A4ntis_vom_Lisengrat.jpg"
+         },
+         "place": 2,
+         "today": true
+        }
+       ],
+       "pins": [],
+       "lines": [
+        {
+         "fromChapter": 7,
+         "kind": "route",
+         "model": [
+          [
+           0.0849,
+           0.0936,
+           0.4102
+          ],
+          [
+           0.5578,
+           0.5344,
+           0.4074
+          ],
+          [
+           0.7229,
+           0.7885,
+           0.409
+          ],
+          [
+           0.8775,
+           0.9703,
+           0.4078
+          ]
+         ]
+        }
+       ],
+       "creditEn": "From the histories of the Säntis, its weather station and its cable car",
+       "creditZh": "据森蒂斯山及其气象站、缆车史料改写",
+       "sources": [
+        "https://de.wikipedia.org/wiki/S%C3%A4ntis",
+        "https://de.wikipedia.org/wiki/Luftseilbahn_Schw%C3%A4galp%E2%80%93S%C3%A4ntis",
+        "https://de.wikipedia.org/wiki/Sender_S%C3%A4ntis",
+        "https://en.wikipedia.org/wiki/S%C3%A4ntis"
+       ]
+      },
       "ambience": {
        "bed": "audio/alpine-wind.ogg",
        "accents": [

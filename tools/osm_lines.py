@@ -40,6 +40,14 @@ LINES = {
             "dragon-ride": {"tags": {"aerialway": "cable_car"}, "from": (46.9905, 8.2514), "to": (46.9797, 8.2557)},
         },
     },
+    "saentis-tierwis": {
+        "bbox": (47.24, 9.30, 47.27, 9.36),
+        "lines": {
+            # The Säntis cable car from Schwägalp to the summit.
+            "saentis-cable-car": {"tags": {"aerialway": "cable_car", "name": "Luftseilbahn Schwägalp-Säntis"},
+                                  "from": (47.2565, 9.3176), "to": (47.2493, 9.3421)},
+        },
+    },
 }
 
 

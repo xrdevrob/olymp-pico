@@ -97,6 +97,21 @@ PICTURES = {
     "pilatus-dragon-ride": {"title": "File:55-PB-Gondel.jpg"},
     "pilatus-tomlishorn-photochrom": {"title": "File:Tomlishorn, II., Pilatus, Switzerland-LCCN2001703144.jpg", "author": "Photoglob Co."},
     "pilatus-tomlishorn-now": {"title": "File:Pilatus Tomlishorn.jpg"},
+    "saentis-walser-1760": {"title": "File:CH-KBAR - Der Gletscher auf dem Hohen-Säntis - KB-000170.tif", "author": "After Gabriel Walser"},
+    "saentis-seealpsee-1830": {"title": "File:CH-NB - Grafiken Orts- und Landschaftsansichten - GS-GRAF-ANSI-AI-21.tif", "author": "Unknown artist",
+                               "crop": (0.12, 0.07, 0.88, 0.82)},
+    "saentis-aerial-1919": {"title": "File:ETH-BIB-Säntisgipfel, Lisengrat v. W. aus 3200 m-Inlandflüge-LBS MH01-001149.tif", "author": "Walter Mittelholzer"},
+    "saentis-inn-1895": {"title": "File:CH-KBAR - Säntis - KB-030350.tif", "author": "Unknown photographer"},
+    "saentis-observatory-1895": {"title": "File:CH-KBAR - Säntis - KB-030346.tif", "author": "Unknown photographer"},
+    "saentis-iced": {"title": "File:CH-KBAR - Berggasthaus Säntis und vereiste Wetterwarte - KB-035718.tif", "author": "Unknown photographer"},
+    "saentis-hotel-1925": {"title": "File:CH-KBAR - Säntis-Hotel mit Observatorium - KB-035940.tif", "author": "Unknown photographer"},
+    "saentis-cable-1935": {"title": "File:CH-KBAR - Säntis-Schwebebahn, Bergstation - KB-033103.tif", "author": "Unknown photographer"},
+    "saentis-cable-now": {"title": "File:Säntis Schwebebahn 2020.jpg"},
+    "saentis-tv-1958": {"title": "File:CH-KBAR - Säntis Fernsehen UKW - KB-021162.tif", "author": "Herbert Maeder"},
+    "saentis-tower": {"title": "File:Säntis Sendeturm.JPG"},
+    "saentis-old-station": {"title": "File:Alte Wetterstation auf dem Säntis (2013).jpg"},
+    "saentis-lisengrat-1925": {"title": "File:CH-KBAR - Säntisgipfel 2504 m vom Lisengrat aus - KB-035938.tif", "author": "Unknown photographer"},
+    "saentis-lisengrat-now": {"title": "File:Der Gipfel des Säntis vom Lisengrat.jpg"},
 }
 
 

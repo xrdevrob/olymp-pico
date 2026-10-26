@@ -1,5 +1,6 @@
 package com.ambientintent.olymp.ui.explore
 
+import com.ambientintent.olymp.domain.model.ModelPoint
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambientintent.olymp.domain.usecase.CarouselLayoutUseCase
@@ -196,14 +197,20 @@ class ExploreViewModel(
             ExploreEvent.Retry -> load()
 
             ExploreEvent.StartStory -> {
-                val story = _state.value.activeMountain?.hike?.story
+                val hike = _state.value.activeMountain?.hike
+                val story = hike?.story
                 if (_state.value.mode is ExploreMode.Hike && story != null) {
                     val at = story.chapters.first().at
                     followMap = true
+                    // A timeline holds the map still, turned once so its summit (the highest place)
+                    // is at the back and the lower ground, with its stations and huts, faces the viewer.
+                    val turn = story.takeIf { it.timeline }?.chapters?.mapNotNull { it.focus }?.maxByOrNull { it.y }
+                        ?.let { top -> playback.followRotationDeg(ModelPoint(1f - top.x, top.y, 1f - top.z), hike.northX, hike.northZ, _state.value.mapRotationDeg) }
                     _state.update {
                         it.copy(
                             story = StoryUiState(chapter = 0, fraction = at, position = storyPlayback.positionAt(story, at)),
                             selectedWaypoint = null,
+                            mapRotationDeg = turn ?: it.mapRotationDeg,
                         )
                     }
                 }
