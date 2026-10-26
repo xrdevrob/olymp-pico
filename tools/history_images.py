@@ -30,8 +30,9 @@ API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline image build)"
 # One of the standard thumbnail widths Commons asks clients to use (https://w.wiki/GHai).
 WIDTH = 1920
-MAX_SIDE = 1600
-JPEG_QUALITY = 85
+# About the companion window's width on a headset; larger only grows the app.
+MAX_SIDE = 1280
+JPEG_QUALITY = 82
 
 # key -> Commons file and an author to show when the file's own is missing or unhelpful.
 PICTURES = {
