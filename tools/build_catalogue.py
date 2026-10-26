@@ -214,7 +214,8 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
 def guide_entry(hike_id: str) -> dict:
     """The hike's field guide (hike_guides.py); a section's chapter must exist in the hike's story."""
     guide = GUIDES[hike_id]
-    chapters = len(STORIES[hike_id]["chapters"]) if hike_id in STORIES else 0
+    chapters = (len(TIMELINES[hike_id]["events"]) if hike_id in TIMELINES
+                else len(STORIES[hike_id]["chapters"]) if hike_id in STORIES else 0)
     sections = []
     for s in guide["sections"]:
         assert len(s["titleEn"]) <= 24 and s["titleZh"], (hike_id, s["id"])
@@ -367,6 +368,10 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
             if where in places:
                 return places[where]
             where = timeline["places"][where]
+        if where[0] == "trail":
+            # The first point of the trail at or above an elevation, on the way up.
+            e = bilinear(grid, trail[:, 0], trail[:, 1])
+            return trail[int(np.argmax(e >= where[1]))]
         if where[0] == "ridge":
             return on_ridge(ridges[where[1]], where[2])
         if where[0] == "face":

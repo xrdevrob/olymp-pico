@@ -112,6 +112,23 @@ PICTURES = {
     "saentis-old-station": {"title": "File:Alte Wetterstation auf dem Säntis (2013).jpg"},
     "saentis-lisengrat-1925": {"title": "File:CH-KBAR - Säntisgipfel 2504 m vom Lisengrat aus - KB-035938.tif", "author": "Unknown photographer"},
     "saentis-lisengrat-now": {"title": "File:Der Gipfel des Säntis vom Lisengrat.jpg"},
+    "taishan-massif-1913": {"title": "File:Vue du massif - A1354.jpg", "author": "Stéphane Passet, musée Albert-Kahn"},
+    "taishan-qin-stele": {"title": "File:秦李斯小篆.jpg"},
+    "taishan-pine-1929": {"title": "File:亜細亜大観 06 041 \"五大夫松 （泰山）\".jpg", "author": "亜細亜大観, 1929"},
+    "taishan-pine-now": {"title": "File:五大夫松 - Five Senior Official Pines - 2012.06 - panoramio.jpg"},
+    "taishan-cypress-1929": {"title": "File:亜細亜大観 06 062 \"漢柏 （泰安）\".jpg", "author": "亜細亜大観, 1929"},
+    "taishan-cypress-now": {"title": "File:岱庙汉柏院.jpg"},
+    "taishan-moya-1929": {"title": "File:亜細亜大観 06 055 \"唐玄宗泰山紀銘 （泰山）\".jpg", "author": "亜細亜大観, 1929"},
+    "taishan-moya-now": {"title": "File:Tai Shan 2015.08.12 13-26-46.jpg"},
+    "taishan-bixia-1913": {"title": "File:Bixiaci (\" temple des Nuages Colorés \") - A1366.jpg", "author": "Stéphane Passet, musée Albert-Kahn"},
+    "taishan-bixia-now": {"title": "File:Tai Shan 2015.08.12 13-06-19.jpg"},
+    "taishan-pine-scroll": {"title": "File:张若霭五大夫松图卷.png", "author": "Zhang Ruoai"},
+    "taishan-southgate-1929": {"title": "File:亜細亜大観 06 043 \"南天門 （泰山）\".jpg", "author": "亜細亜大観, 1929"},
+    "taishan-southgate-now": {"title": "File:Tai Shan 2015.08.12 12-45-32.jpg"},
+    "taishan-summit-1929": {"title": "File:亜細亜大観 06 045 \"玉皇頂 （泰山）\".jpg", "author": "亜細亜大観, 1929"},
+    "taishan-summit-now": {"title": "File:泰山玉皇顶.jpg"},
+    "taishan-bends-1929": {"title": "File:亜細亜大観 06 040 \"十八盤の遙望 （泰山）\".jpg", "author": "亜細亜大観, 1929"},
+    "taishan-bends-now": {"title": "File:Eighteen Twistings 2.jpg"},
 }
 
 

@@ -45,23 +45,9 @@ GUIDES = {
                 ],
             },
             {
-                "id": "thinkers",
-                "titleEn": "Sages and poets", "titleZh": "圣贤与诗人",
-                "chapter": 2,
-                "bodyEn": "Confucius came from Qufu, a day's walk to the south. Tradition says he climbed "
-                          "Taishan and found the world small. Du Fu's poem on gazing at the mountain is still "
-                          "learned by schoolchildren across China.",
-                "bodyZh": "孔子出生于泰山以南的曲阜。相传他登泰山而小天下。杜甫的《望岳》至今仍是中国学生"
-                          "必背的诗篇。",
-                "facts": [
-                    ("Confucius", "孔子", "551–479 BCE, born in Qufu", "公元前 551–前 479 年，生于曲阜"),
-                    ("Du Fu", "杜甫", "712–770, Wang Yue (Gazing at the Mountain)", "712–770 年，《望岳》"),
-                ],
-            },
-            {
                 "id": "nature",
                 "titleEn": "Trees", "titleZh": "古树",
-                "chapter": 3,
+                "chapter": 2,
                 "bodyEn": "Pines and cypresses line the stairway. Some are named and cared for like monuments: "
                           "the Fifth Rank Pine was given its title by Qin Shi Huang, and cypresses said to have "
                           "been planted by Emperor Wu of Han stand at the Dai Temple below.",
@@ -73,23 +59,23 @@ GUIDES = {
                 ],
             },
             {
-                "id": "geology",
-                "titleEn": "Rock", "titleZh": "岩石",
-                "chapter": 4,
-                "bodyEn": "Taishan is a block of the Earth's crust tilted up along faults, which is why it rises "
-                          "so abruptly from the plain and why the last stretch, the Eighteen Bends, is so steep. "
-                          "Its rocks are among the oldest in China.",
-                "bodyZh": "泰山是一块沿断层抬升、倾斜的地壳断块，所以它从平原上拔地而起，最后一段十八盘也格外"
-                          "陡峭。这里的岩石是中国最古老的岩石之一。",
+                "id": "thinkers",
+                "titleEn": "Sages and poets", "titleZh": "圣贤与诗人",
+                "chapter": 6,
+                "bodyEn": "Confucius came from Qufu, a day's walk to the south. Tradition says he climbed "
+                          "Taishan and found the world small. Du Fu's poem on gazing at the mountain is still "
+                          "learned by schoolchildren across China.",
+                "bodyZh": "孔子出生于泰山以南的曲阜。相传他登泰山而小天下。杜甫的《望岳》至今仍是中国学生"
+                          "必背的诗篇。",
                 "facts": [
-                    ("Age of the rock", "岩石年龄", "About 2.5 billion years", "约 25 亿年"),
-                    ("Eighteen Bends", "十八盘", "1,827 steps", "1,827 级"),
+                    ("Confucius", "孔子", "551–479 BCE, born in Qufu", "公元前 551–前 479 年，生于曲阜"),
+                    ("Du Fu", "杜甫", "712–770, Wang Yue (Gazing at the Mountain)", "712–770 年，《望岳》"),
                 ],
             },
             {
                 "id": "beliefs",
                 "titleEn": "Beliefs", "titleZh": "信仰",
-                "chapter": 5,
+                "chapter": 7,
                 "bodyEn": "The mountain itself was worshipped as a god. Daoist and Buddhist temples line the way "
                           "up, and on the summit Bixia Yuanjun, the goddess of Taishan, is asked for health, "
                           "children and a safe journey home.",
@@ -98,6 +84,20 @@ GUIDES = {
                 "facts": [
                     ("Bixia Temple", "碧霞祠", "The goddess of the mountain", "泰山女神"),
                     ("Jade Emperor Temple", "玉皇庙", "On the summit, with the Wordless Stele", "峰顶，前有无字碑"),
+                ],
+            },
+            {
+                "id": "geology",
+                "titleEn": "Rock", "titleZh": "岩石",
+                "chapter": None,
+                "bodyEn": "Taishan is a block of the Earth's crust tilted up along faults, which is why it rises "
+                          "so abruptly from the plain and why the last stretch, the Eighteen Bends, is so steep. "
+                          "Its rocks are among the oldest in China.",
+                "bodyZh": "泰山是一块沿断层抬升、倾斜的地壳断块，所以它从平原上拔地而起，最后一段十八盘也格外"
+                          "陡峭。这里的岩石是中国最古老的岩石之一。",
+                "facts": [
+                    ("Age of the rock", "岩石年龄", "About 2.5 billion years", "约 25 亿年"),
+                    ("Eighteen Bends", "十八盘", "1,827 steps", "1,827 级"),
                 ],
             },
         ],

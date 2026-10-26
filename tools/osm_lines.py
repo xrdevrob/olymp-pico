@@ -40,6 +40,14 @@ LINES = {
             "dragon-ride": {"tags": {"aerialway": "cable_car"}, "from": (46.9905, 8.2514), "to": (46.9797, 8.2557)},
         },
     },
+    "taishan-red-gate": {
+        "bbox": (36.22, 117.07, 36.27, 117.14),
+        "lines": {
+            # The Zhongtianmen–Moon View Peak cableway, up beside the stairway's upper half.
+            "zhongtianmen-cableway": {"tags": {"aerialway": "cable_car", "name": "月观峰-中天门索道"},
+                                      "from": (36.2383, 117.1067), "to": (36.254, 117.0968)},
+        },
+    },
     "saentis-tierwis": {
         "bbox": (47.24, 9.30, 47.27, 9.36),
         "lines": {
@@ -96,6 +104,10 @@ def shortest_line(ways: list[dict], start, end) -> list[list[float]]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for hike, spec in LINES.items():
+        # Kept lines are not fetched again (delete the file to refresh it from OpenStreetMap).
+        kept = OUT / f"{hike}.json"
+        if kept.exists() and set(json.loads(kept.read_text())) == set(spec["lines"]):
+            continue
         elements = overpass(spec["bbox"])
         out = {}
         for name, line in spec["lines"].items():

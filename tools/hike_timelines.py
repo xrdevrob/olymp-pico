@@ -812,4 +812,153 @@ TIMELINES = {
             "https://en.wikipedia.org/wiki/S%C3%A4ntis",
         ],
     },
+    "taishan-red-gate": {
+        "id": "taishan-history",
+        "titleEn": "Taishan: the emperors' mountain",
+        "titleZh": "泰山：帝王之山",
+        "creditEn": "From the histories of Mount Tai and its feng and shan rites",
+        "creditZh": "据泰山及封禅史料改写",
+        "osm": "taishan-red-gate",
+        "places": {
+            "pine": ("trail", 1000),           # the Fifth Rank Pine, on the stairway
+            "zhongtianmen": ("trail", 840),    # the Midway Gate to Heaven
+            "southgate": (36.2554, 117.0983),  # the South Gate to Heaven
+            "bixia": (36.2553, 117.1032),      # the Bixia Temple
+            "moya": (36.2554, 117.1037),       # the Tang cliff inscription
+            "daimiao": (36.195, 117.125),      # the Dai Temple in Tai'an, off the map to the south
+        },
+        "events": [
+            {
+                "year": -500, "place": "summit",
+                "dateEn": "c. 500 BCE", "dateZh": "约公元前 500 年",
+                "titleEn": "The Eastern Mountain", "titleZh": "东岳",
+                "bodyEn": "Of China's Five Great Mountains, Taishan is the eastern one, where the sun rises. "
+                          "Confucius, tradition says, climbed it and found the world small.",
+                "bodyZh": "在中国五岳之中，泰山居东，是太阳升起的地方。相传孔子登泰山而小天下。",
+                "image": ("taishan-massif-1913", "Taishan in colour, an autochrome by Stéphane Passet, 1913", "1913 年斯特凡·帕塞拍摄的泰山彩色照片"),
+            },
+            {
+                "year": -219, "place": "summit",
+                "dateEn": "219 BCE", "dateZh": "公元前 219 年",
+                "titleEn": "The first emperor", "titleZh": "始皇帝",
+                "bodyEn": "Qin Shi Huang, who has just united China, climbs to the summit to perform the feng "
+                          "sacrifice to Heaven, and has the unity of his empire proclaimed in stone. Ten "
+                          "characters of that stele survive in the Dai Temple.",
+                "bodyZh": "刚刚统一中国的秦始皇登上泰山之巅举行封礼，并刻石昭告天下一统。这块刻石如今仅存十个字，"
+                          "保存在岱庙。",
+                "image": ("taishan-qin-stele", "The shelter of the Qin stele's fragments", "秦泰山刻石残石的碑亭"),
+            },
+            {
+                "year": -219, "place": "pine",
+                "dateEn": "219 BCE", "dateZh": "公元前 219 年",
+                "titleEn": "The pine of the fifth rank", "titleZh": "五大夫松",
+                "bodyEn": "On his way down, the emperor shelters from a storm under a pine and grants the tree "
+                          "an official rank. Pines replanted about 250 years ago stand in its place.",
+                "bodyZh": "下山途中，秦始皇在一棵松树下避雨，并封这棵树为五大夫。如今这里的松树是约二百五十年前"
+                          "补种的。",
+                "image": ("taishan-pine-1929", "The Fifth Rank Pine, 1929", "1929 年的五大夫松"),
+                "now_image": ("taishan-pine-now", "The pines today", "今天的松树"),
+            },
+            {
+                "year": -110, "place": "daimiao",
+                "dateEn": "110 BCE", "dateZh": "公元前 110 年",
+                "titleEn": "Emperor Wu of Han", "titleZh": "汉武帝",
+                "bodyEn": "Emperor Wu of Han performs the rites in turn. Cypresses said to have been planted by "
+                          "him still stand in the Dai Temple, at the foot of the mountain in Tai'an.",
+                "bodyZh": "汉武帝也来到泰山封禅。相传他亲手栽下的柏树，至今仍挺立在山脚泰安城中的岱庙里。",
+                "image": ("taishan-cypress-1929", "A Han cypress in the Dai Temple, 1929", "1929 年岱庙的汉柏"),
+                "now_image": ("taishan-cypress-now", "The Han cypress courtyard today", "今天的汉柏院"),
+            },
+            {
+                "year": 666, "place": "summit",
+                "dateEn": "666", "dateZh": "666 年",
+                "titleEn": "Envoys from many lands", "titleZh": "万国来朝",
+                "bodyEn": "Emperor Gaozong of Tang climbs to perform the rites, accompanied by envoys from "
+                          "many lands.",
+                "bodyZh": "唐高宗登泰山封禅，各国使节随行。",
+            },
+            {
+                "year": 726, "place": "moya",
+                "dateEn": "726", "dateZh": "726 年",
+                "titleEn": "Words in the cliff", "titleZh": "刻在崖壁上的文字",
+                "bodyEn": "Emperor Xuanzong of Tang has his own account of the rites carved into the rock near "
+                          "the summit, in characters filling a cliff 12.3 m high.",
+                "bodyZh": "唐玄宗将自己撰写的《纪泰山铭》刻在峰顶附近的岩壁上，碑文高达 12.3 米。",
+                "image": ("taishan-moya-1929", "Xuanzong's inscription, 1929", "1929 年的唐玄宗纪泰山铭"),
+                "now_image": ("taishan-moya-now", "The inscription today", "今天的纪泰山铭"),
+            },
+            {
+                "year": 736, "place": "zhongtianmen",
+                "dateEn": "c. 736", "dateZh": "约 736 年",
+                "titleEn": "The poet", "titleZh": "诗人",
+                "bodyEn": "A young Du Fu, travelling in Shandong, looks up at the mountain and writes that one "
+                          "day he will stand on top and see all other mountains below.",
+                "bodyZh": "游历山东的青年杜甫仰望泰山，写下“会当凌绝顶，一览众山小”。",
+            },
+            {
+                "year": 1008, "place": "bixia",
+                "dateEn": "1008", "dateZh": "1008 年",
+                "titleEn": "The goddess of the mountain", "titleZh": "泰山女神",
+                "bodyEn": "Emperor Zhenzong of Song performs the rites. Legend says he found a statue of Bixia "
+                          "Yuanjun on the summit; her temple, rebuilt in the Ming and Qing, is still the most "
+                          "visited shrine on Taishan.",
+                "bodyZh": "宋真宗来泰山封禅。传说他在峰顶发现了碧霞元君的神像；她的祠庙经明清多次重修，至今仍是"
+                          "泰山香火最盛的地方。",
+                "image": ("taishan-bixia-1913", "The Bixia Temple in colour, 1913", "1913 年的碧霞祠彩色照片"),
+                "now_image": ("taishan-bixia-now", "The Bixia Temple today", "今天的碧霞祠"),
+            },
+            {
+                "year": 1748, "place": "summit",
+                "dateEn": "1748–1790", "dateZh": "1748–1790 年",
+                "titleEn": "Qianlong's ten visits", "titleZh": "乾隆十度祭泰山",
+                "bodyEn": "The Qianlong Emperor offers sacrifices at Taishan ten times. On the first visit his "
+                          "mother climbs to the summit to worship the goddess. His court painters paint the "
+                          "mountain's famous pine.",
+                "bodyZh": "乾隆皇帝先后十次祭祀泰山。第一次时，他的母亲登上峰顶朝拜碧霞元君。宫廷画家还画下了"
+                          "泰山著名的松树。",
+                "image": ("taishan-pine-scroll", "The Fifth Rank Pine, by Zhang Ruoai of the Qianlong court", "《五大夫松图》，乾隆朝张若霭绘"),
+            },
+            {
+                "year": 1907, "place": "southgate",
+                "dateEn": "June 1907", "dateZh": "1907 年 6 月",
+                "titleEn": "A scholar on the stairway", "titleZh": "石阶上的学者",
+                "bodyEn": "The French scholar Édouard Chavannes climbs Taishan, photographing its temples and "
+                          "steles for the first Western study of the mountain's cult, published in 1910.",
+                "bodyZh": "法国学者沙畹登上泰山，拍摄庙宇与碑刻，写成西方第一部研究泰山信仰的专著，于 1910 年"
+                          "出版。",
+                "image": ("taishan-southgate-1929", "The South Gate to Heaven, 1929", "1929 年的南天门"),
+                "now_image": ("taishan-southgate-now", "The South Gate to Heaven today", "今天的南天门"),
+            },
+            {
+                "year": 1987, "place": "summit",
+                "dateEn": "1987", "dateZh": "1987 年",
+                "titleEn": "World Heritage", "titleZh": "世界遗产",
+                "bodyEn": "Taishan is listed as a World Heritage site for both its culture and its nature, "
+                          "among the first in China.",
+                "bodyZh": "泰山因其文化与自然价值被列入世界遗产名录，是中国最早的世界遗产之一。",
+                "image": ("taishan-summit-1929", "Jade Emperor Peak, 1929", "1929 年的玉皇顶"),
+                "now_image": ("taishan-summit-now", "The summit rock in the Jade Emperor Temple today", "今天玉皇庙中的极顶石"),
+            },
+            {
+                "year": 2026, "place": "start", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Climb the stairway", "titleZh": "登上石阶",
+                "bodyEn": "About 6,600 steps lead from the Red Gate to the South Gate to Heaven. A cableway now "
+                          "runs up from Zhongtianmen, but many still climb through the night for the sunrise.",
+                "bodyZh": "从红门到南天门约有六千六百级石阶。如今从中天门有索道上山，但仍有许多人连夜登山看日出。",
+                "routes": ["zhongtianmen-cableway"],
+                "image": ("taishan-bends-1929", "The Eighteen Bends, 1929", "1929 年的十八盘"),
+                "now_image": ("taishan-bends-now", "The Eighteen Bends today", "今天的十八盘"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Tai",
+            "https://en.wikipedia.org/wiki/Feng_Shan",
+            "https://zh.wikipedia.org/wiki/%E5%B0%81%E7%A6%85",
+            "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%B1%B1%E7%9F%B3%E5%88%BB",
+            "https://zh.wikipedia.org/wiki/%E7%A7%A6%E6%B3%B0%E5%B1%B1%E5%88%BB%E7%9F%B3",
+            "https://en.wikipedia.org/wiki/%C3%89douard_Chavannes",
+            "https://en.wikipedia.org/wiki/Du_Fu",
+        ],
+    },
 }

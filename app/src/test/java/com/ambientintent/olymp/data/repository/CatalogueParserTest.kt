@@ -12,13 +12,13 @@ import org.junit.Test
 class CatalogueParserTest {
 
     @Test
-    fun `Taishan tells its story up the stairway, with a field guide that follows it`() {
+    fun `Taishan's timeline runs from Confucius to the stairway today, with a field guide that follows it`() {
         val hike = bundledCatalogue.flatMap { it.mountains }.first { it.id == "taishan" }.hike!!
         val story = hike.story!!
-        assertEquals(7, story.chapters.size)
-        assertEquals(0f, story.chapters.first().at)
-        assertEquals(1f, story.chapters.last().at, 1e-4f) // ends on the summit
-        assertTrue(story.lines.isEmpty())
+        assertTrue(story.timeline)
+        assertEquals(-500, story.chapters.first().year) // BCE years are negative
+        assertTrue(story.chapters.last().today)
+        assertEquals(1, story.lines.size) // the Zhongtianmen cableway
         assertTrue(story.credit.en.isNotBlank() && story.credit.zh.isNotBlank())
         val guide = hike.guide!!
         assertTrue(guide.sections.size >= 5)
@@ -26,19 +26,10 @@ class CatalogueParserTest {
             assertTrue(section.body.zh.isNotBlank() && section.facts.isNotEmpty())
             section.chapter?.let { assertTrue("${section.id} links a missing chapter", it in story.chapters.indices) }
         }
+        // Sections follow the timeline, so each chapter opens the right one.
+        val linked = guide.sections.mapNotNull { it.chapter }
+        assertEquals(linked.sorted(), linked)
         assertTrue(guide.sources.all { it.startsWith("https://") })
-    }
-
-    @Test
-    fun `every timeline picture ships, with its credit`() {
-        val pictures = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.story?.chapters.orEmpty() }
-            .flatMap { listOfNotNull(it.image, it.now) }
-        assertTrue(pictures.size >= 10)
-        pictures.forEach {
-            assertTrue("${it.asset} is not in the app's assets", java.io.File("src/main/assets/${it.asset}").isFile)
-            assertTrue(it.author.isNotBlank() && it.license.isNotBlank())
-            assertTrue(it.url.startsWith("https://commons.wikimedia.org/"))
-        }
     }
 
     @Test

@@ -76,7 +76,7 @@ internal fun TimelinePlaceMarker(
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     // A busy place (a summit with a dozen events) shows its span rather than every year.
-    val toldYears = told.mapNotNull { story.chapters[it].year }.distinct()
+    val toldYears = told.mapNotNull { story.chapters[it].year }.distinct().map { yearText(it) }
     val years = if (toldYears.size > MAX_PIN_YEARS) "${toldYears.first()}–${toldYears.last()}" else toldYears.joinToString(" · ")
     val label = stringResource(R.string.timeline_place, years, latest.title.text())
     val stem = PIN_STEM_DP + tier * PIN_TIER_DP
@@ -119,6 +119,10 @@ internal fun TimelinePlaceMarker(
         Spacer(Modifier.size(32.dp + stem.dp))
     }
 }
+
+/** A year as a pin shows it: years before the common era as "219 BCE" (negative in the catalogue). */
+@Composable
+private fun yearText(year: Int): String = if (year < 0) stringResource(R.string.timeline_year_bce, -year) else year.toString()
 
 /** The event being told, above its place: date, title, a few lines, its picture and where to go on. */
 @Composable

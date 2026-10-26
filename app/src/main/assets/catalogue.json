@@ -15270,940 +15270,1310 @@
        -1.0
       ],
       "story": {
-       "id": "taishan-emperors",
-       "titleEn": "The Emperors' Mountain",
-       "titleZh": "帝王之山",
+       "id": "taishan-history",
+       "timeline": true,
+       "titleEn": "Taishan: the emperors' mountain",
+       "titleZh": "泰山：帝王之山",
        "routeModel": [
+        [
+         0.4138,
+         0.9977,
+         0.1342
+        ],
+        [
+         0.4166,
+         0.9706,
+         0.1539
+        ],
+        [
+         0.4194,
+         0.944,
+         0.1736
+        ],
+        [
+         0.4222,
+         0.868,
+         0.1932
+        ],
+        [
+         0.425,
+         0.8205,
+         0.2129
+        ],
+        [
+         0.4278,
+         0.7861,
+         0.2325
+        ],
+        [
+         0.4306,
+         0.7461,
+         0.2522
+        ],
+        [
+         0.4335,
+         0.7027,
+         0.2718
+        ],
+        [
+         0.4363,
+         0.6709,
+         0.2915
+        ],
+        [
+         0.4411,
+         0.6581,
+         0.3107
+        ],
+        [
+         0.447,
+         0.619,
+         0.3297
+        ],
+        [
+         0.4529,
+         0.5911,
+         0.3486
+        ],
+        [
+         0.4588,
+         0.5607,
+         0.3676
+        ],
+        [
+         0.4648,
+         0.5418,
+         0.3865
+        ],
+        [
+         0.4707,
+         0.5205,
+         0.4055
+        ],
+        [
+         0.4766,
+         0.5611,
+         0.4244
+        ],
+        [
+         0.4825,
+         0.5245,
+         0.4434
+        ],
+        [
+         0.4884,
+         0.5107,
+         0.4624
+        ],
+        [
+         0.4944,
+         0.471,
+         0.4813
+        ],
+        [
+         0.5003,
+         0.4424,
+         0.5003
+        ],
+        [
+         0.5062,
+         0.4149,
+         0.5192
+        ],
+        [
+         0.5121,
+         0.3969,
+         0.5382
+        ],
+        [
+         0.518,
+         0.3884,
+         0.5571
+        ],
+        [
+         0.5239,
+         0.3823,
+         0.5761
+        ],
+        [
+         0.5299,
+         0.3818,
+         0.595
+        ],
+        [
+         0.5358,
+         0.372,
+         0.614
+        ],
+        [
+         0.5417,
+         0.3568,
+         0.633
+        ],
+        [
+         0.5476,
+         0.3582,
+         0.6519
+        ],
+        [
+         0.5535,
+         0.3318,
+         0.6709
+        ],
+        [
+         0.5595,
+         0.2908,
+         0.6898
+        ],
+        [
+         0.5654,
+         0.3019,
+         0.7088
+        ],
+        [
+         0.5713,
+         0.2897,
+         0.7277
+        ],
+        [
+         0.5772,
+         0.2678,
+         0.7467
+        ],
+        [
+         0.5831,
+         0.2786,
+         0.7657
+        ],
+        [
+         0.5891,
+         0.2747,
+         0.7846
+        ],
+        [
+         0.595,
+         0.2806,
+         0.8036
+        ],
+        [
+         0.6009,
+         0.271,
+         0.8225
+        ],
+        [
+         0.6068,
+         0.2708,
+         0.8415
+        ],
+        [
+         0.6127,
+         0.239,
+         0.8604
+        ],
+        [
+         0.6187,
+         0.1994,
+         0.8794
+        ],
+        [
+         0.6246,
+         0.1702,
+         0.8983
+        ],
+        [
+         0.6305,
+         0.1625,
+         0.9173
+        ],
+        [
+         0.6364,
+         0.1596,
+         0.9363
+        ],
+        [
+         0.6423,
+         0.1568,
+         0.9552
+        ],
+        [
+         0.6458,
+         0.1507,
+         0.9658
+        ],
+        [
+         0.6405,
+         0.1593,
+         0.9467
+        ],
+        [
+         0.6351,
+         0.1599,
+         0.9275
+        ],
+        [
+         0.6298,
+         0.1654,
+         0.9084
+        ],
+        [
+         0.6244,
+         0.1772,
+         0.8893
+        ],
+        [
+         0.6191,
+         0.2215,
+         0.8702
+        ],
+        [
+         0.6138,
+         0.255,
+         0.851
+        ],
+        [
+         0.6084,
+         0.253,
+         0.8319
+        ],
+        [
+         0.6031,
+         0.2692,
+         0.8128
+        ],
+        [
+         0.5978,
+         0.2606,
+         0.7936
+        ],
+        [
+         0.5924,
+         0.2612,
+         0.7745
+        ],
+        [
+         0.5871,
+         0.264,
+         0.7554
+        ],
+        [
+         0.5817,
+         0.266,
+         0.7363
+        ],
+        [
+         0.5764,
+         0.2794,
+         0.7171
+        ],
+        [
+         0.5711,
+         0.2805,
+         0.698
+        ],
+        [
+         0.5657,
+         0.2987,
+         0.6789
+        ],
+        [
+         0.5604,
+         0.3227,
+         0.6598
+        ],
+        [
+         0.5551,
+         0.3466,
+         0.6406
+        ],
+        [
+         0.5497,
+         0.3467,
+         0.6215
+        ],
+        [
+         0.5444,
+         0.3489,
+         0.6024
+        ],
+        [
+         0.5391,
+         0.3591,
+         0.5832
+        ],
+        [
+         0.5337,
+         0.3829,
+         0.5641
+        ],
+        [
+         0.5284,
+         0.4041,
+         0.545
+        ],
+        [
+         0.523,
+         0.4233,
+         0.5259
+        ],
+        [
+         0.5177,
+         0.4424,
+         0.5067
+        ],
+        [
+         0.5124,
+         0.4837,
+         0.4876
+        ],
+        [
+         0.507,
+         0.5194,
+         0.4685
+        ],
+        [
+         0.5017,
+         0.551,
+         0.4493
+        ],
+        [
+         0.4964,
+         0.5727,
+         0.4302
+        ],
+        [
+         0.491,
+         0.5763,
+         0.4111
+        ],
+        [
+         0.4857,
+         0.5479,
+         0.392
+        ],
+        [
+         0.4803,
+         0.5737,
+         0.3728
+        ],
+        [
+         0.475,
+         0.5724,
+         0.3537
+        ],
+        [
+         0.4697,
+         0.6068,
+         0.3346
+        ],
+        [
+         0.4643,
+         0.6107,
+         0.3154
+        ],
+        [
+         0.459,
+         0.6267,
+         0.2963
+        ],
+        [
+         0.4537,
+         0.6744,
+         0.2772
+        ],
+        [
+         0.4483,
+         0.7617,
+         0.2581
+        ],
+        [
+         0.443,
+         0.8109,
+         0.2389
+        ],
+        [
+         0.4376,
+         0.8123,
+         0.2198
+        ],
+        [
+         0.4323,
+         0.8695,
+         0.2007
+        ],
+        [
+         0.427,
+         0.9088,
+         0.1816
+        ],
+        [
+         0.4216,
+         0.9683,
+         0.1624
+        ],
+        [
+         0.4163,
+         0.9882,
+         0.1433
+        ],
+        [
+         0.416,
+         0.9867,
+         0.1444
+        ],
+        [
+         0.4206,
+         0.9675,
+         0.1637
+        ],
+        [
+         0.4265,
+         0.9036,
+         0.1827
+        ],
+        [
+         0.4325,
+         0.8671,
+         0.2017
+        ],
+        [
+         0.4384,
+         0.8123,
+         0.2206
+        ],
+        [
+         0.4443,
+         0.8134,
+         0.2396
+        ],
+        [
+         0.4502,
+         0.7619,
+         0.2585
+        ],
+        [
+         0.4561,
+         0.6764,
+         0.2775
+        ],
+        [
+         0.462,
+         0.628,
+         0.2964
+        ],
+        [
+         0.468,
+         0.6194,
+         0.3154
+        ],
+        [
+         0.4739,
+         0.6163,
+         0.3344
+        ],
+        [
+         0.4798,
+         0.5832,
+         0.3533
+        ],
+        [
+         0.4857,
+         0.5776,
+         0.3723
+        ],
+        [
+         0.4838,
+         0.5854,
+         0.3673
+        ],
+        [
+         0.4773,
+         0.5783,
+         0.3485
+        ],
+        [
+         0.4709,
+         0.6166,
+         0.3298
+        ],
+        [
+         0.4644,
+         0.6184,
+         0.311
+        ],
+        [
+         0.458,
+         0.6343,
+         0.2922
+        ],
+        [
+         0.4515,
+         0.6911,
+         0.2734
+        ],
+        [
+         0.445,
+         0.7697,
+         0.2546
+        ],
+        [
+         0.4386,
+         0.7994,
+         0.2359
+        ],
+        [
+         0.4321,
+         0.8166,
+         0.2171
+        ],
+        [
+         0.4257,
+         0.863,
+         0.1983
+        ],
+        [
+         0.4192,
+         0.9186,
+         0.1795
+        ],
+        [
+         0.4129,
+         0.9631,
+         0.1607
+        ],
+        [
+         0.4136,
+         0.9901,
+         0.1409
+        ],
+        [
+         0.4015,
+         0.9864,
+         0.1391
+        ],
+        [
+         0.383,
+         0.9737,
+         0.1465
+        ],
+        [
+         0.3646,
+         0.9504,
+         0.1538
+        ],
+        [
+         0.3539,
+         0.9351,
+         0.1581
+        ],
+        [
+         0.3723,
+         0.9626,
+         0.1508
+        ],
+        [
+         0.3908,
+         0.9808,
+         0.1434
+        ],
+        [
+         0.4092,
+         0.9955,
+         0.136
+        ],
+        [
+         0.4184,
+         0.9824,
+         0.1485
+        ],
+        [
+         0.4245,
+         0.9641,
+         0.1674
+        ],
+        [
+         0.4306,
+         0.899,
+         0.1863
+        ],
+        [
+         0.4367,
+         0.8598,
+         0.2052
+        ],
+        [
+         0.4428,
+         0.8169,
+         0.2241
+        ],
+        [
+         0.4489,
+         0.8141,
+         0.243
+        ],
+        [
+         0.455,
+         0.7503,
+         0.2619
+        ],
+        [
+         0.4611,
+         0.6684,
+         0.2808
+        ],
+        [
+         0.4672,
+         0.6348,
+         0.2996
+        ],
+        [
+         0.4733,
+         0.6319,
+         0.3185
+        ],
+        [
+         0.4795,
+         0.6109,
+         0.3374
+        ],
+        [
+         0.4856,
+         0.5983,
+         0.3563
+        ],
+        [
+         0.4917,
+         0.586,
+         0.3752
+        ],
+        [
+         0.4978,
+         0.5548,
+         0.3941
+        ],
+        [
+         0.5039,
+         0.5993,
+         0.413
+        ],
+        [
+         0.51,
+         0.6021,
+         0.4319
+        ],
+        [
+         0.5161,
+         0.5843,
+         0.4508
+        ],
+        [
+         0.5222,
+         0.5269,
+         0.4697
+        ],
+        [
+         0.5283,
+         0.4794,
+         0.4886
+        ],
+        [
+         0.5344,
+         0.4657,
+         0.5075
+        ],
+        [
+         0.5405,
+         0.4562,
+         0.5264
+        ],
+        [
+         0.5466,
+         0.4324,
+         0.5453
+        ],
+        [
+         0.5527,
+         0.3942,
+         0.5642
+        ],
+        [
+         0.5589,
+         0.3802,
+         0.5831
+        ],
+        [
+         0.565,
+         0.3543,
+         0.602
+        ],
+        [
+         0.5711,
+         0.3268,
+         0.6209
+        ],
+        [
+         0.5772,
+         0.3094,
+         0.6398
+        ],
+        [
+         0.5833,
+         0.2938,
+         0.6587
+        ],
+        [
+         0.5894,
+         0.2882,
+         0.6776
+        ],
+        [
+         0.5955,
+         0.2786,
+         0.6965
+        ],
+        [
+         0.6016,
+         0.2698,
+         0.7154
+        ],
+        [
+         0.6077,
+         0.2572,
+         0.7343
+        ],
+        [
+         0.6138,
+         0.2362,
+         0.7532
+        ],
+        [
+         0.6199,
+         0.2293,
+         0.772
+        ],
+        [
+         0.626,
+         0.2154,
+         0.7909
+        ],
+        [
+         0.6322,
+         0.2055,
+         0.8098
+        ],
+        [
+         0.6383,
+         0.1988,
+         0.8287
+        ],
+        [
+         0.6444,
+         0.1918,
+         0.8476
+        ],
         [
          0.6505,
          0.1907,
          0.8665
-        ],
-        [
-         0.6475,
-         0.1931,
-         0.8612
-        ],
-        [
-         0.6447,
-         0.1948,
-         0.8558
-        ],
-        [
-         0.6415,
-         0.1969,
-         0.8506
-        ],
-        [
-         0.6385,
-         0.2003,
-         0.8452
-        ],
-        [
-         0.6374,
-         0.202,
-         0.8393
-        ],
-        [
-         0.6371,
-         0.2014,
-         0.8332
-        ],
-        [
-         0.6349,
-         0.2021,
-         0.8276
-        ],
-        [
-         0.6321,
-         0.2051,
-         0.823
-        ],
-        [
-         0.6276,
-         0.2105,
-         0.8197
-        ],
-        [
-         0.6265,
-         0.215,
-         0.8137
-        ],
-        [
-         0.6274,
-         0.2127,
-         0.8077
-        ],
-        [
-         0.6227,
-         0.2162,
-         0.8039
-        ],
-        [
-         0.6184,
-         0.2197,
-         0.7995
-        ],
-        [
-         0.6155,
-         0.2222,
-         0.7942
-        ],
-        [
-         0.6129,
-         0.2249,
-         0.7886
-        ],
-        [
-         0.6102,
-         0.228,
-         0.7831
-        ],
-        [
-         0.6097,
-         0.2279,
-         0.7772
-        ],
-        [
-         0.6077,
-         0.2322,
-         0.7714
-        ],
-        [
-         0.606,
-         0.2351,
-         0.7655
-        ],
-        [
-         0.6022,
-         0.2384,
-         0.7608
-        ],
-        [
-         0.5987,
-         0.2426,
-         0.7559
-        ],
-        [
-         0.596,
-         0.2439,
-         0.7504
-        ],
-        [
-         0.5937,
-         0.2462,
-         0.7447
-        ],
-        [
-         0.5933,
-         0.2486,
-         0.7387
-        ],
-        [
-         0.5896,
-         0.2546,
-         0.7339
-        ],
-        [
-         0.5871,
-         0.2588,
-         0.7283
-        ],
-        [
-         0.5853,
-         0.2624,
-         0.7225
-        ],
-        [
-         0.5837,
-         0.2652,
-         0.7166
-        ],
-        [
-         0.5826,
-         0.267,
-         0.7105
-        ],
-        [
-         0.5806,
-         0.2696,
-         0.7048
-        ],
-        [
-         0.5782,
-         0.2706,
-         0.6991
-        ],
-        [
-         0.5769,
-         0.2765,
-         0.6933
-        ],
-        [
-         0.5756,
-         0.2837,
-         0.6875
-        ],
-        [
-         0.575,
-         0.2894,
-         0.6817
-        ],
-        [
-         0.5754,
-         0.2946,
-         0.6756
-        ],
-        [
-         0.5745,
-         0.2989,
-         0.6696
-        ],
-        [
-         0.5732,
-         0.3042,
-         0.6636
-        ],
-        [
-         0.5702,
-         0.3118,
-         0.6584
-        ],
-        [
-         0.57,
-         0.3157,
-         0.6523
-        ],
-        [
-         0.5698,
-         0.3179,
-         0.6462
-        ],
-        [
-         0.5673,
-         0.3218,
-         0.6406
-        ],
-        [
-         0.5634,
-         0.3269,
-         0.6361
-        ],
-        [
-         0.5592,
-         0.3281,
-         0.6317
-        ],
-        [
-         0.5571,
-         0.3299,
-         0.6263
-        ],
-        [
-         0.5597,
-         0.3317,
-         0.622
-        ],
-        [
-         0.5585,
-         0.3346,
-         0.616
-        ],
-        [
-         0.5544,
-         0.3376,
-         0.6117
-        ],
-        [
-         0.5511,
-         0.3387,
-         0.6066
-        ],
-        [
-         0.55,
-         0.3412,
-         0.601
-        ],
-        [
-         0.5511,
-         0.3464,
-         0.5962
-        ],
-        [
-         0.5499,
-         0.3527,
-         0.5901
-        ],
-        [
-         0.547,
-         0.3554,
-         0.5847
-        ],
-        [
-         0.5438,
-         0.36,
-         0.5796
-        ],
-        [
-         0.5396,
-         0.3628,
-         0.5752
-        ],
-        [
-         0.5348,
-         0.3682,
-         0.5716
-        ],
-        [
-         0.5323,
-         0.3761,
-         0.566
-        ],
-        [
-         0.531,
-         0.3874,
-         0.56
-        ],
-        [
-         0.528,
-         0.3874,
-         0.5549
-        ],
-        [
-         0.524,
-         0.3863,
-         0.5503
-        ],
-        [
-         0.5205,
-         0.3896,
-         0.5453
-        ],
-        [
-         0.5176,
-         0.3937,
-         0.5399
-        ],
-        [
-         0.5142,
-         0.3978,
-         0.5348
-        ],
-        [
-         0.5132,
-         0.4049,
-         0.5291
-        ],
-        [
-         0.5112,
-         0.4104,
-         0.5237
-        ],
-        [
-         0.5072,
-         0.4145,
-         0.519
-        ],
-        [
-         0.5035,
-         0.4192,
-         0.5142
-        ],
-        [
-         0.5002,
-         0.4225,
-         0.5091
-        ],
-        [
-         0.4968,
-         0.4284,
-         0.504
-        ],
-        [
-         0.4933,
-         0.4358,
-         0.4991
-        ],
-        [
-         0.49,
-         0.4424,
-         0.4939
-        ],
-        [
-         0.4877,
-         0.451,
-         0.4883
-        ],
-        [
-         0.4835,
-         0.4537,
-         0.4863
-        ],
-        [
-         0.4794,
-         0.46,
-         0.4825
-        ],
-        [
-         0.4765,
-         0.4702,
-         0.4774
-        ],
-        [
-         0.4797,
-         0.4756,
-         0.4745
-        ],
-        [
-         0.4854,
-         0.486,
-         0.4729
-        ],
-        [
-         0.4828,
-         0.4864,
-         0.4698
-        ],
-        [
-         0.4806,
-         0.4914,
-         0.465
-        ],
-        [
-         0.48,
-         0.4994,
-         0.4596
-        ],
-        [
-         0.4801,
-         0.5089,
-         0.4535
-        ],
-        [
-         0.4814,
-         0.5172,
-         0.4477
-        ],
-        [
-         0.4815,
-         0.5269,
-         0.4419
-        ],
-        [
-         0.4831,
-         0.5371,
-         0.436
-        ],
-        [
-         0.4834,
-         0.5466,
-         0.4299
-        ],
-        [
-         0.4837,
-         0.5577,
-         0.4238
-        ],
-        [
-         0.4781,
-         0.5601,
-         0.423
-        ],
-        [
-         0.4782,
-         0.5585,
-         0.4171
-        ],
-        [
-         0.4795,
-         0.5528,
-         0.412
-        ],
-        [
-         0.4841,
-         0.5536,
-         0.408
-        ],
-        [
-         0.4873,
-         0.5514,
-         0.4039
-        ],
-        [
-         0.4916,
-         0.5511,
-         0.4001
-        ],
-        [
-         0.493,
-         0.5482,
-         0.3952
-        ],
-        [
-         0.4877,
-         0.5486,
-         0.3929
-        ],
-        [
-         0.4853,
-         0.5519,
-         0.389
-        ],
-        [
-         0.4864,
-         0.5619,
-         0.383
-        ],
-        [
-         0.488,
-         0.5727,
-         0.3772
-        ],
-        [
-         0.4837,
-         0.571,
-         0.3749
-        ],
-        [
-         0.4787,
-         0.5715,
-         0.3731
-        ],
-        [
-         0.4804,
-         0.5805,
-         0.3673
-        ],
-        [
-         0.4799,
-         0.5805,
-         0.3622
-        ],
-        [
-         0.478,
-         0.5784,
-         0.3571
-        ],
-        [
-         0.4769,
-         0.5764,
-         0.3512
-        ],
-        [
-         0.4727,
-         0.5746,
-         0.3481
-        ],
-        [
-         0.4686,
-         0.5793,
-         0.3448
-        ],
-        [
-         0.4672,
-         0.5902,
-         0.339
-        ],
-        [
-         0.4646,
-         0.5896,
-         0.3336
-        ],
-        [
-         0.465,
-         0.5986,
-         0.3275
-        ],
-        [
-         0.4647,
-         0.6048,
-         0.3214
-        ],
-        [
-         0.4622,
-         0.6061,
-         0.316
-        ],
-        [
-         0.4593,
-         0.613,
-         0.3112
-        ],
-        [
-         0.4573,
-         0.6171,
-         0.3071
-        ],
-        [
-         0.4556,
-         0.6229,
-         0.3016
-        ],
-        [
-         0.4531,
-         0.6277,
-         0.2988
-        ],
-        [
-         0.4476,
-         0.6424,
-         0.3006
-        ],
-        [
-         0.442,
-         0.6557,
-         0.3029
-        ],
-        [
-         0.4375,
-         0.6632,
-         0.2995
-        ],
-        [
-         0.4361,
-         0.6714,
-         0.2936
-        ],
-        [
-         0.433,
-         0.675,
-         0.289
-        ],
-        [
-         0.4287,
-         0.68,
-         0.2848
-        ],
-        [
-         0.4269,
-         0.6849,
-         0.2791
-        ],
-        [
-         0.4248,
-         0.6958,
-         0.2734
-        ],
-        [
-         0.4225,
-         0.7018,
-         0.2679
-        ],
-        [
-         0.4207,
-         0.7057,
-         0.2621
-        ],
-        [
-         0.4173,
-         0.7106,
-         0.2571
-        ],
-        [
-         0.414,
-         0.7222,
-         0.2521
-        ],
-        [
-         0.4116,
-         0.7345,
-         0.2466
-        ],
-        [
-         0.4068,
-         0.7416,
-         0.2431
-        ],
-        [
-         0.4025,
-         0.749,
-         0.2392
-        ],
-        [
-         0.3996,
-         0.7523,
-         0.2339
-        ],
-        [
-         0.3945,
-         0.7623,
-         0.2305
-        ],
-        [
-         0.3903,
-         0.776,
-         0.2262
-        ],
-        [
-         0.3882,
-         0.7839,
-         0.2204
-        ],
-        [
-         0.3857,
-         0.7926,
-         0.215
-        ],
-        [
-         0.3817,
-         0.8053,
-         0.2104
-        ],
-        [
-         0.3789,
-         0.8097,
-         0.2052
-        ],
-        [
-         0.3764,
-         0.8227,
-         0.1997
-        ],
-        [
-         0.374,
-         0.8391,
-         0.1942
-        ],
-        [
-         0.3719,
-         0.8538,
-         0.1885
-        ],
-        [
-         0.3695,
-         0.8649,
-         0.1829
-        ],
-        [
-         0.3681,
-         0.883,
-         0.1776
-        ],
-        [
-         0.3659,
-         0.9037,
-         0.1724
-        ],
-        [
-         0.3615,
-         0.9159,
-         0.169
-        ],
-        [
-         0.3577,
-         0.9281,
-         0.1642
-        ],
-        [
-         0.3533,
-         0.9323,
-         0.16
-        ],
-        [
-         0.3503,
-         0.935,
-         0.1562
-        ],
-        [
-         0.3509,
-         0.9365,
-         0.1516
-        ],
-        [
-         0.3555,
-         0.9399,
-         0.1555
-        ],
-        [
-         0.3605,
-         0.945,
-         0.1544
-        ],
-        [
-         0.3647,
-         0.9505,
-         0.1503
-        ],
-        [
-         0.37,
-         0.9596,
-         0.1502
-        ],
-        [
-         0.374,
-         0.9633,
-         0.152
-        ],
-        [
-         0.3781,
-         0.9673,
-         0.151
-        ],
-        [
-         0.3835,
-         0.9735,
-         0.148
-        ],
-        [
-         0.3891,
-         0.9778,
-         0.1455
-        ],
-        [
-         0.3926,
-         0.9832,
-         0.1412
-        ],
-        [
-         0.3972,
-         0.9872,
-         0.1374
-        ],
-        [
-         0.403,
-         0.9909,
-         0.1355
-        ],
-        [
-         0.4084,
-         0.9963,
-         0.1342
-        ],
-        [
-         0.4138,
-         0.9978,
-         0.1335
         ]
        ],
        "chapters": [
         {
-         "timeEn": "Today",
-         "timeZh": "今天",
+         "at": 0.0,
+         "year": -500,
+         "focus": [
+          0.4138,
+          0.9977,
+          0.1342
+         ],
+         "timeEn": "c. 500 BCE",
+         "timeZh": "约公元前 500 年",
          "titleEn": "The Eastern Mountain",
          "titleZh": "东岳",
-         "bodyEn": "Of China's Five Great Mountains, Taishan is the eastern one, where the sun rises. For over two thousand years, to climb it was to come closest to Heaven. The way up starts here at the Red Gate: about 6,600 stone steps to the South Gate to Heaven.",
-         "bodyZh": "在中国五岳之中，泰山居东，是太阳升起的地方。两千多年来，登泰山就是离天最近的地方。登山之路从红门开始，到南天门约有六千六百级石阶。",
-         "at": 0.0
+         "bodyEn": "Of China's Five Great Mountains, Taishan is the eastern one, where the sun rises. Confucius, tradition says, climbed it and found the world small.",
+         "bodyZh": "在中国五岳之中，泰山居东，是太阳升起的地方。相传孔子登泰山而小天下。",
+         "image": {
+          "asset": "images/history/taishan-massif-1913.jpg",
+          "captionEn": "Taishan in colour, an autochrome by Stéphane Passet, 1913",
+          "captionZh": "1913 年斯特凡·帕塞拍摄的泰山彩色照片",
+          "author": "Stéphane Passet, musée Albert-Kahn",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Vue_du_massif_-_A1354.jpg"
+         }
         },
         {
+         "at": 0.0,
+         "year": -219,
+         "focus": [
+          0.4138,
+          0.9977,
+          0.1342
+         ],
          "timeEn": "219 BCE",
          "timeZh": "公元前 219 年",
          "titleEn": "The first emperor",
          "titleZh": "始皇帝",
-         "bodyEn": "Qin Shi Huang, who has just united China, climbs to the summit to perform the feng sacrifice to Heaven: a ruler's claim that his reign is just. He has the unity of his empire proclaimed in stone. Emperor Wu of Han follows in 110 BCE.",
-         "bodyZh": "刚刚统一中国的秦始皇登上泰山之巅，举行祭天的“封”礼，向上天宣告自己统治的正当。他命人刻石，昭告天下一统。公元前 110 年，汉武帝也来到这里封禅。",
-         "at": 0.2196
+         "bodyEn": "Qin Shi Huang, who has just united China, climbs to the summit to perform the feng sacrifice to Heaven, and has the unity of his empire proclaimed in stone. Ten characters of that stele survive in the Dai Temple.",
+         "bodyZh": "刚刚统一中国的秦始皇登上泰山之巅举行封礼，并刻石昭告天下一统。这块刻石如今仅存十个字，保存在岱庙。",
+         "image": {
+          "asset": "images/history/taishan-qin-stele.jpg",
+          "captionEn": "The shelter of the Qin stele's fragments",
+          "captionZh": "秦泰山刻石残石的碑亭",
+          "author": "H2v5o68z",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:%E7%A7%A6%E6%9D%8E%E6%96%AF%E5%B0%8F%E7%AF%86.jpg"
+         }
         },
         {
-         "timeEn": "c. 500 BCE · 736 CE",
-         "timeZh": "约公元前 500 年 · 公元 736 年",
-         "titleEn": "The sage and the poet",
-         "titleZh": "圣人与诗人",
-         "bodyEn": "Halfway up, at the Midway Gate to Heaven. Confucius, tradition says, climbed Taishan and found the world small. Centuries later a young Du Fu, travelling in Shandong, looks up and writes that one day he will stand on top and see all other mountains below.",
-         "bodyZh": "这里是半山的中天门。相传孔子登泰山而小天下。数百年后，游历山东的青年杜甫仰望泰山，写下“会当凌绝顶，一览众山小”。",
-         "at": 0.6017
-        },
-        {
+         "at": 0.0526,
+         "year": -219,
+         "focus": [
+          0.4373,
+          0.6645,
+          0.2986
+         ],
          "timeEn": "219 BCE",
          "timeZh": "公元前 219 年",
          "titleEn": "The pine of the fifth rank",
          "titleZh": "五大夫松",
-         "bodyEn": "On his way down, Qin Shi Huang is caught in a storm and shelters under a pine. In thanks he grants the tree an official rank, wudafu. Pines replanted about 250 years ago stand in its place today.",
-         "bodyZh": "下山途中，秦始皇遇到暴风雨，在一棵松树下避雨。为表感谢，他封这棵树为“五大夫”。如今这里的松树是约二百五十年前补种的。",
-         "at": 0.7305
+         "bodyEn": "On his way down, the emperor shelters from a storm under a pine and grants the tree an official rank. Pines replanted about 250 years ago stand in its place.",
+         "bodyZh": "下山途中，秦始皇在一棵松树下避雨，并封这棵树为五大夫。如今这里的松树是约二百五十年前补种的。",
+         "image": {
+          "asset": "images/history/taishan-pine-1929.jpg",
+          "captionEn": "The Fifth Rank Pine, 1929",
+          "captionZh": "1929 年的五大夫松",
+          "author": "亜細亜大観, 1929",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_041_%22%E4%BA%94%E5%A4%A7%E5%A4%AB%E6%9D%BE_%EF%BC%88%E6%B3%B0%E5%B1%B1%EF%BC%89%22.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-pine-now.jpg",
+          "captionEn": "The pines today",
+          "captionZh": "今天的松树",
+          "author": "rheins",
+          "license": "CC BY 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%94%E5%A4%A7%E5%A4%AB%E6%9D%BE_-_Five_Senior_Official_Pines_-_2012.06_-_panoramio.jpg"
+         }
         },
         {
-         "timeEn": "666 · 1008 CE",
-         "timeZh": "公元 666 年 · 1008 年",
-         "titleEn": "The ladder to Heaven",
-         "titleZh": "通天之梯",
-         "bodyEn": "Ahead are the Eighteen Bends: 1,827 steep steps to the South Gate to Heaven. Emperor Gaozong of Tang climbs here in 666, with envoys from many lands; Emperor Zhenzong of Song in 1008.",
-         "bodyZh": "前方就是十八盘：一千八百二十七级陡峭的台阶，直通南天门。唐高宗于公元 666 年率各国使节登临封禅；公元 1008 年，宋真宗也来到这里。",
-         "at": 0.8161
+         "at": 0.2753,
+         "year": -110,
+         "focus": [
+          0.647,
+          0.1493,
+          0.97
+         ],
+         "timeEn": "110 BCE",
+         "timeZh": "公元前 110 年",
+         "titleEn": "Emperor Wu of Han",
+         "titleZh": "汉武帝",
+         "bodyEn": "Emperor Wu of Han performs the rites in turn. Cypresses said to have been planted by him still stand in the Dai Temple, at the foot of the mountain in Tai'an.",
+         "bodyZh": "汉武帝也来到泰山封禅。相传他亲手栽下的柏树，至今仍挺立在山脚泰安城中的岱庙里。",
+         "image": {
+          "asset": "images/history/taishan-cypress-1929.jpg",
+          "captionEn": "A Han cypress in the Dai Temple, 1929",
+          "captionZh": "1929 年岱庙的汉柏",
+          "author": "亜細亜大観, 1929",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_062_%22%E6%BC%A2%E6%9F%8F_%EF%BC%88%E6%B3%B0%E5%AE%89%EF%BC%89%22.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-cypress-now.jpg",
+          "captionEn": "The Han cypress courtyard today",
+          "captionZh": "今天的汉柏院",
+          "author": "H2v5o68z",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%B2%B1%E5%BA%99%E6%B1%89%E6%9F%8F%E9%99%A2.jpg"
+         }
         },
         {
-         "timeEn": "Today",
-         "timeZh": "今天",
-         "titleEn": "Through the South Gate",
-         "titleZh": "穿过南天门",
-         "bodyEn": "Through the South Gate to Heaven the climb ends and a street of temples begins. Near the summit stands the Bixia Temple, dedicated to Bixia Yuanjun, the goddess of the mountain, still the most visited shrine on Taishan.",
-         "bodyZh": "穿过南天门，攀登结束，一条庙宇林立的天街出现在眼前。峰顶附近是碧霞祠，供奉泰山女神碧霞元君，至今仍是泰山香火最盛的地方。",
-         "at": 0.9369
-        },
-        {
-         "timeEn": "Today",
-         "timeZh": "今天",
-         "titleEn": "Jade Emperor Peak",
-         "titleZh": "玉皇顶",
-         "bodyEn": "The summit. Before the Jade Emperor Temple stands the Wordless Stele: legend says an emperor found no words worthy of the mountain and left it blank. Visitors still climb through the night to watch the sun rise from the east.",
-         "bodyZh": "这里就是峰顶。玉皇庙前立着无字碑：相传有位皇帝觉得任何文字都配不上泰山，便留下了空白。至今仍有人连夜登山，只为在东方看日出。",
-         "at": 1.0
-        }
-       ],
-       "pins": [
-        {
-         "kind": "place",
-         "nameEn": "Jade Emperor Peak · 1,545 m",
-         "nameZh": "玉皇顶 · 1,545 米",
-         "fromChapter": 0,
-         "model": [
+         "at": 0.5501,
+         "year": 666,
+         "focus": [
           0.4138,
-          0.9978,
-          0.1335
-         ]
+          0.9977,
+          0.1342
+         ],
+         "timeEn": "666",
+         "timeZh": "666 年",
+         "titleEn": "Envoys from many lands",
+         "titleZh": "万国来朝",
+         "bodyEn": "Emperor Gaozong of Tang climbs to perform the rites, accompanied by envoys from many lands.",
+         "bodyZh": "唐高宗登泰山封禅，各国使节随行。"
         },
         {
-         "kind": "place",
-         "nameEn": "Midway Gate to Heaven",
-         "nameZh": "中天门",
-         "fromChapter": 2,
-         "model": [
+         "at": 0.5584,
+         "year": 726,
+         "focus": [
+          0.4193,
+          0.9667,
+          0.1597
+         ],
+         "timeEn": "726",
+         "timeZh": "726 年",
+         "titleEn": "Words in the cliff",
+         "titleZh": "刻在崖壁上的文字",
+         "bodyEn": "Emperor Xuanzong of Tang has his own account of the rites carved into the rock near the summit, in characters filling a cliff 12.3 m high.",
+         "bodyZh": "唐玄宗将自己撰写的《纪泰山铭》刻在峰顶附近的岩壁上，碑文高达 12.3 米。",
+         "image": {
+          "asset": "images/history/taishan-moya-1929.jpg",
+          "captionEn": "Xuanzong's inscription, 1929",
+          "captionZh": "1929 年的唐玄宗纪泰山铭",
+          "author": "亜細亜大観, 1929",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_055_%22%E5%94%90%E7%8E%84%E5%AE%97%E6%B3%B0%E5%B1%B1%E7%B4%80%E9%8A%98_%EF%BC%88%E6%B3%B0%E5%B1%B1%EF%BC%89%22.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-moya-now.jpg",
+          "captionEn": "The inscription today",
+          "captionZh": "今天的纪泰山铭",
+          "author": "Zhangzhugang",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Tai_Shan_2015.08.12_13-26-46.jpg"
+         }
+        },
+        {
+         "at": 0.6312,
+         "year": 736,
+         "focus": [
           0.4879,
           0.5699,
           0.3792
-         ]
+         ],
+         "timeEn": "c. 736",
+         "timeZh": "约 736 年",
+         "titleEn": "The poet",
+         "titleZh": "诗人",
+         "bodyEn": "A young Du Fu, travelling in Shandong, looks up at the mountain and writes that one day he will stand on top and see all other mountains below.",
+         "bodyZh": "游历山东的青年杜甫仰望泰山，写下“会当凌绝顶，一览众山小”。"
         },
         {
-         "kind": "place",
-         "nameEn": "Fifth Rank Pine",
-         "nameZh": "五大夫松",
-         "fromChapter": 3,
-         "model": [
-          0.4373,
-          0.6645,
-          0.2986
-         ]
+         "at": 0.7042,
+         "year": 1008,
+         "focus": [
+          0.4129,
+          0.9626,
+          0.1612
+         ],
+         "timeEn": "1008",
+         "timeZh": "1008 年",
+         "titleEn": "The goddess of the mountain",
+         "titleZh": "泰山女神",
+         "bodyEn": "Emperor Zhenzong of Song performs the rites. Legend says he found a statue of Bixia Yuanjun on the summit; her temple, rebuilt in the Ming and Qing, is still the most visited shrine on Taishan.",
+         "bodyZh": "宋真宗来泰山封禅。传说他在峰顶发现了碧霞元君的神像；她的祠庙经明清多次重修，至今仍是泰山香火最盛的地方。",
+         "image": {
+          "asset": "images/history/taishan-bixia-1913.jpg",
+          "captionEn": "The Bixia Temple in colour, 1913",
+          "captionZh": "1913 年的碧霞祠彩色照片",
+          "author": "Stéphane Passet, musée Albert-Kahn",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Bixiaci_(%22_temple_des_Nuages_Color%C3%A9s_%22)_-_A1366.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-bixia-now.jpg",
+          "captionEn": "The Bixia Temple today",
+          "captionZh": "今天的碧霞祠",
+          "author": "Zhangzhugang",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Tai_Shan_2015.08.12_13-06-19.jpg"
+         }
         },
         {
-         "kind": "place",
-         "nameEn": "Eighteen Bends",
-         "nameZh": "十八盘",
-         "fromChapter": 4,
-         "model": [
-          0.3958,
-          0.7598,
-          0.2312
-         ]
+         "at": 0.7128,
+         "year": 1748,
+         "focus": [
+          0.4138,
+          0.9977,
+          0.1342
+         ],
+         "timeEn": "1748–1790",
+         "timeZh": "1748–1790 年",
+         "titleEn": "Qianlong's ten visits",
+         "titleZh": "乾隆十度祭泰山",
+         "bodyEn": "The Qianlong Emperor offers sacrifices at Taishan ten times. On the first visit his mother climbs to the summit to worship the goddess. His court painters paint the mountain's famous pine.",
+         "bodyZh": "乾隆皇帝先后十次祭祀泰山。第一次时，他的母亲登上峰顶朝拜碧霞元君。宫廷画家还画下了泰山著名的松树。",
+         "image": {
+          "asset": "images/history/taishan-pine-scroll.jpg",
+          "captionEn": "The Fifth Rank Pine, by Zhang Ruoai of the Qianlong court",
+          "captionZh": "《五大夫松图》，乾隆朝张若霭绘",
+          "author": "Zhang Ruoai",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%BC%A0%E8%8B%A5%E9%9C%AD%E4%BA%94%E5%A4%A7%E5%A4%AB%E6%9D%BE%E5%9B%BE%E5%8D%B7.png"
+         }
         },
         {
-         "kind": "place",
-         "nameEn": "South Gate to Heaven",
-         "nameZh": "南天门",
-         "fromChapter": 5,
+         "at": 0.7345,
+         "year": 1907,
+         "focus": [
+          0.35,
+          0.9338,
+          0.1596
+         ],
+         "timeEn": "June 1907",
+         "timeZh": "1907 年 6 月",
+         "titleEn": "A scholar on the stairway",
+         "titleZh": "石阶上的学者",
+         "bodyEn": "The French scholar Édouard Chavannes climbs Taishan, photographing its temples and steles for the first Western study of the mountain's cult, published in 1910.",
+         "bodyZh": "法国学者沙畹登上泰山，拍摄庙宇与碑刻，写成西方第一部研究泰山信仰的专著，于 1910 年出版。",
+         "image": {
+          "asset": "images/history/taishan-southgate-1929.jpg",
+          "captionEn": "The South Gate to Heaven, 1929",
+          "captionZh": "1929 年的南天门",
+          "author": "亜細亜大観, 1929",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_043_%22%E5%8D%97%E5%A4%A9%E9%96%80_%EF%BC%88%E6%B3%B0%E5%B1%B1%EF%BC%89%22.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-southgate-now.jpg",
+          "captionEn": "The South Gate to Heaven today",
+          "captionZh": "今天的南天门",
+          "author": "Zhangzhugang",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Tai_Shan_2015.08.12_12-45-32.jpg"
+         }
+        },
+        {
+         "at": 0.7563,
+         "year": 1987,
+         "focus": [
+          0.4138,
+          0.9977,
+          0.1342
+         ],
+         "timeEn": "1987",
+         "timeZh": "1987 年",
+         "titleEn": "World Heritage",
+         "titleZh": "世界遗产",
+         "bodyEn": "Taishan is listed as a World Heritage site for both its culture and its nature, among the first in China.",
+         "bodyZh": "泰山因其文化与自然价值被列入世界遗产名录，是中国最早的世界遗产之一。",
+         "image": {
+          "asset": "images/history/taishan-summit-1929.jpg",
+          "captionEn": "Jade Emperor Peak, 1929",
+          "captionZh": "1929 年的玉皇顶",
+          "author": "亜細亜大観, 1929",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_045_%22%E7%8E%89%E7%9A%87%E9%A0%82_%EF%BC%88%E6%B3%B0%E5%B1%B1%EF%BC%89%22.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-summit-now.jpg",
+          "captionEn": "The summit rock in the Jade Emperor Temple today",
+          "captionZh": "今天玉皇庙中的极顶石",
+          "author": "H2v5o68z",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B0%E5%B1%B1%E7%8E%89%E7%9A%87%E9%A1%B6.jpg"
+         }
+        },
+        {
+         "at": 1.0,
+         "year": 2026,
+         "focus": [
+          0.6505,
+          0.1907,
+          0.8665
+         ],
+         "timeEn": "Today",
+         "timeZh": "今天",
+         "titleEn": "Climb the stairway",
+         "titleZh": "登上石阶",
+         "bodyEn": "About 6,600 steps lead from the Red Gate to the South Gate to Heaven. A cableway now runs up from Zhongtianmen, but many still climb through the night for the sunrise.",
+         "bodyZh": "从红门到南天门约有六千六百级石阶。如今从中天门有索道上山，但仍有许多人连夜登山看日出。",
+         "image": {
+          "asset": "images/history/taishan-bends-1929.jpg",
+          "captionEn": "The Eighteen Bends, 1929",
+          "captionZh": "1929 年的十八盘",
+          "author": "亜細亜大観, 1929",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E7%B4%B0%E4%BA%9C%E5%A4%A7%E8%A6%B3_06_040_%22%E5%8D%81%E5%85%AB%E7%9B%A4%E3%81%AE%E9%81%99%E6%9C%9B_%EF%BC%88%E6%B3%B0%E5%B1%B1%EF%BC%89%22.jpg"
+         },
+         "now": {
+          "asset": "images/history/taishan-bends-now.jpg",
+          "captionEn": "The Eighteen Bends today",
+          "captionZh": "今天的十八盘",
+          "author": "H2v5o68z",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Eighteen_Twistings_2.jpg"
+         },
+         "place": 3,
+         "today": true
+        }
+       ],
+       "pins": [],
+       "lines": [
+        {
+         "fromChapter": 11,
+         "kind": "route",
          "model": [
-          0.3645,
-          0.9502,
-          0.1505
+          [
+           0.4579,
+           0.5521,
+           0.4303
+          ],
+          [
+           0.4253,
+           0.615,
+           0.3634
+          ],
+          [
+           0.4247,
+           0.6171,
+           0.3622
+          ],
+          [
+           0.4193,
+           0.6358,
+           0.3513
+          ],
+          [
+           0.4187,
+           0.6358,
+           0.3501
+          ],
+          [
+           0.4133,
+           0.6319,
+           0.3393
+          ],
+          [
+           0.4125,
+           0.6319,
+           0.3378
+          ],
+          [
+           0.4115,
+           0.6318,
+           0.3359
+          ],
+          [
+           0.4108,
+           0.6288,
+           0.3344
+          ],
+          [
+           0.3751,
+           0.7098,
+           0.2658
+          ],
+          [
+           0.3743,
+           0.7138,
+           0.2644
+          ],
+          [
+           0.3739,
+           0.7162,
+           0.2635
+          ],
+          [
+           0.3731,
+           0.7207,
+           0.2621
+          ],
+          [
+           0.3722,
+           0.7258,
+           0.2602
+          ],
+          [
+           0.3714,
+           0.7301,
+           0.2588
+          ],
+          [
+           0.3635,
+           0.7749,
+           0.2437
+          ],
+          [
+           0.3628,
+           0.7798,
+           0.2423
+          ],
+          [
+           0.3585,
+           0.7986,
+           0.2342
+          ],
+          [
+           0.3578,
+           0.8005,
+           0.2327
+          ],
+          [
+           0.3346,
+           0.9157,
+           0.1881
+          ],
+          [
+           0.334,
+           0.9186,
+           0.1869
+          ],
+          [
+           0.3311,
+           0.9341,
+           0.1813
+          ],
+          [
+           0.3303,
+           0.9378,
+           0.1797
+          ],
+          [
+           0.3298,
+           0.9408,
+           0.1787
+          ],
+          [
+           0.3297,
+           0.9414,
+           0.1785
+          ],
+          [
+           0.3296,
+           0.9418,
+           0.1784
+          ],
+          [
+           0.3294,
+           0.9419,
+           0.1784
+          ],
+          [
+           0.3292,
+           0.9417,
+           0.1785
+          ],
+          [
+           0.3291,
+           0.9412,
+           0.1787
+          ],
+          [
+           0.3291,
+           0.9402,
+           0.179
+          ],
+          [
+           0.3297,
+           0.9373,
+           0.18
+          ],
+          [
+           0.3305,
+           0.9336,
+           0.1816
+          ]
          ]
         }
        ],
-       "lines": [],
        "creditEn": "From the histories of Mount Tai and its feng and shan rites",
        "creditZh": "据泰山及封禅史料改写",
        "sources": [
         "https://en.wikipedia.org/wiki/Mount_Tai",
         "https://en.wikipedia.org/wiki/Feng_Shan",
-        "https://zh.wikipedia.org/wiki/泰山",
+        "https://zh.wikipedia.org/wiki/%E5%B0%81%E7%A6%85",
+        "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%B1%B1%E7%9F%B3%E5%88%BB",
+        "https://zh.wikipedia.org/wiki/%E7%A7%A6%E6%B3%B0%E5%B1%B1%E5%88%BB%E7%9F%B3",
+        "https://en.wikipedia.org/wiki/%C3%89douard_Chavannes",
         "https://en.wikipedia.org/wiki/Du_Fu"
        ]
       },
@@ -16287,32 +16657,10 @@
          ]
         },
         {
-         "id": "thinkers",
-         "titleEn": "Sages and poets",
-         "titleZh": "圣贤与诗人",
-         "chapter": 2,
-         "bodyEn": "Confucius came from Qufu, a day's walk to the south. Tradition says he climbed Taishan and found the world small. Du Fu's poem on gazing at the mountain is still learned by schoolchildren across China.",
-         "bodyZh": "孔子出生于泰山以南的曲阜。相传他登泰山而小天下。杜甫的《望岳》至今仍是中国学生必背的诗篇。",
-         "facts": [
-          {
-           "labelEn": "Confucius",
-           "labelZh": "孔子",
-           "valueEn": "551–479 BCE, born in Qufu",
-           "valueZh": "公元前 551–前 479 年，生于曲阜"
-          },
-          {
-           "labelEn": "Du Fu",
-           "labelZh": "杜甫",
-           "valueEn": "712–770, Wang Yue (Gazing at the Mountain)",
-           "valueZh": "712–770 年，《望岳》"
-          }
-         ]
-        },
-        {
          "id": "nature",
          "titleEn": "Trees",
          "titleZh": "古树",
-         "chapter": 3,
+         "chapter": 2,
          "bodyEn": "Pines and cypresses line the stairway. Some are named and cared for like monuments: the Fifth Rank Pine was given its title by Qin Shi Huang, and cypresses said to have been planted by Emperor Wu of Han stand at the Dai Temple below.",
          "bodyZh": "石阶两旁松柏成行，有些古树像文物一样被命名和保护：五大夫松的名号来自秦始皇，山下岱庙里还有相传为汉武帝所植的汉柏。",
          "facts": [
@@ -16331,24 +16679,24 @@
          ]
         },
         {
-         "id": "geology",
-         "titleEn": "Rock",
-         "titleZh": "岩石",
-         "chapter": 4,
-         "bodyEn": "Taishan is a block of the Earth's crust tilted up along faults, which is why it rises so abruptly from the plain and why the last stretch, the Eighteen Bends, is so steep. Its rocks are among the oldest in China.",
-         "bodyZh": "泰山是一块沿断层抬升、倾斜的地壳断块，所以它从平原上拔地而起，最后一段十八盘也格外陡峭。这里的岩石是中国最古老的岩石之一。",
+         "id": "thinkers",
+         "titleEn": "Sages and poets",
+         "titleZh": "圣贤与诗人",
+         "chapter": 6,
+         "bodyEn": "Confucius came from Qufu, a day's walk to the south. Tradition says he climbed Taishan and found the world small. Du Fu's poem on gazing at the mountain is still learned by schoolchildren across China.",
+         "bodyZh": "孔子出生于泰山以南的曲阜。相传他登泰山而小天下。杜甫的《望岳》至今仍是中国学生必背的诗篇。",
          "facts": [
           {
-           "labelEn": "Age of the rock",
-           "labelZh": "岩石年龄",
-           "valueEn": "About 2.5 billion years",
-           "valueZh": "约 25 亿年"
+           "labelEn": "Confucius",
+           "labelZh": "孔子",
+           "valueEn": "551–479 BCE, born in Qufu",
+           "valueZh": "公元前 551–前 479 年，生于曲阜"
           },
           {
-           "labelEn": "Eighteen Bends",
-           "labelZh": "十八盘",
-           "valueEn": "1,827 steps",
-           "valueZh": "1,827 级"
+           "labelEn": "Du Fu",
+           "labelZh": "杜甫",
+           "valueEn": "712–770, Wang Yue (Gazing at the Mountain)",
+           "valueZh": "712–770 年，《望岳》"
           }
          ]
         },
@@ -16356,7 +16704,7 @@
          "id": "beliefs",
          "titleEn": "Beliefs",
          "titleZh": "信仰",
-         "chapter": 5,
+         "chapter": 7,
          "bodyEn": "The mountain itself was worshipped as a god. Daoist and Buddhist temples line the way up, and on the summit Bixia Yuanjun, the goddess of Taishan, is asked for health, children and a safe journey home.",
          "bodyZh": "泰山本身就被奉为神灵。登山路上道观佛寺林立，山顶的碧霞元君是泰山女神，人们向她祈求健康、子嗣和平安。",
          "facts": [
@@ -16371,6 +16719,27 @@
            "labelZh": "玉皇庙",
            "valueEn": "On the summit, with the Wordless Stele",
            "valueZh": "峰顶，前有无字碑"
+          }
+         ]
+        },
+        {
+         "id": "geology",
+         "titleEn": "Rock",
+         "titleZh": "岩石",
+         "bodyEn": "Taishan is a block of the Earth's crust tilted up along faults, which is why it rises so abruptly from the plain and why the last stretch, the Eighteen Bends, is so steep. Its rocks are among the oldest in China.",
+         "bodyZh": "泰山是一块沿断层抬升、倾斜的地壳断块，所以它从平原上拔地而起，最后一段十八盘也格外陡峭。这里的岩石是中国最古老的岩石之一。",
+         "facts": [
+          {
+           "labelEn": "Age of the rock",
+           "labelZh": "岩石年龄",
+           "valueEn": "About 2.5 billion years",
+           "valueZh": "约 25 亿年"
+          },
+          {
+           "labelEn": "Eighteen Bends",
+           "labelZh": "十八盘",
+           "valueEn": "1,827 steps",
+           "valueZh": "1,827 级"
           }
          ]
         }
