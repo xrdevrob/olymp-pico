@@ -368,6 +368,10 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
             if where in places:
                 return places[where]
             where = timeline["places"][where]
+        if where[0] == "milestone":
+            # A waypoint of the hike, by its name in the route data.
+            m = next(m for m in data["route"]["milestones"] if m["kind"] != "distance" and where[1] in str(m["name"]))
+            return np.array([m["coordinate"]["x"], m["coordinate"]["z"]])
         if where[0] == "trail":
             # The first point of the trail at or above an elevation, on the way up.
             e = bilinear(grid, trail[:, 0], trail[:, 1])
@@ -424,7 +428,8 @@ def timeline_entry(timeline: dict, data: dict, frame: dict, size: list[float], m
             "bodyEn": e["bodyEn"], "bodyZh": e["bodyZh"],
             **({"image": picture(e["image"])} if "image" in e else {}),
             **({"now": picture(e["now_image"])} if "now_image" in e else {}),
-            **({"place": len(milestones) - 1} if e.get("now") else {}),
+            # "See it today" only where the finish has a scene to open.
+            **({"place": len(milestones) - 1} if e.get("now") and milestones[-1].get("splat") else {}),
             **({"today": True} if e.get("today") else {}),
         })
         for where, kind, en, zh in e.get("pins", []):

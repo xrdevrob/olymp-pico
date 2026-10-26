@@ -63,13 +63,15 @@ class StoryPlaybackUseCaseTest {
     @Test
     fun `every timeline runs forward in time, places every event and ends on its trail`() {
         val timelines = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.story?.takeIf { s -> s.timeline } }
-        assertEquals(setOf("matterhorn-history", "eiger-history", "rigi-history", "pilatus-history", "saentis-history", "taishan-history"), timelines.map { it.id }.toSet())
+        // Every mountain tells its history.
+        assertEquals(bundledCatalogue.sumOf { it.mountains.size }, timelines.size)
         timelines.forEach { s ->
             val years = s.chapters.map { it.year!! }
             assertEquals(s.id, years.sorted(), years)
             assertEquals(s.id, s.chapters.indices.toList(), playback.places(s).flatMap { it.chapters }.sorted())
             assertTrue(s.id, s.chapters.last().today)
             assertTrue(s.id, s.lines.isNotEmpty())
+            assertTrue(s.id, s.chapters.count { it.image != null } >= s.chapters.size / 2)
         }
     }
 

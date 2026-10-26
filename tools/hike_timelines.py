@@ -961,4 +961,563 @@ TIMELINES = {
             "https://en.wikipedia.org/wiki/Du_Fu",
         ],
     },
+    "huashan-north-to-west-peak": {
+        "id": "huashan-history",
+        "titleEn": "Huashan: the steepest of the five",
+        "titleZh": "华山：奇险天下第一山",
+        "creditEn": "From the histories of Mount Hua, its temples and its Daoists",
+        "creditZh": "据华山及其庙宇、道教史料改写",
+        "osm": "huashan-north-to-west-peak",
+        "places": {
+            "temple": (34.5801, 110.1023),        # the Xiyue Temple at the foot, off the map to the north
+            "ridge": ("milestone", "Green Dragon Ridge"),
+            "southpeak": ("milestone", "South Peak"),
+            "plankwalk": (34.47701, 110.07953),  # the Changkong plank walk on the South Peak's cliff
+        },
+        "events": [
+            {
+                "year": -134, "place": "temple",
+                "dateEn": "134 BCE", "dateZh": "公元前 134 年",
+                "titleEn": "A temple for the mountain", "titleZh": "为山而建的庙",
+                "bodyEn": "Emperor Wu of Han builds a temple to the god of the mountain at its foot. From the "
+                          "Han on, Huashan is honoured as the Western of China's Five Great Mountains.",
+                "bodyZh": "汉武帝在山脚为华山之神建庙。自汉代起，华山被尊为五岳中的西岳。",
+                "image": ("huashan-temple-1930", "The temple town at the foot of Huashan, 1930s", "20 世纪 30 年代华山脚下的庙镇"),
+                "now_image": ("huashan-temple-now", "The Xiyue Temple today", "今天的西岳庙"),
+            },
+            {
+                "year": 300, "place": "start",
+                "dateEn": "3rd–4th century", "dateZh": "3 至 4 世纪",
+                "titleEn": "A path up the gorge", "titleZh": "峪中开路",
+                "bodyEn": "The first trail is cut up the Huashan gorge, and widened above all in the Tang. "
+                          "For centuries it is the only way up: hence the saying, since ancient times, one road "
+                          "up Huashan.",
+                "bodyZh": "最早的登山路沿华山峪开凿，此后主要在唐代拓宽。数百年间这是唯一的上山之路，于是有了"
+                          "“自古华山一条路”的说法。",
+            },
+            {
+                "year": 420, "place": "southpeak",
+                "dateEn": "5th century", "dateZh": "5 世纪",
+                "titleEn": "Revelations on the mountain", "titleZh": "山中受道",
+                "bodyEn": "Kou Qianzhi, founder of the Northern Celestial Masters, receives Daoist revelations on "
+                          "Huashan. The mountain becomes a home for hermits and Daoist temples.",
+                "bodyZh": "北天师道创立者寇谦之在华山受道。华山从此成为隐士与道观的栖居之所。",
+            },
+            {
+                "year": 720, "place": "southpeak",
+                "dateEn": "8th century", "dateZh": "8 世纪",
+                "titleEn": "The Tang emperors' mountain", "titleZh": "唐室之山",
+                "bodyEn": "Emperor Xuanzong of Tang names Huashan the sacred mountain of his family. Li Bai "
+                          "writes of a giant who split the mountains apart and sent the waves roaring to the "
+                          "eastern sea.",
+                "bodyZh": "唐玄宗将华山定为唐朝皇室的本命山。李白写下“巨灵咆哮擘两山，洪波喷流射东海”。",
+                "image": ("huashan-wanglu-1384", "Huashan, from Wang Lü's album, 1384", "王履《华山图册》，1384 年"),
+            },
+            {
+                "year": 954, "place": "finish",
+                "dateEn": "954–989", "dateZh": "954–989 年",
+                "titleEn": "The sleeping hermit", "titleZh": "睡仙陈抟",
+                "bodyEn": "The Daoist Chen Tuan lives on Huashan, spending his last years as a hermit on the West "
+                          "Peak. He is remembered for sleeping for months at a time.",
+                "bodyZh": "道士陈抟隐居华山，晚年在西峰修行。人们记得他一睡就是数月。",
+                "image": ("huashan-chentuan", "Chen Tuan in a woodblock print, 1768", "1768 年木刻版画中的陈抟"),
+                "now_image": ("huashan-westpeak", "The West Peak today", "今天的西峰"),
+            },
+            {
+                "year": 1230, "place": "plankwalk",
+                "dateEn": "13th century", "dateZh": "13 世纪",
+                "titleEn": "The plank walk", "titleZh": "长空栈道",
+                "bodyEn": "Followers of the Daoist master He Zhizhen are believed to have built the plank walk: "
+                          "boards pinned to a sheer cliff on the South Peak. In the 1230s the Quanzhen school "
+                          "takes over all the mountain's temples.",
+                "bodyZh": "据信道士贺志真的弟子修建了长空栈道：钉在南峰绝壁上的木板路。13 世纪 30 年代，全真派"
+                          "接管了山上所有的道观。",
+                "image": ("huashan-plankwalk", "The plank walk, 2004", "2004 年的长空栈道"),
+            },
+            {
+                "year": 1573, "place": "ridge",
+                "dateEn": "1573", "dateZh": "1573 年",
+                "titleEn": "The painters' Huashan", "titleZh": "画中华山",
+                "bodyEn": "The painter Lu Zhi copies Wang Lü's famous album of Huashan, painted after Wang "
+                          "climbed the mountain in 1383. Its narrow ridges and ladders look much as they do today.",
+                "bodyZh": "画家陆治临摹王履的《华山图册》，那是王履 1383 年登华山后所作。画中的险脊与天梯，与今天"
+                          "相差无几。",
+                "image": ("huashan-luzhi-1573", "A leaf of Lu Zhi's Huashan album, 1573", "陆治《临王履华山图册》一页，1573 年"),
+                "now_image": ("huashan-ridge-now", "Green Dragon Ridge today", "今天的苍龙岭"),
+            },
+            {
+                "year": 1957, "place": "southpeak",
+                "dateEn": "1957", "dateZh": "1957 年",
+                "titleEn": "A contest of swords (fiction)", "titleZh": "华山论剑（小说）",
+                "bodyEn": "Jin Yong's novel The Legend of the Condor Heroes begins appearing in 1957. Its sword "
+                          "contest on the summit of Huashan, invented for the story, makes the mountain famous "
+                          "across the Chinese-speaking world.",
+                "bodyZh": "金庸的小说《射雕英雄传》于 1957 年开始连载。书中虚构的华山论剑，让华山名扬整个华语世界。",
+            },
+            {
+                "year": 1982, "place": "start",
+                "dateEn": "1982", "dateZh": "1982 年",
+                "titleEn": "A national scenic area", "titleZh": "国家风景名勝区",
+                "bodyEn": "Huashan is among the first national scenic areas of China. In the 1990s a cableway "
+                          "reaches the North Peak, and in 1998 a new path opens around Green Dragon Ridge.",
+                "bodyZh": "华山入选第一批国家重点风景名胜区。20 世纪 90 年代，索道通到北峰；1998 年，绕过苍龙岭的"
+                          "新路开通。",
+                "routes": ["north-cableway", "west-cableway"],
+                "image": ("huashan-cableway", "The granite cliffs of Huashan", "华山的花岗岩峭壁"),
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "From the North Peak to the West", "titleZh": "从北峰到西峰",
+                "bodyEn": "The trail climbs from the North Peak along Green Dragon Ridge, through the Golden "
+                          "Lock Pass and over the South Peak, 2,155 m, to the West Peak, cut into steps all "
+                          "the way.",
+                "bodyZh": "步道从北峰出发，沿苍龙岭而上，穿过金锁关，越过海拔 2,155 米的南峰，到达西峰，一路都是"
+                          "凿出的石阶。",
+                "image": ("huashan-panorama", "Huashan from the North Peak", "从北峰望华山"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Hua",
+            "https://zh.wikipedia.org/wiki/%E5%8D%8E%E5%B1%B1",
+            "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%B2%B3%E5%BA%99",
+            "https://en.wikipedia.org/wiki/Chen_Tuan",
+            "https://en.wikipedia.org/wiki/Chang_Kong_Cliff_Road",
+            "https://en.wikipedia.org/wiki/The_Legend_of_the_Condor_Heroes",
+        ],
+    },
+    "yulong-xueshan-spruce-meadow": {
+        "id": "yulong-history",
+        "titleEn": "Jade Dragon: the Naxi's sacred mountain",
+        "titleZh": "玉龙雪山：纳西族的神山",
+        "creditEn": "From the histories of Lijiang, the Naxi and the Jade Dragon Snow Mountain",
+        "creditZh": "据丽江、纳西族及玉龙雪山史料改写",
+        "osm": "yulong-xueshan-spruce-meadow",
+        "places": {
+            "baisha": (26.9572, 100.2150),     # Baisha, the old Naxi capital below the mountain, off the map
+            "lijiang": (26.8667, 100.2333),    # Lijiang's old town, off the map to the south
+            "shanzidou": (27.0983, 100.1750),  # the highest peak, 5,596 m
+            "glacier": (27.1048, 100.1998),    # the glacier park, top of the cableway
+        },
+        "events": [
+            {
+                "year": 784, "place": "baisha",
+                "dateEn": "784", "dateZh": "784 年",
+                "titleEn": "The Northern Peak", "titleZh": "北岳",
+                "bodyEn": "The Nanzhao king Yimouxun builds the Beiyue Temple below the mountain and names it "
+                          "the Northern Peak. To the Naxi it is the embodiment of their protector god, Sanduo.",
+                "bodyZh": "南诏王异牟寻在山下修建北岳庙，将玉龙雪山封为“北岳”。在纳西人心中，这座山是守护神"
+                          "三朵的化身。",
+                "image": ("yulong-sanduo", "A statue of Sanduo at Black Dragon Pool", "黑龙潭的三朵神像"),
+            },
+            {
+                "year": 1253, "place": "summit",
+                "dateEn": "1253", "dateZh": "1253 年",
+                "titleEn": "Kublai Khan's title", "titleZh": "忽必烈的封号",
+                "bodyEn": "Lijiang submits to Kublai Khan as he marches on the Dali kingdom. He grants the "
+                          "snow mountain an imperial title of its own.",
+                "bodyZh": "忽必烈南征大理时，丽江归附。他为玉龙雪山加封了“大圣雪石北岳安邦景帝”的封号。",
+                "image": ("yulong-peak-2006", "The Jade Dragon range above the plain", "平原上方的玉龙雪山"),
+            },
+            {
+                "year": 1382, "place": "lijiang",
+                "dateEn": "1382", "dateZh": "1382 年",
+                "titleEn": "The Mu family", "titleZh": "木氏土司",
+                "bodyEn": "The Mu family, Naxi chieftains under the Ming, build their residence in Lijiang. "
+                          "For centuries they rule the valley below the mountain.",
+                "bodyZh": "明代纳西族土司木氏在丽江修建木府。此后数百年，他们统治着雪山下的这片河谷。",
+                "image": ("yulong-mu-zeng", "Mu Zeng, a Mu chieftain, as a monk, 17th century", "木氏土司木增的僧人像，17 世纪"),
+            },
+            {
+                "year": 1922, "place": "baisha",
+                "dateEn": "1922", "dateZh": "1922 年",
+                "titleEn": "Joseph Rock arrives", "titleZh": "约瑟夫·洛克到来",
+                "bodyEn": "The plant hunter Joseph Rock settles in the village of Nguluko at the foot of the "
+                          "mountain. It is his base for the next 27 years, from which he collects plants on "
+                          "its slopes.",
+                "bodyZh": "植物猎人约瑟夫·洛克在雪山脚下的玉湖村定居。此后 27 年，这里一直是他的大本营，他从这里"
+                          "上山采集植物。",
+                "image": ("yulong-rock-primula", "One of Rock's plant photographs from Yunnan, 1922", "洛克在云南拍摄的植物照片之一，1922 年"),
+                "now_image": ("yulong-rock-house", "Rock's former house today", "今天的洛克故居"),
+            },
+            {
+                "year": 1924, "place": "baisha",
+                "dateEn": "1924", "dateZh": "1924 年",
+                "titleEn": "The Naxi in National Geographic", "titleZh": "纳西人登上《国家地理》",
+                "bodyEn": "Rock's articles in National Geographic bring the Naxi and their mountain to readers "
+                          "around the world. He sends back thousands of plant specimens.",
+                "bodyZh": "洛克在《国家地理》上发表的文章，把纳西人和他们的雪山介绍给全世界的读者。他还寄回了"
+                          "数以千计的植物标本。",
+                "image": ("yulong-rock-specimen", "A saxifrage Rock collected on the snow range, 1922", "洛克在雪山采集的虎耳草标本，1922 年"),
+            },
+            {
+                "year": 1938, "place": "shanzidou",
+                "dateEn": "1938", "dateZh": "1938 年",
+                "titleEn": "Turned back by the weather", "titleZh": "因天气折返",
+                "bodyEn": "The Australian climber Marie Byles leads an expedition to the highest peak, "
+                          "Shanzidou. Bad weather turns them back below the summit.",
+                "bodyZh": "澳大利亚登山家玛丽·拜尔斯带队攀登主峰扇子陡，因天气恶劣在峰顶下方折返。",
+                "image": ("yulong-range-2009", "The Jade Dragon range above Lijiang", "丽江城上方的玉龙雪山"),
+            },
+            {
+                "year": 1987, "place": "shanzidou",
+                "dateEn": "8 May 1987", "dateZh": "1987 年 5 月 8 日",
+                "titleEn": "Climbed once", "titleZh": "仅有的一次登顶",
+                "bodyEn": "Two American climbers report reaching the top of Shanzidou, 5,596 m, the only ascent "
+                          "ever made. With no photo from the summit, some still doubt it.",
+                "bodyZh": "两名美国登山者报告登上海拔 5,596 米的扇子陡，这是唯一的一次登顶。由于没有峰顶照片，"
+                          "至今仍有人质疑。",
+                "image": ("yulong-main-peak", "Shanzidou, the main peak", "主峰扇子陡"),
+            },
+            {
+                "year": 1996, "place": "lijiang",
+                "dateEn": "1996–1997", "dateZh": "1996–1997 年",
+                "titleEn": "Earthquake and heritage", "titleZh": "地震与遗产",
+                "bodyEn": "In February 1996 an earthquake strikes Lijiang and kills up to 322 people. The old town "
+                          "is rebuilt, and in December 1997 it is listed as a World Heritage site.",
+                "bodyZh": "1996 年 2 月，丽江发生地震，多达 322 人遇难。古城得以重建，并于 1997 年 12 月列入世界遗产"
+                          "名录。",
+                "image": ("yulong-old-town", "Lijiang's old town below the mountain", "雪山下的丽江古城"),
+            },
+            {
+                "year": 2003, "place": "baisha",
+                "dateEn": "2003", "dateZh": "2003 年",
+                "titleEn": "Pictures for words", "titleZh": "以图为字",
+                "bodyEn": "The manuscripts of the Naxi Dongba priests, written in pictographs, are added to "
+                          "UNESCO's Memory of the World register.",
+                "bodyZh": "纳西族东巴祭司以象形文字书写的东巴古籍，被列入联合国教科文组织《世界记忆名录》。",
+                "image": ("yulong-dongba", "A Dongba scripture", "东巴经书"),
+            },
+            {
+                "year": 2006, "place": "start",
+                "dateEn": "2006", "dateZh": "2006 年",
+                "titleEn": "A stage below the snow", "titleZh": "雪山下的舞台",
+                "bodyEn": "Zhang Yimou's Impression Lijiang opens in an open-air theatre at the foot of the "
+                          "mountain, with hundreds of local performers and the snow peaks as its backdrop.",
+                "bodyZh": "张艺谋导演的《印象·丽江》在雪山脚下的露天剧场上演，数百名当地演员登台，雪峰就是天然的"
+                          "背景。",
+                "image": ("yulong-theatre", "The theatre below the mountain", "雪山下的剧场"),
+            },
+            {
+                "year": 2007, "place": "glacier",
+                "dateEn": "2007", "dateZh": "2007 年",
+                "titleEn": "Up to the glaciers", "titleZh": "直上冰川",
+                "bodyEn": "A cableway lifts visitors to 4,506 m, below the mountain's 19 glaciers. Their ice "
+                          "covers 11.61 km² and has been shrinking as the climate warms.",
+                "bodyZh": "索道把游客送上海拔 4,506 米，来到 19 条冰川脚下。冰川总面积 11.61 平方公里，随着气候"
+                          "变暖正在退缩。",
+                "routes": ["glacier-ropeway"],
+                "image": ("yulong-glacier-2007", "The glacier park in November 2007", "2007 年 11 月的冰川公园"),
+                "now_image": ("yulong-glacier-2023", "The glacier park in July 2023, in summer and without snow", "2023 年 7 月夏天无雪的冰川公园"),
+            },
+            {
+                "year": 2026, "place": "start", "today": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Spruce Meadow", "titleZh": "云杉坪",
+                "bodyEn": "A short ropeway rises to Spruce Meadow at 3,240 m, a clearing in the forest below the "
+                          "peaks, where the boardwalk loops around the meadow.",
+                "bodyZh": "一条短索道升至海拔 3,240 米的云杉坪，这是群峰之下林间的一片草甸，栈道环绕草甸一周。",
+                "routes": ["spruce-meadow-ropeway"],
+                "image": ("yulong-gondolas", "Gondolas on the mountain", "山上的缆车"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Jade_Dragon_Snow_Mountain",
+            "https://zh.wikipedia.org/wiki/%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1",
+            "https://zh.wikipedia.org/wiki/%E7%8E%89%E9%BE%99%E7%BA%B3%E8%A5%BF%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF",
+            "https://en.wikipedia.org/wiki/Joseph_Rock",
+            "https://en.wikipedia.org/wiki/Lijiang",
+            "https://en.wikipedia.org/wiki/1996_Lijiang_earthquake",
+            "https://en.wikipedia.org/wiki/Old_Town_of_Lijiang",
+        ],
+    },
+    "huangshan-front-mountain": {
+        "id": "huangshan-history",
+        "titleEn": "Huangshan: the painters' mountain",
+        "titleZh": "黄山：画家之山",
+        "creditEn": "From the histories of Huangshan, its temples, travellers and painters",
+        "creditZh": "据黄山及其寺院、旅人与画家史料改写",
+        "osm": "huangshan-front-mountain",
+        "places": {
+            "lotus": (30.141, 118.169),          # Lotus Peak, 1,864 m, the highest
+            "yuping": ("milestone", "Yuping"),   # Yuping Tower, by the Welcoming-Guest Pine and Tiandu Peak
+            "yungu": (30.1238, 118.1888),        # Yungu Temple, foot of the eastern steps
+            "tangkou": (30.0811, 118.1859),      # Tangkou, the town at the foot, off the map
+        },
+        "events": [
+            {
+                "year": 747, "place": "summit",
+                "dateEn": "747", "dateZh": "747 年",
+                "titleEn": "The Yellow Mountain", "titleZh": "黄山得名",
+                "bodyEn": "By imperial decree the mountain, until then called Yishan, is renamed Huangshan: "
+                          "after the Yellow Emperor, who in Daoist legend made elixirs here.",
+                "bodyZh": "唐玄宗崇信道教，于天宝六年下诏，将原名黟山的这座山改名为黄山，以纪念传说中在此炼丹的"
+                          "黄帝。",
+                "image": ("huangshan-peaks", "The granite peaks of Huangshan", "黄山的花岗岩群峰"),
+            },
+            {
+                "year": 1268, "place": "lotus",
+                "dateEn": "1268", "dateZh": "1268 年",
+                "titleEn": "The first on Lotus Peak", "titleZh": "首登莲花峰",
+                "bodyEn": "Three men, Wu Longhan, Bao Yunlong and Song Fuyi, make the first recorded climb of "
+                          "Lotus Peak, at 1,864 m the highest point of Huangshan.",
+                "bodyZh": "吴龙翰、鲍云龙、宋复一三人首次有记载地登上莲花峰，海拔 1,864 米，是黄山最高峰。",
+                "image": ("huangshan-meiqing-lotus", "Lotus Peak, painted by Mei Qing, 17th century", "梅清《莲花峰图》，17 世纪"),
+                "now_image": ("huangshan-lotus-now", "Lotus Peak today", "今天的莲花峰"),
+            },
+            {
+                "year": 1606, "place": "start",
+                "dateEn": "1606", "dateZh": "1606 年",
+                "titleEn": "A monk opens the mountain", "titleZh": "普门开山",
+                "bodyEn": "Led by a dream, the monk Pumen comes to Huangshan, builds the temple at Ciguang and "
+                          "others higher up, and opens four trails. In 1610 the emperor names his temple.",
+                "bodyZh": "普门禅师感梦入黄山，修建了慈光寺和山上多座寺院，并开辟了四条登山道。1610 年，皇帝为"
+                          "他的寺院赐名“护国慈光寺”。",
+                "image": ("huangshan-ciguang", "Ciguang Pavilion today", "今天的慈光阁"),
+            },
+            {
+                "year": 1618, "place": "lotus",
+                "dateEn": "1616 and 1618", "dateZh": "1616 年、1618 年",
+                "titleEn": "Xu Xiake", "titleZh": "徐霞客",
+                "bodyEn": "The great traveller Xu Xiake climbs Huangshan twice and names Lotus Peak the first "
+                          "of its peaks. Tradition gives him the saying: back from Huangshan, you need see no "
+                          "other mountains.",
+                "bodyZh": "大旅行家徐霞客两游黄山，确定莲花峰为黄山三大主峰之首。“五岳归来不看山，黄山归来不看岳”"
+                          "的说法流传至今。",
+                "image": ("huangshan-xuxiake", "A statue of Xu Xiake on Huangshan", "黄山上的徐霞客雕像"),
+            },
+            {
+                "year": 1660, "place": "yuping",
+                "dateEn": "17th century", "dateZh": "17 世纪",
+                "titleEn": "The Huangshan school", "titleZh": "黄山画派",
+                "bodyEn": "Painters such as Hongren, Mei Qing and Shitao paint the mountain again and again, "
+                          "its pines and its peaks in the clouds. Shitao is the first to paint all 72 of them.",
+                "bodyZh": "渐江（弘仁）、梅清、石涛等画家一再描绘黄山的奇松与云中群峰。石涛更是第一次把黄山 72 峰"
+                          "全部入画。",
+                "image": ("huangshan-shitao", "Thirty-six Peaks of Mount Huang Recollected, Shitao, about 1705", "石涛《黄山三十六峰意图》，约 1705 年"),
+                "now_image": ("huangshan-zheng-min", "Eight Views of the Yellow Mountains, Zheng Min, 1681", "郑旼《黄山八景》，1681 年"),
+            },
+            {
+                "year": 1767, "place": "yungu",
+                "dateEn": "1767", "dateZh": "1767 年",
+                "titleEn": "The emperor's road", "titleZh": "乾隆御道",
+                "bodyEn": "A stone path is laid up the mountain from Yungu Temple, still known as the Qianlong "
+                          "imperial road. Most of the steps walked today were built in the 1930s.",
+                "bodyZh": "从云谷寺上山的石板古道修成，俗称“乾隆御道”。今天走的大部分台阶建于 20 世纪 30 年代。",
+                "image": ("huangshan-steps", "Steep steps on Huangshan", "黄山陡峭的台阶"),
+            },
+            {
+                "year": 1937, "place": "yuping",
+                "dateEn": "1937", "dateZh": "1937 年",
+                "titleEn": "A stairway to the Celestial Capital", "titleZh": "天都峰天梯",
+                "bodyEn": "A stairway of 1,564 steps is cut up the Celestial Capital Peak, one of the three main "
+                          "peaks, rising beside the Welcoming-Guest Pine.",
+                "bodyZh": "天都峰上开凿出 1,564 级石阶。天都峰是黄山三大主峰之一，就耸立在迎客松旁。",
+                "image": ("huangshan-steps-heaven", "The steps up Tiandu Peak", "天都峰的石阶"),
+                "now_image": ("huangshan-pine", "The Welcoming-Guest Pine", "迎客松"),
+            },
+            {
+                "year": 1955, "place": "finish",
+                "dateEn": "1955", "dateZh": "1955 年",
+                "titleEn": "A weather station", "titleZh": "气象站",
+                "bodyEn": "A weather station is built on the Bright Summit, where Pumen's Great Compassion "
+                          "Temple once stood.",
+                "bodyZh": "黄山气象站在光明顶建成，那里曾是普门禅师所建大悲院的旧址。",
+                "image": ("huangshan-weather", "The weather station on the Bright Summit", "光明顶上的气象站"),
+            },
+            {
+                "year": 1979, "place": "tangkou",
+                "dateEn": "July 1979", "dateZh": "1979 年 7 月",
+                "titleEn": "Opened to the world", "titleZh": "向世界敞开",
+                "bodyEn": "Deng Xiaoping climbs Huangshan and calls it a fine place to develop tourism. Through "
+                          "the 1980s visitors come in their millions.",
+                "bodyZh": "邓小平游览黄山，说“这里是发展旅游的好地方”。整个 80 年代，游客成百万地涌来。",
+                "image": ("huangshan-pine-1935", "Strange Pine in the Yellow Mountain, Zhang Shanzi, 1935", "张善子《黄山奇松图》，1935 年"),
+            },
+            {
+                "year": 1990, "place": "summit",
+                "dateEn": "December 1990", "dateZh": "1990 年 12 月",
+                "titleEn": "World Heritage", "titleZh": "世界遗产",
+                "bodyEn": "Huangshan is listed as a World Heritage site for both its culture and its nature. "
+                          "In 2004 it becomes one of the first Global Geoparks.",
+                "bodyZh": "黄山作为文化与自然双重遗产列入世界遗产名录。2004 年，它入选首批世界地质公园。",
+                "image": ("huangshan-clouds", "A sea of clouds below the peaks", "群峰下的云海"),
+            },
+            {
+                "year": 2026, "place": "start", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "The front mountain trail", "titleZh": "前山步道",
+                "bodyEn": "The trail climbs from Ciguang Pavilion past the Welcoming-Guest Pine at Yuping Tower "
+                          "and below Lotus Peak to the Bright Summit. Cableways now run up both sides.",
+                "bodyZh": "步道从慈光阁出发，经过玉屏楼前的迎客松，从莲花峰下走到光明顶。如今两侧都有索道上山。",
+                "routes": ["yuping-cableway", "yungu-cableway"],
+                "image": ("huangshan-lotus-yuping", "Lotus Peak and Yuping Peak, 2018", "莲花峰与玉屏峰，2018 年"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Huangshan",
+            "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1",
+            "https://zh.wikipedia.org/wiki/%E8%8E%B2%E8%8A%B1%E5%B3%B0",
+            "https://zh.wikipedia.org/wiki/%E6%85%88%E5%85%89%E9%98%81",
+            "https://zh.wikipedia.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E6%B8%B8%E8%AE%B0",
+            "https://zh.wikipedia.org/wiki/%E5%A4%A9%E9%83%BD%E5%B3%B0",
+        ],
+    },
+    "emeishan-golden-summit": {
+        "id": "emeishan-history",
+        "titleEn": "Emeishan: the mountain of Puxian",
+        "titleZh": "峨眉山：普贤道场",
+        "creditEn": "From the histories of Mount Emei and its temples",
+        "creditZh": "据峨眉山及其寺院史料改写",
+        "osm": "emeishan-golden-summit",
+        "places": {
+            "jinding": (29.52567, 103.336802),  # the Golden Summit, 3,077 m
+            "wannian": (29.584386, 103.390953), # Wannian Temple, off the map below
+            "baoguo": (29.574399, 103.449944),  # Baoguo Temple at the foot, off the map
+            "leshan": (29.5447, 103.7733),      # the Leshan Giant Buddha, far to the east
+        },
+        "events": [
+            {
+                "year": 100, "place": "summit",
+                "dateEn": "1st century", "dateZh": "1 世纪",
+                "titleEn": "A first temple", "titleZh": "最早的寺院",
+                "bodyEn": "Tradition holds that the first Buddhist temple in China was built on Mount Emei. It "
+                          "becomes one of the Four Sacred Mountains of Chinese Buddhism.",
+                "bodyZh": "相传中国第一座佛教寺院就建在峨眉山上。峨眉山后来成为中国佛教四大名山之一。",
+                "image": ("emei-scenic", "A pavilion on Mount Emei", "峨眉山上的亭阁"),
+            },
+            {
+                "year": 400, "place": "wannian",
+                "dateEn": "397–401", "dateZh": "397–401 年",
+                "titleEn": "The temple of Puxian", "titleZh": "普贤寺",
+                "bodyEn": "The monk Huichi founds a temple first named for Puxian, the bodhisattva of practice. "
+                          "Emei becomes his mountain; the temple is known today as Wannian.",
+                "bodyZh": "慧持入蜀建寺，初名普贤寺。峨眉山从此成为普贤菩萨的道场；这座寺院今天名为万年寺。",
+                "image": ("emei-wannian", "Wannian Temple today", "今天的万年寺"),
+            },
+            {
+                "year": 722, "place": "leshan",
+                "dateEn": "722–803", "dateZh": "722–803 年",
+                "titleEn": "The Giant Buddha", "titleZh": "乐山大佛",
+                "bodyEn": "Below the mountain, the monk Hai Tong begins carving a Buddha 71 m tall into the "
+                          "cliff where three rivers meet. His disciples finish it in 803.",
+                "bodyZh": "在山下三江汇流处，海通和尚开始在崖壁上开凿一尊高 71 米的大佛，他的弟子于 803 年完工。",
+                "image": ("emei-leshan-1935", "The Giant Buddha's cliff, 1935", "1935 年的乐山大佛崖"),
+                "now_image": ("emei-leshan-now", "The Giant Buddha today", "今天的乐山大佛"),
+            },
+            {
+                "year": 725, "place": "wannian",
+                "dateEn": "8th century", "dateZh": "8 世纪",
+                "titleEn": "The Emei moon", "titleZh": "峨眉山月",
+                "bodyEn": "The young Li Bai stays at the temple and writes of the half-moon over Mount Emei in "
+                          "autumn, its light flowing down the river.",
+                "bodyZh": "青年李白在寺中留宿，写下“峨眉山月半轮秋，影入平羌江水流”。",
+                "image": ("emei-libai", "Li Bai Strolling, Liang Kai, 13th century", "梁楷《李白行吟图》，13 世纪"),
+            },
+            {
+                "year": 980, "place": "wannian",
+                "dateEn": "980", "dateZh": "980 年",
+                "titleEn": "Puxian on his elephant", "titleZh": "白象上的普贤",
+                "bodyEn": "A bronze Puxian on a white elephant, 7.35 m tall, is cast for the temple. It still "
+                          "stands there, more than a thousand years later.",
+                "bodyZh": "寺中铸造了一尊高 7.35 米、骑白象的普贤铜像。一千多年后，它仍矗立在那里。",
+                "image": ("emei-puxian-980", "Bronze and iron statues in Wannian Temple today", "今天万年寺中的铜铁佛像"),
+            },
+            {
+                "year": 1177, "place": "jinding",
+                "dateEn": "Song dynasty", "dateZh": "宋代",
+                "titleEn": "The Buddha's light", "titleZh": "佛光",
+                "bodyEn": "The poet Fan Chengda describes the Buddha's light: a rainbow halo around your own "
+                          "shadow on the clouds below the summit. Clouds, he writes, always come first.",
+                "bodyZh": "诗人范成大记下了峰顶的佛光：映在下方云海上、环绕自己身影的彩色光环。他写道：“凡佛光欲现，"
+                          "必先布云。”",
+                "image": ("emei-sunrise", "Sunrise over the sea of clouds", "云海日出"),
+            },
+            {
+                "year": 1377, "place": "jinding",
+                "dateEn": "1377", "dateZh": "1377 年",
+                "titleEn": "A temple on the Golden Summit", "titleZh": "金顶华藏寺",
+                "bodyEn": "Huazang Temple is built on the Golden Summit, 3,077 m up. It burns and is rebuilt "
+                          "many times over the centuries.",
+                "bodyZh": "华藏寺建在海拔 3,077 米的金顶上。数百年间，它多次毁于火灾又多次重建。",
+                "image": ("emei-jinding-1935", "The Golden Summit, 1935", "1935 年的金顶"),
+                "now_image": ("emei-jinding-now", "The Golden Summit today", "今天的金顶"),
+            },
+            {
+                "year": 1600, "place": "wannian",
+                "dateEn": "1600", "dateZh": "1600 年",
+                "titleEn": "A hall without beams", "titleZh": "无梁砖殿",
+                "bodyEn": "The Wanli Emperor builds a brick hall without wooden beams at Wannian Temple, for his "
+                          "mother's birthday. When fire destroys the temple a year later, the hall survives.",
+                "bodyZh": "万历皇帝为母亲祝寿，在万年寺建起一座不用木梁的砖殿。次年寺院遭火灾，砖殿得以幸存。",
+                "image": ("emei-brick-1935", "The Beamless Brick Hall, 1935", "1935 年的无梁砖殿"),
+                "now_image": ("emei-brick-now", "The Beamless Brick Hall today", "今天的无梁砖殿"),
+            },
+            {
+                "year": 1650, "place": "start",
+                "dateEn": "16th–17th century", "dateZh": "16–17 世纪",
+                "titleEn": "Monks who fight", "titleZh": "习武的僧人",
+                "bodyEn": "Writings from the 16th and 17th centuries mention martial arts practised in the "
+                          "monasteries of Mount Emei, one of the traditions of Chinese boxing.",
+                "bodyZh": "16、17 世纪的文献提到峨眉山寺院中的僧人习武，这是中国武术的传统之一。",
+                "image": ("emei-steps-1935", "The ninety-nine bends of stone steps, 1935", "1935 年的九十九道拐石阶"),
+            },
+            {
+                "year": 1703, "place": "baoguo",
+                "dateEn": "1703", "dateZh": "1703 年",
+                "titleEn": "Baoguo Temple", "titleZh": "报国寺",
+                "bodyEn": "The Kangxi Emperor names the temple at the foot of the mountain Baoguo Temple. It "
+                          "is where most pilgrims begin the climb.",
+                "bodyZh": "康熙皇帝为山脚下的寺院赐名报国寺。大多数朝山者从这里开始登山。",
+                "image": ("emei-baoguo", "Baoguo Temple today", "今天的报国寺"),
+            },
+            {
+                "year": 1972, "place": "jinding",
+                "dateEn": "8 April 1972", "dateZh": "1972 年 4 月 8 日",
+                "titleEn": "Fire on the summit", "titleZh": "金顶大火",
+                "bodyEn": "A fire caused by a power generator engulfs the wooden temple on the Golden Summit "
+                          "and burns for two days.",
+                "bodyZh": "一台发电机引发的大火吞没了金顶上的木结构寺庙，燃烧了两天。",
+                "image": ("emei-stele-1935", "The Golden Summit's bronze stele, 1935", "1935 年金顶的铜碑"),
+            },
+            {
+                "year": 1996, "place": "summit",
+                "dateEn": "1996", "dateZh": "1996 年",
+                "titleEn": "World Heritage", "titleZh": "世界遗产",
+                "bodyEn": "Mount Emei and the Leshan Giant Buddha are listed together as a World Heritage site, "
+                          "for both their culture and their nature.",
+                "bodyZh": "峨眉山与乐山大佛一同列入世界遗产名录，兼具文化与自然价值。",
+                "image": ("emei-unesco", "The Leshan Giant Buddha, part of the same World Heritage site, 2005", "同属一项世界遗产的乐山大佛，2005 年"),
+            },
+            {
+                "year": 2006, "place": "jinding",
+                "dateEn": "18 June 2006", "dateZh": "2006 年 6 月 18 日",
+                "titleEn": "Puxian on the summit", "titleZh": "金顶十方普贤",
+                "bodyEn": "The rebuilt temple on the Golden Summit opens, with a gilded statue of Puxian 48 m "
+                          "tall, facing in ten directions.",
+                "bodyZh": "金顶重建的寺院落成，一尊高 48 米、面向十方的镀金普贤像矗立峰顶。",
+                "image": ("emei-puxian-2006", "The Ten-directional Puxian, 2006", "十方普贤像，2006 年"),
+            },
+            {
+                "year": 2026, "place": "start", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Up to the Golden Summit", "titleZh": "登上金顶",
+                "bodyEn": "The trail climbs from Leidongping past Jieyin Hall to the Golden Summit, beside the "
+                          "cableway. Watch your bags: macaques along the path ask for food.",
+                "bodyZh": "步道从雷洞坪出发，经接引殿，沿着索道登上金顶。看好背包：沿途的猴群会向游人讨食。",
+                "routes": ["golden-summit-cableway"],
+                "image": ("emei-monkeys-1935", "Monkeys at Xixiang Pool, 1935", "1935 年洗象池的猴子"),
+                "now_image": ("emei-macaque", "A macaque on Mount Emei today", "今天峨眉山上的猴子"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Emei",
+            "https://zh.wikipedia.org/wiki/%E5%B3%A8%E7%9C%89%E5%B1%B1",
+            "https://zh.wikipedia.org/wiki/%E4%B8%87%E5%B9%B4%E5%AF%BA",
+            "https://en.wikipedia.org/wiki/Wannian_Temple_(Mount_Emei)",
+            "https://en.wikipedia.org/wiki/Leshan_Giant_Buddha",
+            "https://en.wikipedia.org/wiki/Jinding",
+            "https://en.wikipedia.org/wiki/Baoguo_Temple_(Mount_Emei)",
+        ],
+    },
 }

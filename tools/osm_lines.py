@@ -48,6 +48,33 @@ LINES = {
                                       "from": (36.2383, 117.1067), "to": (36.254, 117.0968)},
         },
     },
+    "huangshan-front-mountain": {
+        "bbox": (30.09, 118.13, 30.18, 118.20),
+        "lines": {
+            "yuping-cableway": {"tags": {"name": "玉屏索道"}, "from": (30.104, 118.1654), "to": (30.1257, 118.1678)},
+            "yungu-cableway": {"tags": {"name": "云谷索道"}, "from": (30.1238, 118.1888), "to": (30.1398, 118.1706)},
+        },
+    },
+    "huashan-north-to-west-peak": {
+        "bbox": (34.46, 110.03, 34.51, 110.11),
+        "lines": {
+            "north-cableway": {"tags": {"name": "华山北峰索道"}, "from": (34.4956, 110.0954), "to": (34.4927, 110.0815)},
+            "west-cableway": {"tags": {"name": "华山西峰索道"}, "from": (34.4761, 110.0359), "to": (34.4794, 110.0767)},
+        },
+    },
+    "emeishan-golden-summit": {
+        "bbox": (29.50, 103.30, 29.55, 103.36),
+        "lines": {
+            "golden-summit-cableway": {"tags": {"name": "金顶索道"}, "from": (29.5349, 103.3338), "to": (29.5254, 103.336)},
+        },
+    },
+    "yulong-xueshan-spruce-meadow": {
+        "bbox": (27.08, 100.16, 27.16, 100.25),
+        "lines": {
+            "glacier-ropeway": {"tags": {"name": "玉龙雪山索道"}, "from": (27.113, 100.2245), "to": (27.1048, 100.1998)},
+            "spruce-meadow-ropeway": {"tags": {"name": "云杉坪索道"}, "from": (27.1309, 100.2341), "to": (27.138, 100.2384)},
+        },
+    },
     "saentis-tierwis": {
         "bbox": (47.24, 9.30, 47.27, 9.36),
         "lines": {
