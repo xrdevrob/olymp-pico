@@ -9,8 +9,8 @@ Pick a famous mountain from a 3D carousel on your table, then explore its classi
 real-terrain landscape. Each mountain also tells its history on the map. When you arrive, you can
 step into a life-size 3D scene of the place.
 
-Olymp is my hiking app for Apple Vision Pro. This is a native PICO port. The launch is inspired
-by Apple's Canyon Crosser sample. V1 locked the concept: carousel, terrain and hike playback.
+Olymp is a hiking app made for PICO, built natively with the PICO Spatial SDK for PICO OS 6.
+V1 locked the concept: carousel, terrain and hike playback.
 V2 adds what makes each mountain worth visiting: its history, its sounds and its places.
 
 ![The carousel: five real-terrain dioramas on glass pedestals; collected summits stand on gold](img/01-carousel.jpg)
