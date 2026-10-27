@@ -9,6 +9,8 @@ import com.pico.spatial.ui.design.SegmentControl
 import com.ambientintent.olymp.BuildConfig
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,6 +55,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
@@ -82,10 +85,18 @@ private const val PLACE_BED_VOLUME = 0.55f
 private const val PLACE_ACCENT_VOLUME = 0.75f
 private const val PERFORMANCE_MODE = true
 private val PanelPosition = Vector3(0f, 1.0f, -1.1f)
+// Debug launch scripts (`place-look`): once the scene is in, a slow look around it with a small
+// step to the side, which shows the scene's depth. The emulator has no head input to script.
+private const val LOOK_START_MS = 1500L
+private const val LOOK_MS = 9000
+private const val LOOK_YAW_DEG = 24f
+private const val LOOK_SWAY_M = 0.3f
 
 private class PlaceScene {
     /** Life-size root (the photo's camera at the viewer's eyes). */
     var root: Entity? = null
+    /** Parent of [root], turned about the viewer by the debug look around. */
+    var look: Entity? = null
     var surround: Entity? = null
     var splat: Entity? = null
     /** Debug A/B: the scene as a panorama sphere instead of its splat (and surround). */
@@ -159,6 +170,7 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
             if (!leaving) {
                 Log.i(TAG, "scene fades in")
                 place.animateTo(1f, tween(SCENE_IN_MS, easing = EaseInOutCubic)) { apply(scene, surround.value, value) }
+                if (PlaceStageSession.debugLookAround && !leaving) lookAround(scene)
             }
         }
     }
@@ -178,7 +190,9 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
             // root (life size) > surround dome and splat, each faded on its own
             val root = Entity()
             placeAtLifeSize(root, args)
-            content.addEntity(root)
+            val look = Entity().apply { addChild(root) }
+            content.addEntity(look)
+            scene.look = look
             scene.eye = args.cameraPosition.let { Vector3(it[0], it[1], it[2]) }
             (if (args.panorama) args.asset else args.dome)?.let { dome ->
                 runCatching { Entity.loadSuspend(uriString = "asset://$dome") }
@@ -290,6 +304,17 @@ private fun apply(scene: PlaceScene, surroundShown: Float, sceneShown: Float) {
     splat.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, s, s))
         setPosition(Vector3(e.x * (1f - s), e.y * (1f - s), e.z * (1f - s)))
+    }
+}
+
+/** Debug: turns the scene about the viewer (head turning one way, then the other) while stepping a little to the side and back. */
+private suspend fun lookAround(scene: PlaceScene) {
+    delay(LOOK_START_MS)
+    animate(0f, 1f, animationSpec = tween(LOOK_MS, easing = EaseInOutSine)) { t, _ ->
+        scene.look?.components[TransformComponent::class.java]?.apply {
+            setEulerAngles(EulerAngles(0f, LOOK_YAW_DEG * sin(2 * PI * t).toFloat(), 0f))
+            setPosition(Vector3(LOOK_SWAY_M * sin(PI * t).toFloat(), 0f, 0f))
+        }
     }
 }
 

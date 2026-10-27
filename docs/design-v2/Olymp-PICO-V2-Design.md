@@ -1,7 +1,7 @@
 # Olymp for PICO: V2 Design Document
 
 **Platform:** PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6. Not Unity.
-**Package:** `olymp-pico-v2.apk` (release build, 162 MB), `olymp-pico-v2-demo.mp4` (56 s), this document.
+**Package:** `olymp-pico-v2.apk` (release build, 162 MB), `olymp-pico-v2-demo.mp4` (58 s), this document.
 
 ## 1. The idea
 
@@ -9,7 +9,7 @@ Pick a famous mountain from a 3D carousel on your table, then explore its classi
 real-terrain landscape. Each mountain also tells its history on the map. When you arrive, you can
 step into a life-size 3D scene of the place.
 
-Olymp is our hiking app for Apple Vision Pro. This is a native PICO port. The launch is inspired
+Olymp is my hiking app for Apple Vision Pro. This is a native PICO port. The launch is inspired
 by Apple's Canyon Crosser sample. V1 locked the concept: carousel, terrain and hike playback.
 V2 adds what makes each mountain worth visiting: its history, its sounds and its places.
 

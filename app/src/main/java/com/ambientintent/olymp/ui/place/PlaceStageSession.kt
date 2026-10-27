@@ -21,6 +21,10 @@ object PlaceStageSession {
     @Volatile
     var debugPreferPanorama = false
 
+    /** Debug launch scripts (`place-look`): look slowly around each scene once it is in, for demo recording. */
+    @Volatile
+    var debugLookAround = false
+
     fun requestClose() {
         if (open.value) closing.value = true
     }
