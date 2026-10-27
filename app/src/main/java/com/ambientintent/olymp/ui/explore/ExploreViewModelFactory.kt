@@ -83,6 +83,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "play" -> ExploreEvent.TogglePlay
                 "passport" -> ExploreEvent.ShowPassport(true)
                 "plan" -> ExploreEvent.ShowPlan(true)
+                "picture" -> ExploreEvent.ShowPicture(true)
+                "close-picture" -> ExploreEvent.ShowPicture(false)
                 "place" -> arg?.toIntOrNull()?.let { ExploreEvent.ShowPlace(it) }
                 "depart" -> arg?.toIntOrNull()?.let { ExploreEvent.StepDeparture(it) }
                 "story" -> ExploreEvent.StartStory

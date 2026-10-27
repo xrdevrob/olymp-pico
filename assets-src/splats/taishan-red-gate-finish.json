@@ -1,6 +1,8 @@
 {
   "hike": "taishan-red-gate",
-  "place": "South Heavenly Gate",
+  "place": "South Gate to Heaven",
+  "sceneName": "South Gate to Heaven",
+  "sceneNameZh": "南天门",
   "asset": "splats/taishan-red-gate-finish.spz",
   "format": "spz",
   "bytes": 27649475,
@@ -28,9 +30,9 @@
       0.0
     ],
     "forward": [
+      -1.0,
       0.0,
-      0.0,
-      -1.0
+      0.0
     ],
     "up": [
       0.0,

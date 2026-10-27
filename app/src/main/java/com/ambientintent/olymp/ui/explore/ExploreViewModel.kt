@@ -131,7 +131,7 @@ class ExploreViewModel(
             }
 
             ExploreEvent.BackToCarousel -> _state.update {
-                it.copy(mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false)
+                it.copy(mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false, pictureOpen = false)
             }
 
             ExploreEvent.LandscapeFailed -> _state.update {
@@ -188,6 +188,8 @@ class ExploreViewModel(
             is ExploreEvent.ShowPlan -> _state.update {
                 it.copy(planOpen = event.open && it.focusedMountain?.hike != null)
             }
+
+            is ExploreEvent.ShowPicture -> _state.update { it.copy(pictureOpen = event.open && it.story != null) }
 
             ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
 
@@ -407,7 +409,7 @@ class ExploreViewModel(
         storyTravelJob?.cancel()
         storyPlayJob = null
         storyTravelJob = null
-        if (_state.value.story != null) _state.update { it.copy(story = null) }
+        if (_state.value.story != null) _state.update { it.copy(story = null, pictureOpen = false) }
     }
 
     private fun load() {

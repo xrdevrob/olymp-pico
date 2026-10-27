@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +40,8 @@ import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.design.SegmentControl
+import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.windows.SpatialPopup
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
@@ -44,6 +49,8 @@ import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 
 private val CARD_WIDTH = 380.dp
+private val LARGE_CARD_WIDTH = 600.dp
+private val PICTURE_MAX_HEIGHT = 400.dp
 private const val CARD_BODY_LINES = 6
 private const val THUMB_WIDTH_DP = 132
 private const val THUMB_HEIGHT_DP = 88
@@ -63,8 +70,9 @@ internal fun TimelinePlaceMarker(
     place: StoryPlaybackUseCase.Place,
     chapter: Int,
     tier: Int,
+    pictureOpen: Boolean,
     onGoTo: (Int) -> Unit,
-    onOpenPicture: () -> Unit,
+    onPicture: (Boolean) -> Unit,
     onShowPlace: (Int) -> Unit,
     onWalk: () -> Unit,
 ) {
@@ -108,8 +116,12 @@ internal fun TimelinePlaceMarker(
             if (here && !closed) {
                 EventCard(
                     event = latest,
-                    onClose = { closed = true },
-                    onOpenPicture = onOpenPicture,
+                    pictureOpen = pictureOpen,
+                    onClose = {
+                        closed = true
+                        onPicture(false)
+                    },
+                    onPicture = onPicture,
                     onShowPlace = onShowPlace,
                     onWalk = onWalk,
                 )
@@ -124,22 +136,28 @@ internal fun TimelinePlaceMarker(
 @Composable
 private fun yearText(year: Int): String = if (year < 0) stringResource(R.string.timeline_year_bce, -year) else year.toString()
 
-/** The event being told, above its place: date, title, a few lines, its picture and where to go on. */
+/**
+ * The event being told, above its place: date, title, a few lines, its picture and where to go on.
+ * Opening the picture grows the card in place (Then / Now where there is a photo of the same view
+ * today), so the picture stays beside the place it shows; it stays large while stepping on.
+ */
 @Composable
 private fun EventCard(
     event: StoryChapter,
+    pictureOpen: Boolean,
     onClose: () -> Unit,
-    onOpenPicture: () -> Unit,
+    onPicture: (Boolean) -> Unit,
     onShowPlace: (Int) -> Unit,
     onWalk: () -> Unit,
 ) {
+    val large = pictureOpen && event.image != null
     SpatialPopup(
         onDismissRequest = onClose,
         popupPositionProvider = rememberSpatialPopupPositionProvider(verticalPlacement = VerticalPlacement.above(offset = (-8).dp)),
         defaultMinWidth = 240.dp,
     ) {
         Column(
-            Modifier.width(CARD_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
+            Modifier.width(if (large) LARGE_CARD_WIDTH else CARD_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -152,17 +170,21 @@ private fun EventCard(
                 SheetCloseButton(onClose = onClose)
             }
             Text(event.title.text(), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 2)
-            Text(
-                event.body.text(),
-                style = PicoTheme.typography.bodyMedium,
-                color = PicoTheme.colorScheme.labelSecondary,
-                maxLines = CARD_BODY_LINES,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(end = 8.dp),
-            )
+            if (large) {
+                LargePicture(event, onSmaller = { onPicture(false) })
+            } else {
+                Text(
+                    event.body.text(),
+                    style = PicoTheme.typography.bodyMedium,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    maxLines = CARD_BODY_LINES,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(end = 8.dp),
+                )
+            }
             Row(Modifier.padding(top = 4.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                event.image?.let { picture ->
-                    // A thumbnail; the picture itself opens, large, in the companion window.
+                event.image?.takeIf { !large }?.let { picture ->
+                    // A thumbnail; the picture itself opens, large, in this card.
                     val thumb by rememberAssetImage(picture.asset, sampleSize = 4)
                     val open = stringResource(R.string.timeline_open_picture)
                     Box(
@@ -170,7 +192,7 @@ private fun EventCard(
                             .size(THUMB_WIDTH_DP.dp, THUMB_HEIGHT_DP.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .spatialHoverEffect()
-                            .clickable(onClick = onOpenPicture)
+                            .clickable { onPicture(true) }
                             .semantics { contentDescription = open },
                     ) {
                         thumb?.let { Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
@@ -186,5 +208,41 @@ private fun EventCard(
                 }
             }
         }
+    }
+}
+
+/** The event's picture, large, with its caption and credit; tapping it makes the card small again. */
+@Composable
+private fun LargePicture(event: StoryChapter, onSmaller: () -> Unit) {
+    var showNow by rememberSaveable(event.title.en) { mutableStateOf(false) }
+    val picture = (if (showNow) event.now else null) ?: event.image ?: return
+    val bitmap by rememberAssetImage(picture.asset)
+    val smaller = stringResource(R.string.timeline_close_picture)
+    Column(Modifier.padding(end = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (event.now != null) {
+            SegmentControl(modifier = Modifier.width(240.dp)) {
+                SegmentItem(selected = !showNow, onClick = { showNow = false }, title = { Text(stringResource(R.string.timeline_then)) })
+                SegmentItem(selected = showNow, onClick = { showNow = true }, title = { Text(stringResource(R.string.timeline_now)) })
+            }
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(max = PICTURE_MAX_HEIGHT)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClick = onSmaller)
+                .semantics { contentDescription = smaller },
+            contentAlignment = Alignment.Center,
+        ) {
+            bitmap?.let { Image(bitmap = it, contentDescription = picture.caption.text(), contentScale = ContentScale.Fit, modifier = Modifier.clip(RoundedCornerShape(12.dp))) }
+        }
+        Text(picture.caption.text(), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            stringResource(R.string.timeline_picture_credit, picture.author, picture.license),
+            style = PicoTheme.typography.labelSmall,
+            color = PicoTheme.colorScheme.labelTertiary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

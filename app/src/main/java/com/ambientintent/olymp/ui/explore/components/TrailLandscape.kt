@@ -202,9 +202,10 @@ internal fun TrailLandscape(
     arrival: Arrival? = null,
     walkingMinutes: Int = 0,
     onStayOnMap: () -> Unit = {},
-    /** Timelines: move to an event, open its picture, or leave for the trail. */
+    /** Timelines: move to an event, show its picture large in its card, or leave for the trail. */
     onStoryGoTo: (Int) -> Unit = {},
-    onOpenPicture: () -> Unit = {},
+    pictureOpen: Boolean = false,
+    onPicture: (Boolean) -> Unit = {},
     onExitStory: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -361,8 +362,9 @@ internal fun TrailLandscape(
                                 place = place,
                                 chapter = chapter,
                                 tier = placeTiers.getOrElse(index) { 0 },
+                                pictureOpen = pictureOpen,
                                 onGoTo = onStoryGoTo,
-                                onOpenPicture = onOpenPicture,
+                                onPicture = onPicture,
                                 onShowPlace = onShowPlace,
                                 onWalk = onExitStory,
                             )

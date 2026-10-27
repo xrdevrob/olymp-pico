@@ -1,0 +1,298 @@
+<!doctype html><meta charset="utf-8"><title>Olymp for PICO: V2 Design Document</title><style>@page { size: A4; margin: 16mm 15mm; }
+body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; }
+h1 { font-size: 22pt; margin: 0 0 6pt; } h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 3pt; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6pt 0; break-inside: avoid; } th, td { border: 1px solid #d0d0d0; padding: 4pt 5pt; vertical-align: top; text-align: left; } th { background: #f2f2f4; }
+img { display:block; margin:0 auto; max-width:100%; max-height:62mm; border-radius: 6pt; } figcaption { text-align:center; } p:has(img) { break-inside: avoid; margin: 8pt 0 2pt; }
+figure { margin: 8pt 0; break-inside: avoid; } figcaption { font-size: 8.5pt; color: #555; margin-top: 2pt; }
+code { font-size: 9pt; background: #f2f2f4; padding: 0 2pt; border-radius: 2pt; } li { margin: 2pt 0; }
+</style><h1>Olymp for PICO: V2 Design Document</h1>
+<p><strong>Platform:</strong> PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6. Not Unity.
+<strong>Package:</strong> <code>olymp-pico-v2.apk</code> (release build, 162 MB), <code>olymp-pico-v2-demo.mp4</code> (56 s), this document.</p>
+<h2>1. The idea</h2>
+<p>Pick a famous mountain from a 3D carousel on your table, then explore its classic hike on a
+real-terrain landscape. Each mountain also tells its history on the map. When you arrive, you can
+step into a life-size 3D scene of the place.</p>
+<p>Olymp is our hiking app for Apple Vision Pro. This is a native PICO port. The launch is inspired
+by Apple's Canyon Crosser sample. V1 locked the concept: carousel, terrain and hike playback.
+V2 adds what makes each mountain worth visiting: its history, its sounds and its places.</p>
+<figure><img src="img/01-carousel.jpg" alt="The carousel: five real-terrain dioramas on glass pedestals; collected summits stand on gold"><figcaption>The carousel: five real-terrain dioramas on glass pedestals; collected summits stand on gold</figcaption></figure>
+<h2>2. Who it is for</h2>
+<ul>
+<li><strong>Armchair travellers and curious hikers</strong> who sit or stand at a desk, sofa or bed. The app
+  lives beside them in Shared Space, about an arm's length to 1.5 m away, next to other apps.</li>
+<li><strong>Hikers planning a real trip</strong> who want to understand a route before they go: how steep it
+  is, where it climbs, and whether they will finish before sunset.</li>
+<li><strong>Bilingual audiences.</strong> All text is in English and Simplified Chinese, and the app follows the
+  system language. There are five Swiss classics (Matterhorn, Eiger, Rigi, Pilatus, Säntis) and
+  five Chinese mountains (Huangshan, Taishan, Huashan, Emeishan, Yulong Xueshan).</li>
+</ul>
+<h2>3. Experience flow</h2>
+<ol>
+<li><strong>Choose.</strong> Five mountain dioramas made from real elevation data stand on a ring. Drag to spin
+   it, tap a mountain to bring it to the front, and switch between Switzerland and China. Both
+   countries stay loaded, so the switch is a fade, not a reload.</li>
+<li><strong>Explore.</strong> The dioramas sink into the base plate and the ring closes. Then the chosen hike's
+   terrain rises out of the plate, with its trail and waypoints.</li>
+<li><strong>History first.</strong> Every mountain opens on its <strong>timeline</strong>, with 10 to 14 dated events.
+   Examples are the Matterhorn's first ascent and fall in 1865, the Säntis weather station of 1882
+   and Qin Shi Huang's rite on Taishan in 219 BCE. Each event is a small pin on the map with its
+   year. The event being told has a card above its pin with a picture. The climbing routes,
+   railways and cableways of that event appear on the terrain.</li>
+<li><strong>Then and now.</strong> Tapping the picture grows the card in place, still on its pin, so the picture
+   stays beside the place it shows. Then / Now shows the same view today, from Doré's 1865
+   lithographs to Joseph Rock's 1920s photographs. The card stays large while you step on, and
+   shrinks back with a tap.</li>
+<li><strong>Walk the hike.</strong> "Play the hike" walks a hiker along the trail while the map follows. The
+   elevation profile is coloured by steepness and doubles as the scrubber. The plan sheet (ⓘ in the
+   bar) lists the waypoints, ticks off the ones passed, and plans the start time against sunset.</li>
+<li><strong>Arrive.</strong> At the finish the card celebrates ("You made it", with distance, climb and time)
+   and stamps that summit in the <strong>passport</strong>. After a 4 s countdown it opens the place. Any
+   input cancels the countdown, so the immersive scene never opens by surprise.</li>
+<li><strong>Step into the place.</strong> The room dissolves into the place's sky and ground. Then a 3D scene
+   made from a photo near the hike's finish settles in at life size, where the photo was taken,
+   facing what the photo is about (on Taishan, the South Gate to Heaven).
+   "Back to map" runs it in reverse.</li>
+</ol>
+<figure><img src="img/02-matterhorn-pictures.jpg" alt="Matterhorn timeline: the event card on its pin, grown to show its picture (Then / Now)"><figcaption>Matterhorn timeline: the event card on its pin, grown to show its picture (Then / Now)</figcaption></figure>
+<h2>4. Spatial structure</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Type</th>
+<th>Holds</th>
+<th>Why this form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hike volume</td>
+<td>Volumetric WindowContainer, Shared Space</td>
+<td>Carousel ⇄ terrain (swapped in place), map pins, cards, hiker</td>
+<td>The subject is 3D terrain you look at in the round. One volume keeps choosing and exploring in the same place.</td>
+</tr>
+<tr>
+<td>Glass bar</td>
+<td>Augment, hanging below the volume's front edge</td>
+<td>Carousel: country, name, stats, Explore. Hike: back, profile, play, timeline scrubber</td>
+<td>Controls stay outside the terrain, so they never hide it and stay reachable however the map is turned</td>
+</tr>
+<tr>
+<td>Event card</td>
+<td>Spatial popup on the event's pin</td>
+<td>The event; grows to show its picture large, with Then / Now</td>
+<td>The picture stays beside the place it shows, and goes away with the event</td>
+</tr>
+<tr>
+<td>Place Stage</td>
+<td>Immersive Stage</td>
+<td>The destination scene at life size, plus its sky and ground</td>
+<td>Being somewhere is the one thing that needs full surround. The viewer chooses when to enter it.</td>
+</tr>
+<tr>
+<td>Sheets</td>
+<td>SpatialUI sheets over the volume</td>
+<td>Plan (waypoints, start time vs sunset, field guide), passport, credits</td>
+<td>Reading on demand; one at a time, closed with one tap</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One window.</strong> Everything lives in the mountain volume: no second window to place, resize or
+close. At most one card or sheet is open at a time; everything else is the map. (A trip-planner
+window beside the volume was tried during V2 and removed: it repeated what the map shows and
+stayed open when it had nothing to say.)</p>
+<p><strong>Scale ladder.</strong> The app moves through three scales, from table to window to world:
+a miniature to choose, a terrain to understand, and a life-size place to stand in. Each step is
+the viewer's choice. Nothing goes immersive on its own.</p>
+<h2>5. Why spatial beats flat</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Spatial design</th>
+<th>Flat counterpart, and what it loses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose a mountain</td>
+<td>Real-relief dioramas on a ring; the others stay in peripheral view</td>
+<td>A grid of photos. You compare marketing shots, not terrain, and nothing shows how steep each mountain is.</td>
+</tr>
+<tr>
+<td>Understand the route</td>
+<td>The trail lies on true terrain that you turn or walk around</td>
+<td>A flat map plus an elevation chart, which the user must fuse in their head</td>
+</tr>
+<tr>
+<td>Follow history</td>
+<td>Each event is pinned where it happened, and its routes are drawn on the relief</td>
+<td>A text timeline with a separate map, which loses where the event happened and how high</td>
+</tr>
+<tr>
+<td>Then and now</td>
+<td>The picture opens on its pin, beside the terrain it shows</td>
+<td>An image gallery without the place</td>
+</tr>
+<tr>
+<td>Arrive</td>
+<td>A life-size scene at the photo's viewpoint, with ambient sound</td>
+<td>A photo</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Key design decisions</h2>
+<ul>
+<li><strong>The map stays the view.</strong> An early timeline used a large panel. It covered the terrain, so it
+  became small pins with years ("1865 · 1871"), one compact card for the event being told, and a
+  one-line bar with a year scrubber. Looking at a pin names its event; clicking it moves the
+  timeline there.</li>
+<li><strong>Timelines open turned toward the story.</strong> Each map opens with its summit at the back and the
+  lower ground, with its stations and huts, facing the viewer.</li>
+<li><strong>Splat or panorama, decided by depth.</strong> A splat made from one photo only shows depth for things
+  close by: leaning 30 cm moves something 100 m away by about 0.2°. Places with a lot of near
+  ground (Taishan, the Eiger, Emeishan) are splats. Places where everything is far away (Rigi,
+  Huangshan, Pilatus Kulm) are panorama spheres, which are sharper and smaller.</li>
+<li><strong>Spatial audio has two modes.</strong> On the map, sounds are objects placed on the terrain (cowbells
+  on pastures, temple bells at Taishan) that turn with the map. In a place, the sound surrounds
+  the viewer.</li>
+<li><strong>No surprise immersion.</strong> The arrival countdown is cancelled by any input, and "Stay on map" is
+  always offered.</li>
+<li><strong>Continuity over reloads.</strong> Carousel items are keyed by mountain, both countries stay loaded,
+  and the next hike's terrain is prepared hidden in advance. Every transition is a motion
+  (sink, rise, fade), never a blank frame.</li>
+<li><strong>A goal to come back for.</strong> The passport collects summits stamped by walking a hike or
+  following its story to the end. Collected summits stand on gold pedestals, and the long goal is
+  all ten.</li>
+</ul>
+<figure><img src="img/03-timeline-pins.jpg" alt="Timeline pins with their years; the event being told has a card above its pin"><figcaption>Timeline pins with their years; the event being told has a card above its pin</figcaption></figure>
+<h2>7. Visual and interaction language</h2>
+<ul>
+<li><strong>System UI only.</strong> All 2D UI is SpatialUI inside PicoTheme: buttons, segment controls, sheets,
+  popovers and augments. There is no Material and no app-painted backplates; the system glass
+  carries the panels.</li>
+<li><strong>Olymp's colours</strong> appear only where they carry meaning: trail blue <code>#2F7DF6</code> for the hiker
+  and progress, peach <code>#F6C4A0</code> for waypoint badges, amber for historic routes, red for the 1865
+  fall, and green/yellow/red for gentle, moderate and steep in the elevation profile.</li>
+<li><strong>Dioramas look like a museum relief.</strong> The terrain has sandstone strata on its sides with a
+  survey grid. It has two styles: stylized terrain (the default) and satellite.</li>
+<li><strong>Input.</strong> Standard SpatialUI pointer interactions (checked with the emulator's controller ray). The map turns by dragging it, or with the compass,
+  which also resets to north. Hit targets are at least 56 dp, and text is at least 12 dp.</li>
+<li><strong>Accessibility.</strong> Screen-reader labels on map pins, stats and icon buttons. The daylight verdict is
+  given in words ("Tight: only 40 min before sunset"), not only in colour.</li>
+</ul>
+<figure><img src="img/04-plan-sheet.jpg" alt="The plan sheet over the volume: route, waypoints and the start-time plan"><figcaption>The plan sheet over the volume: route, waypoints and the start-time plan</figcaption></figure>
+<h2>8. Content and data</h2>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terrain</td>
+<td>swisstopo (Switzerland), Copernicus GLO-30 DEM (China)</td>
+</tr>
+<tr>
+<td>Trails, railways, cableways</td>
+<td>Olymp's surveyed routes, OpenStreetMap (© OpenStreetMap contributors, ODbL)</td>
+</tr>
+<tr>
+<td>Timelines (10 mountains, 120 events)</td>
+<td>Written for the app from published histories; one fictional event (Jin Yong's Huashan contest) is marked as fiction</td>
+</tr>
+<tr>
+<td>Historic pictures</td>
+<td>Wikimedia Commons, the Met, the Palace Museum, the Appenzell Ausserrhoden cantonal library, Stéphane Passet's 1913 autochromes and others, with every picture credited</td>
+</tr>
+<tr>
+<td>Place scenes (10)</td>
+<td>Commons photos turned into 3D Gaussian splats with Apple SHARP, or into panoramas, with photographer and licence credited in the app</td>
+</tr>
+<tr>
+<td>Soundscapes</td>
+<td>Five Commons field recordings made into seamless loops</td>
+</tr>
+<tr>
+<td>Walking time, sunset</td>
+<td>Swiss Alpine Club rule; NOAA sunset at the trailhead in its local time zone</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="img/05-arrival.jpg" alt="Arrival: &quot;You made it&quot;, the summit is stamped, and the countdown to the place starts"><figcaption>Arrival: &quot;You made it&quot;, the summit is stamped, and the countdown to the place starts</figcaption></figure>
+<h2>9. Architecture</h2>
+<ul>
+<li><strong>Kotlin and Spatial SDK 6.1.9</strong>, structured as data → domain → UI. Repositories hold the
+  catalogue and passport. Use cases handle hike playback, story playback, the plan and sunset,
+  profile grades, carousel layout and the passport. Compose screens are driven by one
+  <code>ExploreViewModel</code>.</li>
+<li><strong>3D content</strong> is glTF terrain and dioramas built offline from elevation data, plus SPZ splats.
+  It is loaded as Spatial SDK entities in the volume and the Stage.</li>
+<li><strong>One window.</strong> The volume, its glass bar, cards and sheets all read one <code>ExploreViewModel</code>;
+  choosing a waypoint in the plan sheet closes it and moves the hiker there on the map. The place
+  opens in its own Stage session.</li>
+<li><strong>Offline-first.</strong> Everything ships in the APK; the app needs no network. Most of the size is
+  the 3D scenes, which were trimmed by dropping their least-visible Gaussians and checked side by
+  side.</li>
+</ul>
+<figure><img src="img/06-passport.jpg" alt="Summit passport: n of 10, by country"><figcaption>Summit passport: n of 10, by country</figcaption></figure>
+<h2>10. Quality and status</h2>
+<ul>
+<li><strong>Validation.</strong> All 9 gates of PICO's workflow validator pass, including install and launch.
+  Unit tests cover the use cases and the catalogue.</li>
+<li><strong>Tested in the PICO Emulator</strong> (PICO OS 6.1). <strong>It has not been tested on a headset yet.</strong> To
+  check there: scene orientation and colour, frame rate with the shipped scenes (0.76–1.87 M
+  Gaussians), and label legibility over real passthrough.</li>
+<li><strong>Known limits.</strong> Yulong's Spruce Meadow has no scene, because no photo verifiably shows it.
+  SDK 6.1.9 has no splat shader, so scene transitions animate transform and opacity only.</li>
+</ul>
+<figure><img src="img/07-place-scene.jpg" alt="Step into the place: the South Gate to Heaven on Taishan, at life size"><figcaption>Step into the place: the South Gate to Heaven on Taishan, at life size</figcaption></figure>
+<h2>11. Since V1</h2>
+<table>
+<thead>
+<tr>
+<th>V1 (concept lock)</th>
+<th>V2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carousel, terrain, Play the hike, plan vs sunset</td>
+<td>All of V1, with every transition reworked into one continuous motion</td>
+</tr>
+<tr>
+<td>Destination splats planned</td>
+<td>10 place scenes (9 hike finishes and one hike start; splats and panoramas), opening in an immersive Stage</td>
+</tr>
+<tr>
+<td>One volume</td>
+<td>Still one volume, with cards and sheets inside it, plus the immersive place Stage</td>
+</tr>
+<tr>
+<td>None</td>
+<td>Timelines for all ten mountains, with pictures and Then / Now</td>
+</tr>
+<tr>
+<td>None</td>
+<td>Summit moment and summit passport</td>
+</tr>
+<tr>
+<td>Spatial audio planned for V3</td>
+<td>Spatial audio per hike, brought forward into V2</td>
+</tr>
+<tr>
+<td>Icon and store listing planned</td>
+<td>Olymp's 3D launcher icon, checked in the app library; PICO Store listing drafted</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Roadmap</h2>
+<ul>
+<li><strong>V3:</strong> test and tune on a headset (frame rate, scene orientation, legibility), scenes at more
+  waypoints, and an accessibility pass with real screen-reader use.</li>
+<li><strong>V4:</strong> PICO Store submission. The listing text and art are drafted; the specification, content
+  rating and pricing are still to do.</li>
+</ul>
+<figure><img src="img/08-china-timelines.jpg" alt="Timelines on the Chinese mountains: Huangshan, Huashan, Emeishan and Yulong Xueshan"><figcaption>Timelines on the Chinese mountains: Huangshan, Huashan, Emeishan and Yulong Xueshan</figcaption></figure>

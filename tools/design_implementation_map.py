@@ -55,11 +55,12 @@ add(UI + "ExploreScreen.kt", ["CarouselState", "CreditsSheet"],
     ["onOpenCredits = { creditsOpen = true }", "onDismiss = { creditsOpen = false }"], ["action:open-credits", "action:close-credits"])
 add(UI + "ExploreScreen.kt", ["LandscapeState", "VolumeBar", "ControlStrip"],
     ["VolumeBar {", "ControlStrip("], ["node:control-strip"])
-# The plan sheet became the planner window (a second WindowContainer beside the map, see
-# ui/planner): opened from either bar, closed with the window's own close control.
-add(UI + "ExploreScreen.kt", ["PlannerLauncher"],
-    ["onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }", "navigator.openWindowContainer(PLANNER_WINDOW_ID, PLANNER_WINDOW_ID)",
-     "onEvent(ExploreEvent.ShowPlan(false))"], ["action:open-plan", "action:close-plan"])
+# The plan sheet, over the volume (the app is one window): opened from either bar, closed with its close button.
+add(UI + "ExploreScreen.kt", ["ExploreContent"],
+    ["onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }", "if (state.planOpen) PlanSheet(state = state, onEvent = onEvent)"],
+    ["action:open-plan"])
+add(C + "PlanSheet.kt", ["PlanSheet"], ["val close = { onEvent(ExploreEvent.ShowPlan(false)) }", "trailingAction = { SheetCloseButton(onClose = close) }"],
+    ["action:close-plan"])
 add(UI + "ExploreScreen.kt", ["LandscapeState"],
     ["onBack = { onEvent(ExploreEvent.BackToCarousel) }", "if (failed && visible) onEvent(ExploreEvent.LandscapeFailed)"],
     ["transition:t-back", "transition:t-landscape-failed"])
@@ -172,7 +173,7 @@ add(C + "ElevationProfile.kt", ["ElevationProfile"], [".height(56.dp)", "detectT
 
 PS = C + "PlanDetails.kt"
 PC = UI.replace("explore/", "planner/") + "components/PlannerContent.kt"
-add(PC, ["PlannerContent"], ["LazyColumn(", "R.string.plan_title, mountain.name.text(), hike.name.text()"], ["node:plan-sheet"])
+add(C + "PlanSheet.kt", ["PlanSheet", "PlannerContent"], ["R.string.plan_title, mountain.name.text(), hike.name.text()", "PlannerContent("], ["node:plan-sheet"])
 add(PS, ["PlanDetails"], ["Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp))"], ["node:plan-body"])
 add(PS, ["PlanDetails", "Fact"], ["R.string.plan_grade", "R.string.plan_grade_value_estimated", "R.string.plan_grade_value,", "modifier = Modifier.width(140.dp)"],
     ["node:plan-grade-row", "node:plan-grade-label", "node:plan-grade-value", "node:plan-grade-value-estimated"])

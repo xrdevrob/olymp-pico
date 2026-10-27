@@ -152,13 +152,18 @@ def main() -> None:
     old_side = json.loads(old.read_text()) if old.exists() else {}
     side = {
         "hike": args.hike, "place": args.place or old_side.get("place"),
+        # Scene name, when the photo shows another place than the milestone (shown in the place view).
+        **({k: old_side[k] for k in ("sceneName", "sceneNameZh") if k in old_side}),
         "asset": f"splats/{scene}.spz", "format": "spz", "bytes": nbytes,
         "gaussians": {"input": n_in, "final": len(s)},
         "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
         "source": {"file": args.input.name, "inputFrame": frame, "metresPerUnit": k, "variant": variant},
-        # Same keys as splats.py sidecars: scale 1 (already metres), camera at the origin looking ahead.
+        # Same keys as splats.py sidecars: scale 1 (already metres), camera at the origin. A world
+        # surrounds the viewer, so its opening heading is a choice; a sidecar's chosen one is kept.
         "transform": {"scale": 1.0, "depthRemap": {"farthestAfterM": round(farthest, 1)}},
-        "camera": {"position": [0.0, 0.0, 0.0], "forward": [0.0, 0.0, -1.0], "up": [0.0, 1.0, 0.0]},
+        "camera": {"position": [0.0, 0.0, 0.0],
+                   "forward": old_side.get("camera", {}).get("forward", [0.0, 0.0, -1.0]),
+                   "up": [0.0, 1.0, 0.0]},
         "credit": credit or old_side.get("credit"),
     }
     (STAGING / args.hike / f"{variant}.json").write_text(json.dumps(side, indent=2, ensure_ascii=False) + "\n")

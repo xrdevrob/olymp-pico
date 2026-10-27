@@ -2,6 +2,7 @@ package com.ambientintent.olymp.data.repository
 
 import com.ambientintent.olymp.bundledCatalogue
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.LocalizedText
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import org.junit.Assert.assertEquals
@@ -64,6 +65,14 @@ class CatalogueParserTest {
             scene.dome?.let { assertTrue("$it is not in the app's assets", java.io.File("src/main/assets/$it").isFile) }
             assertTrue(scene.credit.url.startsWith("https://commons.wikimedia.org/"))
         }
+    }
+
+    @Test
+    fun `Taishan's scene is named for the South Gate, where its photo was taken`() {
+        val finish = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike }
+            .first { it.id == "taishan-red-gate" }.milestones.last()
+        assertEquals("Jade Emperor Peak", finish.name.en)
+        assertEquals(LocalizedText("South Gate to Heaven", "南天门"), finish.splat?.name)
     }
 
     @Test

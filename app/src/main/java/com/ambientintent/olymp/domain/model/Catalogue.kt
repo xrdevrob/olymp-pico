@@ -179,6 +179,8 @@ data class PlaceSplat(
     val metresPerUnit: Float,
     /** Sphere around the photo's camera continuing the photo into sky and ground; replaces the room. */
     val dome: String? = null,
+    /** The photo's own place, when it is not the milestone's (shown in the place view instead). */
+    val name: LocalizedText? = null,
 )
 
 data class PhotoCredit(val title: String, val author: String, val license: String, val url: String)

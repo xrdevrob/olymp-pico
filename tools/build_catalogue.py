@@ -541,6 +541,8 @@ def milestone_splat(hike_id: str, which: str) -> dict | None:
     credit = side["credit"]
     assert all(credit.get(k) for k in ("title", "author", "license", "url")), hike_id
     assert credit["url"].startswith("https://commons.wikimedia.org/"), hike_id
+    # The photo's own place, when it is not the milestone (Taishan's world is at the South Gate).
+    name = {"name": side["sceneName"], "nameZh": side["sceneNameZh"]} if "sceneName" in side else {}
     if side["format"] == "panorama":
         # A panorama sphere around the viewer (tools/splats/panorama.py), in metres; no splat.
         return {
@@ -548,6 +550,7 @@ def milestone_splat(hike_id: str, which: str) -> dict | None:
             "camera": {"position": side["camera"]["position"], "forward": side["camera"]["forward"]},
             "metresPerUnit": 1.0,
             "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
+            **name,
         }
     return {
         "asset": side["asset"], "format": side["format"],
@@ -558,6 +561,7 @@ def milestone_splat(hike_id: str, which: str) -> dict | None:
         # Surround dome (tools/splats/dome.py): the photo continued into sky and ground.
         **({"dome": side["dome"]["asset"]} if "dome" in side else {}),
         "credit": {k: credit[k] for k in ("title", "author", "license", "url")},
+        **name,
     }
 
 

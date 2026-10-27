@@ -46,8 +46,8 @@ import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 
 /**
- * The planner window's content: the focused hike (carousel front, or the hike being explored),
- * its waypoints and the departure plan. Waypoints are actionable while the hike is explored.
+ * The plan sheet's content: the focused hike's (carousel front, or the hike being explored) field
+ * guide, waypoints and departure plan. Waypoints are actionable while the hike is explored.
  */
 @Composable
 internal fun PlannerContent(
@@ -82,14 +82,7 @@ internal fun PlannerContent(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         item {
-            Column(Modifier.padding(top = 24.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.plan_title, mountain.name.text(), hike.name.text()),
-                    style = PicoTheme.typography.headlineSmall,
-                    color = PicoTheme.colorScheme.labelPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            Column(Modifier.padding(top = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     if (progress != null) {
                         stringResource(R.string.planner_progress, km(progress.distanceKm), km(hike.distanceKm), meters(progress.elevationM))
@@ -100,13 +93,6 @@ internal fun PlannerContent(
                     color = PicoTheme.colorScheme.labelSecondary,
                 )
             }
-        }
-        // While a timeline is open, this window shows its event as a picture.
-        val timeline = hike.story?.takeIf { it.timeline && exploring }
-        val event = state.story?.chapter?.let { timeline?.chapters?.getOrNull(it) }
-        if (event != null) {
-            item { TimelineCompanion(event) }
-            return@LazyColumn
         }
         if (guide != null) {
             item {

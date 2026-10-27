@@ -47,7 +47,6 @@ import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.pico.spatial.ui.platform.containers.minimizeWindowContainer
 import com.pico.spatial.ui.platform.containers.restoreWindowContainer
-import com.ambientintent.olymp.ui.planner.PLANNER_WINDOW_ID
 import com.ambientintent.olymp.ui.explore.components.Soundscape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -142,9 +141,7 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
     DisposableEffect(Unit) {
         PlaceStageSession.started()
         val minimised = context.minimizeWindowContainer(MAIN_WINDOW_ID)
-        // The planner window too, if it is open: the place surrounds the viewer, with no windows in it.
-        plannerMinimised = context.minimizeWindowContainer(PLANNER_WINDOW_ID)
-        Log.i(TAG, "place stage open; volume minimised=$minimised, planner minimised=$plannerMinimised")
+        Log.i(TAG, "place stage open; volume minimised=$minimised")
         onDispose {
             scene.sounds.release()
             returnToVolume(context)
@@ -300,8 +297,6 @@ private fun returnToVolume(context: Context) {
     if (!PlaceStageSession.isOpen.value) return
     PlaceStageSession.ended()
     val restored = context.restoreWindowContainer(MAIN_WINDOW_ID)
-    if (plannerMinimised) context.restoreWindowContainer(PLANNER_WINDOW_ID) // only if it was open
-    plannerMinimised = false
     Log.i(TAG, "place stage closed; volume restored=$restored")
 }
 
@@ -347,5 +342,3 @@ private fun PlacePanel(
     }
 }
 
-/** The planner window was open and minimised for the place; restored with the volume. */
-private var plannerMinimised = false

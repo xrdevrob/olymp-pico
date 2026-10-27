@@ -178,15 +178,26 @@
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
-        "PlannerLauncher"
+        "ExploreContent"
       ],
       "evidence": [
         "onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }",
-        "navigator.openWindowContainer(PLANNER_WINDOW_ID, PLANNER_WINDOW_ID)",
-        "onEvent(ExploreEvent.ShowPlan(false))"
+        "if (state.planOpen) PlanSheet(state = state, onEvent = onEvent)"
       ],
       "design_refs": [
-        "action:open-plan",
+        "action:open-plan"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
+      "symbols": [
+        "PlanSheet"
+      ],
+      "evidence": [
+        "val close = { onEvent(ExploreEvent.ShowPlan(false)) }",
+        "trailingAction = { SheetCloseButton(onClose = close) }"
+      ],
+      "design_refs": [
         "action:close-plan"
       ]
     },
@@ -1224,13 +1235,14 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/planner/components/PlannerContent.kt",
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
       "symbols": [
+        "PlanSheet",
         "PlannerContent"
       ],
       "evidence": [
-        "LazyColumn(",
-        "R.string.plan_title, mountain.name.text(), hike.name.text()"
+        "R.string.plan_title, mountain.name.text(), hike.name.text()",
+        "PlannerContent("
       ],
       "design_refs": [
         "node:plan-sheet"

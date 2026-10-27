@@ -334,6 +334,7 @@ object CatalogueParser {
                     cameraForward = it.camera.forward,
                     metresPerUnit = it.metresPerUnit,
                     dome = it.dome,
+                    name = it.name?.let { en -> LocalizedText(en, it.nameZh ?: en) },
                 )
             },
         )
@@ -347,6 +348,8 @@ object CatalogueParser {
         val camera: CameraDto,
         val metresPerUnit: Float,
         val dome: String? = null,
+        val name: String? = null,
+        val nameZh: String? = null,
     )
 
     @Serializable

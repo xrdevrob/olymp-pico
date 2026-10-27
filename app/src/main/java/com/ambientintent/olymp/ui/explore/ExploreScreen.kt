@@ -41,6 +41,7 @@ import com.ambientintent.olymp.ui.explore.components.ControlStrip
 import com.ambientintent.olymp.ui.explore.components.CreditsSheet
 import com.ambientintent.olymp.domain.usecase.PassportUseCase
 import com.ambientintent.olymp.ui.explore.components.PassportSheet
+import com.ambientintent.olymp.ui.explore.components.PlanSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
@@ -67,7 +68,6 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.ambientintent.olymp.ui.place.PlaceStageSession
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
-import com.ambientintent.olymp.ui.planner.PLANNER_WINDOW_ID
 import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
@@ -108,7 +108,6 @@ internal fun ExploreContent(
 ) {
     val preloader = rememberLandscapePreloader()
     var creditsOpen by remember { mutableStateOf(false) }
-    PlannerLauncher(open = state.planOpen, onEvent = onEvent)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP
         when {
@@ -177,6 +176,7 @@ internal fun ExploreContent(
             }
         }
     }
+    if (state.planOpen) PlanSheet(state = state, onEvent = onEvent)
     if (state.passportOpen) {
         PassportSheet(
             catalogues = state.catalogues,
@@ -404,7 +404,8 @@ private fun LandscapeLayer(
             walkingMinutes = state.progress?.totalMinutes ?: 0,
             onStayOnMap = { onEvent(ExploreEvent.StayOnMap) },
             onStoryGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
-            onOpenPicture = { onEvent(ExploreEvent.ShowPlan(true)) },
+            pictureOpen = state.pictureOpen,
+            onPicture = { onEvent(ExploreEvent.ShowPicture(it)) },
             onExitStory = { onEvent(ExploreEvent.ExitStory) },
         )
     }
@@ -429,17 +430,6 @@ private fun AnimatedContentScope.LandscapeState(
     )
 }
 
-/** Opens the planner window (or brings it to the front) when asked for; it is a window of its own beside the map. */
-@Composable
-private fun PlannerLauncher(open: Boolean, onEvent: (ExploreEvent) -> Unit) {
-    val navigator = LocalSpatialNavigator.current
-    LaunchedEffect(open) {
-        if (!open) return@LaunchedEffect
-        navigator.openWindowContainer(PLANNER_WINDOW_ID, PLANNER_WINDOW_ID) // tagged: reused, not duplicated
-        onEvent(ExploreEvent.ShowPlan(false))
-    }
-}
-
 /**
  * Opens [place]'s scene around the viewer in the place Stage (which minimises this volume); when
  * the Stage closes, the place view ends here too.
@@ -447,7 +437,7 @@ private fun PlannerLauncher(open: Boolean, onEvent: (ExploreEvent) -> Unit) {
 @Composable
 private fun PlaceStageLauncher(place: Milestone?, sounds: List<String>, onEvent: (ExploreEvent) -> Unit) {
     val navigator = LocalSpatialNavigator.current
-    val name = place?.name?.text()
+    val name = (place?.splat?.name ?: place?.name)?.text()
     LaunchedEffect(place) {
         val args = place?.let { PlaceStageArgs.of(it, name.orEmpty(), sounds) } ?: return@LaunchedEffect
         val result = navigator.openStage(PLACE_STAGE_ID, StageStyle.Mixed, args.toBundle())

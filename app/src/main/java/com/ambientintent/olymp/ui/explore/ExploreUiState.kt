@@ -38,8 +38,10 @@ data class ExploreUiState(
     val departureMinutes: Int = HikePlanUseCase.DEFAULT_DEPARTURE_MIN,
     /** Plan for [focusedMountain]'s hike at [departureMinutes]. */
     val plan: HikePlanUseCase.Plan? = null,
-    /** The planner window was asked for (the screen opens it, then clears this). */
+    /** The plan sheet (waypoints, start time vs sunset, field guide) is open over the volume. */
     val planOpen: Boolean = false,
+    /** A timeline's event card shows its picture large; it stays large while stepping through events. */
+    val pictureOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
     val summited: Set<String> = emptySet(),
     /** Credits for the soundscapes' field recordings. */
@@ -132,6 +134,7 @@ sealed interface ExploreEvent {
     /** Move the planned departure by whole steps of [HikePlanUseCase.DEPARTURE_STEP_MIN]. */
     data class StepDeparture(val steps: Int) : ExploreEvent
     data class ShowPlan(val open: Boolean) : ExploreEvent
+    data class ShowPicture(val open: Boolean) : ExploreEvent
     data class ShowPlace(val index: Int) : ExploreEvent
     data object HidePlace : ExploreEvent
     data object Retry : ExploreEvent
