@@ -25,6 +25,13 @@ object PlaceStageSession {
     @Volatile
     var debugLookAround = false
 
+    /**
+     * Debug launch scripts (`place-eyes <metres> [degrees]`): the head pose each scene stands at,
+     * instead of the tracked one, to check placement for other heights and headings.
+     */
+    @Volatile
+    var debugEyes: Pair<Float, Float>? = null
+
     fun requestClose() {
         if (open.value) closing.value = true
     }

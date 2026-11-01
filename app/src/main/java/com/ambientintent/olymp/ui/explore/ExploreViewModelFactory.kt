@@ -39,6 +39,11 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         // `timescale <n>`: slow every animation (and script waits) down n times, for demo recording.
         PlaceStageSession.debugPreferPanorama = lines.any { it.trim() == "place-panorama" }
         PlaceStageSession.debugLookAround = lines.any { it.trim() == "place-look" }
+        PlaceStageSession.debugEyes = lines.firstNotNullOfOrNull { l ->
+            val parts = l.trim().split(Regex("\\s+"))
+            if (parts.firstOrNull() != "place-eyes") null
+            else parts.getOrNull(1)?.toFloatOrNull()?.let { it to (parts.getOrNull(2)?.toFloatOrNull() ?: 0f) }
+        }
         AnimClock.scale = lines.firstNotNullOfOrNull { l ->
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()
         }?.coerceIn(1f, 50f) ?: 1f
@@ -60,7 +65,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`,
-         * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene.
+         * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene;
+         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
