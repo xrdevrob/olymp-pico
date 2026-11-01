@@ -3,7 +3,7 @@
   "place": "Rigi Kaltbad",
   "asset": "models/rigi-kulm-kaltbad-finish-pano.glb",
   "format": "panorama",
-  "bytes": 9694744,
+  "bytes": 9027024,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0

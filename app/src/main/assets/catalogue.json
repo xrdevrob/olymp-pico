@@ -18086,13 +18086,13 @@
          0.5855
         ],
         "splat": {
-         "asset": "splats/huashan-north-to-west-peak-finish.spz",
-         "format": "spz",
+         "asset": "models/huashan-north-to-west-peak-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
-           -0.0027,
-           -0.3296,
-           1.1415
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -18100,8 +18100,7 @@
            -1.0
           ]
          },
-         "metresPerUnit": 197.785,
-         "dome": "models/huashan-north-to-west-peak-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
           "title": "File:West Peak seen from South Peak, Mount Hua.jpg",
           "author": "H2v5o68z",
@@ -19928,13 +19927,13 @@
          0.5764
         ],
         "splat": {
-         "asset": "splats/emeishan-golden-summit-finish.spz",
-         "format": "spz",
+         "asset": "models/emeishan-golden-summit-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
-           -0.016,
-           -0.0664,
-           0.7772
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -19942,8 +19941,7 @@
            -1.0
           ]
          },
-         "metresPerUnit": 207.469,
-         "dome": "models/emeishan-golden-summit-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
           "title": "File:Golden Summit (Jinding) (17264931860).jpg",
           "author": "Min Zhou",

@@ -221,8 +221,8 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
                     .onFailure { Log.w(TAG, "surround failed to load: $dome", it) }
                     .getOrNull()?.let { surroundEntity ->
                     surroundEntity.components.set(OpacityControllerComponent(0f))
-                    // A splat scene's dome must match the splat in front of it exactly (dome.py).
-                    if (!args.panorama) drawUnlit(surroundEntity)
+                    // Domes and panoramas show the photo's colours, as the splat does (dome.py).
+                    drawUnlit(surroundEntity)
                     surroundEntity.components[TransformComponent::class.java]?.setPosition(scene.eye)
                     root.addChild(surroundEntity)
                     scene.surround = surroundEntity
@@ -244,6 +244,7 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
                 runCatching { Entity.loadSuspend(uriString = "asset://$alt") }.getOrNull()?.let { sphere ->
                     sphere.components.set(OpacityControllerComponent(0f))
                     sphere.enabled = false
+                    drawUnlit(sphere)
                     // Panorama spheres are in metres around the viewer; undo the scene's scale.
                     val k = args.metresPerUnit
                     sphere.components[TransformComponent::class.java]?.apply {

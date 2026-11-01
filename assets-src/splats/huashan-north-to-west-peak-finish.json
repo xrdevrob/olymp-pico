@@ -1,59 +1,18 @@
 {
   "hike": "huashan-north-to-west-peak",
   "place": "West Peak",
-  "asset": "splats/huashan-north-to-west-peak-finish.spz",
-  "format": "spz",
-  "spzVersion": 3,
-  "bytes": 6052680,
-  "shDegree": 0,
-  "antialiased": false,
-  "gaussians": {
-    "raw": 1179648,
-    "afterPrune": 1146513,
-    "final": 535307
-  },
-  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "asset": "models/huashan-north-to-west-peak-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 989540,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
-    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-    "rotation": [
-      [
-        1.0,
-        0.0,
-        0.0
-      ],
-      [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      [
-        0.0,
-        0.0,
-        -1.0
-      ]
-    ],
-    "scale": 0.005056,
-    "translation": [
-      -0.00269,
-      -0.32959,
-      1.14155
-    ],
-    "depthRemap": {
-      "nearM": 11.74,
-      "power": 1.0,
-      "capM": 469.64,
-      "farthestBeforeM": 454.4,
-      "farthestAfterM": 408.3,
-      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-    },
-    "skyCutM": null
+    "scale": 1.0
   },
   "camera": {
     "position": [
-      -0.0027,
-      -0.3296,
-      1.1415
+      0.0,
+      0.0,
+      0.0
     ],
     "forward": [
       0.0,
@@ -64,85 +23,36 @@
       0.0,
       1.0,
       0.0
-    ],
-    "verticalFovDeg": 54.88,
-    "horizontalFovDeg": 69.39
-  },
-  "contentBounds": {
-    "min": [
-      -1.0784,
-      -0.5,
-      -0.525
-    ],
-    "max": [
-      1.0784,
-      0.5,
-      0.525
-    ],
-    "note": "opacity-weighted 1-99 % extent"
-  },
-  "fullBounds": {
-    "min": [
-      -1.1335999965667725,
-      -0.8363999724388123,
-      -0.5489000082015991
-    ],
-    "max": [
-      1.138200044631958,
-      0.5375999808311462,
-      1.1193000078201294
     ]
   },
-  "merge": {
-    "cellRad": 0.000731,
-    "nearRefM": 148.34
-  },
-  "params": {
-    "alphaMin": 0.04,
-    "nearQuantile": 0.05,
-    "depthPower": 1.0,
-    "farMaxFactor": 40.0,
-    "nearCropQuantile": 0.0,
-    "hiddenVisibility": 0.0,
-    "sky": "keep",
-    "skyQuantile": 0.97,
-    "pitchDeg": 0.0,
-    "rollDeg": 0.0,
-    "budgetKB": 12000,
-    "spzVersion": 3,
-    "nearGamma": 0.5,
-    "detailPower": 0.5,
-    "depthStep": 0.06,
-    "spreadBoost": 4.0,
-    "alphaGain": 1.5,
-    "maxCellFactor": 4.0,
-    "radialKeep": 0.3,
-    "frameMargin": 0.02,
-    "edgeFeather": 0.07
-  },
-  "generator": {
-    "generator": "sharp",
-    "checkpoint": "sharp_2572gikvuh.pt",
-    "focalPx": 2889.0635220064014,
-    "imageSize": [
-      4000,
-      3000
-    ]
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "photo",
+    "photoCamera": {
+      "position": [
+        -0.0027,
+        -0.3296,
+        1.1415
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verticalFovDeg": 54.88,
+      "horizontalFovDeg": 69.39
+    }
   },
   "credit": {
     "title": "File:West Peak seen from South Peak, Mount Hua.jpg",
     "author": "H2v5o68z",
     "license": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:West_Peak_seen_from_South_Peak,_Mount_Hua.jpg"
-  },
-  "dome": {
-    "asset": "models/huashan-north-to-west-peak-dome.glb",
-    "radiusM": 612.5
-  },
-  "slim": {
-    "dropShare": 0.25,
-    "from": 713743,
-    "metric": "opacity x on-screen area from the viewpoint",
-    "edgeCrop": 0.1
   }
 }

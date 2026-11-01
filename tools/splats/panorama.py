@@ -38,9 +38,6 @@ SIDECARS = ROOT / "assets-src/splats"
 PANO_W, PANO_H = 8192, 4096
 RADIUS_M = 600.0
 JPEG_QUALITY = 86
-# PICO draws the sphere lit (dome.py); measured against the splat scenes, which show the photo's own
-# colours, the domes' 1.4 made panoramas 8-17 % too bright in the emulator.
-LIT_COMPENSATION = 1.25
 
 
 def from_world(folder: Path, seam_deg: float) -> tuple[Image.Image, dict]:
@@ -103,9 +100,9 @@ def main() -> None:
     else:
         img, credit, photo_camera = from_photo(args.scene)
         forward = photo_camera["forward"]
-    # Drawn lit like the domes: brighten to match.
-    arr = np.asarray(img, np.float32) * LIT_COMPENSATION
-    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    # Drawn unlit like the domes, through the same tone curve (dome.match_splat).
+    arr = dome.match_splat(np.asarray(img, np.float32) / 255) * 255
+    img = Image.fromarray(np.clip(np.round(arr), 0, 255).astype(np.uint8))
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=JPEG_QUALITY, optimize=True)
     base = ROOT / ("app/src/debug/assets/models" if args.debug else "app/src/main/assets/models")
