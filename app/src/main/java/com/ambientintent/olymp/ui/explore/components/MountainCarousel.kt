@@ -79,6 +79,7 @@ private const val ITEMS_SHARE = 0.6f
 private const val SINK_STAGGER = 0.35f
 private const val MIN_STAY = 0.001f
 private const val DRAG_DP_PER_ITEM = 220f
+private const val PAD_HEIGHT_M = 0.02f
 // How far a flick carries: seconds of release velocity added to the drag.
 private const val FLING_SECONDS = 0.18f
 // Rotation spring (items, per second): Compose's StiffnessLow with a little overshoot.
@@ -116,6 +117,8 @@ private class Item(val item: Entity, val pedestal: Entity, val puckHolder: Entit
 private class CarouselScene {
     var group: Entity? = null
     var ring: Entity? = null
+    /** A thin drag target over the whole plate, so a pinch between the pucks still turns the ring. */
+    var pad: Entity? = null
     var items: List<Item> = emptyList()
     var floorY = 0f
     var plate = 0f
@@ -198,6 +201,7 @@ internal fun MountainCarousel(
     }
 
     val hits: (Entity) -> Boolean = { e -> scene.items.any { it.item == e || it.puck == e } }
+    val dragHits: (Entity) -> Boolean = { e -> e == scene.pad || hits(e) }
     BoxWithConstraints(
         modifier
             .fillMaxSize()
@@ -208,7 +212,7 @@ internal fun MountainCarousel(
                 var velocity = 0f // items per second
                 detectSpatialDragGesture(
                     context,
-                    targetedToEntity = TargetEntity.any(hits),
+                    targetedToEntity = TargetEntity.any(dragHits),
                     onDragStart = { _, _ ->
                         lastTime = SystemClock.uptimeMillis()
                         velocity = 0f
@@ -261,6 +265,16 @@ internal fun MountainCarousel(
                     }
                 }
                 group.addChild(ring)
+                // Flat, at the floor, so the items' own boxes above it still take taps first.
+                val pad = Entity().apply {
+                    components.set(InteractableComponent())
+                    components.set(
+                        CollisionComponent(listOf(ShapeResource.createBox(Vector3(scene.plate, PAD_HEIGHT_M, scene.plate))), PhysicsMaterialResource()),
+                    )
+                    components[TransformComponent::class.java]?.setPosition(Vector3(0f, scene.floorY + PAD_HEIGHT_M / 2, 0f))
+                }
+                group.addChild(pad)
+                scene.pad = pad
                 val pedestalModel = Entity.loadSuspend("asset://$PEDESTAL_ASSET")
                 val goldModel = Entity.loadSuspend("asset://$PEDESTAL_SUMMITED_ASSET")
                 scene.items = mountains.map {

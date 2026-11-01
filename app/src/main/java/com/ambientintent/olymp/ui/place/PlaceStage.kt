@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import com.pico.spatial.ui.foundation.material.backgroundMaterial
+import com.pico.spatial.ui.platform.Material
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -343,8 +347,12 @@ private fun PlacePanel(
     alternative: Boolean? = null,
     onAlternative: (Boolean) -> Unit = {},
 ) {
+    // Thick glass: the scene behind is a bright photo, so the text needs a frosted backing to read.
     Row(
-        Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
+        Modifier
+            .backgroundMaterial(style = Material.Thick)
+            .clip(RoundedCornerShape(32.dp))
+            .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {

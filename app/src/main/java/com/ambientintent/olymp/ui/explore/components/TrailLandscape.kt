@@ -83,6 +83,7 @@ import androidx.compose.runtime.rememberUpdatedState
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
 private const val BADGE_DP = 32f
 private const val HIT_TARGET_DP = 56f
+private const val CAMERA_CHIP_DP = 22f
 private const val STEM_DP = 40f
 // Story pins near each other: extra stem per tier, and how near counts (model fractions).
 private const val STORY_TIER_DP = 44f
@@ -328,8 +329,9 @@ internal fun TrailLandscape(
                             MilestoneKind.Finish -> stringResource(R.string.waypoint_finish)
                             MilestoneKind.Waypoint -> stringResource(R.string.waypoint_n, number)
                         }
-                        val pinLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
-                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) }) {
+                        val waypointLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
+                        val pinLabel = if (milestone.splat != null) stringResource(R.string.pin_has_scene, waypointLabel) else waypointLabel
+                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
@@ -664,10 +666,11 @@ private fun StoryPinMarker(name: String, loss: Boolean, tier: Int) {
 
 /**
  * A peach badge on a stem. The panel is centred on its entity, so the content is laid out
- * symmetrically with the stem's foot at the centre, on the terrain point.
+ * symmetrically with the stem's foot at the centre, on the terrain point. A waypoint with a place
+ * scene ([hasScene]) carries a small camera on the badge's shoulder.
  */
 @Composable
-private fun WaypointMarker(badge: String, label: String, onClick: () -> Unit, popover: @Composable () -> Unit) {
+private fun WaypointMarker(badge: String, label: String, hasScene: Boolean, onClick: () -> Unit, popover: @Composable () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.size(HIT_TARGET_DP.dp).spatialHoverEffect().clickable(onClick = onClick)
@@ -676,6 +679,18 @@ private fun WaypointMarker(badge: String, label: String, onClick: () -> Unit, po
         ) {
             Canvas(Modifier.size(BADGE_DP.dp)) { drawCircle(color = OlympColors.waypointPeach) }
             Text(text = badge, style = PicoTheme.typography.labelLarge, color = OlympColors.waypointInk)
+            if (hasScene) {
+                val chip = PicoTheme.colorScheme.fillPrimary
+                Box(Modifier.align(Alignment.TopEnd).size(CAMERA_CHIP_DP.dp), contentAlignment = Alignment.Center) {
+                    Canvas(Modifier.matchParentSize()) { drawCircle(color = chip) }
+                    Icon(
+                        painter = painterResource(R.drawable.ic_camera),
+                        contentDescription = null,
+                        tint = PicoTheme.colorScheme.labelPrimaryLight,
+                        modifier = Modifier.size(12.dp),
+                    )
+                }
+            }
             popover()
         }
         Canvas(Modifier.size(width = 2.dp, height = STEM_DP.dp)) {

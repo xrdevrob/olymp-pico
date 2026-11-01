@@ -130,6 +130,7 @@
     <string name="timeline_next">Later</string>
     <string name="timeline_play">Play through the years</string>
     <string name="timeline_see_today">See it today</string>
+    <string name="pin_has_scene">%1$s, with a 3D scene</string>
     <string name="timeline_walk_it">Walk the trail</string>
     <string name="timeline_scrubber">Timeline: drag to move through the years</string>
     <string name="timeline_then">Then</string>

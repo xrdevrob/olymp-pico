@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -39,6 +40,7 @@ import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Button
+import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.SegmentControl
 import com.pico.spatial.ui.design.SegmentItem
@@ -86,7 +88,10 @@ internal fun TimelinePlaceMarker(
     // A busy place (a summit with a dozen events) shows its span rather than every year.
     val toldYears = told.mapNotNull { story.chapters[it].year }.distinct().map { yearText(it) }
     val years = if (toldYears.size > MAX_PIN_YEARS) "${toldYears.first()}–${toldYears.last()}" else toldYears.joinToString(" · ")
-    val label = stringResource(R.string.timeline_place, years, latest.title.text())
+    // A camera marks a place one of whose told events opens a 3D scene ("See it today").
+    val hasScene = told.any { story.chapters[it].place != null }
+    val placeLabel = stringResource(R.string.timeline_place, years, latest.title.text())
+    val label = if (hasScene) stringResource(R.string.pin_has_scene, placeLabel) else placeLabel
     val stem = PIN_STEM_DP + tier * PIN_TIER_DP
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(contentAlignment = Alignment.Center) {
@@ -107,6 +112,7 @@ internal fun TimelinePlaceMarker(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (hasScene) Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
                 Text(years, style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
                 // Looking at a place names what happened there, without opening anything.
                 if (hovered && (!here || closed)) {

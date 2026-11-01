@@ -126,6 +126,7 @@
     <string name="timeline_next">更晚</string>
     <string name="timeline_play">按年份播放</string>
     <string name="timeline_see_today">看看今天</string>
+    <string name="pin_has_scene">%1$s，有 3D 场景</string>
     <string name="timeline_walk_it">走这条步道</string>
     <string name="timeline_scrubber">时间轴：拖动以穿越年代</string>
     <string name="timeline_then">当年</string>

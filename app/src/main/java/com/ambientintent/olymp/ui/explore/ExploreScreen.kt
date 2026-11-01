@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -94,6 +95,16 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     // place directly: when it is dismissed (e.g. leaving the hike), the Stage dissolves and closes.
     LaunchedEffect(vm) {
         vm.state.map { it.revealedPlace }.distinctUntilChanged().collect { if (it == null) PlaceStageSession.requestClose() }
+    }
+    // Sound effects follow the state, so they play whatever caused the change (a tap, Play, a script).
+    val sounds = remember { UiSounds(app) }
+    DisposableEffect(sounds) { onDispose { sounds.release() } }
+    LaunchedEffect(vm, sounds) {
+        var last = vm.state.value
+        vm.state.collect { next ->
+            sounds.play(soundsFor(last, next))
+            last = next
+        }
     }
     // The 3D views read the latest state on their own ticks, not only when the UI recomposes.
     ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier, live = { vm.state.value })

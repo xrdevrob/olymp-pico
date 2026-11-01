@@ -179,22 +179,25 @@ def draw_overlay(base: Image.Image, route: dict, crop: tuple[float, float, float
 # Alpine (treeline ~2,200 m, permanent snow ~3,000 m); TINT_SHIFT_M moves them up where the
 # vegetation and snow belts sit higher, e.g. Yunnan's Yulong Xueshan (snowline ~4,600 m).
 HYPSO_STOPS = [
-    (0, (164, 196, 146)),
-    (700, (182, 207, 155)),
-    (1400, (204, 216, 166)),
-    (1900, (220, 222, 178)),
-    (2300, (228, 218, 186)),
-    (2700, (218, 208, 192)),
-    (3000, (212, 210, 208)),
-    (3300, (236, 238, 240)),
-    (4000, (250, 251, 252)),
+    (0, (118, 166, 96)),
+    (700, (136, 180, 100)),
+    (1400, (166, 196, 114)),
+    (1900, (198, 204, 134)),
+    (2300, (214, 196, 148)),
+    (2700, (198, 180, 156)),
+    (3000, (188, 186, 184)),
+    (3300, (232, 236, 242)),
+    (4000, (250, 251, 253)),
 ]
 TINT_SHIFT_M = {"emeishan-golden-summit": 500, "yulong-xueshan-spruce-meadow": 1600}
-ROCK = np.array([190, 186, 180], np.float64)
+ROCK = np.array([172, 164, 154], np.float64)
 CONTOUR_COLOR = np.array([92, 74, 56], np.float64)
 # Light directions: azimuth (deg clockwise from north), altitude (deg), weight. NW key light plus
 # softer W and N fills (multi-directional hillshade), so slopes facing away are not crushed to black.
 LIGHTS = [(315, 45, 0.60), (270, 50, 0.20), (360, 50, 0.20)]
+# How far sunlit slopes brighten towards white. Kept low: the headset's lighting already lifts
+# them, and more washes the tint out (PICO's review, Oct 30).
+LIT_LIFT = 0.18
 
 
 def hypsometric(e: np.ndarray) -> np.ndarray:
@@ -245,7 +248,7 @@ def relief_image(h: dict, crop: tuple[float, float, float, float], size: int, co
     light = np.clip(rel - 1, 0, 0.6)[..., None]
     shadow = np.array([0.50, 0.53, 0.61])
     col = tint * (shadow + (1 - shadow) * dark)
-    col = col + (255 - col) * light * 0.35
+    col = col + (255 - col) * light * LIT_LIFT
 
     # Contours: anti-aliased lines of constant pixel width (distance to the level / gradient).
     if contour_interval:
