@@ -34,9 +34,21 @@ FEATHER = 0.06          # photo edge feather, as a fraction of the photo's short
 RADIUS_M = 600.0        # at least; always beyond the splat's farthest content
 SEGMENTS_LON, SEGMENTS_LAT = 96, 48
 JPEG_QUALITY = 88
-# PICO draws the dome lit (KHR_materials_unlit is not honoured), at about 70 % of its texture in
-# the emulator; the panorama is brightened to match the splat in front of it.
-LIT_COMPENSATION = 1.4
+# PICO ignores KHR_materials_unlit, so the app gives the dome an unlit material when it loads
+# (PlaceStage's drawUnlit) and the panorama keeps the photo's own colours, those of the splat in
+# front of it. (Brightening it 1.4x for PICO's lighting instead clipped pale skies to white, a grey
+# band around the splat.)
+# Even unlit, the dome goes through a tone curve the splat in front of it skips (it crushes dark
+# tones and tops out at 207): what a texture value 0, 17, ..., 255 shows on screen, measured on a
+# grey test chart in the emulator. The splat shows the photo nearly as it is, so the panorama is
+# stored through the inverse curve, every tone landing where the splat has it (up to 207).
+CHART_STEPS = np.linspace(0, 255, 16)
+CHART_SHOWN = np.array([0, 3, 11, 23, 38, 54, 73, 92, 112, 131, 149, 165, 178, 190, 199, 207], float)
+
+
+def match_splat(pano: np.ndarray) -> np.ndarray:
+    """Texture values (0..1) that show `pano`'s colours (0..1) on screen as the splat shows them."""
+    return np.interp(np.clip(pano, 0, 1) * 255, CHART_SHOWN, CHART_STEPS) / 255
 
 
 def directions(w: int, h: int) -> np.ndarray:
@@ -182,7 +194,7 @@ def build(hike: str) -> dict:
     # Soften what was invented, keep the photo sharp.
     soft = np.asarray(Image.fromarray((np.clip(pano, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), np.float32) / 255
     pano = pano * alpha[..., None] + soft * (1 - alpha[..., None])
-    img = Image.fromarray((np.clip(pano * LIT_COMPENSATION, 0, 1) * 255).astype(np.uint8))
+    img = Image.fromarray((match_splat(pano) * 255).astype(np.uint8))
     jbuf = io.BytesIO()
     img.save(jbuf, "JPEG", quality=JPEG_QUALITY, optimize=True)
     img.resize((1024, 512)).save(ROOT / f"assets-src/previews/splats/{hike}-dome.jpg", quality=85)

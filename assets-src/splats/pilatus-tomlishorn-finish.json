@@ -4,13 +4,13 @@
   "asset": "splats/pilatus-tomlishorn-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 8936171,
+  "bytes": 6403540,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1137298,
-    "final": 779522
+    "final": 557725
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -141,7 +141,8 @@
   },
   "slim": {
     "dropShare": 0.25,
-    "from": 1039362,
-    "metric": "opacity x on-screen area from the viewpoint"
+    "from": 743633,
+    "metric": "opacity x on-screen area from the viewpoint",
+    "edgeCrop": 0.1
   }
 }

@@ -4,13 +4,13 @@
   "asset": "splats/matterhorn-hoernliweg-finish.spz",
   "format": "spz",
   "spzVersion": 3,
-  "bytes": 8762825,
+  "bytes": 6341863,
   "shDegree": 0,
   "antialiased": false,
   "gaussians": {
     "raw": 1179648,
     "afterPrune": 1140655,
-    "final": 763180
+    "final": 542632
   },
   "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
   "transform": {
@@ -141,7 +141,8 @@
   },
   "slim": {
     "dropShare": 0.25,
-    "from": 1017573,
-    "metric": "opacity x on-screen area from the viewpoint"
+    "from": 723510,
+    "metric": "opacity x on-screen area from the viewpoint",
+    "edgeCrop": 0.1
   }
 }

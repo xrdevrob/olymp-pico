@@ -6,6 +6,12 @@ is removed; the kept ones stay untouched. Side-by-side emulator renders showed n
 25% for photo scenes and up to 55% for the Säntis world (its Gaussians are larger and more
 redundant); Taishan's world, with foliage close to the viewer, only takes 25% (see OVERRIDES).
 
+Photo scenes are also trimmed at the photo's frame: the outer EDGE_CROP of the photo's shorter side
+is left to the dome behind, which shows the same photo there and fades it softly into its sky and
+ground (dome.py). The splat's own fade at the frame (splats.py) read as a hard edge (PICO's
+review, Oct 30): several Gaussians lie one behind another along each ray, so fading them shows
+only where they are nearly transparent, and fading them unevenly shows their shapes. Seen from the
+viewpoint, the trimmed splat meets an identical image, so its edge does not show.
 Always works from the full-size original, kept in assets-src/raw/slim-originals/ on first run, so it
 can be re-run with other shares without compounding.
 
@@ -34,6 +40,24 @@ PX_PER_RAD = 2160 / np.radians(105)
 # the viewer, which went soft and dark at 50% (Säntis, bare rock, was unchanged even at 55%).
 # Pilatus Kulm's far flatlands are tiled by tiny Gaussians; at 50% they left holes (dark specks).
 OVERRIDES = {"taishan-red-gate": 0.25, "pilatus-tomlishorn-start": 0.25}
+# Photo scenes: the band at the photo's frame left to the dome, as a fraction of its shorter side.
+# Wider than splats.py's 7% fade, so none of it is left.
+EDGE_CROP = 0.10
+
+
+def inside_frame(s: so.Splats, side: dict, margin: float) -> np.ndarray:
+    """Gaussians that project at least `margin` x the photo's shorter side inside its frame.
+
+    Inverts process()'s p_asset = scale * (R @ p_cam) + t; its depth remap moves points along camera
+    rays, so they project where they did in the photo."""
+    tf = side["transform"]
+    p = (s.pos.astype(np.float64) - np.array(tf["translation"])) / tf["scale"] @ np.array(tf["rotation"])
+    w, h = side["generator"]["imageSize"]
+    f = side["generator"]["focalPx"]
+    z = np.maximum(p[:, 2], 1e-6)
+    u, v = f * p[:, 0] / z + w / 2, f * p[:, 1] / z + h / 2
+    return np.minimum.reduce([u, w - u, v, h - v]) >= margin * min(w, h)
+
 
 
 def slim(scene: str, photo_drop: float, world_drop: float) -> None:
@@ -50,6 +74,9 @@ def slim(scene: str, photo_drop: float, world_drop: float) -> None:
     eye = np.array(side["camera"]["position"], dtype=np.float64)
     world = not np.any(eye)  # 360 worlds put the viewer at the origin
     drop = OVERRIDES.get(scene, OVERRIDES.get(hike, world_drop if world else photo_drop))
+    photo = not world and "transform" in side
+    if photo:
+        s = s.subset(inside_frame(s, side, EDGE_CROP))
     d = np.linalg.norm(s.pos - eye, axis=1)
     px = so.max_sigma(s) / np.maximum(d, 1e-4) * PX_PER_RAD
     score = s.alpha * np.maximum(px, 0.5) ** 2
@@ -58,6 +85,8 @@ def slim(scene: str, photo_drop: float, world_drop: float) -> None:
     side["bytes"] = nbytes
     side["gaussians"]["final"] = int(len(keep))
     side["slim"] = {"dropShare": drop, "from": len(s), "metric": "opacity x on-screen area from the viewpoint"}
+    if photo:
+        side["slim"]["edgeCrop"] = EDGE_CROP
     side_path.write_text(json.dumps(side, indent=2, ensure_ascii=False) + "\n")
     print(f"{scene}: {'world' if world else 'photo'}, {len(s)} -> {len(keep)} Gaussians, "
           f"{original.stat().st_size / 1e6:.1f} -> {nbytes / 1e6:.1f} MB")

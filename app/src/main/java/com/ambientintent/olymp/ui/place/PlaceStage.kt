@@ -41,9 +41,13 @@ import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.GaussianSplattingComponent
 import com.pico.spatial.core.ecs.LoadType
+import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.resource.GaussianSplattingResource
+import com.pico.spatial.core.ecs.resource.MaterialCullingMode
+import com.pico.spatial.core.ecs.resource.PhysicallyBasedMaterial
+import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.design.Button
@@ -203,6 +207,8 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
                     .onFailure { Log.w(TAG, "surround failed to load: $dome", it) }
                     .getOrNull()?.let { surroundEntity ->
                     surroundEntity.components.set(OpacityControllerComponent(0f))
+                    // A splat scene's dome must match the splat in front of it exactly (dome.py).
+                    if (!args.panorama) drawUnlit(surroundEntity)
                     surroundEntity.components[TransformComponent::class.java]?.setPosition(scene.eye)
                     root.addChild(surroundEntity)
                     scene.surround = surroundEntity
@@ -265,6 +271,24 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
             }
         },
     )
+}
+
+/**
+ * Gives [entity]'s models unlit copies of their materials. PICO lights glTF materials (it ignores
+ * KHR_materials_unlit), which dimmed the dome and shifted its colours away from the splat's.
+ */
+private fun drawUnlit(entity: Entity) {
+    entity.components[ModelComponent::class.java]?.materials?.let { materials ->
+        val lit = materials.firstOrNull() as? PhysicallyBasedMaterial ?: return@let
+        val unlit = UnlitMaterial.create().apply {
+            setBaseColorTexture(lit.getBaseColorTexture())
+            setCullingMode(MaterialCullingMode.NONE)
+            setApplyToneMapping(false)
+        }
+        materials.removeLast()
+        materials.add(unlit)
+    }
+    entity.getChildren().forEach(::drawUnlit)
 }
 
 /** Scales the scene to metres and turns it so the photo's camera sits at the viewer's eyes, looking ahead. */
