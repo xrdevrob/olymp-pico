@@ -824,7 +824,7 @@
         "onLoadFailed()",
         "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
         "buildHiker(hiker, scene)",
-        "WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) })"
+        "WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { onSelectWaypoint(index) })"
       ],
       "design_refs": [
         "node:trail-landscape"
@@ -850,7 +850,7 @@
         "PlacePanel"
       ],
       "evidence": [
-        "Modifier.padding(horizontal = 20.dp, vertical = 14.dp)",
+        ".padding(horizontal = 24.dp, vertical = 16.dp)",
         "horizontalArrangement = Arrangement.spacedBy(16.dp)"
       ],
       "design_refs": [

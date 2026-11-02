@@ -13,14 +13,16 @@ import androidx.compose.animation.core.EaseInOutSine
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import com.pico.spatial.ui.foundation.material.backgroundMaterial
-import com.pico.spatial.ui.platform.Material
+import com.pico.spatial.ui.design.windows.SpatialPopup
+import com.pico.spatial.ui.design.windows.popup.HorizontalPlacement
+import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
+import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -424,12 +426,29 @@ private fun PlacePanel(
     alternative: Boolean? = null,
     onAlternative: (Boolean) -> Unit = {},
 ) {
-    // Thick glass: the scene behind is a bright photo, so the text needs a frosted backing to read.
+    // A popup on the panel's anchor: the scene behind is a bright photo, so the text needs the
+    // popup's system glass to read. It stays open until the place closes.
+    Box(Modifier.size(1.dp)) {
+        SpatialPopup(
+            onDismissRequest = {},
+            popupPositionProvider = rememberSpatialPopupPositionProvider(HorizontalPlacement.center(), VerticalPlacement.center()),
+            defaultMinHeight = 0.dp,
+        ) {
+            PlacePanelContent(args, enabled, onBack, alternative, onAlternative)
+        }
+    }
+}
+
+@Composable
+private fun PlacePanelContent(
+    args: PlaceStageArgs,
+    enabled: Boolean,
+    onBack: () -> Unit,
+    alternative: Boolean?,
+    onAlternative: (Boolean) -> Unit,
+) {
     Row(
-        Modifier
-            .backgroundMaterial(style = Material.Thick)
-            .clip(RoundedCornerShape(32.dp))
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+        Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
