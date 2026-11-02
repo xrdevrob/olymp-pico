@@ -45,7 +45,6 @@ import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.explore.HANDOVER_HOLD_MS
 import com.ambientintent.olymp.ui.place.PlaceStageSession
-import com.ambientintent.olymp.ui.terrain.TerrainStageSession
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
@@ -65,7 +64,6 @@ import kotlin.math.atan2
 import kotlin.math.min
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
-import com.pico.spatial.ui.foundation.gesture.detectSpatialScaleGesture
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.core.ecs.resource.ShapeResource
 import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
@@ -137,36 +135,6 @@ private const val STORY_DOT_EVERY = 2
 private const val STORY_DOT_DIAMETER_M = 0.0045f
 private const val STORY_DOT_LIFT_M = 0.002f
 
-/**
- * Where the map stands: fitted to the volume's base plate, or in a full-space Stage, sized in metres
- * and zoomable.
- */
-internal sealed interface LandscapePlacement {
-    data object Volume : LandscapePlacement
-
-    /**
-     * In a full-space Stage. The viewer stands at [feet], facing [headingDeg] (degrees about +y, 0
-     * along -z); the map's centre lies [distanceM] ahead of them, [widthM] across at zoom 1, its base
-     * [baseM] above the floor (settling towards the floor as it is zoomed, so a large map can be
-     * walked over). [zoom] is read on every tick. Pins, cards and the hiker are [markerScale] times
-     * their volume size, for the longer viewing distance. [panel] is shown at [panelAt] (metres, in
-     * the viewer's frame: x right, y up from the floor, -z ahead).
-     */
-    class Stage(
-        val feet: Vector3,
-        val headingDeg: Float,
-        val widthM: Float,
-        val distanceM: Float,
-        val baseM: Float,
-        val markerScale: Float,
-        val zoom: () -> Float,
-        val panelAt: Vector3,
-        val panel: @Composable () -> Unit,
-    ) : LandscapePlacement
-}
-
-private const val STAGE_PANEL_ID = "stage-panel"
-
 /** A dot of the story's path: shown once the party has passed [at], or from [fromChapter] on. */
 private class StoryDot(val entity: Entity, val at: Float?, val fromChapter: Int)
 
@@ -202,9 +170,6 @@ private class LandscapeScene {
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
     var floorY = 0f
     var size: Vector3 = Vector3.ZERO
-    /** Full space only: the map's zoom (1 at [LandscapePlacement.Stage.widthM]) and its placement. */
-    var zoom = 1f
-    var stage: LandscapePlacement.Stage? = null
 }
 
 /**
@@ -245,9 +210,6 @@ internal fun TrailLandscape(
     pictureOpen: Boolean = false,
     onPicture: (Boolean) -> Unit = {},
     onExitStory: () -> Unit = {},
-    placement: LandscapePlacement = LandscapePlacement.Volume,
-    /** Full space: two-handed pinch on the map scales its zoom by this factor. */
-    onZoomBy: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -283,11 +245,6 @@ internal fun TrailLandscape(
             }
             .pointerInput(hike.id) {
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { onDismissWaypoint() }
-            }
-            .pointerInput(hike.id) {
-                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { pinch ->
-                    if (scene.stage != null) onZoomBy(pinch.scaleValue)
-                }
             },
     ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
@@ -298,31 +255,14 @@ internal fun TrailLandscape(
                     onLoadFailed()
                     return@SpatialView
                 }
-                val stage = placement as? LandscapePlacement.Stage
                 // The view's local spatial origin is its centre, so its top-left-back corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
-                val fit = if (stage != null) stage.widthM / maxOf(size.x, size.z)
-                else PLATE_FILL * min(2f * abs(corner.x) / size.x, 2f * abs(corner.z) / size.z)
+                val fit = PLATE_FILL * min(2f * abs(corner.x) / size.x, 2f * abs(corner.z) / size.z)
 
                 // root: scaled and positioned; model and markers share its frame (model base centred at the origin).
                 val root = Entity()
                 root.components.set(OpacityControllerComponent(0f))
-                if (stage != null) {
-                    // Full space: the viewer's frame (feet, heading) holds the map and the control panel.
-                    val viewer = Entity()
-                    viewer.components[TransformComponent::class.java]?.apply {
-                        setPosition(stage.feet)
-                        setEulerAngles(EulerAngles(0f, stage.headingDeg, 0f))
-                    }
-                    content.addEntity(viewer)
-                    viewer.addChild(root)
-                    attachments.entity(STAGE_PANEL_ID)?.let { panel ->
-                        panel.components[TransformComponent::class.java]?.setPosition(stage.panelAt)
-                        viewer.addChild(panel)
-                    }
-                } else {
-                    content.addEntity(root)
-                }
+                content.addEntity(root)
                 root.addChild(model)
                 // Hit box over the terrain, so drags and taps on the map reach the gestures above.
                 val hitBox = Entity().apply {
@@ -373,8 +313,6 @@ internal fun TrailLandscape(
                 scene.fit = fit
                 scene.floorY = abs(corner.y)
                 scene.size = size
-                scene.stage = stage
-                scene.zoom = stage?.zoom?.invoke() ?: 1f
                 scene.yawDeg = northUpYawDeg(hike) - rotationDeg()
                 scene.turned = rotationDeg()
                 applyTransform(scene)
@@ -382,7 +320,6 @@ internal fun TrailLandscape(
                 ready = true
             },
             attachments = {
-                (placement as? LandscapePlacement.Stage)?.let { stage -> AttachmentPanel(id = STAGE_PANEL_ID) { stage.panel() } }
                 var waypointNumber = 0
                 hike.milestones.forEachIndexed { index, milestone ->
                     val badge = when (milestone.kind) {
@@ -530,7 +467,6 @@ internal fun TrailLandscape(
                 scene.hiker?.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
             }
             animateHiker(scene, now)
-            scene.stage?.let { scene.zoom = it.zoom() }
             scene.storyAt = currentStoryAt()
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
@@ -538,10 +474,9 @@ internal fun TrailLandscape(
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
-            // Heard while the map is up, fading with its rise and sink; the volume's map is quiet while
-            // a Stage (a place's own soundscape, or this map in full space) has it minimised.
-            val stepAside = scene.stage == null && (PlaceStageSession.isOpen.value || TerrainStageSession.isOpen.value)
-            scene.sounds.setLevel(if (stepAside) 0f else scene.appear)
+            // Heard while the map is up, fading with its rise and sink; quiet while a place scene
+            // (which has its own soundscape) is open and this volume is minimised.
+            scene.sounds.setLevel(if (PlaceStageSession.isOpen.value) 0f else scene.appear)
         }
     }
 
@@ -599,18 +534,12 @@ private suspend fun riseOrSink(visible: Boolean, scene: LandscapeScene, appear: 
 private fun applyTransform(scene: LandscapeScene) {
     val root = scene.root ?: return
     val a = scene.appear
-    val stage = scene.stage
-    val s = scene.fit * scene.zoom
+    val s = scene.fit
     val sy = s * a.coerceAtLeast(MIN_MARKER_SCALE)
-    // Markers keep their size whatever the map's scale; in full space they are viewed from further away.
-    val k = stage?.markerScale ?: 1f
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, sy, s))
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))
-        setPosition(
-            if (stage != null) Vector3(0f, stage.baseM / scene.zoom, -stage.distanceM)
-            else Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f),
-        )
+        setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
     root.components[OpacityControllerComponent::class.java]?.opacity =
         if (scene.entering && a > 0f) 1f else (a / RISE_FADE_SHARE).coerceIn(0f, 1f)
@@ -625,7 +554,7 @@ private fun applyTransform(scene: LandscapeScene) {
     scene.markers.forEach { marker ->
         marker.enabled = markersOn
         marker.components[TransformComponent::class.java]?.apply {
-            setScaleVector(Vector3(k * show / s, k * show / sy, k * show / s))
+            setScaleVector(Vector3(show / s, show / sy, show / s))
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
         }
     }
@@ -634,7 +563,7 @@ private fun applyTransform(scene: LandscapeScene) {
     scene.storyDots.forEach { dot ->
         val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f } ?: (story.first >= dot.fromChapter))
         dot.entity.enabled = markersOn && passed
-        dot.entity.components[TransformComponent::class.java]?.setScaleVector(Vector3(k * show / s, k * show / sy, k * show / s))
+        dot.entity.components[TransformComponent::class.java]?.setScaleVector(Vector3(show / s, show / sy, show / s))
     }
 }
 

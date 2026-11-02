@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "4b4fc5bbfff565aace1cd3883a791161dcce425b5de91762fbb4606db4eff3fe"
+    "sha256": "b5b908c26fae3b2cc023e856e720b41f68442c65c78cc6853ec66e4cbf90ab84"
   },
   "source_mappings": [
     {
@@ -1697,120 +1697,6 @@
       "design_refs": [
         "data-case:normal"
       ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/FullSpaceButton.kt",
-      "symbols": [
-        "FullSpaceButton"
-      ],
-      "evidence": [
-        "painterResource(if (fullSpace) R.drawable.ic_collapse else R.drawable.ic_expand)",
-        "if (fullSpace) R.string.full_space_close else R.string.full_space_open"
-      ],
-      "design_refs": [
-        "node:full-space-button",
-        "asset:icon-full-space",
-        "asset:icon-full-space-close"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/terrain/TerrainStage.kt",
-      "symbols": [
-        "TerrainStageScreen"
-      ],
-      "evidence": [
-        "private const val MAP_WIDTH_M = 2.0f",
-        "private const val MAP_DISTANCE_M = 2.0f",
-        "private const val TABLE_M = 0.7f",
-        "private const val MARKER_SCALE = 1.6f",
-        "context.minimizeWindowContainer(MAIN_WINDOW_ID)",
-        "placement = placement,"
-      ],
-      "design_refs": [
-        "node:terrain-stage"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/terrain/TerrainStage.kt",
-      "symbols": [
-        "TerrainPanel"
-      ],
-      "evidence": [
-        "horizontalArrangement = Arrangement.spacedBy(12.dp)",
-        "Modifier.padding(bottom = 16.dp)"
-      ],
-      "design_refs": [
-        "node:zoom-controls"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/terrain/TerrainStage.kt",
-      "symbols": [
-        "TerrainPanel"
-      ],
-      "evidence": [
-        "onClick = { onZoom(zoom / ZOOM_STEP) }, enabled = zoom > 1f",
-        "R.drawable.ic_minus"
-      ],
-      "design_refs": [
-        "node:zoom-out-button",
-        "asset:icon-zoom-out"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/terrain/TerrainStage.kt",
-      "symbols": [
-        "TerrainPanel"
-      ],
-      "evidence": [
-        "Button(colors = OlympButtons.colors(), onClick = { onZoom(1f) })",
-        "R.string.zoom_reset"
-      ],
-      "design_refs": [
-        "node:zoom-reset-button"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/terrain/TerrainStage.kt",
-      "symbols": [
-        "TerrainPanel"
-      ],
-      "evidence": [
-        "onClick = { onZoom(zoom * ZOOM_STEP) }, enabled = zoom < ZOOM_MAX",
-        "R.drawable.ic_plus"
-      ],
-      "design_refs": [
-        "node:zoom-in-button",
-        "asset:icon-zoom-in"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/terrain/TerrainStage.kt",
-      "symbols": [
-        "TerrainStageScreen"
-      ],
-      "evidence": [
-        "zoom.snapTo((zoom.value * factor).coerceIn(1f, ZOOM_MAX))",
-        "private const val ZOOM_MAX = 5f",
-        "private const val ZOOM_STEP = 1.5f"
-      ],
-      "design_refs": [
-        "action:zoom-map"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
-      "symbols": [
-        "ExploreViewModel",
-        "onEvent"
-      ],
-      "evidence": [
-        "is ExploreEvent.ShowFullSpace -> _state.update { it.copy(fullSpace = event.open && it.mode is ExploreMode.Hike) }"
-      ],
-      "design_refs": [
-        "action:open-full-space",
-        "action:close-full-space"
-      ]
     }
   ],
   "implementation": {
@@ -3422,7 +3308,6 @@
         },
         "children": [
           "map-compass",
-          "full-space-button",
           "play-button",
           "pause-button",
           "strip-track",
@@ -4357,126 +4242,6 @@
         "events": {
           "click-action": "retry-catalogue"
         }
-      },
-      "full-space-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-full-space",
-        "props": {
-          "size": "regular",
-          "stringKey": "full_space_open",
-          "l10nAccessibility": {
-            "zh-Hans": "在全空间中打开地图"
-          },
-          "inFullSpace": {
-            "assetId": "icon-full-space-close",
-            "stringKey": "full_space_close",
-            "accessibilityLabel": "Back to the volume",
-            "l10nAccessibility": {
-              "zh-Hans": "将地图收回窗口"
-            }
-          }
-        },
-        "events": {
-          "click-action": "open-full-space"
-        },
-        "accessibilityLabel": "Open the map in full space"
-      },
-      "terrain-stage": {
-        "kind": "domain_visual",
-        "rendererKey": "terrain-stage",
-        "props": {
-          "container": "Stage 'terrain' (StageStyle.Mixed), opened with SpatialNavigator.openStage from the full-space button; the hike volume minimises itself while it is open and is restored on the way out; one Stage at a time (opening a place, a sheet or leaving the hike sends the map back first)",
-          "placement": "from the viewer's head pose read once (HMD tracking): map centre 2.0 m ahead, 2.0 m across at zoom 1, on a 0.7 m table that lowers as 0.7 m / zoom",
-          "zoom": {
-            "range": [
-              1,
-              5
-            ],
-            "pinch": "two-handed detectSpatialScaleGesture on the map's hit box, multiplying the zoom",
-            "buttons": "minus / reset / plus, x1.5 per press, 450 ms EaseInOutCubic"
-          },
-          "markers": "pins, cards, hiker and story dots keep their size at any zoom, 1.6 x their volume size",
-          "panel": "AttachmentPanel 0.8 m ahead, 0.75 m below the eyes: the volume's bar for the hike or its timeline, then zoom-controls, in a SpatialPopup for the system glass",
-          "entrance": "the map rises out of its table as in the volume",
-          "exit": "it sinks (700 ms), then closeStage and restore the volume"
-        },
-        "bindings": {
-          "hidden": "!ui.fullSpace"
-        },
-        "accessibilityLabel": "{mountain.name} map in full space"
-      },
-      "zoom-controls": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 12,
-          "align": "center",
-          "paddingDp": {
-            "top": 0,
-            "right": 0,
-            "bottom": 16,
-            "left": 0
-          }
-        },
-        "children": [
-          "zoom-out-button",
-          "zoom-reset-button",
-          "zoom-in-button"
-        ]
-      },
-      "zoom-out-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-zoom-out",
-        "props": {
-          "size": "regular",
-          "stringKey": "zoom_out",
-          "l10nAccessibility": {
-            "zh-Hans": "缩小"
-          }
-        },
-        "bindings": {
-          "disabled": "ui.zoom <= 1"
-        },
-        "events": {
-          "click-action": "zoom-map"
-        },
-        "accessibilityLabel": "Zoom out"
-      },
-      "zoom-reset-button": {
-        "kind": "spatialui",
-        "component": "sui-button",
-        "props": {
-          "text": "Zoom {ui.zoom}×, tap to reset",
-          "stringKey": "zoom_reset",
-          "l10n": {
-            "zh-Hans": "缩放 {ui.zoom}×，点按复原"
-          },
-          "size": "regular"
-        },
-        "events": {
-          "click-action": "zoom-map"
-        }
-      },
-      "zoom-in-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-zoom-in",
-        "props": {
-          "size": "regular",
-          "stringKey": "zoom_in",
-          "l10nAccessibility": {
-            "zh-Hans": "放大"
-          }
-        },
-        "bindings": {
-          "disabled": "ui.zoom >= 5"
-        },
-        "events": {
-          "click-action": "zoom-map"
-        },
-        "accessibilityLabel": "Zoom in"
       }
     },
     "states": {
@@ -4756,23 +4521,6 @@
         "type": "custom",
         "payload": {
           "onSuccess": "t-retry"
-        }
-      },
-      "open-full-space": {
-        "type": "set",
-        "binding": "ui.fullSpace",
-        "value": true
-      },
-      "close-full-space": {
-        "type": "set",
-        "binding": "ui.fullSpace",
-        "value": false
-      },
-      "zoom-map": {
-        "type": "set",
-        "binding": "ui.zoom",
-        "payload": {
-          "from": "event.detail.zoom"
         }
       }
     },
@@ -5174,26 +4922,6 @@
         "kind": "image",
         "src": "design/preview-assets/yulong-xueshan-spruce-meadow-map-terrain.webp",
         "alt": "Yulong Xueshan Spruce Meadow map"
-      },
-      "icon-full-space": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_expand",
-        "alt": "Open the map in full space"
-      },
-      "icon-full-space-close": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_collapse",
-        "alt": "Back to the volume"
-      },
-      "icon-zoom-in": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_plus",
-        "alt": "Zoom in"
-      },
-      "icon-zoom-out": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_minus",
-        "alt": "Zoom out"
       }
     }
   }

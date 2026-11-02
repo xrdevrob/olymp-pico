@@ -74,14 +74,6 @@ class ExploreViewModel(
             ExploreEvent.StartStory -> stopPlayback()
             else -> Unit
         }
-        // Leaving the hike, opening a place (one Stage at a time) or a sheet (shown in the volume)
-        // brings the map back from full space.
-        when (event) {
-            ExploreEvent.BackToCarousel, ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, is ExploreEvent.ShowPlace,
-            is ExploreEvent.ShowPlan, is ExploreEvent.ShowPassport ->
-                if (_state.value.fullSpace) _state.update { it.copy(fullSpace = false) }
-            else -> Unit
-        }
         // Moving on from a place closes its 3D view.
         when (event) {
             is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
@@ -192,8 +184,6 @@ class ExploreViewModel(
             }
 
             ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }
-
-            is ExploreEvent.ShowFullSpace -> _state.update { it.copy(fullSpace = event.open && it.mode is ExploreMode.Hike) }
 
             is ExploreEvent.ShowPlan -> _state.update {
                 it.copy(planOpen = event.open && it.focusedMountain?.hike != null)

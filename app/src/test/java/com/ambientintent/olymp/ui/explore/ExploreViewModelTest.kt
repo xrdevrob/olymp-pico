@@ -269,27 +269,6 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `full space opens only on a hike and ends when a place, a sheet or the carousel takes over`() = runTest {
-        val vm = viewModel()
-        advanceUntilIdle()
-        vm.onEvent(ExploreEvent.ShowFullSpace(true))
-        assertEquals(false, vm.state.value.fullSpace)
-        vm.onEvent(ExploreEvent.ExploreFront)
-        vm.onEvent(ExploreEvent.ShowFullSpace(true))
-        assertEquals(true, vm.state.value.fullSpace)
-        vm.onEvent(ExploreEvent.ShowPlan(true))
-        assertEquals(false, vm.state.value.fullSpace)
-        vm.onEvent(ExploreEvent.ShowPlan(false))
-        vm.onEvent(ExploreEvent.ShowFullSpace(true))
-        vm.onEvent(ExploreEvent.ShowPlace(vm.state.value.activeMountain!!.hike!!.milestones.lastIndex))
-        assertEquals(false, vm.state.value.fullSpace)
-        vm.onEvent(ExploreEvent.HidePlace)
-        vm.onEvent(ExploreEvent.ShowFullSpace(true))
-        vm.onEvent(ExploreEvent.BackToCarousel)
-        assertEquals(false, vm.state.value.fullSpace)
-    }
-
-    @Test
     fun `tapping the open waypoint again closes its popover`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
