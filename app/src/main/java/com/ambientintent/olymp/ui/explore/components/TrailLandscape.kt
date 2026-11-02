@@ -161,6 +161,8 @@ private class LandscapeScene {
     var entering = false
     /** Markers are shown (the terrain under them has risen); see [applyTransform]. */
     var markersOn = false
+    /** Markers are at full size: the rise has finished. */
+    var markersRisen = false
     /** The hike's soundscape on the map (wind over it, accents at their waypoints). */
     val sounds = Soundscape()
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
@@ -219,6 +221,9 @@ internal fun TrailLandscape(
     // Pin panels draw nothing until shown: before the landscape has loaded they are not yet attached
     // to the map and would float, full size, at the view's default spot.
     var markersShown by remember(hike.id) { mutableStateOf(false) }
+    // Event cards wait for the rise to finish: pins grow in over its last part, and a card shown
+    // then would ride up with its pin.
+    var markersRisen by remember(hike.id) { mutableStateOf(false) }
     var readyAt by remember(hike.id) { mutableStateOf(0L) }
     // Chapter told in story mode (null: trail view), for the pins and waypoints shown.
     var storyChapter by remember(hike.id) { mutableStateOf<Int?>(null) }
@@ -365,6 +370,7 @@ internal fun TrailLandscape(
                                 chapter = chapter,
                                 tier = placeTiers.getOrElse(index) { 0 },
                                 pictureOpen = pictureOpen,
+                                cardShown = markersRisen,
                                 onGoTo = onStoryGoTo,
                                 onPicture = onPicture,
                                 onShowPlace = onShowPlace,
@@ -467,6 +473,7 @@ internal fun TrailLandscape(
             scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
+            if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
             // Heard while the map is up, fading with its rise and sink; quiet while a place scene
             // (which has its own soundscape) is open and this volume is minimised.
             scene.sounds.setLevel(if (PlaceStageSession.isOpen.value) 0f else scene.appear)
@@ -543,6 +550,7 @@ private fun applyTransform(scene: LandscapeScene) {
     // turned "scaled to nothing" pins back into visible slivers floating over a staged map.
     val markersOn = show > MIN_MARKER_SCALE && scene.root?.components?.get(OpacityControllerComponent::class.java)?.let { it.opacity > 0f } != false
     scene.markersOn = markersOn
+    scene.markersRisen = markersOn && show >= 1f
     scene.markers.forEach { marker ->
         marker.enabled = markersOn
         marker.components[TransformComponent::class.java]?.apply {

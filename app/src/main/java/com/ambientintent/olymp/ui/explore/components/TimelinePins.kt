@@ -64,7 +64,8 @@ private const val CARD_BODY_LINES = 6
 // after it appears), then appears where it belongs, its text fading in with the popup's glass,
 // instead of jumping there.
 private const val CARD_SETTLE_MS = 300L
-private const val CARD_FADE_MS = 350
+// About as long as the popup's own glass takes to appear, so the text arrives with it.
+private const val CARD_FADE_MS = 150
 private const val THUMB_WIDTH_DP = 132
 private const val THUMB_HEIGHT_DP = 88
 private const val PIN_STEM_DP = 56f
@@ -84,6 +85,8 @@ internal fun TimelinePlaceMarker(
     chapter: Int,
     tier: Int,
     pictureOpen: Boolean,
+    /** False while the map is still rising: the card waits, its pin is still moving. */
+    cardShown: Boolean,
     onGoTo: (Int) -> Unit,
     onPicture: (Boolean) -> Unit,
     onShowPlace: (Int) -> Unit,
@@ -130,7 +133,7 @@ internal fun TimelinePlaceMarker(
                     Text(latest.title.text(), style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
                 }
             }
-            if (here && !closed) {
+            if (here && !closed && cardShown) {
                 EventCard(
                     event = latest,
                     pictureOpen = pictureOpen,
