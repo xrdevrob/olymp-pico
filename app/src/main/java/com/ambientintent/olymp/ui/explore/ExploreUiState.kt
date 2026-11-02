@@ -51,6 +51,8 @@ data class ExploreUiState(
     val arrival: Arrival? = null,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
     val revealedPlace: Int? = null,
+    /** The hike's map is shown large and zoomable in its own full-space Stage; the volume steps aside. */
+    val fullSpace: Boolean = false,
     /** Explore was asked for: the carousel plays its morph, then sends [ExploreEvent.ExploreFront]. */
     val exploreRequested: Boolean = false,
     /** Story mode on the explored hike; null while the hike view shows the trail. */
@@ -137,6 +139,8 @@ sealed interface ExploreEvent {
     data class ShowPicture(val open: Boolean) : ExploreEvent
     data class ShowPlace(val index: Int) : ExploreEvent
     data object HidePlace : ExploreEvent
+    /** Open the explored hike's map in full space, or return it to the volume. */
+    data class ShowFullSpace(val open: Boolean) : ExploreEvent
     data object Retry : ExploreEvent
     /** Open the explored hike's story at its first chapter. */
     data object StartStory : ExploreEvent

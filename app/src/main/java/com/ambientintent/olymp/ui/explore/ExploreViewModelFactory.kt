@@ -14,6 +14,7 @@ import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import com.ambientintent.olymp.ui.explore.components.AnimClock
 import com.ambientintent.olymp.ui.place.PlaceStageSession
+import com.ambientintent.olymp.ui.terrain.TerrainStageSession
 import java.io.File
 
 /**
@@ -39,6 +40,14 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         // `timescale <n>`: slow every animation (and script waits) down n times, for demo recording.
         PlaceStageSession.debugPreferPanorama = lines.any { it.trim() == "place-panorama" }
         PlaceStageSession.debugLookAround = lines.any { it.trim() == "place-look" }
+        TerrainStageSession.debugZoom = lines.firstNotNullOfOrNull { l ->
+            l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "full-zoom" }?.getOrNull(1)?.toFloatOrNull()
+        }
+        TerrainStageSession.debugEyes = lines.firstNotNullOfOrNull { l ->
+            val parts = l.trim().split(Regex("\\s+"))
+            if (parts.firstOrNull() != "full-eyes") null
+            else parts.getOrNull(1)?.toFloatOrNull()?.let { it to (parts.getOrNull(2)?.toFloatOrNull() ?: 0f) }
+        }
         PlaceStageSession.debugEyes = lines.firstNotNullOfOrNull { l ->
             val parts = l.trim().split(Regex("\\s+"))
             if (parts.firstOrNull() != "place-eyes") null
@@ -66,7 +75,9 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`,
          * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene;
-         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
+         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading;
+         * `full-space`, `close-full-space` open and close the map in full space, `full-zoom <factor>`
+         * and `full-eyes <metres> [degrees]` set its zoom and the head it is placed for.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
@@ -82,6 +93,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "tap-explore" -> ExploreEvent.RequestExplore
                 "wait" -> arg?.toLongOrNull()?.let { ExploreEvent.Wait(it) }
                 "hide-place" -> ExploreEvent.HidePlace
+                "full-space" -> ExploreEvent.ShowFullSpace(true)
+                "close-full-space" -> ExploreEvent.ShowFullSpace(false)
                 "back" -> ExploreEvent.BackToCarousel
                 "close-plan" -> ExploreEvent.ShowPlan(false)
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }

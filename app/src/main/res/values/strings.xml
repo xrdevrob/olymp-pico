@@ -142,4 +142,9 @@
     <string name="timeline_open_picture">Open the picture</string>
     <string name="timeline_close_picture">Show the picture smaller</string>
     <string name="timeline_year_bce">%1$d BCE</string>
+    <string name="full_space_open">Open the map in full space</string>
+    <string name="full_space_close">Back to the volume</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="zoom_reset">Zoom %1$s×, tap to reset</string>
 </resources>

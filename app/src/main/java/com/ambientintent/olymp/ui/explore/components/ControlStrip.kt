@@ -51,6 +51,9 @@ internal fun ControlStrip(
     onOpenPlan: () -> Unit,
     /** Opens the hike's story; null for hikes without one. */
     onOpenStory: (() -> Unit)?,
+    /** In full space the map's own bar returns it to the volume (see [FullSpaceButton]). */
+    fullSpace: Boolean = false,
+    onFullSpace: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -94,6 +97,8 @@ internal fun ControlStrip(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
+            // Beside the compass, the other control over the map itself (the title row has no room).
+            FullSpaceButton(fullSpace = fullSpace, onToggle = onFullSpace)
             val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
             IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
                 Icon(

@@ -67,6 +67,9 @@ import com.pico.spatial.ui.platform.containers.StageStyle
 import com.pico.spatial.ui.platform.containers.OpenStageResult
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.ambientintent.olymp.ui.place.PlaceStageSession
+import com.ambientintent.olymp.ui.terrain.TERRAIN_STAGE_ID
+import com.ambientintent.olymp.ui.terrain.TerrainStageSession
+import android.os.Bundle
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
 import com.ambientintent.olymp.domain.model.Milestone
@@ -95,6 +98,10 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     // place directly: when it is dismissed (e.g. leaving the hike), the Stage dissolves and closes.
     LaunchedEffect(vm) {
         vm.state.map { it.revealedPlace }.distinctUntilChanged().collect { if (it == null) PlaceStageSession.requestClose() }
+    }
+    // Likewise the map in full space: when it is sent back (or the hike is left), its Stage closes.
+    LaunchedEffect(vm) {
+        vm.state.map { it.fullSpace }.distinctUntilChanged().collect { if (!it) TerrainStageSession.requestClose() }
     }
     // Sound effects follow the state, so they play whatever caused the change (a tap, Play, a script).
     val sounds = remember { UiSounds(app) }
@@ -228,8 +235,9 @@ private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) ->
     )
 }
 
+/** The hike's bar: in the volume, or (with [fullSpace]) under the map in its full-space Stage. */
 @Composable
-private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit) {
+internal fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit, fullSpace: Boolean = false) {
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
     val hike = mountain.hike ?: return
     val progress = state.progress ?: return
@@ -249,11 +257,14 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
         onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
         onOpenStory = { onEvent(ExploreEvent.StartStory) },
+        fullSpace = fullSpace,
+        onFullSpace = { onEvent(ExploreEvent.ShowFullSpace(!fullSpace)) },
     )
 }
 
+/** A story's or timeline's bar: in the volume, or (with [fullSpace]) in the map's full-space Stage. */
 @Composable
-private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit) {
+internal fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit, fullSpace: Boolean = false) {
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
     val story = mountain.hike?.story ?: return
     val told = state.story ?: return
@@ -269,6 +280,8 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             onStep = { onEvent(ExploreEvent.StoryStep(it)) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
             onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
+            fullSpace = fullSpace,
+            onFullSpace = { onEvent(ExploreEvent.ShowFullSpace(!fullSpace)) },
         )
         return
     }
@@ -283,6 +296,8 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         onStep = { onEvent(ExploreEvent.StoryStep(it)) },
         onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
         onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
+        fullSpace = fullSpace,
+        onFullSpace = { onEvent(ExploreEvent.ShowFullSpace(!fullSpace)) },
     )
 }
 
@@ -439,6 +454,31 @@ private fun AnimatedContentScope.LandscapeState(
         sounds = hike.ambience?.let { a -> listOf(a.bed) + a.accents.filter { it.milestone == placeIndex }.map { it.asset } }.orEmpty(),
         onEvent = onEvent,
     )
+    TerrainStageLauncher(open = state.fullSpace && visible, onEvent = onEvent)
+}
+
+/**
+ * Opens the map in full space in the terrain Stage (which minimises this volume); when the Stage
+ * closes, full space ends here too.
+ */
+@Composable
+private fun TerrainStageLauncher(open: Boolean, onEvent: (ExploreEvent) -> Unit) {
+    val navigator = LocalSpatialNavigator.current
+    LaunchedEffect(open) {
+        if (!open) return@LaunchedEffect
+        val result = navigator.openStage(TERRAIN_STAGE_ID, StageStyle.Mixed, Bundle())
+        if (result !is OpenStageResult.Allowed) onEvent(ExploreEvent.ShowFullSpace(false))
+    }
+    val stageOpen by TerrainStageSession.isOpen.collectAsState()
+    var wasOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(stageOpen) {
+        if (stageOpen) {
+            wasOpen = true
+        } else if (wasOpen) {
+            wasOpen = false
+            onEvent(ExploreEvent.ShowFullSpace(false))
+        }
+    }
 }
 
 /**

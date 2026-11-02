@@ -138,4 +138,9 @@
     <string name="timeline_open_picture">查看图片</string>
     <string name="timeline_close_picture">缩小图片</string>
     <string name="timeline_year_bce">前%1$d</string>
+    <string name="full_space_open">在全空间中打开地图</string>
+    <string name="full_space_close">将地图收回窗口</string>
+    <string name="zoom_in">放大</string>
+    <string name="zoom_out">缩小</string>
+    <string name="zoom_reset">缩放 %1$s×，点按复原</string>
 </resources>

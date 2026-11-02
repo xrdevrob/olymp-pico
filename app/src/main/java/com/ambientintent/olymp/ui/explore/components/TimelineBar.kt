@@ -70,6 +70,9 @@ internal fun TimelineBar(
     onStep: (Int) -> Unit,
     onGoTo: (Int) -> Unit,
     onTogglePlay: () -> Unit,
+    /** In full space the map's own bar returns it to the volume (see [FullSpaceButton]). */
+    fullSpace: Boolean = false,
+    onFullSpace: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val current = story.chapters[chapter]
@@ -100,6 +103,7 @@ internal fun TimelineBar(
                     )
                 }
             }
+            FullSpaceButton(fullSpace = fullSpace, onToggle = onFullSpace)
             IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(-1) }, enabled = chapter > 0) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.timeline_previous))
             }

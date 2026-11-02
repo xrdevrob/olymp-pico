@@ -6,6 +6,8 @@ import com.ambientintent.olymp.ui.explore.ExploreScreen
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PlaceStageScreen
+import com.ambientintent.olymp.ui.terrain.TERRAIN_STAGE_ID
+import com.ambientintent.olymp.ui.terrain.TerrainStageScreen
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.foundation.dsl.DefaultWindowContainer
 import com.pico.spatial.ui.foundation.dsl.SpatialAppScope
@@ -33,6 +35,13 @@ fun mainApp(scope: SpatialAppScope) =
         Stage(id = PLACE_STAGE_ID) {
             PicoTheme {
                 PlaceStageScreen(PlaceStageArgs.from(bundle))
+            }
+        }
+        // The explored hike's map in full space, zoomable; opened from the hike's bar (Mixed: the map
+        // stands in the room).
+        Stage(id = TERRAIN_STAGE_ID) {
+            PicoTheme {
+                TerrainStageScreen()
             }
         }
     }
