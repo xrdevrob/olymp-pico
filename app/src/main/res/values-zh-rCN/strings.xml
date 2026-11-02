@@ -47,8 +47,8 @@
     <string name="credits_copernicus_body">包含经修改的 Copernicus DEM 数据：© DLR e.V. 2010–2014 及 © Airbus Defence and Space GmbH 2014–2018，由欧盟和欧洲航天局在 COPERNICUS 计划下提供；保留所有权利。</string>
     <string name="credits_osm_heading">中国步道数据</string>
     <string name="credits_osm_body">© OpenStreetMap 贡献者。步道、铁路和缆车数据依据开放数据库许可协议（ODbL）提供（openstreetmap.org/copyright）。</string>
-    <string name="credits_places_heading">地点三维场景</string>
-    <string name="credits_places_body">三维场景根据以下照片和全景图生成（维基共享资源）：</string>
+    <string name="credits_places_heading">地点实景</string>
+    <string name="credits_places_body">实景根据以下照片和全景图制作（维基共享资源）：</string>
     <string name="credits_place_line">%1$s：%2$s，%3$s</string>
     <string name="sheet_close">关闭</string>
     <string name="credits_version">Olymp %1$s</string>
@@ -76,7 +76,7 @@
     <string name="sac_t4">高山徒步</string>
     <string name="sac_t5">高难度高山徒步</string>
     <string name="sac_t6">艰难高山徒步</string>
-    <string name="place_view">查看三维实景</string>
+    <string name="place_view">身临其境</string>
     <string name="place_credit">照片：%1$s · %2$s</string>
     <string name="place_back_to_map">返回地图</string>
     <string name="months_range">%1$s至%2$s</string>
@@ -126,7 +126,7 @@
     <string name="timeline_next">更晚</string>
     <string name="timeline_play">按年份播放</string>
     <string name="timeline_see_today">看看今天</string>
-    <string name="pin_has_scene">%1$s，有 3D 场景</string>
+    <string name="pin_has_scene">%1$s，可身临其境</string>
     <string name="timeline_walk_it">走这条步道</string>
     <string name="timeline_scrubber">时间轴：拖动以穿越年代</string>
     <string name="timeline_then">当年</string>

@@ -88,7 +88,7 @@ internal fun TimelinePlaceMarker(
     // A busy place (a summit with a dozen events) shows its span rather than every year.
     val toldYears = told.mapNotNull { story.chapters[it].year }.distinct().map { yearText(it) }
     val years = if (toldYears.size > MAX_PIN_YEARS) "${toldYears.first()}–${toldYears.last()}" else toldYears.joinToString(" · ")
-    // A camera marks a place one of whose told events opens a 3D scene ("See it today").
+    // A camera marks a place one of whose told events opens a place scene ("See it today").
     val hasScene = told.any { story.chapters[it].place != null }
     val placeLabel = stringResource(R.string.timeline_place, years, latest.title.text())
     val label = if (hasScene) stringResource(R.string.pin_has_scene, placeLabel) else placeLabel

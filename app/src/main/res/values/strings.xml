@@ -51,8 +51,8 @@
     <string name="credits_copernicus_body">Contains modified Copernicus DEM data: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</string>
     <string name="credits_osm_heading">Trails, China</string>
     <string name="credits_osm_body">© OpenStreetMap contributors. Trail, railway and cable car data are available under the Open Database License (openstreetmap.org/copyright).</string>
-    <string name="credits_places_heading">3D place scenes</string>
-    <string name="credits_places_body">3D scenes generated from these photos and panoramas (Wikimedia Commons):</string>
+    <string name="credits_places_heading">Place scenes</string>
+    <string name="credits_places_body">Scenes made from these photos and panoramas (Wikimedia Commons):</string>
     <string name="credits_place_line">%1$s: %2$s, %3$s</string>
     <string name="sheet_close">Close</string>
     <string name="credits_version">Olymp %1$s</string>
@@ -80,7 +80,7 @@
     <string name="sac_t4">Alpine hike</string>
     <string name="sac_t5">Demanding alpine hike</string>
     <string name="sac_t6">Difficult alpine hike</string>
-    <string name="place_view">View in 3D</string>
+    <string name="place_view">Stand here</string>
     <string name="place_credit">Photo: %1$s · %2$s</string>
     <string name="place_back_to_map">Back to map</string>
     <string name="months_range">%1$s – %2$s</string>
@@ -130,7 +130,7 @@
     <string name="timeline_next">Later</string>
     <string name="timeline_play">Play through the years</string>
     <string name="timeline_see_today">See it today</string>
-    <string name="pin_has_scene">%1$s, with a 3D scene</string>
+    <string name="pin_has_scene">%1$s, a place you can stand in</string>
     <string name="timeline_walk_it">Walk the trail</string>
     <string name="timeline_scrubber">Timeline: drag to move through the years</string>
     <string name="timeline_then">Then</string>

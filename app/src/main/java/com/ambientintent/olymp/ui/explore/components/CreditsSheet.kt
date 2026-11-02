@@ -92,7 +92,7 @@ private fun SoundCredits(sounds: List<SoundCredit>) {
     }
 }
 
-/** Photographers of the photos the destination 3D scenes were generated from. */
+/** Photographers of the photos and panoramas the place scenes were made from. */
 @Composable
 private fun PlaceCredits(places: List<Milestone>) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
