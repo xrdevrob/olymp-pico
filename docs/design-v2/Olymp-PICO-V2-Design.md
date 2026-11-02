@@ -7,7 +7,7 @@
 
 Pick a famous mountain from a 3D carousel on your table, then explore its classic hike on a
 real-terrain landscape. Each mountain also tells its history on the map. When you arrive, you can
-step into a life-size 3D scene of the place.
+step into the place at life size.
 
 Olymp is a hiking app made for PICO, built natively with the PICO Spatial SDK for PICO OS 6.
 V1 locked the concept: carousel, terrain and hike playback.
@@ -47,9 +47,10 @@ V2 adds what makes each mountain worth visiting: its history, its sounds and its
 6. **Arrive.** At the finish the card celebrates ("You made it", with distance, climb and time)
    and stamps that summit in the **passport**. After a 4 s countdown it opens the place. Any
    input cancels the countdown, so the immersive scene never opens by surprise.
-7. **Step into the place.** The room dissolves into the place's sky and ground. Then a 3D scene
-   made from a photo near the hike's finish settles in at life size, where the photo was taken,
-   facing what the photo is about (on Taishan, the South Gate to Heaven).
+7. **Step into the place.** The room dissolves into the place's sky and ground. Then the place,
+   made from a photo near the hike's finish, settles in at life size around you, at your own eye
+   height, where the photo was taken, facing what the photo is about (on Taishan, the South Gate
+   to Heaven).
    "Back to map" runs it in reverse.
 
 ![Matterhorn timeline: the event card on its pin, grown to show its picture (Then / Now)](img/02-matterhorn-pictures.jpg)
@@ -91,10 +92,11 @@ the viewer's choice. Nothing goes immersive on its own.
   timeline there.
 - **Timelines open turned toward the story.** Each map opens with its summit at the back and the
   lower ground, with its stations and huts, facing the viewer.
-- **Splat or panorama, decided by depth.** A splat made from one photo only shows depth for things
-  close by: leaning 30 cm moves something 100 m away by about 0.2°. Places with a lot of near
-  ground (Taishan, the Eiger, Emeishan) are splats. Places where everything is far away (Rigi,
-  Huangshan, Pilatus Kulm) are panorama spheres, which are sharper and smaller.
+- **Panorama by default, splat only where depth shows.** A splat made from one photo only shows
+  depth for things close by: leaning 30 cm moves something 100 m away by about 0.2°. The two places
+  with the most near ground (Taishan, the Eiger) are splats. The other eight are panorama spheres:
+  compared side by side, the splats of the borderline places broke into visible blobs and showed
+  the photo's outline, while the panoramas are sharp, edgeless and a fraction of the size.
 - **Spatial audio has two modes.** On the map, sounds are objects placed on the terrain (cowbells
   on pastures, temple bells at Taishan) that turn with the map. In a place, the sound surrounds
   the viewer.
@@ -134,7 +136,7 @@ the viewer's choice. Nothing goes immersive on its own.
 | Trails, railways, cableways | Olymp's surveyed routes, OpenStreetMap (© OpenStreetMap contributors, ODbL) |
 | Timelines (10 mountains, 120 events) | Written for the app from published histories; one fictional event (Jin Yong's Huashan contest) is marked as fiction |
 | Historic pictures | Wikimedia Commons, the Met, the Palace Museum, the Appenzell Ausserrhoden cantonal library, Stéphane Passet's 1913 autochromes and others, with every picture credited |
-| Place scenes (10) | Commons photos turned into 3D Gaussian splats with Apple SHARP, or into panoramas, with photographer and licence credited in the app |
+| Place scenes (10) | Commons photos and panoramas, shown as panorama spheres or, at Taishan and the Eiger, turned into 3D Gaussian splats with Apple SHARP, with photographer and licence credited in the app |
 | Soundscapes | Five Commons field recordings made into seamless loops |
 | Walking time, sunset | Swiss Alpine Club rule; NOAA sunset at the trailhead in its local time zone |
 
@@ -146,14 +148,14 @@ the viewer's choice. Nothing goes immersive on its own.
   catalogue and passport. Use cases handle hike playback, story playback, the plan and sunset,
   profile grades, carousel layout and the passport. Compose screens are driven by one
   `ExploreViewModel`.
-- **3D content** is glTF terrain and dioramas built offline from elevation data, plus SPZ splats.
+- **3D content** is glTF terrain and dioramas built offline from elevation data, plus panorama spheres and two SPZ splats.
   It is loaded as Spatial SDK entities in the volume and the Stage.
 - **One window.** The volume, its glass bar, cards and sheets all read one `ExploreViewModel`;
   choosing a waypoint in the plan sheet closes it and moves the hiker there on the map. The place
   opens in its own Stage session.
 - **Offline-first.** Everything ships in the APK; the app needs no network. Most of the size is
-  the 3D scenes, which were trimmed by dropping their least-visible Gaussians and checked side by
-  side.
+  the terrain models and the two splat scenes; the splats were trimmed by dropping their
+  least-visible Gaussians and checked side by side.
 
 ![Summit passport: n of 10, by country](img/06-passport.jpg)
 
@@ -162,8 +164,7 @@ the viewer's choice. Nothing goes immersive on its own.
 - **Validation.** All 9 gates of PICO's workflow validator pass, including install and launch.
   Unit tests cover the use cases and the catalogue.
 - **Tested in the PICO Emulator** (PICO OS 6.1). **It has not been tested on a headset yet.** To
-  check there: scene orientation and colour, frame rate with the shipped scenes (0.76–1.87 M
-  Gaussians), and label legibility over real passthrough.
+  check there: scene orientation and colour, frame rate with the two splat scenes, and label legibility over real passthrough.
 - **Known limits.** Yulong's Spruce Meadow has no scene, because no photo verifiably shows it.
   SDK 6.1.9 has no splat shader, so scene transitions animate transform and opacity only.
 
@@ -174,7 +175,7 @@ the viewer's choice. Nothing goes immersive on its own.
 | V1 (concept lock) | V2 |
 | --- | --- |
 | Carousel, terrain, Play the hike, plan vs sunset | All of V1, with every transition reworked into one continuous motion |
-| Destination splats planned | 10 place scenes (9 hike finishes and one hike start; splats and panoramas), opening in an immersive Stage |
+| Destination splats planned | 10 place scenes (9 hike finishes and one hike start; 8 panoramas and 2 splats), opening in an immersive Stage |
 | One volume | Still one volume, with cards and sheets inside it, plus the immersive place Stage |
 | None | Timelines for all ten mountains, with pictures and Then / Now |
 | None | Summit moment and summit passport |
