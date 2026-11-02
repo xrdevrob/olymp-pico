@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.ui.theme.OlympButtons
@@ -432,7 +433,7 @@ private fun PlacePanel(
         SpatialPopup(
             onDismissRequest = {},
             popupPositionProvider = rememberSpatialPopupPositionProvider(HorizontalPlacement.center(), VerticalPlacement.center()),
-            defaultMinHeight = 0.dp,
+            defaultMinHeight = Dp.Unspecified,
         ) {
             PlacePanelContent(args, enabled, onBack, alternative, onAlternative)
         }
