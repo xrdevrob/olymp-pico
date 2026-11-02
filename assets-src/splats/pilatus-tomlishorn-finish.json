@@ -1,59 +1,18 @@
 {
   "hike": "pilatus-tomlishorn",
   "place": "Tomlishorn",
-  "asset": "splats/pilatus-tomlishorn-finish.spz",
-  "format": "spz",
-  "spzVersion": 3,
-  "bytes": 6403540,
-  "shDegree": 0,
-  "antialiased": false,
-  "gaussians": {
-    "raw": 1179648,
-    "afterPrune": 1137298,
-    "final": 557725
-  },
-  "frame": "RUB (x right, y up, z back = SPZ native); original camera looks along -Z",
+  "asset": "models/pilatus-tomlishorn-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 597824,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
-    "from": "generator camera frame (OpenCV: x right, y down, z forward; SHARP metres)",
-    "formula": "p_asset = scale * (rotation @ p_cam) + translation",
-    "rotation": [
-      [
-        1.0,
-        0.0,
-        0.0
-      ],
-      [
-        0.0,
-        -1.0,
-        0.0
-      ],
-      [
-        0.0,
-        0.0,
-        -1.0
-      ]
-    ],
-    "scale": 0.008128,
-    "translation": [
-      0.00331,
-      -0.20865,
-      2.08278
-    ],
-    "depthRemap": {
-      "nearM": 10.22,
-      "power": 1.0,
-      "capM": 408.9,
-      "farthestBeforeM": 496.9,
-      "farthestAfterM": 387.8,
-      "note": "beyond nearM: d -> nearM*(d/nearM)^power, soft-capped below capM; points move along camera rays, covariances scale alike"
-    },
-    "skyCutM": null
+    "scale": 1.0
   },
   "camera": {
     "position": [
-      0.0033,
-      -0.2087,
-      2.0828
+      0.0,
+      0.0,
+      0.0
     ],
     "forward": [
       0.0,
@@ -64,85 +23,36 @@
       0.0,
       1.0,
       0.0
-    ],
-    "verticalFovDeg": 26.99,
-    "horizontalFovDeg": 39.6
-  },
-  "contentBounds": {
-    "min": [
-      -1.0476,
-      -0.5,
-      -0.9744
-    ],
-    "max": [
-      1.0476,
-      0.5,
-      0.9744
-    ],
-    "note": "opacity-weighted 1-99 % extent"
-  },
-  "fullBounds": {
-    "min": [
-      -1.0839999914169312,
-      -0.8417999744415283,
-      -0.9990000128746033
-    ],
-    "max": [
-      1.090499997138977,
-      0.5320000052452087,
-      2.0322999954223633
     ]
   },
-  "merge": {
-    "cellRad": 0.000291,
-    "nearRefM": 180.24
-  },
-  "params": {
-    "alphaMin": 0.04,
-    "nearQuantile": 0.05,
-    "depthPower": 1.0,
-    "farMaxFactor": 40.0,
-    "nearCropQuantile": 0.0,
-    "hiddenVisibility": 0.0,
-    "sky": "keep",
-    "skyQuantile": 0.97,
-    "pitchDeg": 0.0,
-    "rollDeg": 0.0,
-    "budgetKB": 12000,
-    "spzVersion": 3,
-    "nearGamma": 0.5,
-    "detailPower": 0.5,
-    "depthStep": 0.06,
-    "spreadBoost": 4.0,
-    "alphaGain": 1.5,
-    "maxCellFactor": 4.0,
-    "radialKeep": 0.3,
-    "frameMargin": 0.02,
-    "edgeFeather": 0.07
-  },
-  "generator": {
-    "generator": "sharp",
-    "checkpoint": "sharp_2572gikvuh.pt",
-    "focalPx": 8000.0,
-    "imageSize": [
-      5760,
-      3840
-    ]
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "photo",
+    "photoCamera": {
+      "position": [
+        0.0033,
+        -0.2087,
+        2.0828
+      ],
+      "forward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verticalFovDeg": 26.99,
+      "horizontalFovDeg": 39.6
+    }
   },
   "credit": {
     "title": "File:Pilatus Tomlishorn.jpg",
     "author": "Paradise Chronicle",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
-  },
-  "dome": {
-    "asset": "models/pilatus-tomlishorn-dome.glb",
-    "radiusM": 600.0
-  },
-  "slim": {
-    "dropShare": 0.25,
-    "from": 743633,
-    "metric": "opacity x on-screen area from the viewpoint",
-    "edgeCrop": 0.1
   }
 }

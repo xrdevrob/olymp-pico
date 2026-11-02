@@ -72,13 +72,13 @@
          0.5046
         ],
         "splat": {
-         "asset": "splats/matterhorn-hoernliweg-finish.spz",
-         "format": "spz",
+         "asset": "models/matterhorn-hoernliweg-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
-           -0.012,
-           -0.5476,
-           1.0647
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -86,8 +86,7 @@
            -0.9613
           ]
          },
-         "metresPerUnit": 199.481,
-         "dome": "models/matterhorn-hoernliweg-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
           "title": "File:Hörnli Hut - Matterhorn.jpg",
           "author": "Tiia Monto",
@@ -7216,13 +7215,13 @@
          0.4984
         ],
         "splat": {
-         "asset": "splats/pilatus-tomlishorn-finish.spz",
-         "format": "spz",
+         "asset": "models/pilatus-tomlishorn-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
-           0.0033,
-           -0.2087,
-           2.0828
+           0.0,
+           0.0,
+           0.0
           ],
           "forward": [
            0.0,
@@ -7230,8 +7229,7 @@
            -1.0
           ]
          },
-         "metresPerUnit": 123.031,
-         "dome": "models/pilatus-tomlishorn-dome.glb",
+         "metresPerUnit": 1.0,
          "credit": {
           "title": "File:Pilatus Tomlishorn.jpg",
           "author": "Paradise Chronicle",
@@ -12012,8 +12010,8 @@
          0.3987
         ],
         "splat": {
-         "asset": "splats/saentis-tierwis-finish.spz",
-         "format": "spz",
+         "asset": "models/saentis-tierwis-finish-pano.glb",
+         "format": "panorama",
          "camera": {
           "position": [
            0.0,
