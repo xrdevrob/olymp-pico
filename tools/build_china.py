@@ -48,7 +48,7 @@ HIGHWAY_COST = {
     "cycleway": 1.5, "road": 2.5, "tertiary": 3.0, "secondary": 4.0, "primary": 5.0, "via_ferrata": 1.2,
 }
 MAX_GAP_M = 25.0
-CLOSED_NAME = re.compile(r"关闭|封闭|closed", re.I)
+CLOSED_NAME = re.compile(r"关闭|封闭|通行止|閉鎖|closed", re.I)
 
 
 @dataclass

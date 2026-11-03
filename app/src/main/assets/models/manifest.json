@@ -588,5 +588,280 @@
         "baseOffset": 0.008
       }
     }
+  },
+  {
+    "id": "fuji-yoshida-trail",
+    "mountain": "Fuji",
+    "mountainZh": "富士山",
+    "hikeName": "Fuji · Yoshida Trail",
+    "region": "Yamanashi, Japan",
+    "summitMeters": 3776,
+    "distanceKm": 7.72,
+    "ascentM": 1511,
+    "descentM": 53,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "fuji-yoshida-trail-landscape-terrain.glb",
+        "puckFile": "fuji-yoshida-trail-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 27320,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.1423,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.093,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        9000.0,
+        9000.0
+      ],
+      "landscape": {
+        "scale": 5.5556e-05,
+        "verticalScale": 5.5556e-05,
+        "minElevation": 1474.993293064,
+        "baseOffset": 0.015,
+        "vertices": 13149
+      },
+      "puck": {
+        "scale": 1.7778e-05,
+        "verticalScale": 3.722e-05,
+        "minElevation": 1482.670155487,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "takao-trail-1",
+    "mountain": "Takao",
+    "mountainZh": "高尾山",
+    "hikeName": "Takao · Trail 1",
+    "region": "Tokyo, Japan",
+    "summitMeters": 599,
+    "distanceKm": 4.75,
+    "ascentM": 440,
+    "descentM": 37,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "takao-trail-1-landscape-terrain.glb",
+        "puckFile": "takao-trail-1-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 27320,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.06597,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.093,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        4200.0,
+        4200.0
+      ],
+      "landscape": {
+        "scale": 0.000119048,
+        "verticalScale": 0.000119048,
+        "minElevation": 173.618505129,
+        "baseOffset": 0.015,
+        "vertices": 13149
+      },
+      "puck": {
+        "scale": 3.8095e-05,
+        "verticalScale": 0.00019819,
+        "minElevation": 173.674019206,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "tateyama-murodo-oyama",
+    "mountain": "Tateyama",
+    "mountainZh": "立山",
+    "hikeName": "Tateyama · Murodō to Oyama",
+    "region": "Toyama, Japan",
+    "summitMeters": 3003,
+    "distanceKm": 2.74,
+    "ascentM": 550,
+    "descentM": 2,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "tateyama-murodo-oyama-landscape-terrain.glb",
+        "puckFile": "tateyama-murodo-oyama-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 27320,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.12972,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.093,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        4200.0,
+        4200.0
+      ],
+      "landscape": {
+        "scale": 0.000119048,
+        "verticalScale": 0.000119048,
+        "minElevation": 2040.343807499,
+        "baseOffset": 0.015,
+        "vertices": 13149
+      },
+      "puck": {
+        "scale": 3.8095e-05,
+        "verticalScale": 8.841e-05,
+        "minElevation": 2040.343807499,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "misen-daishoin-route",
+    "mountain": "Misen",
+    "mountainZh": "弥山",
+    "hikeName": "Misen · Daishōin Route",
+    "region": "Hiroshima, Japan",
+    "summitMeters": 535,
+    "distanceKm": 2.6,
+    "ascentM": 499,
+    "descentM": 14,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "misen-daishoin-route-landscape-terrain.glb",
+        "puckFile": "misen-daishoin-route-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 27320,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.08793,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.093,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        3600.0,
+        3600.0
+      ],
+      "landscape": {
+        "scale": 0.000138889,
+        "verticalScale": 0.000138889,
+        "minElevation": 0.0,
+        "baseOffset": 0.015,
+        "vertices": 13149
+      },
+      "puck": {
+        "scale": 4.4444e-05,
+        "verticalScale": 0.000161874,
+        "minElevation": 0.0,
+        "baseOffset": 0.008
+      }
+    }
+  },
+  {
+    "id": "asahidake-sugatami",
+    "mountain": "Asahidake",
+    "mountainZh": "旭岳",
+    "hikeName": "Asahidake · from Sugatami",
+    "region": "Hokkaido, Japan",
+    "summitMeters": 2291,
+    "distanceKm": 2.88,
+    "ascentM": 688,
+    "descentM": 1,
+    "styles": [
+      {
+        "id": "terrain",
+        "landscapeFile": "asahidake-sugatami-landscape-terrain.glb",
+        "puckFile": "asahidake-sugatami-puck-terrain.glb",
+        "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
+        "landscapeTriangles": 27320,
+        "puckTriangles": 15120
+      }
+    ],
+    "landscapeSizeMeters": [
+      0.5,
+      0.1295,
+      0.5
+    ],
+    "puckSizeMeters": [
+      0.16,
+      0.093,
+      0.16
+    ],
+    "frame": {
+      "zSign": -1.0,
+      "northXZ": [
+        0.0,
+        -1.0
+      ],
+      "tileMeters": [
+        4600.0,
+        4600.0
+      ],
+      "landscape": {
+        "scale": 0.000108696,
+        "verticalScale": 0.000108696,
+        "minElevation": 1232.306160285,
+        "baseOffset": 0.015,
+        "vertices": 13149
+      },
+      "puck": {
+        "scale": 3.4783e-05,
+        "verticalScale": 8.0876e-05,
+        "minElevation": 1232.306160285,
+        "baseOffset": 0.008
+      }
+    }
   }
 ]

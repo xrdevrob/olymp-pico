@@ -1,9 +1,10 @@
-"""Download and cache the raw inputs for the China hikes (used by build_china.py).
+"""Download and cache the raw inputs for the China and Japan hikes (used by build_china.py and
+build_japan.py).
 
 Run:  uv run --project tools python tools/china_fetch.py [--force]
 
-  * Copernicus DEM GLO-30 1x1 degree COG tiles from the public AWS bucket
-    -> assets-src/raw/dem/<tile>.tif
+  * Copernicus DEM GLO-30 1x1 degree COG tiles from the public AWS bucket (new tiles: only the
+    window around the area) -> assets-src/raw/dem/<tile>.tif
   * OpenStreetMap extract per mountain from the Overpass API (walkable highways with geometry,
     named features, route=hiking relations) -> assets-src/raw/osm/<mountain>.json
 
@@ -21,10 +22,15 @@ import urllib.parse
 import subprocess
 from pathlib import Path
 
+import rasterio
+from rasterio.windows import from_bounds
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "assets-src" / "raw"
 USER_AGENT = "olymp-pico-asset-pipeline/0.1 (offline asset build; low volume)"
 DEM_URL = "https://copernicus-dem-30m.s3.amazonaws.com/{name}/{name}.tif"
+# Margin (degrees) read around an area's bounding box when only a window of a DEM tile is fetched.
+DEM_MARGIN_DEG = 0.03
 OVERPASS = [
     "https://overpass-api.de/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -37,6 +43,12 @@ OSM_BBOX = {
     "huashan": (34.44, 110.03, 34.54, 110.13),
     "emeishan": (29.48, 103.28, 29.59, 103.40),
     "yulong-xueshan": (27.03, 100.12, 27.24, 100.30),
+    # Japan (build_japan.py)
+    "fuji": (35.33, 138.70, 35.42, 138.79),
+    "takao": (35.615, 139.225, 35.645, 139.28),
+    "tateyama": (36.55, 137.57, 36.60, 137.64),
+    "misen": (34.27, 132.30, 34.30, 132.335),
+    "asahidake": (43.64, 142.79, 43.68, 142.87),
 }
 
 HIGHWAYS = ("path|footway|steps|track|pedestrian|bridleway|service|unclassified|residential|tertiary|"
@@ -64,13 +76,28 @@ def http_get(url: str, data: bytes | None = None, timeout: int = 600) -> bytes:
     return subprocess.run(cmd + [url], input=data, capture_output=True, check=True).stdout
 
 
-def fetch_dem(name: str, force: bool) -> Path:
+def fetch_dem(name: str, bbox: tuple[float, float, float, float], force: bool) -> Path:
+    """The tile's cached GeoTIFF. A new download reads only the window around [bbox] (plus a margin)
+    over HTTP ranges, since the tiles are cloud-optimised; the China tiles were cached whole."""
     path = RAW / "dem" / f"{name}.tif"
     if path.exists() and not force:
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    print(f"downloading {name} ...", flush=True)
-    path.write_bytes(http_get(DEM_URL.format(name=name)))
+    print(f"reading {name} around {bbox} ...", flush=True)
+    s, w, n, e = bbox
+    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"):
+        with rasterio.open("/vsicurl/" + DEM_URL.format(name=name)) as src:
+            b = src.bounds
+            win = from_bounds(max(w - DEM_MARGIN_DEG, b.left), max(s - DEM_MARGIN_DEG, b.bottom),
+                              min(e + DEM_MARGIN_DEG, b.right), min(n + DEM_MARGIN_DEG, b.top),
+                              src.transform).round_offsets().round_lengths()
+            arr = src.read(1, window=win)
+            profile = {**src.profile, "driver": "GTiff", "width": arr.shape[1], "height": arr.shape[0],
+                       "transform": src.window_transform(win), "tiled": False, "compress": "deflate"}
+            profile.pop("blockxsize", None)
+            profile.pop("blockysize", None)
+    with rasterio.open(path, "w", **profile) as dst:
+        dst.write(arr, 1)
     return path
 
 
@@ -123,7 +150,7 @@ def main() -> None:
     args = parser.parse_args()
     for m in args.mountains:
         for name in dem_tiles_for(OSM_BBOX[m]):
-            print(fetch_dem(name, args.force))
+            print(fetch_dem(name, OSM_BBOX[m], args.force))
         print(fetch_osm(m, args.force))
 
 

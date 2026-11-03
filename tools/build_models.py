@@ -62,6 +62,11 @@ HIKES = {
     "huashan-north-to-west-peak": ("Huashan", "华山", 2155, ("terrain",)),
     "emeishan-golden-summit": ("Emeishan", "峨眉山", 3099, ("terrain",)),
     "yulong-xueshan-spruce-meadow": ("Yulong Xueshan", "玉龙雪山", 5596, ("terrain",)),
+    "fuji-yoshida-trail": ("Fuji", "富士山", 3776, ("terrain",)),
+    "takao-trail-1": ("Takao", "高尾山", 599, ("terrain",)),
+    "tateyama-murodo-oyama": ("Tateyama", "立山", 3003, ("terrain",)),
+    "misen-daishoin-route": ("Misen", "弥山", 535, ("terrain",)),
+    "asahidake-sugatami": ("Asahidake", "旭岳", 2291, ("terrain",)),
 }
 
 LANDSCAPE_SIZE = 0.50      # m, larger horizontal side
@@ -191,6 +196,8 @@ HYPSO_STOPS = [
 ]
 TINT_SHIFT_M = {"emeishan-golden-summit": 500, "yulong-xueshan-spruce-meadow": 1600}
 ROCK = np.array([172, 164, 154], np.float64)
+SEA = np.array([150, 182, 204], np.float64)
+SEA_LEVEL_M = 1.0
 CONTOUR_COLOR = np.array([92, 74, 56], np.float64)
 # Light directions: azimuth (deg clockwise from north), altitude (deg), weight. NW key light plus
 # softer W and N fills (multi-directional hillshade), so slopes facing away are not crushed to black.
@@ -263,6 +270,13 @@ def relief_image(h: dict, crop: tuple[float, float, float, float], size: int, co
             spacing = interval / g                                             # pixels between lines
             a *= np.clip((spacing - 2.5) / 3.0, 0, 1)                          # fade where lines would merge
             col = col * (1 - a[..., None]) + CONTOUR_COLOR * a[..., None]
+
+    # Sea (GLO-30 has the sea surface at 0 m): water blue, its edge smoothed over about a DEM cell so
+    # the shore is not stair-stepped along the 30 m cells.
+    cell = h["width"] / (cols - 1)
+    wet = gaussian_filter((E < SEA_LEVEL_M).astype(np.float64), sigma=max(1.0, cell / px_x))
+    sea = np.clip((wet - 0.35) / 0.3, 0, 1)[..., None]
+    col = col * (1 - sea) + SEA * sea
 
     return Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
 
