@@ -1,0 +1,47 @@
+{
+  "hike": "misen-daishoin-route",
+  "place": "Misen summit",
+  "asset": "models/misen-daishoin-route-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 1243736,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
+  "transform": {
+    "scale": 1.0
+  },
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "strip",
+    "strips": [
+      {
+        "title": "File:Panorama View from Miyajima.jpg",
+        "hfovDeg": 345.0,
+        "horizon": 0.45,
+        "lonDeg": 0.0
+      }
+    ]
+  },
+  "credit": {
+    "title": "File:Panorama View from Miyajima.jpg",
+    "author": "Ningyou",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Panorama_View_from_Miyajima.jpg"
+  }
+}

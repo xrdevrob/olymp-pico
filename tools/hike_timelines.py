@@ -1681,4 +1681,576 @@ TIMELINES = {
             "https://whc.unesco.org/en/list/1418/",
         ],
     },
+    "asahidake-sugatami": {
+        "id": "asahidake-history",
+        "titleEn": "Asahidake: the gods' playground",
+        "titleZh": "旭岳：众神的游乐场",
+        "creditEn": "From the histories of Asahidake, Daisetsuzan and its explorers",
+        "creditZh": "据旭岳、大雪山及其探险者史料改写",
+        "osm": "asahidake-sugatami",
+        "places": {
+            "jigokudani": (43.6628, 142.8434),   # the Jigokudani explosion crater above the trail
+            "vents": (43.6630, 142.8460),        # the fumaroles below the summit
+            "pond": (43.6614, 142.8333),         # Sugatami pond
+            "onsen": (43.6487, 142.7867),        # Asahidake Onsen, off the map to the west
+        },
+        "events": [
+            {
+                "year": -800, "place": "jigokudani",
+                "dateEn": "About 800 BCE", "dateZh": "约公元前 800 年",
+                "titleEn": "The mountain blows open", "titleZh": "火山侧翼炸开",
+                "bodyEn": "About 2,800 years ago a great steam explosion tears open the west flank. It leaves "
+                          "the horseshoe-shaped Jigokudani crater, which still steams above the trail.",
+                "bodyZh": "约 2,800 年前，一次大规模水蒸气爆发炸开了旭岳西侧山体，形成马蹄形的地狱谷爆裂火口，"
+                          "如今仍在登山道上方冒着蒸汽。",
+                "image": ("asahidake-jigokudani", "Jigokudani crater seen from Asahidake", "从旭岳俯瞰地狱谷火口"),
+                "pins": [("jigokudani", "place", "Jigokudani", "地狱谷")],
+            },
+            {
+                "year": 1500, "place": "summit",
+                "dateEn": "Ainu times", "dateZh": "阿伊努时代",
+                "titleEn": "Playground of the gods", "titleZh": "众神的游乐场",
+                "bodyEn": "The Ainu call these mountains Kamui Mintara, the playground of the gods, and the "
+                          "Ainu of the upper Ishikari have their own names for the range.",
+                "bodyZh": "阿伊努人把这片群山称为 Kamui Mintara，意为“众神的游乐场”；上川一带的阿伊努人还为"
+                          "山脉取了自己的名字。",
+                "image": ("asahidake-daisetsuzan", "The Daisetsuzan peaks from Asahidake", "从旭岳眺望大雪山群峰"),
+            },
+            {
+                "year": 1739, "place": "vents",
+                "dateEn": "About 250 years ago", "dateZh": "约 250 年前",
+                "titleEn": "The last eruption", "titleZh": "最近一次喷发",
+                "bodyEn": "Ash layers record a small steam-driven eruption, the most recent known. No one "
+                          "wrote it down; the mountain kept its own record in the soil.",
+                "bodyZh": "火山灰层记录了一次小型水蒸气喷发，是已知最近的一次。没有人记下它，山体把这段历史"
+                          "留在了土层里。",
+                "image": ("asahidake-fumaroles", "Fumaroles below the summit, behind Sugatami pond", "姿见池后方山顶下的喷气孔"),
+                "pins": [("vents", "place", "Fumaroles", "喷气孔")],
+            },
+            {
+                "year": 1858, "place": "summit",
+                "dateEn": "1858", "dateZh": "1858 年",
+                "titleEn": "Matsuura maps the interior", "titleZh": "松浦武四郎深入内陆",
+                "bodyEn": "Guided by Ainu elders, the explorer Matsuura Takeshirō travels inland towards "
+                          "Tokachi. His journal records this peak as Ishikaridake.",
+                "bodyZh": "探险家松浦武四郎在阿伊努长者引导下深入内陆前往十胜，他的《十胜日志》把这座山记为"
+                          "“石狩岳”。",
+            },
+            {
+                "year": 1888, "place": "summit",
+                "dateEn": "21 September 1888", "dateZh": "1888 年 9 月 21 日",
+                "titleEn": "The first snow on record", "titleZh": "首次初冠雪记录",
+                "bodyEn": "Observers note the first snow on the peak, beginning one of Japan's longest records "
+                          "of first snow. The earliest ever falls on 6 September 1925.",
+                "bodyZh": "观测者记下山顶的初冠雪，由此开始了日本历史最长的初冠雪记录之一。最早的一次出现在"
+                          "1925 年 9 月 6 日。",
+            },
+            {
+                "year": 1910, "place": "summit",
+                "dateEn": "1910", "dateZh": "1910 年",
+                "titleEn": "Named Asahidake", "titleZh": "定名旭岳",
+                "bodyEn": "After decades of shifting names, the peak is fixed as Asahidake, the morning-sun "
+                          "peak, the highest point of Hokkaido at 2,291 m.",
+                "bodyZh": "这座山几十年间名称多变，最终定名为旭岳，意为“旭日之峰”，是北海道最高点，"
+                          "海拔 2,291 米。",
+            },
+            {
+                "year": 1914, "place": "onsen",
+                "dateEn": "1914", "dateZh": "1914 年",
+                "titleEn": "A hot spring", "titleZh": "发现温泉",
+                "bodyEn": "Akutsu Keikichi from Asahikawa finds hot water at the foot of the mountain. The spa, "
+                          "Asahidake Onsen since 1982, becomes the gateway to the peak.",
+                "bodyZh": "旭川人阿久津启吉在山脚发现温泉。这处温泉 1982 年起名为旭岳温泉，成为登山的门户。",
+                "image": ("asahidake-onsen", "Asahidake Onsen at the foot of the mountain", "山脚下的旭岳温泉"),
+            },
+            {
+                "year": 1921, "place": "summit",
+                "dateEn": "August 1921", "dateZh": "1921 年 8 月",
+                "titleEn": "Ōmachi Keigetsu's traverse", "titleZh": "大町桂月纵走",
+                "bodyEn": "The writer Ōmachi Keigetsu crosses the range from Sōunkyō to Asahidake: climb Fuji to "
+                          "know height, he writes, climb Daisetsuzan to know vastness.",
+                "bodyZh": "作家大町桂月从层云峡纵走到旭岳。他写道：登富士山方知山之高，登大雪山方知山之大。",
+                "image": ("asahidake-omachi", "The writer Ōmachi Keigetsu", "作家大町桂月"),
+            },
+            {
+                "year": 1922, "place": "summit",
+                "dateEn": "January 1922", "dateZh": "1922 年 1 月",
+                "titleEn": "The first winter ascent", "titleZh": "首次冬季登顶",
+                "bodyEn": "Five students of the Hokkaido Imperial University ski club climb from the hot spring "
+                          "and make the first winter ascent of Hokkaido's highest peak.",
+                "bodyZh": "北海道帝国大学滑雪部的五名学生从温泉出发，首次在冬季登上北海道最高峰。",
+            },
+            {
+                "year": 1934, "place": "pond",
+                "dateEn": "4 December 1934", "dateZh": "1934 年 12 月 4 日",
+                "titleEn": "A national park", "titleZh": "国家公园",
+                "bodyEn": "Daisetsuzan becomes a national park of 2,268 km², Japan's largest until 2024. In "
+                          "1977 it is made a Special Natural Monument for its alpine flora.",
+                "bodyZh": "大雪山被定为国家公园，面积 2,268 平方公里，直到 2024 年一直是日本最大的国家公园。"
+                          "1977 年，它因高山植物被定为特别天然纪念物。",
+                "image": ("asahidake-pond", "Sugatami pond and the steaming peak", "姿见池与冒着蒸汽的山峰"),
+                "pins": [("pond", "place", "Sugatami pond", "姿见池")],
+            },
+            {
+                "year": 1967, "place": "start",
+                "dateEn": "1967", "dateZh": "1967 年",
+                "titleEn": "The ropeway opens", "titleZh": "索道开通",
+                "bodyEn": "A ropeway lifts walkers from 1,100 m to Sugatami at 1,600 m in about ten minutes. "
+                          "It is renewed with new cabins in 2000.",
+                "bodyZh": "索道开通，约十分钟就能把游客从海拔 1,100 米送到 1,600 米的姿见站。2000 年更换了"
+                          "新车厢。",
+                "routes": ["ropeway"],
+                "image": ("asahidake-ropeway", "The Asahidake Ropeway", "旭岳索道"),
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "From Sugatami to the top", "titleZh": "从姿见到山顶",
+                "bodyEn": "The path passes Sugatami pond and the steaming vents, watched by seismometers and "
+                          "cameras. Pikas whistle on the scree; autumn comes here first.",
+                "bodyZh": "登山道经过姿见池和冒着蒸汽的喷气孔，这里有地震仪和摄像机监测。鼠兔在碎石坡上鸣叫，"
+                          "秋天总是最早来到这里。",
+                "image": ("asahidake-pika", "An Ezo pika", "虾夷鼠兔"),
+            },
+        ],
+        "sources": [
+            "https://ja.wikipedia.org/wiki/%E6%97%AD%E5%B2%B3",
+            "https://en.wikipedia.org/wiki/Asahidake",
+            "https://ja.wikipedia.org/wiki/%E5%A4%A7%E9%9B%AA%E5%B1%B1",
+            "https://ja.wikipedia.org/wiki/%E6%97%AD%E5%B2%B3%E6%B8%A9%E6%B3%89",
+            "https://en.wikipedia.org/wiki/Daisetsuzan_National_Park",
+            "https://www.env.go.jp/en/nature/nps/park/daisetsu/index.html",
+            "https://www.data.jma.go.jp/stats/data/mdrr/fsn_cap/records/104.html",
+            "https://www.mlit.go.jp/tagengo-db/en/R3-00252.html",
+        ],
+    },
+    "misen-daishoin-route": {
+        "id": "misen-history",
+        "titleEn": "Misen: the island's holy mountain",
+        "titleZh": "弥山：圣岛之山",
+        "creditEn": "From the histories of Itsukushima, Daishō-in and Misen",
+        "creditZh": "据严岛、大圣院与弥山史料改写",
+        "osm": "misen-daishoin-route",
+        "places": {
+            "shrine": (34.2959, 132.3198),       # Itsukushima shrine, over the tide
+            "torii": (34.2961, 132.3189),        # the great torii in the bay
+            "miyao": (34.2985, 132.3235),        # Miyao Castle by the pier, 1555
+            "forest": (34.2895, 132.3215),       # the primeval forest on the north slope
+            "shishiiwa": (34.2791, 132.3251),    # Shishiiwa, the ropeway's top station
+        },
+        "events": [
+            {
+                "year": 593, "place": "shrine",
+                "dateEn": "593 (tradition)", "dateZh": "593 年（相传）",
+                "titleEn": "A shrine on the tide", "titleZh": "潮上神社",
+                "bodyEn": "Tradition dates the first shrine on Itsukushima to 593. The whole island is held "
+                          "sacred, so the shrine is built over the water.",
+                "bodyZh": "相传严岛最早的神社建于 593 年。整座岛被视为神圣之地，因此神社建在海面之上。",
+                "image": ("misen-hiroshige", "Itsukushima in Aki Province, Hiroshige", "歌川广重《安艺严岛》"),
+                "pins": [("shrine", "place", "Itsukushima shrine", "严岛神社")],
+            },
+            {
+                "year": 806, "place": "summit",
+                "dateEn": "806", "dateZh": "806 年",
+                "titleEn": "Kūkai opens Misen", "titleZh": "空海开山",
+                "bodyEn": "Kūkai, founder of Shingon Buddhism, is said to train on Misen and found Daishō-in. "
+                          "The fire of his rite becomes a flame that has burned ever since.",
+                "bodyZh": "相传真言宗开祖空海在弥山修行，并创建大圣院。他修法的火焰从此一直燃烧至今。",
+                "image": ("misen-kukai", "Kūkai, a 14th-century portrait", "空海像，14 世纪"),
+            },
+            {
+                "year": 1168, "place": "shrine",
+                "dateEn": "About 1168", "dateZh": "约 1168 年",
+                "titleEn": "Kiyomori's sea palace", "titleZh": "平清盛的海上宫殿",
+                "bodyEn": "Taira no Kiyomori gives the shrine its present form and makes it his clan's "
+                          "shrine. A gate has stood in the water here ever since.",
+                "bodyZh": "平清盛奠定了神社今天的格局，并将其作为平氏的家族神社。从那时起，这里的海中一直立着"
+                          "鸟居。",
+                "image": ("misen-kiyomori", "Taira no Kiyomori", "平清盛像"),
+            },
+            {
+                "year": 1555, "place": "miyao",
+                "dateEn": "1555", "dateZh": "1555 年",
+                "titleEn": "The Battle of Itsukushima", "titleZh": "严岛之战",
+                "bodyEn": "Mōri Motonari lures Sue Harukata's far larger army onto the island and lands behind "
+                          "it in a storm. The blood-soaked soil is carried away to cleanse the island.",
+                "bodyZh": "毛利元就把陶晴贤的大军诱上岛，趁暴风雨从背后登陆奇袭。战后，染血的泥土被运走，以洁净"
+                          "这座神圣之岛。",
+                "image": ("misen-battle", "The Battle of Itsukushima, Utagawa Sadahide, about 1850", "歌川贞秀《严岛之战》，约 1850 年"),
+            },
+            {
+                "year": 1875, "place": "torii",
+                "dateEn": "1875", "dateZh": "1875 年",
+                "titleEn": "Today's great torii", "titleZh": "今日的大鸟居",
+                "bodyEn": "The great torii that stands in the bay today is raised. At high tide it seems to "
+                          "float; at low tide you can walk out to it.",
+                "bodyZh": "如今矗立在海湾中的大鸟居建成。涨潮时它仿佛漂浮在海上，退潮时可以步行走到它跟前。",
+                "image": ("misen-torii", "The great torii", "大鸟居"),
+                "pins": [("torii", "place", "Great torii", "大鸟居")],
+            },
+            {
+                "year": 1905, "place": "start",
+                "dateEn": "About 1905", "dateZh": "约 1905 年",
+                "titleEn": "Itō's view from the top", "titleZh": "伊藤博文赞山顶",
+                "bodyEn": "Itō Hirobumi, Japan's first prime minister, says the worth of this famous view lies "
+                          "at the summit. His gift pays to repair the trail up from Daishō-in.",
+                "bodyZh": "日本首任首相伊藤博文称，这一名胜的真正价值在于山顶的眺望。他的捐款修缮了从大圣院上山"
+                          "的登山道。",
+                "image": ("misen-daishoin", "Daishō-in temple", "大圣院"),
+            },
+            {
+                "year": 1929, "place": "forest",
+                "dateEn": "1929", "dateZh": "1929 年",
+                "titleEn": "A protected forest", "titleZh": "原始林受保护",
+                "bodyEn": "Misen's primeval forest on the north slope is made a Natural Monument. Fir and "
+                          "hemlock grow here beside warm-climate evergreens.",
+                "bodyZh": "弥山北坡的原始林被指定为国家天然纪念物。冷杉、铁杉在这里与暖地常绿树共生。",
+                "pins": [("forest", "place", "Primeval forest", "原始林")],
+            },
+            {
+                "year": 1959, "place": "shishiiwa",
+                "dateEn": "1959", "dateZh": "1959 年",
+                "titleEn": "The ropeway opens", "titleZh": "缆车开通",
+                "bodyEn": "The Miyajima Ropeway climbs from Momijidani to Shishiiwa. From its top station the "
+                          "summit is about 30 minutes on foot.",
+                "bodyZh": "宫岛缆车开通，从红叶谷通到狮子岩。从山上站步行约 30 分钟即可登顶。",
+                "routes": ["ropeway", "ropeway-shishiiwa"],
+                "image": ("misen-ropeway", "A ropeway car on the Shishiiwa line", "狮子岩线缆车"),
+                "pins": [("shishiiwa", "place", "Shishiiwa station", "狮子岩站")],
+            },
+            {
+                "year": 1964, "place": "finish",
+                "dateEn": "1 August 1964", "dateZh": "1964 年 8 月 1 日",
+                "titleEn": "A flame for Hiroshima", "titleZh": "点燃和平之火",
+                "bodyEn": "Fire from Misen's eternal flame helps light the Flame of Peace in Hiroshima. It is to "
+                          "burn until every nuclear weapon is gone.",
+                "bodyZh": "弥山不灭之火参与点燃了广岛的和平之火。它将一直燃烧，直到所有核武器被废除。",
+                "image": ("misen-peace-flame", "The Flame of Peace, Hiroshima", "广岛和平之火"),
+            },
+            {
+                "year": 1996, "place": "shrine",
+                "dateEn": "1996", "dateZh": "1996 年",
+                "titleEn": "World Heritage", "titleZh": "世界遗产",
+                "bodyEn": "Itsukushima Shrine is listed as World Heritage, with Misen's primeval forest; the "
+                          "rest of the mountain is its buffer zone.",
+                "bodyZh": "严岛神社列入世界遗产，范围包括弥山原始林，山体其余部分为缓冲区。",
+            },
+            {
+                "year": 2013, "place": "finish",
+                "dateEn": "2013", "dateZh": "2013 年",
+                "titleEn": "A new observatory", "titleZh": "新观景台",
+                "bodyEn": "The summit observatory is rebuilt in timber. Its decks look out over the islands of "
+                          "the Inland Sea.",
+                "bodyZh": "山顶观景台以木材重建，平台俯瞰濑户内海诸岛。",
+                "image": ("misen-observatory", "The summit observatory", "山顶观景台"),
+            },
+            {
+                "year": 2026, "place": "finish",
+                "dateEn": "20 May 2026", "dateZh": "2026 年 5 月 20 日",
+                "titleEn": "The Reikadō burns", "titleZh": "灵火堂焚毁",
+                "bodyEn": "The hall of the eternal flame near the summit burns down, as it did in 2005. Monks "
+                          "carry the flame out safely, and the temple plans to rebuild.",
+                "bodyZh": "山顶附近供奉不灭之火的灵火堂被烧毁，2005 年也曾遭火灾。僧人将不灭之火安全移出，寺方"
+                          "计划重建。",
+                "image": ("misen-reikado", "The Reikadō in 2015, before the fire", "2015 年的灵火堂（焚毁前）"),
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "The Daishōin route", "titleZh": "大圣院路线",
+                "bodyEn": "The trail climbs stone steps from the temple past Dainichidō to the granite summit, "
+                          "90 to 120 minutes up. Deer and boulders line the way.",
+                "bodyZh": "步道从寺院出发，沿石阶经大日堂登上花岗岩山顶，上山约需 90 至 120 分钟。沿途可见"
+                          "鹿群和巨石。",
+                "image": ("misen-summit", "The summit of Misen", "弥山山顶"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Misen",
+            "https://ja.wikipedia.org/wiki/%E5%BC%A5%E5%B1%B1_(%E5%BA%83%E5%B3%B6%E7%9C%8C)",
+            "https://en.wikipedia.org/wiki/Daish%C5%8D-in",
+            "https://en.wikipedia.org/wiki/Itsukushima_Shrine",
+            "https://en.wikipedia.org/wiki/Battle_of_Miyajima",
+            "https://online.bunka.go.jp/heritages/detail/191682",
+            "https://www.mlit.go.jp/tagengo-db/R1-00543.html",
+            "https://gethiroshima.com/news/mt-misens-reikado-hall-destroyed-by-fire/",
+        ],
+    },
+    "tateyama-murodo-oyama": {
+        "id": "tateyama-history",
+        "titleEn": "Tateyama: the holy mountain",
+        "titleZh": "立山：灵山",
+        "creditEn": "From the histories of Tateyama, its pilgrims and the Alpine Route",
+        "creditZh": "据立山及其朝圣者与阿尔卑斯路线史料改写",
+        "osm": "tateyama-murodo-oyama",
+        "places": {
+            "zara": (36.5479, 137.5998),         # the Zara pass, south of the map
+            "ashikuraji": (36.5831, 137.3925),   # Ashikuraji village, at the foot, off the map
+            "jigokudani": (36.5844, 137.5947),   # Jigokudani, the steaming 'hell valley'
+            "kurobe": (36.5664, 137.6614),       # the Kurobe Dam, east of the range
+        },
+        "events": [
+            {
+                "year": 701, "place": "summit",
+                "dateEn": "701 (legend)", "dateZh": "701 年（传说）",
+                "titleEn": "The bear and the white hawk", "titleZh": "白鹰与熊",
+                "bodyEn": "Young Saeki no Ariyori follows a white hawk and a wounded bear into a cave, where the "
+                          "bear becomes Amida Buddha. He opens Tateyama, one of Japan's three holy mountains.",
+                "bodyZh": "传说青年佐伯有赖追随一只白鹰和一头受伤的熊进入洞窟，熊竟化为阿弥陀佛。他由此开辟了"
+                          "日本三灵山之一的立山。",
+                "image": ("tateyama-shrine", "Oyama Shrine's summit hall", "雄山神社峰本社"),
+            },
+            {
+                "year": 1584, "place": "zara",
+                "dateEn": "1584", "dateZh": "1584 年",
+                "titleEn": "A warlord crosses the range", "titleZh": "武将翻越群山",
+                "bodyEn": "Sassa Narimasa is said to cross the mountains to urge Tokugawa Ieyasu to fight "
+                          "Hideyoshi again. He fails, and his route is still debated.",
+                "bodyZh": "据说武将佐佐成政翻越群山，劝德川家康再战丰臣秀吉，但未能成功。他走的路线至今仍有"
+                          "争议。",
+                "image": ("tateyama-sassa", "Sassa Narimasa crossing the mountains, Utagawa Yoshikata", "歌川芳形绘：佐佐成政翻越群山"),
+            },
+            {
+                "year": 1700, "place": "ashikuraji",
+                "dateEn": "Edo period", "dateZh": "江户时代",
+                "titleEn": "Mandalas carry the mountain", "titleZh": "曼荼罗传遍各地",
+                "bodyEn": "Priests from the villages at the foot tour Japan with painted Tateyama mandalas of "
+                          "its hells, paradise and legend. About 50 survive.",
+                "bodyZh": "山脚村落的僧人携带立山曼荼罗巡游日本，画中描绘地狱、极乐与开山传说。约 50 幅留存"
+                          "至今。",
+            },
+            {
+                "year": 1726, "place": "start",
+                "dateEn": "1726", "dateZh": "1726 年",
+                "titleEn": "Japan's oldest mountain hut", "titleZh": "日本最古老的山屋",
+                "bodyEn": "The north building of the Murodō hut dates from 1726, the south from 1771. It lodges "
+                          "pilgrims bound for the summit shrine.",
+                "bodyZh": "室堂小屋北栋建于 1726 年，南栋建于 1771 年，供前往山顶神社的参拜者住宿。",
+                "image": ("tateyama-hut-1909", "The Murodō hut in 1909", "1909 年的室堂小屋"),
+                "now_image": ("tateyama-hut-now", "The Murodō hut today", "今天的室堂小屋"),
+            },
+            {
+                "year": 1836, "place": "jigokudani",
+                "dateEn": "1836", "dateZh": "1836 年",
+                "titleEn": "A steam blast in hell", "titleZh": "地狱谷蒸汽爆发",
+                "bodyEn": "Pilgrims fear Jigokudani's steaming vents as a real hell. In 1836 the valley has its "
+                          "first recorded steam blast; its gas still closes the paths at times.",
+                "bodyZh": "地狱谷的喷气孔曾被朝圣者视为真实的地狱。1836 年这里发生了有记载的第一次蒸汽爆发，"
+                          "如今有毒气体仍不时导致步道关闭。",
+                "image": ("tateyama-jigokudani", "Jigokudani seen from Oyama", "从雄山俯瞰地狱谷"),
+                "pins": [("jigokudani", "place", "Jigokudani", "地狱谷")],
+            },
+            {
+                "year": 1872, "place": "ashikuraji",
+                "dateEn": "1872", "dateZh": "1872 年",
+                "titleEn": "Women may climb", "titleZh": "女性得以登山",
+                "bodyEn": "Barred from the mountain, women crossed a cloth-covered bridge at Ashikuraji in white, "
+                          "praying for paradise. The ban ends in 1872; the rite is revived in 1996.",
+                "bodyZh": "过去女性被禁止登山，只能在芦峅寺身着白衣走过布桥，祈求往生极乐。1872 年禁令解除，"
+                          "布桥灌顶会于 1996 年复兴。",
+            },
+            {
+                "year": 1878, "place": "summit",
+                "dateEn": "1878", "dateZh": "1878 年",
+                "titleEn": "Foreign climbers", "titleZh": "外国登山者",
+                "bodyEn": "The British diplomat Ernest Satow climbs Tateyama and writes it into his travel "
+                          "diary. Walter Weston follows in 1893.",
+                "bodyZh": "英国外交官萨道义登上立山，并写进旅行日记。1893 年，沃尔特·韦斯顿也来到这里。",
+                "image": ("tateyama-satow", "Ernest Satow in 1895", "1895 年的萨道义"),
+            },
+            {
+                "year": 1934, "place": "summit",
+                "dateEn": "4 December 1934", "dateZh": "1934 年 12 月 4 日",
+                "titleEn": "A national park", "titleZh": "国家公园",
+                "bodyEn": "Tateyama becomes part of the new Chūbu-Sangaku National Park. Railway posters are "
+                          "already selling the mountains to travellers.",
+                "bodyZh": "立山被划入新设立的中部山岳国家公园。那时的铁路海报已在向旅行者推介这片群山。",
+                "image": ("tateyama-poster", "A 1930s railway poster", "20 世纪 30 年代的铁路海报"),
+            },
+            {
+                "year": 1963, "place": "kurobe",
+                "dateEn": "June 1963", "dateZh": "1963 年 6 月",
+                "titleEn": "The Kurobe Dam", "titleZh": "黑部水坝",
+                "bodyEn": "East of the range, the 186 m Kurobe Dam is finished after seven years of work. The "
+                          "project costs 171 lives.",
+                "bodyZh": "山脉东侧高 186 米的黑部水坝经过七年施工竣工，这项工程共夺去 171 人的生命。",
+                "image": ("tateyama-kurobe", "Water released from the Kurobe Dam", "黑部水坝泄洪"),
+            },
+            {
+                "year": 1971, "place": "start",
+                "dateEn": "1 June 1971", "dateZh": "1971 年 6 月 1 日",
+                "titleEn": "The Alpine Route", "titleZh": "阿尔卑斯路线",
+                "bodyEn": "The 37 km Tateyama Kurobe Alpine Route brings buses and ropeways to Murodō at "
+                          "2,450 m. From mid-April, snow walls up to 20 m high line the road.",
+                "bodyZh": "全长 37 公里的立山黑部阿尔卑斯路线开通，巴士和索道直达海拔 2,450 米的室堂。每年 4 月"
+                          "中旬起，道路两旁的雪墙高达 20 米。",
+                "routes": ["alpine-road"],
+                "image": ("tateyama-snow-walls", "The road through the snow walls", "穿过雪墙的道路"),
+            },
+            {
+                "year": 2012, "place": "summit",
+                "dateEn": "2012", "dateZh": "2012 年",
+                "titleEn": "A glacier is named", "titleZh": "冰川获得命名",
+                "bodyEn": "Scientists confirm that the ice under the Gozenzawa snowfield is a moving glacier, "
+                          "the first recognised in Japan in modern times.",
+                "bodyZh": "科学家确认御前泽雪溪下的冰体是流动的冰川，这是近代以来日本首次确认冰川。",
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "The climb to Oyama", "titleZh": "登顶雄山",
+                "bodyEn": "From Murodō the trail passes the Haraidō shrine to the Ichinokoshi saddle, then climbs "
+                          "a rocky ridge to Oyama and its shrine at 3,003 m.",
+                "bodyZh": "步道从室堂出发，经过祓堂到达一之越鞍部，再沿岩石山脊登上海拔 3,003 米的雄山及其神社。",
+                "image": ("tateyama-summit", "The summit shrine on Oyama's crest", "雄山岩顶上的峰本社"),
+            },
+        ],
+        "sources": [
+            "https://ja.wikipedia.org/wiki/%E7%AB%8B%E5%B1%B1",
+            "https://en.wikipedia.org/wiki/Mount_Tate",
+            "https://ja.wikipedia.org/wiki/%E5%AE%A4%E5%A0%82%E5%B0%8F%E5%B1%8B",
+            "https://ja.wikipedia.org/wiki/%E9%9B%84%E5%B1%B1%E7%A5%9E%E7%A4%BE",
+            "https://www.mlit.go.jp/tagengo-db/en/R5-00487.html",
+            "https://alpen-route.com/enjoy_navi/history_exploring/history.html",
+            "https://en.wikipedia.org/wiki/Kurobe_Dam",
+            "https://en.wikipedia.org/wiki/Tateyama_Kurobe_Alpine_Route",
+        ],
+    },
+    "takao-trail-1": {
+        "id": "takao-history",
+        "titleEn": "Takao: Tokyo's holy mountain",
+        "titleZh": "高尾山：东京的灵山",
+        "creditEn": "From the histories of Mount Takao and Yakuōin temple",
+        "creditZh": "据高尾山与药王院史料改写",
+        "osm": "takao-trail-1",
+        "places": {
+            "yakuoin": ("milestone", "Yakuōin"),
+            "hachioji": (35.6529, 139.2521),     # Hachiōji Castle, to the north
+        },
+        "events": [
+            {
+                "year": 744, "place": "yakuoin",
+                "dateEn": "744", "dateZh": "744 年",
+                "titleEn": "Gyōki founds Yakuōin", "titleZh": "行基开创药王院",
+                "bodyEn": "Tradition says the monk Gyōki founds a temple here on the emperor's order, to guard "
+                          "the eastern provinces. It is named after Yakushi, the Medicine Buddha.",
+                "bodyZh": "相传僧人行基奉圣武天皇之命在此创建寺院，以护佑东国。寺院因供奉药师如来而得名"
+                          "药王院。",
+                "image": ("takao-yakuoin", "Yakuōin temple", "药王院"),
+            },
+            {
+                "year": 1375, "place": "yakuoin",
+                "dateEn": "About 1375", "dateZh": "约 1375 年",
+                "titleEn": "The tengu's mountain", "titleZh": "天狗之山",
+                "bodyEn": "The monk Shungen revives the temple around Iizuna Daigongen, a deity served by tengu. "
+                          "Takao becomes a centre of tengu worship.",
+                "bodyZh": "僧人俊源奉饭绳大权现为本尊，使寺院中兴。天狗是权现的眷属，高尾山由此成为天狗信仰的"
+                          "圣地。",
+                "image": ("takao-tengu", "Stone tengu at Yakuōin", "药王院的天狗石像"),
+            },
+            {
+                "year": 1590, "place": "hachioji",
+                "dateEn": "23 June 1590", "dateZh": "1590 年 6 月 23 日",
+                "titleEn": "Hachiōji Castle falls", "titleZh": "八王子城陷落",
+                "bodyEn": "Hōjō Ujiteru, lord of Hachiōji Castle, protects Takao and bans cutting its bamboo. "
+                          "Hideyoshi's army takes his castle in a single day.",
+                "bodyZh": "八王子城主北条氏照庇护高尾山，禁止砍伐竹林。丰臣秀吉的军队仅用一天便攻下了这座城。",
+                "image": ("takao-hachioji", "The ruins of Hachiōji Castle", "八王子城遗址"),
+            },
+            {
+                "year": 1729, "place": "yakuoin",
+                "dateEn": "1729", "dateZh": "1729 年",
+                "titleEn": "Pilgrims' societies", "titleZh": "高尾讲",
+                "bodyEn": "The Iizuna Gongen hall is built. Villages across the Kantō form Takao-kō pilgrim "
+                          "groups, and Hachiōji people climb to pray against fire.",
+                "bodyZh": "饭绳权现堂落成。关东各地村庄组成“高尾讲”来此参拜，八王子居民登山祈求防火消灾。",
+                "image": ("takao-gongen", "The Iizuna Gongen hall, built 1729", "1729 年建成的饭绳权现堂"),
+            },
+            {
+                "year": 1901, "place": "yakuoin",
+                "dateEn": "1901", "dateZh": "1901 年",
+                "titleEn": "The Great Main Hall", "titleZh": "大本堂落成",
+                "bodyEn": "The temple's present main hall is built. Prints of the time already show Takao's "
+                          "maples as Tokyo's sight of November.",
+                "bodyZh": "寺院现在的大本堂建成。当时的版画已把高尾山的红叶描绘为东京十一月的胜景。",
+                "image": ("takao-maples-print", "November: maples on Mount Takao, Meiji-era print", "十一月高尾山红叶，明治时期版画"),
+                "now_image": ("takao-hondo", "The main hall today", "今天的大本堂"),
+            },
+            {
+                "year": 1925, "place": "summit",
+                "dateEn": "1925", "dateZh": "1925 年",
+                "titleEn": "The mountain shrinks", "titleZh": "山变矮了",
+                "bodyEn": "Surveyed again after the 1923 earthquake, the summit has dropped from 601.6 m to "
+                          "600.3 m. Today's official height is 599 m.",
+                "bodyZh": "1923 年关东大地震后重新测量，山顶从 601.6 米降至 600.3 米。如今的官方高度为 599 米。",
+            },
+            {
+                "year": 1927, "place": "start",
+                "dateEn": "21 January 1927", "dateZh": "1927 年 1 月 21 日",
+                "titleEn": "The cable car opens", "titleZh": "缆车开通",
+                "bodyEn": "The cable car from Kiyotaki carries 351,000 people in its first year. Its steepest "
+                          "stretch, 31 degrees, is the steepest railway in Japan.",
+                "bodyZh": "从清泷出发的缆车首年运送约 35 万人次。其最陡路段达 31 度，是日本坡度最大的铁路。",
+                "routes": ["cable-car"],
+                "image": ("takao-cable-car", "The Takao cable car", "高尾山缆车"),
+            },
+            {
+                "year": 1967, "place": "start",
+                "dateEn": "1967", "dateZh": "1967 年",
+                "titleEn": "A railway and a park", "titleZh": "铁路与国定公园",
+                "bodyEn": "The Keiō line reaches Takaosanguchi in October. In December the forests become the "
+                          "Meiji no Mori Takao Quasi-National Park.",
+                "bodyZh": "10 月京王线通到高尾山口。12 月，这片森林被指定为明治之森高尾国定公园。",
+                "routes": ["keio-line"],
+                "image": ("takao-station", "Takaosanguchi station", "高尾山口站"),
+            },
+            {
+                "year": 1974, "place": "start",
+                "dateEn": "1974", "dateZh": "1974 年",
+                "titleEn": "The Tōkai Nature Trail", "titleZh": "东海自然步道",
+                "bodyEn": "Japan's first long-distance trail is finished: 1,697 km from Takao to Minō near Osaka, "
+                          "beginning here in the park.",
+                "bodyZh": "日本第一条长距离自然步道建成，从高尾延伸 1,697 公里到大阪附近的箕面，起点就在这座"
+                          "公园。",
+                "image": ("takao-tokai-trail", "The start of the Tōkai Nature Trail", "东海自然步道起点"),
+            },
+            {
+                "year": 2007, "place": "summit",
+                "dateEn": "2007", "dateZh": "2007 年",
+                "titleEn": "Three Michelin stars", "titleZh": "米其林三星",
+                "bodyEn": "The Michelin Green Guide gives Mount Takao its highest rating, three stars, and has "
+                          "kept them since. On clear days Fuji stands beyond the ridges.",
+                "bodyZh": "《米其林绿色指南》授予高尾山最高的三星评级，此后一直保持。晴天时，富士山就立在群山"
+                          "之后。",
+                "image": ("takao-fuji-view", "Mount Fuji from the summit", "从山顶眺望富士山"),
+            },
+            {
+                "year": 2012, "place": "start",
+                "dateEn": "March 2012", "dateZh": "2012 年 3 月",
+                "titleEn": "A road under the mountain", "titleZh": "山下的高速公路",
+                "bodyEn": "The Ken-ō Expressway opens through two tunnels bored beneath the mountain, near the "
+                          "foot of the trail.",
+                "bodyZh": "圈央道通车，穿过在山体下方开凿的两条隧道，就在登山口附近。",
+            },
+            {
+                "year": 2026, "place": "finish", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "Trail 1 today", "titleZh": "今日一号路",
+                "bodyEn": "Some 2.5 million people climb Takao each year. Trail 1, the main route, passes the "
+                          "temple and an old cedar to the summit in about 90 minutes.",
+                "bodyZh": "每年约有 250 万人登上高尾山。主路线一号路经过寺院和古老的杉树，约 90 分钟登顶。",
+                "image": ("takao-trail", "Trail 1 on Mount Takao", "高尾山一号路"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Takao",
+            "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B0%BE%E5%B1%B1",
+            "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B0%BE%E5%B1%B1%E8%96%AC%E7%8E%8B%E9%99%A2",
+            "https://www.takaosan.or.jp/about/",
+            "https://en.wikipedia.org/wiki/Takao_Tozan_Railway",
+            "https://en.wikipedia.org/wiki/Hachi%C5%8Dji_Castle",
+            "https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%B5%B7%E8%87%AA%E7%84%B6%E6%AD%A9%E9%81%93",
+            "https://japan-heritage-soto.jp/en/?p=3522",
+        ],
+    },
 }

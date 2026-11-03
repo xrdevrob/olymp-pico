@@ -1,7 +1,6 @@
 package com.ambientintent.olymp.domain.usecase
 
 import com.ambientintent.olymp.bundledCatalogue
-import com.ambientintent.olymp.domain.model.Country
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -64,11 +63,8 @@ class StoryPlaybackUseCaseTest {
     @Test
     fun `every timeline runs forward in time, places every event and ends on its trail`() {
         val timelines = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.story?.takeIf { s -> s.timeline } }
-        // Every mountain tells its history (Japan's are being written, Fuji first; restore this to
-        // every mountain once they are all in).
-        val untold = bundledCatalogue.filter { it.country == Country.Japan }.flatMap { it.mountains }.filter { it.hike?.story == null }
-        assertTrue(untold.map { it.id }.toString(), untold.map { it.id }.toSet() == setOf("takao", "tateyama", "misen", "asahidake"))
-        assertEquals(bundledCatalogue.sumOf { it.mountains.size } - untold.size, timelines.size)
+        // Every mountain tells its history.
+        assertEquals(bundledCatalogue.sumOf { it.mountains.size }, timelines.size)
         timelines.forEach { s ->
             val years = s.chapters.map { it.year!! }
             assertEquals(s.id, years.sorted(), years)

@@ -24,6 +24,36 @@ USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline line build)"
 
 # hike -> bbox (south, west, north, east) and lines: tag filter, start and end (lat, lon).
 LINES = {
+    "takao-trail-1": {
+        "bbox": (35.62, 139.24, 35.645, 139.29),
+        "lines": {
+            # The cable car (1927) from Kiyotaki, and the Keio line (1967) into Takaosanguchi.
+            "cable-car": {"tags": {"railway": "funicular"}, "from": (35.6311, 139.2669), "to": (35.6311, 139.2561)},
+            "keio-line": {"tags": {"name": "京王電鉄高尾線"}, "from": (35.6421, 139.2826), "to": (35.6325, 139.2699)},
+        },
+    },
+    "tateyama-murodo-oyama": {
+        "bbox": (36.55, 137.54, 36.59, 137.60),
+        "lines": {
+            # The Alpine Route's road (1971) up to Murodo, through the snow walls in spring.
+            "alpine-road": {"tags": {"name": "立山有料道路"}, "from": (36.5671, 137.5513), "to": (36.5766, 137.5945)},
+        },
+    },
+    "misen-daishoin-route": {
+        "bbox": (34.27, 132.31, 34.30, 132.335),
+        "lines": {
+            # The Miyajima Ropeway (1959): Momijidani to Kayatani, then Kayatani to Shishiiwa.
+            "ropeway": {"tags": {"aerialway": "cable_car"}, "from": (34.2932, 132.3268), "to": (34.2838, 132.3283)},
+            "ropeway-shishiiwa": {"tags": {"aerialway": "cable_car"}, "from": (34.28347, 132.32827), "to": (34.27958, 132.32519)},
+        },
+    },
+    "asahidake-sugatami": {
+        "bbox": (43.645, 142.79, 43.67, 142.83),
+        "lines": {
+            # The Asahidake Ropeway (1967), up to Sugatami.
+            "ropeway": {"tags": {"aerialway": "cable_car"}, "from": (43.6530, 142.7986), "to": (43.6619, 142.8250)},
+        },
+    },
     "fuji-yoshida-trail": {
         "bbox": (35.38, 138.70, 35.44, 138.76),
         "lines": {

@@ -1,0 +1,47 @@
+{
+  "hike": "asahidake-sugatami",
+  "place": "Asahidake summit",
+  "asset": "models/asahidake-sugatami-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 1082796,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
+  "transform": {
+    "scale": 1.0
+  },
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "strip",
+    "strips": [
+      {
+        "title": "File:Panorama from Asahi's summit (46537562181).jpg",
+        "hfovDeg": 120.0,
+        "horizon": 0.28,
+        "lonDeg": 0.0
+      }
+    ]
+  },
+  "credit": {
+    "title": "File:Panorama from Asahi's summit (46537562181).jpg",
+    "author": "Raita Futo",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Panorama_from_Asahi%27s_summit_(46537562181).jpg"
+  }
+}

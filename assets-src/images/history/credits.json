@@ -946,5 +946,245 @@
     "author": "名古屋太郎",
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Crater_of_Mount_Fuji_%26_Kengamine.jpg"
+  },
+  "asahidake-jigokudani": {
+    "asset": "images/history/asahidake-jigokudani.jpg",
+    "author": "Koda6029",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%97%AD%E5%B2%B3%E3%81%8B%E3%82%89%E3%81%AE%E5%9C%B0%E7%8D%84%E8%B0%B7.jpg"
+  },
+  "asahidake-daisetsuzan": {
+    "asset": "images/history/asahidake-daisetsuzan.jpg",
+    "author": "Raita Futo from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Daisetsuzan_National_Park_(44720157870).jpg"
+  },
+  "asahidake-fumaroles": {
+    "asset": "images/history/asahidake-fumaroles.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:140724_Asahi-dake_and_Sugatami-no-ike_Hokkaido_Japan01bs3.jpg"
+  },
+  "asahidake-onsen": {
+    "asset": "images/history/asahidake-onsen.jpg",
+    "author": "user:ほくなん",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Asahidake_spa_Higashikawa_Hokkaido_Japan.jpg"
+  },
+  "asahidake-omachi": {
+    "asset": "images/history/asahidake-omachi.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Omachi_Keigetsu.jpg"
+  },
+  "asahidake-pond": {
+    "asset": "images/history/asahidake-pond.jpg",
+    "author": "Raita Futo from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Asahi_panorama_(46537568281).jpg"
+  },
+  "asahidake-ropeway": {
+    "asset": "images/history/asahidake-ropeway.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:140724_Asahidake_Ropeway_Hokkaido_Japan02s5.jpg"
+  },
+  "asahidake-pika": {
+    "asset": "images/history/asahidake-pika.jpg",
+    "author": "ほくなん",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Ochotona_Hyperborea_yesoensis_Shikaoi_Hokkaido_Japan2.jpg"
+  },
+  "misen-hiroshige": {
+    "asset": "images/history/misen-hiroshige.jpg",
+    "author": "Utagawa Hiroshige",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Itsukushima_in_Aki_Province_-_Utagawa_Hiroshige_(Ando).jpg"
+  },
+  "misen-kukai": {
+    "asset": "images/history/misen-kukai.jpg",
+    "author": "Unknown artist, 14th century",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Kobo_Daishi_(Kukai),_14th_century_Art_Institute_of_Chicago.jpg"
+  },
+  "misen-kiyomori": {
+    "asset": "images/history/misen-kiyomori.jpg",
+    "author": "Fujiwara Tamenobu and Takenobu",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Taira_no_Kiyomori_Portrait_by_Fujiwara_Tamenobu_and_Takenobu.png"
+  },
+  "misen-battle": {
+    "asset": "images/history/misen-battle.jpg",
+    "author": "Utagawa Sadahide",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Battle_Itsukushima.jpg"
+  },
+  "misen-torii": {
+    "asset": "images/history/misen-torii.jpg",
+    "author": "Adrien Lemaire adrien_lemaire",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Torii_of_the_Itsukushima_Shrine_(Unsplash).jpg"
+  },
+  "misen-daishoin": {
+    "asset": "images/history/misen-daishoin.jpg",
+    "author": "Josep M. Gracia",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MY_-_Daisho-in_Temple_on_Miyajima,_Japan,_2015.jpg"
+  },
+  "misen-ropeway": {
+    "asset": "images/history/misen-ropeway.jpg",
+    "author": "PekePON",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Miyajima_Ropeway_Shishiiwa_Line_2010.jpg"
+  },
+  "misen-peace-flame": {
+    "asset": "images/history/misen-peace-flame.jpg",
+    "author": "Taisyo",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Peace_Flame_Hiroshima_20120128.JPG"
+  },
+  "misen-observatory": {
+    "asset": "images/history/misen-observatory.jpg",
+    "author": "dconvertini",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Miyajima,_Mount_Misen,_Japan_(48949127661).jpg"
+  },
+  "misen-reikado": {
+    "asset": "images/history/misen-reikado.jpg",
+    "author": "Rickard Törnblad",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Reikado_Hall,_Mount_Misen,_Miyajima,_Hiroshima,_Japan_-_September_2015.jpg"
+  },
+  "misen-summit": {
+    "asset": "images/history/misen-summit.jpg",
+    "author": "Josep M. Gracia",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MY_-_Summit_of_Mount_Misen_on_Miyajima,_Japan,_2015.jpg"
+  },
+  "tateyama-shrine": {
+    "asset": "images/history/tateyama-shrine.jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Oyama-jinja_(Mine-honsha_Shaden).jpg"
+  },
+  "tateyama-sassa": {
+    "asset": "images/history/tateyama-sassa.jpg",
+    "author": "Utagawa Yoshikata",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Sasaragoe.jpg"
+  },
+  "tateyama-hut-1909": {
+    "asset": "images/history/tateyama-hut-1909.jpg",
+    "author": "Toyama Prefecture",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%AE%A4%E5%A0%82%E5%B0%8F%E5%B1%8B.jpg"
+  },
+  "tateyama-hut-now": {
+    "asset": "images/history/tateyama-hut-now.jpg",
+    "author": "Saigen Jiro",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tateyama_Murodo-1.jpg"
+  },
+  "tateyama-jigokudani": {
+    "asset": "images/history/tateyama-jigokudani.jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Jigokudani_from_Oyama.jpg"
+  },
+  "tateyama-satow": {
+    "asset": "images/history/tateyama-satow.jpg",
+    "author": "Hakubunkan",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Ernest_Satow,_1895.jpg"
+  },
+  "tateyama-poster": {
+    "asset": "images/history/tateyama-poster.jpg",
+    "author": "Japanese Government Railways",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:1930s_Japan_Travel_Poster_-_14.jpg"
+  },
+  "tateyama-kurobe": {
+    "asset": "images/history/tateyama-kurobe.jpg",
+    "author": "Ka23 13",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kurobe_Dam_20141012_130913.jpg"
+  },
+  "tateyama-snow-walls": {
+    "asset": "images/history/tateyama-snow-walls.jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tateyama_Toll_Road_and_Yuki-no-otani.jpg"
+  },
+  "tateyama-summit": {
+    "asset": "images/history/tateyama-summit.jpg",
+    "author": "Raita Futo",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tateyama_summit_(51832003054).jpg"
+  },
+  "takao-yakuoin": {
+    "asset": "images/history/takao-yakuoin.jpg",
+    "author": "Arashiyama",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tokaosan-Yakuouin_2010.JPG"
+  },
+  "takao-tengu": {
+    "asset": "images/history/takao-tengu.jpg",
+    "author": "MaedaAkihiko",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Takaosan-Yakuouin_Tengu.jpg"
+  },
+  "takao-hachioji": {
+    "asset": "images/history/takao-hachioji.jpg",
+    "author": "Mocchy",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Hachioji_Castle_Honmaru-ato.JPG"
+  },
+  "takao-gongen": {
+    "asset": "images/history/takao-gongen.jpg",
+    "author": "Tak1701d",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Takaosan_Izuna_Gongen-do_201703.jpg"
+  },
+  "takao-maples-print": {
+    "asset": "images/history/takao-maples-print.jpg",
+    "author": "Utagawa Yoshimune II",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Monthly_changes_of_Japanese_street-scenes.12.jpg"
+  },
+  "takao-hondo": {
+    "asset": "images/history/takao-hondo.jpg",
+    "author": "KENPEI",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Takaosan_Yakuouin_hondo.JPG"
+  },
+  "takao-cable-car": {
+    "asset": "images/history/takao-cable-car.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Takaotozan_funicular_5.jpg"
+  },
+  "takao-station": {
+    "asset": "images/history/takao-station.jpg",
+    "author": "くろふね",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B0%BE%E5%B1%B1%E5%8F%A3%E9%A7%85%E9%A7%85%E8%88%8E20221009-P1004431.jpg"
+  },
+  "takao-tokai-trail": {
+    "asset": "images/history/takao-tokai-trail.jpg",
+    "author": "Σ64",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tokai_Nature_Trail_in_Mt.Takao_01.jpg"
+  },
+  "takao-fuji-view": {
+    "asset": "images/history/takao-fuji-view.jpg",
+    "author": "Ximonic (Simo Räsänen)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gazing_at_Mount_Fuji_from_Mount_Takao,_Minami-Asakawamachi,_Hachi%C5%8Dji,_Tokyo,_Japan,_2024_May.jpg"
+  },
+  "takao-trail": {
+    "asset": "images/history/takao-trail.jpg",
+    "author": "Rob Young from United Kingdom",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Takao_-_Trail_1_(9406596253).jpg"
   }
 }
