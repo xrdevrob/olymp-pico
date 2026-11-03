@@ -128,10 +128,10 @@ add(MC, ["PlaceholderPuck"], ["private fun PlaceholderPuck(mountain: Mountain, m
 TL = C + "TrailLandscape.kt"
 PL = UI.replace("ui/explore/", "ui/place/") + "PlaceStage.kt"
 add(TL, ["TrailLandscape"], ["SpatialView(", "onLoadFailed()", "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
-    "buildHiker(hiker, scene)", "WaypointMarker(badge = badge, label = pinLabel, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
+    "buildHiker(hiker, scene)", "WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { onSelectWaypoint(index) })"], ["node:trail-landscape"])
 add(PL, ["PlaceStageScreen"], ["GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS)", "GaussianSplattingComponent().apply { gaussianSplattingResource = res",
     "AttachmentPanel(id = PANEL_ID)"], ["node:place-view"])
-add(PL, ["PlacePanel"], ["Modifier.padding(horizontal = 20.dp, vertical = 14.dp)", "horizontalArrangement = Arrangement.spacedBy(16.dp)"], ["node:place-credit", "node:place-credit-text"])
+add(PL, ["PlacePanel"], ["Modifier.padding(horizontal = 24.dp, vertical = 16.dp)", "horizontalArrangement = Arrangement.spacedBy(16.dp)"], ["node:place-credit", "node:place-credit-text"])
 add(PL, ["PlacePanel"], ["Text(args.name, style = PicoTheme.typography.titleMedium"], ["node:place-name"])
 add(PL, ["PlacePanel"], ["R.string.place_credit, args.creditAuthor, args.creditLicense"], ["node:place-photo-credit"])
 add(PL, ["PlacePanel"], ["Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"], ["node:place-back-button"])
@@ -169,6 +169,13 @@ add(CSt, ["ControlStrip"], ["R.string.strip_position, km(progress.distanceKm), m
 add(CSt, ["StyleToggle"], ["if (hike.styles.size > 1)", "SegmentControl(modifier = Modifier.width(200.dp))", "MapStyleId.Terrain to R.string.style_terrain"], ["node:style-toggle"])
 
 add(C + "Compass.kt", ["Compass"], ["IconButton(", "Canvas(Modifier.size(26.dp))", "DEG_PER_DP = 0.75f", "onClick = onResetNorth"], ["node:map-compass"])
+add(CSt, ["ControlStrip"], ["ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)"], ["node:zoom-buttons"])
+add(C + "ZoomButtons.kt", ["ZoomButtons"], ["onClick = { onZoomBy(1f / MAP_ZOOM_STEP) }, enabled = zoom > 1f", "R.drawable.ic_minus", "R.string.zoom_out"],
+    ["node:zoom-out-button", "asset:icon-zoom-out"])
+add(C + "ZoomButtons.kt", ["ZoomButtons"], ["onClick = { onZoomBy(MAP_ZOOM_STEP) }, enabled = zoom < MAP_ZOOM_MAX", "R.drawable.ic_plus", "R.string.zoom_in"],
+    ["node:zoom-in-button", "asset:icon-zoom-in"])
+add(UI + "ExploreViewModel.kt", ["ExploreViewModel"], ["it.copy(mapZoom = (it.mapZoom * event.factor).coerceIn(1f, MAP_ZOOM_MAX))"], ["action:zoom-map"])
+add(UI + "ExploreViewModel.kt", ["ExploreViewModel"], ["ExploreEvent.ResetMapZoom -> _state.update { it.copy(mapZoom = 1f) }"], ["action:reset-map-zoom"])
 add(C + "ElevationProfile.kt", ["ElevationProfile"], [".height(56.dp)", "detectTapGestures { onScrub((it.x / size.width).coerceIn(0f, 1f)) }"], ["node:elevation-profile"])
 
 PS = C + "PlanDetails.kt"

@@ -64,6 +64,9 @@ import kotlin.math.atan2
 import kotlin.math.min
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
+import com.pico.spatial.ui.foundation.gesture.detectSpatialScaleGesture
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.core.ecs.resource.ShapeResource
 import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
@@ -124,6 +127,12 @@ private val POPOVER_WIDTH = 260.dp
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
+// Zoom inside the diorama: up to MAX_ZOOM, easing per tick, the disc rebuilt at most every
+// ZOOM_REBUILD_MS while it moves; the map's hit box is this tall to cover the zoomed relief.
+internal const val MAX_ZOOM = 4f
+private const val ZOOM_EASE = 0.12f
+private const val ZOOM_REBUILD_MS = 50L
+private const val ZOOMED_HIT_HEIGHT_M = 0.33f
 
 
 private fun waypointId(index: Int) = "waypoint-$index"
@@ -170,6 +179,39 @@ private class LandscapeScene {
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
     var floorY = 0f
     var size: Vector3 = Vector3.ZERO
+
+    // Zoom: the diorama keeps its size and shows less of the landscape, enlarged and cut at its edge
+    // (see TerrainZoom.kt). Model points of the markers and dots, placed through the current view.
+    var heights: TerrainHeights? = null
+    var zoomed: ZoomedLandscape? = null
+    var view = ZoomView.Unzoomed
+    /** Zoom and centre (model metres) as shown, easing towards the requested zoom and the hiker. */
+    var zoomShown = 1f
+    var centreX = 0f
+    var centreZ = 0f
+    var builtAt = 0L
+    val points = HashMap<Entity, ModelPoint>()
+    /** Markers whose place is outside the zoomed disc. */
+    val outside = HashSet<Entity>()
+
+    val isZoomed get() = view.k > 1f
+
+    /** Places [entity] at model point [p] for the current zoom and remembers it, for later zooms. */
+    fun pin(entity: Entity, p: ModelPoint): Entity {
+        points[entity] = p
+        place(entity, p)
+        return entity
+    }
+
+    fun place(entity: Entity, p: ModelPoint) {
+        val m = modelPosition(p, size)
+        val h = heights
+        val inDisc = h == null || !isZoomed || view.inside(m.x, m.z, size.x / 2f)
+        if (inDisc) outside -= entity else outside += entity
+        entity.components[TransformComponent::class.java]?.setPosition(
+            if (h != null && isZoomed) view.position(h, m.x, m.z) else m,
+        )
+    }
 }
 
 /**
@@ -210,6 +252,10 @@ internal fun TrailLandscape(
     pictureOpen: Boolean = false,
     onPicture: (Boolean) -> Unit = {},
     onExitStory: () -> Unit = {},
+    /** Requested zoom (1 = the whole landscape), read on every tick; the view eases towards it. */
+    zoom: () -> Float = { 1f },
+    /** Two-handed pinch on the map scales the zoom by this factor. */
+    onZoomBy: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -245,6 +291,9 @@ internal fun TrailLandscape(
             }
             .pointerInput(hike.id) {
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { onDismissWaypoint() }
+            }
+            .pointerInput(hike.id) {
+                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { pinch -> onZoomBy(pinch.scaleValue) }
             },
     ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
@@ -267,32 +316,44 @@ internal fun TrailLandscape(
                 // Hit box over the terrain, so drags and taps on the map reach the gestures above.
                 val hitBox = Entity().apply {
                     components.set(InteractableComponent())
-                    components.set(CollisionComponent(listOf(ShapeResource.createBox(size)), PhysicsMaterialResource()))
-                    components[TransformComponent::class.java]?.setPosition(Vector3(0f, size.y / 2f, 0f))
+                    // Tall enough for the zoomed terrain too (its relief is capped, see TerrainZoom.kt).
+                    val box = Vector3(size.x, maxOf(size.y, ZOOMED_HIT_HEIGHT_M), size.z)
+                    components.set(CollisionComponent(listOf(ShapeResource.createBox(box)), PhysicsMaterialResource()))
+                    components[TransformComponent::class.java]?.setPosition(Vector3(0f, box.y / 2f, 0f))
                 }
                 root.addChild(hitBox)
                 scene.hitBox = hitBox
+                scene.size = size
+                // Zoom: the landscape's heights, and a rebuilt disc shown in the model's place when zoomed.
+                scene.heights = withContext(Dispatchers.IO) { TerrainHeights.load(context.assets, "models/${hike.id}-heights.bin") }
+                scene.heights?.let { heights ->
+                    val zoomed = ZoomedLandscape(heights, size.x / 2f)
+                    zoomed.useMaterialsOf(model)
+                    zoomed.entity.enabled = false
+                    root.addChild(zoomed.entity)
+                    scene.zoomed = zoomed
+                }
                 hike.milestones.forEachIndexed { index, milestone ->
                     attachments.entity(waypointId(index))?.let {
-                        root.addChild(placeMarker(it, milestone.model, size))
+                        root.addChild(scene.pin(it, milestone.model))
                         scene.markers += it
                     }
                 }
                 places.forEachIndexed { index, place ->
                     attachments.entity(timelinePlaceId(index))?.let {
-                        root.addChild(placeMarker(it, place.model, size))
+                        root.addChild(scene.pin(it, place.model))
                         scene.markers += it
                     }
                 }
                 if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
                     attachments.entity(storyPinId(index))?.let {
-                        root.addChild(placeMarker(it, pin.model, size))
+                        root.addChild(scene.pin(it, pin.model))
                         scene.markers += it
                     }
                 }
                 // The hiker: a glossy blue ball hovering over the trail, pulsing, with a soft shadow below.
                 val hiker = Entity()
-                root.addChild(placeMarker(hiker, position() ?: hike.route.first(), size))
+                root.addChild(scene.pin(hiker, position() ?: hike.route.first()))
                 buildHiker(hiker, scene)
                 scene.markers += hiker
                 scene.hiker = hiker
@@ -411,7 +472,7 @@ internal fun TrailLandscape(
             val holder = Entity()
             holder.addChild(sphere)
             holder.enabled = false
-            root.addChild(placeMarker(holder, p, scene.size))
+            root.addChild(scene.pin(holder, p))
             scene.storyDots += StoryDot(holder, at, fromChapter)
         }
         // A timeline's party only moves the view from place to place: no path behind it, only its routes.
@@ -448,6 +509,7 @@ internal fun TrailLandscape(
     val currentRotation by rememberUpdatedState(rotationDeg)
     val currentPosition by rememberUpdatedState(position)
     val currentStoryAt by rememberUpdatedState(storyAt)
+    val currentZoom by rememberUpdatedState(zoom)
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
@@ -464,8 +526,9 @@ internal fun TrailLandscape(
             val p = currentPosition()
             if (p != null && p != scene.hikerAt) {
                 scene.hikerAt = p
-                scene.hiker?.components[TransformComponent::class.java]?.setPosition(modelPosition(p, scene.size))
+                scene.hiker?.let { scene.pin(it, p) }
             }
+            updateZoom(scene, currentZoom(), p ?: scene.hikerAt, now)
             animateHiker(scene, now)
             scene.storyAt = currentStoryAt()
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
@@ -488,6 +551,9 @@ internal fun TrailLandscape(
         val next = runCatching { preloader.take(landscapeAsset) }.getOrNull() ?: return@LaunchedEffect
         scene.model = next
         scene.modelAsset = landscapeAsset
+        // Zoomed, the new style shows on the rebuilt disc at once (the model stays hidden).
+        scene.zoomed?.useMaterialsOf(next)
+        next.enabled = !scene.isZoomed
         val fadeIn = OpacityControllerComponent(0f).also { next.components.set(it) }
         val fadeOut = OpacityControllerComponent(1f).also { old.components.set(it) }
         root.addChild(next)
@@ -552,7 +618,7 @@ private fun applyTransform(scene: LandscapeScene) {
     scene.markersOn = markersOn
     scene.markersRisen = markersOn && show >= 1f
     scene.markers.forEach { marker ->
-        marker.enabled = markersOn
+        marker.enabled = markersOn && marker !in scene.outside
         marker.components[TransformComponent::class.java]?.apply {
             setScaleVector(Vector3(show / s, show / sy, show / s))
             setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
@@ -562,7 +628,7 @@ private fun applyTransform(scene: LandscapeScene) {
     val story = scene.storyAt
     scene.storyDots.forEach { dot ->
         val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f } ?: (story.first >= dot.fromChapter))
-        dot.entity.enabled = markersOn && passed
+        dot.entity.enabled = markersOn && passed && dot.entity !in scene.outside
         dot.entity.components[TransformComponent::class.java]?.setScaleVector(Vector3(show / s, show / sy, show / s))
     }
 }
@@ -618,15 +684,39 @@ private fun animateHiker(scene: LandscapeScene, now: Long) {
     }
 }
 
+/**
+ * Eases the shown zoom towards [target] and the centre towards the hiker ([at]), and when the view
+ * has moved enough (at most every [ZOOM_REBUILD_MS]) rebuilds the zoomed disc and re-places the
+ * markers. At zoom 1 the landscape model itself is shown, as built.
+ */
+private fun updateZoom(scene: LandscapeScene, target: Float, at: ModelPoint?, now: Long) {
+    val heights = scene.heights ?: return
+    val zoomed = scene.zoomed ?: return
+    val ease = ZOOM_EASE
+    scene.zoomShown += (target.coerceIn(1f, MAX_ZOOM) - scene.zoomShown) * ease
+    if (abs(scene.zoomShown - target) < 0.001f) scene.zoomShown = target.coerceIn(1f, MAX_ZOOM)
+    at?.let { p ->
+        val m = modelPosition(p, scene.size)
+        scene.centreX += (m.x - scene.centreX) * ease
+        scene.centreZ += (m.z - scene.centreZ) * ease
+    }
+    if (now - scene.builtAt < ZOOM_REBUILD_MS) return
+    val radius = scene.size.x / 2f
+    val view = if (scene.zoomShown <= 1.001f) ZoomView.Unzoomed
+    else ZoomView.of(heights, scene.zoomShown, scene.centreX, scene.centreZ, radius, heights.lowest)
+    if (!view.differsFrom(scene.view) && view.k > 1f == scene.isZoomed) return
+    scene.builtAt = now
+    scene.view = view
+    if (view.k > 1f) zoomed.build(view)
+    zoomed.entity.enabled = view.k > 1f
+    scene.model?.enabled = view.k <= 1f
+    scene.points.forEach { (entity, p) -> scene.place(entity, p) }
+}
+
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */
 private fun modelPosition(p: ModelPoint, size: Vector3) =
     Vector3((p.x - 0.5f) * size.x, p.y * size.y, (p.z - 0.5f) * size.z)
 
-/** Positions a panel on the terrain; [applyTransform] keeps it upright, unscaled and facing the viewer. */
-private fun placeMarker(panel: Entity, p: ModelPoint, size: Vector3): Entity {
-    panel.components[TransformComponent::class.java]?.setPosition(modelPosition(p, size))
-    return panel
-}
 
 /**
  * Stem tier per story pin: a pin within [STORY_PIN_NEAR] (model fractions, across the map) of a pin

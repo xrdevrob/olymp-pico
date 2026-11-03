@@ -66,6 +66,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`,
          * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene;
+         * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
          * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
          */
         const val DEBUG_SCRIPT = "debug_launch"
@@ -82,6 +83,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "tap-explore" -> ExploreEvent.RequestExplore
                 "wait" -> arg?.toLongOrNull()?.let { ExploreEvent.Wait(it) }
                 "hide-place" -> ExploreEvent.HidePlace
+                "zoom" -> arg?.toFloatOrNull()?.let { ExploreEvent.ZoomMap(it) }
+                "zoom-reset" -> ExploreEvent.ResetMapZoom
                 "back" -> ExploreEvent.BackToCarousel
                 "close-plan" -> ExploreEvent.ShowPlan(false)
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }

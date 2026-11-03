@@ -269,6 +269,28 @@ class ExploreViewModelTest {
     }
 
     @Test
+    fun `the map zooms only on a hike, within its range, and opens unzoomed`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ZoomMap(2f))
+        assertEquals(1f, vm.state.value.mapZoom)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.ZoomMap(MAP_ZOOM_STEP))
+        assertEquals(MAP_ZOOM_STEP, vm.state.value.mapZoom)
+        repeat(5) { vm.onEvent(ExploreEvent.ZoomMap(MAP_ZOOM_STEP)) }
+        assertEquals(MAP_ZOOM_MAX, vm.state.value.mapZoom)
+        vm.onEvent(ExploreEvent.ZoomMap(0.01f))
+        assertEquals(1f, vm.state.value.mapZoom)
+        vm.onEvent(ExploreEvent.ZoomMap(3f))
+        vm.onEvent(ExploreEvent.ResetMapZoom)
+        assertEquals(1f, vm.state.value.mapZoom)
+        vm.onEvent(ExploreEvent.ZoomMap(3f))
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(1f, vm.state.value.mapZoom)
+    }
+
+    @Test
     fun `tapping the open waypoint again closes its popover`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()

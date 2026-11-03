@@ -445,6 +445,32 @@ def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggerati
     return terrain, skirt, jpeg_bytes(Image.fromarray(arr), quality), info
 
 
+# ---------------------------------------------------------------- heights for zooming
+
+HEIGHTS_GRID = 257
+HEIGHTS_MAGIC = b"OLHT"
+
+
+def write_heights(path: Path, h: dict, zsign: float, land: dict) -> None:
+    """The landscape's terrain height on a regular grid over its texture square, for zooming into the
+    diorama at runtime (TerrainZoom.kt rebuilds the disc from it). Little-endian: magic "OLHT", int32
+    grid size G, float32 maximum height (m), float32 disc diameter (m), float32 zSign, then G x G
+    uint16 heights scaled to 0..maximum, rows along the texture's v (model z / zSign), columns along u
+    (model x). Heights are the model's own: (elevation - minElevation) * verticalScale + baseOffset.
+    """
+    W, D = h["width"], h["depth"]
+    R = min(W, D) / 2
+    g = np.linspace(-R, R, HEIGHTS_GRID)
+    lx, lz = np.meshgrid(g, g)  # rows: lz (texture v), columns: lx (texture u)
+    E = sample_elevation(h["elev"], (lx / W + 0.5).ravel(), (lz / D + 0.5).ravel()).reshape(lx.shape)
+    Y = np.maximum(E - land["minElevation"], 0) * land["verticalScale"] + land["baseOffset"]
+    y_max = float(Y.max())
+    q = np.round(Y / y_max * 65535).astype("<u2")
+    header = HEIGHTS_MAGIC + np.array([HEIGHTS_GRID], "<i4").tobytes() + \
+        np.array([y_max, 2 * R * land["scale"], zsign], "<f4").tobytes()
+    path.write_bytes(header + q.tobytes())
+
+
 # ---------------------------------------------------------------- glTF writer
 
 def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
@@ -576,6 +602,7 @@ def main() -> None:
             sizes = [(OUT / f).stat().st_size / 1e6 for f in (land_file, puck_file)]
             print(f"{hike_id} [{style}]: landscape {sizes[0]:.2f} MB ({land_tris} tris), "
                   f"puck {sizes[1]:.2f} MB ({puck_tris} tris)")
+        write_heights(OUT / f"{hike_id}-heights.bin", h, zsign, land)
 
         north = np.array([h["north"][0], zsign * h["north"][1]])
         manifest.append({
@@ -611,8 +638,9 @@ def main() -> None:
         # Other models in the folder (surround domes, carousel stage) belong to other tools: keep them.
         INSTALL.mkdir(parents=True, exist_ok=True)
         wanted = {"manifest.json"} | {s[k] for e in manifest for s in e["styles"] for k in ("landscapeFile", "puckFile")}
+        wanted |= {f"{e['id']}-heights.bin" for e in manifest if (OUT / f"{e['id']}-heights.bin").exists()}
         for f in INSTALL.iterdir():
-            ours = f.name.endswith(".glb") and ("-landscape" in f.name or "-puck" in f.name)
+            ours = (f.name.endswith(".glb") and ("-landscape" in f.name or "-puck" in f.name)) or f.name.endswith("-heights.bin")
             if ours and f.name not in wanted:
                 f.unlink()
         for name in sorted(wanted):

@@ -51,6 +51,9 @@ internal fun ControlStrip(
     onOpenPlan: () -> Unit,
     /** Opens the hike's story; null for hikes without one. */
     onOpenStory: (() -> Unit)?,
+    /** The diorama's zoom, and a step of it (see [ZoomButtons]). */
+    mapZoom: Float = 1f,
+    onZoomBy: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -94,6 +97,7 @@ internal fun ControlStrip(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
+            ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)
             val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
             IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
                 Icon(

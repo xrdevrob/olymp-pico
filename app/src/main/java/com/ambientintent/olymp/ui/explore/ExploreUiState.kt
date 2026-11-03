@@ -16,6 +16,11 @@ sealed interface ExploreMode {
     data class Unavailable(val mountainId: String) : ExploreMode
 }
 
+/** Most the diorama zooms in: a quarter of the landscape across. */
+const val MAP_ZOOM_MAX = 4f
+/** Each zoom button press. */
+const val MAP_ZOOM_STEP = 1.5f
+
 data class ExploreUiState(
     val loading: Boolean = true,
     val error: String? = null,
@@ -32,6 +37,8 @@ data class ExploreUiState(
     val mapStyle: MapStyleId? = MapStyleId.Terrain,
     /** Map rotation about the vertical axis in degrees, clockwise seen from above; 0 = north away from the viewer. */
     val mapRotationDeg: Float = 0f,
+    /** Zoom into the diorama (1 = the whole landscape, up to [MAP_ZOOM_MAX]), centred on the hiker. */
+    val mapZoom: Float = 1f,
     /** "Play the hike" is running. */
     val playing: Boolean = false,
     /** Planned departure, minutes after midnight in the trailhead's time zone. */
@@ -130,6 +137,9 @@ sealed interface ExploreEvent {
     data class SelectMapStyle(val style: MapStyleId) : ExploreEvent
     data class RotateMap(val deltaDeg: Float) : ExploreEvent
     data object ResetMapNorth : ExploreEvent
+    /** Zoom the diorama by [factor] (a pinch, or a zoom button's step); clamped to 1..[MAP_ZOOM_MAX]. */
+    data class ZoomMap(val factor: Float) : ExploreEvent
+    data object ResetMapZoom : ExploreEvent
     data object TogglePlay : ExploreEvent
     /** Move the planned departure by whole steps of [HikePlanUseCase.DEPARTURE_STEP_MIN]. */
     data class StepDeparture(val steps: Int) : ExploreEvent

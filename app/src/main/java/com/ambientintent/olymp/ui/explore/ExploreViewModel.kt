@@ -124,6 +124,7 @@ class ExploreViewModel(
                         mode = ExploreMode.Hike(mountain.id),
                         progress = hikeProgress(hike, 0f),
                         mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
+                        mapZoom = 1f,
                     )
                 }
                 // A mountain with a timeline opens on its history; the trail is its last stop.
@@ -152,6 +153,12 @@ class ExploreViewModel(
 
             // Unbounded so animations always take the direction the user turned; display code wraps it.
             is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }
+
+            is ExploreEvent.ZoomMap -> _state.update {
+                if (it.mode !is ExploreMode.Hike) it else it.copy(mapZoom = (it.mapZoom * event.factor).coerceIn(1f, MAP_ZOOM_MAX))
+            }
+
+            ExploreEvent.ResetMapZoom -> _state.update { it.copy(mapZoom = 1f) }
 
             // Back to north along the shorter way round.
             ExploreEvent.ResetMapNorth -> _state.update {

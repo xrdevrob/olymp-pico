@@ -3,7 +3,7 @@
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 11
+  "revision": 12
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
@@ -511,6 +511,25 @@
    "purpose": "Load the catalogue again; on success return to the carousel",
    "payload": {
     "onSuccess": "t-retry"
+   }
+  },
+  {
+   "id": "zoom-map",
+   "type": "custom",
+   "binding": "ui.mapZoom",
+   "purpose": "Enlarge or shrink the landscape inside its disc (only on a hike): the diorama keeps its size and is cut at its rim, the view centred on the hiker; heights grow with the zoom up to a cap so the terrain stays inside the volume",
+   "payload": {
+    "from": "event.detail.factor",
+    "rule": "clamp(value * factor, 1, 4)"
+   }
+  },
+  {
+   "id": "reset-map-zoom",
+   "type": "set",
+   "binding": "ui.mapZoom",
+   "purpose": "Show the whole landscape again; also on leaving the hike",
+   "payload": {
+    "value": 1
    }
   }
  ],
@@ -17708,12 +17727,14 @@
     "selectedWaypointId": "ui.selectedWaypointId",
     "rotationDeg": "ui.mapRotationDeg",
     "dimmed": "ui.revealedPlaceId",
-    "loadStatus": "selectedHike.landscapeStatus"
+    "loadStatus": "selectedHike.landscapeStatus",
+    "zoom": "ui.mapZoom"
    },
    "events": {
     "waypoint-tap": "select-waypoint",
     "rotate": "rotate-map",
-    "load-error": "landscape-failed"
+    "load-error": "landscape-failed",
+    "pinch": "zoom-map"
    },
    "props": {
     "implementation": "SpatialView filling the volume: the landscape GLB (preloaded) is an ECS entity under a root scaled to the base plate and standing on it; waypoint and hiker markers are AttachmentPanel entities parented to the root at model-local positions, counter-scaled and counter-rotated to stay upright, unscaled and facing the wearer",
@@ -17753,7 +17774,20 @@
       "fade": true
      },
      "styleCrossfadeMs": 400,
-     "loadFailure": "if the model cannot be loaded the view emits load-error"
+     "loadFailure": "if the model cannot be loaded the view emits load-error",
+     "zoom": {
+      "binding": "ui.mapZoom",
+      "range": [
+       1,
+       4
+      ],
+      "source": "two-handed pinch on the map, or the zoom buttons",
+      "rule": "the disc keeps its size; above 1x its surface and strata wall are rebuilt from the hike's height grid for the enlarged window and cut at the rim, with the model's own map and strata materials",
+      "centre": "the hiker (or the place being told), kept so the window stays inside the landscape",
+      "relief": "heights scale with the zoom, capped at 0.3 m of relief",
+      "markers": "pins, cards, hiker and story dots follow the enlarged terrain and hide when their spot leaves the disc",
+      "easing": "eases towards the target; rebuilt at most every 50 ms"
+     }
     },
     "markers": {
      "badgeDiameterDp": 32,
@@ -18532,6 +18566,7 @@
    },
    "children": [
     "map-compass",
+    "zoom-buttons",
     "play-button",
     "pause-button",
     "strip-track",
@@ -18602,6 +18637,60 @@
       "fill": "labelTertiary"
      }
     }
+   }
+  },
+  {
+   "id": "zoom-buttons",
+   "kind": "layout",
+   "purpose": "Step the landscape's zoom out and in (1x to 4x, 1.5x a step)",
+   "layout": {
+    "mode": "row",
+    "gapDp": 8,
+    "align": "center"
+   },
+   "children": [
+    "zoom-out-button",
+    "zoom-in-button"
+   ]
+  },
+  {
+   "id": "zoom-out-button",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-zoom-out",
+   "accessibilityLabel": "Zoom out",
+   "props": {
+    "size": "regular",
+    "stringKey": "zoom_out",
+    "l10nAccessibility": {
+     "zh-Hans": "缩小"
+    }
+   },
+   "bindings": {
+    "disabled": "ui.mapZoom <= 1"
+   },
+   "events": {
+    "click-action": "zoom-map"
+   }
+  },
+  {
+   "id": "zoom-in-button",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-zoom-in",
+   "accessibilityLabel": "Zoom in",
+   "props": {
+    "size": "regular",
+    "stringKey": "zoom_in",
+    "l10nAccessibility": {
+     "zh-Hans": "放大"
+    }
+   },
+   "bindings": {
+    "disabled": "ui.mapZoom >= 4"
+   },
+   "events": {
+    "click-action": "zoom-map"
    }
   },
   {
@@ -20117,6 +20206,20 @@
    "src": "design/preview-assets/yulong-xueshan-spruce-meadow-map-terrain.webp",
    "purpose": "Preview-only stand-in for the landscape model: top-down, north-up orthographic render whose square exactly bounds the disc",
    "alt": "Yulong Xueshan Spruce Meadow map"
+  },
+  {
+   "id": "icon-zoom-out",
+   "kind": "icon",
+   "src": "icon70://7.0/ic_minus",
+   "purpose": "Zoom the landscape out a step",
+   "alt": "Zoom out"
+  },
+  {
+   "id": "icon-zoom-in",
+   "kind": "icon",
+   "src": "icon70://7.0/ic_plus",
+   "purpose": "Zoom the landscape in a step",
+   "alt": "Zoom in"
   }
  ]
 }

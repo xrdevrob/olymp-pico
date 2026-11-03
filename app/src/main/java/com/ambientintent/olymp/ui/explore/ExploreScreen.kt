@@ -249,6 +249,8 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
         onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
         onOpenStory = { onEvent(ExploreEvent.StartStory) },
+        mapZoom = state.mapZoom,
+        onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
     )
 }
 
@@ -269,6 +271,8 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             onStep = { onEvent(ExploreEvent.StoryStep(it)) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
             onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
+            mapZoom = state.mapZoom,
+            onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
         )
         return
     }
@@ -283,6 +287,8 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         onStep = { onEvent(ExploreEvent.StoryStep(it)) },
         onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
         onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
+            mapZoom = state.mapZoom,
+            onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
     )
 }
 
@@ -418,6 +424,8 @@ private fun LandscapeLayer(
             pictureOpen = state.pictureOpen,
             onPicture = { onEvent(ExploreEvent.ShowPicture(it)) },
             onExitStory = { onEvent(ExploreEvent.ExitStory) },
+            zoom = { if (live().mode is ExploreMode.Hike) live().mapZoom else 1f },
+            onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
         )
     }
 }

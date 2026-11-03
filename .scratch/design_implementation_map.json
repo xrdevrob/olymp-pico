@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "b5b908c26fae3b2cc023e856e720b41f68442c65c78cc6853ec66e4cbf90ab84"
+    "sha256": "26682f3cb7bb190af74921718df55c877561411df788591cc1628a06dcc8d3b7"
   },
   "source_mappings": [
     {
@@ -850,7 +850,7 @@
         "PlacePanel"
       ],
       "evidence": [
-        ".padding(horizontal = 24.dp, vertical = 16.dp)",
+        "Modifier.padding(horizontal = 24.dp, vertical = 16.dp)",
         "horizontalArrangement = Arrangement.spacedBy(16.dp)"
       ],
       "design_refs": [
@@ -1219,6 +1219,72 @@
       ],
       "design_refs": [
         "node:map-compass"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
+      "symbols": [
+        "ControlStrip"
+      ],
+      "evidence": [
+        "ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)"
+      ],
+      "design_refs": [
+        "node:zoom-buttons"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ZoomButtons.kt",
+      "symbols": [
+        "ZoomButtons"
+      ],
+      "evidence": [
+        "onClick = { onZoomBy(1f / MAP_ZOOM_STEP) }, enabled = zoom > 1f",
+        "R.drawable.ic_minus",
+        "R.string.zoom_out"
+      ],
+      "design_refs": [
+        "node:zoom-out-button",
+        "asset:icon-zoom-out"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ZoomButtons.kt",
+      "symbols": [
+        "ZoomButtons"
+      ],
+      "evidence": [
+        "onClick = { onZoomBy(MAP_ZOOM_STEP) }, enabled = zoom < MAP_ZOOM_MAX",
+        "R.drawable.ic_plus",
+        "R.string.zoom_in"
+      ],
+      "design_refs": [
+        "node:zoom-in-button",
+        "asset:icon-zoom-in"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "symbols": [
+        "ExploreViewModel"
+      ],
+      "evidence": [
+        "it.copy(mapZoom = (it.mapZoom * event.factor).coerceIn(1f, MAP_ZOOM_MAX))"
+      ],
+      "design_refs": [
+        "action:zoom-map"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "symbols": [
+        "ExploreViewModel"
+      ],
+      "evidence": [
+        "ExploreEvent.ResetMapZoom -> _state.update { it.copy(mapZoom = 1f) }"
+      ],
+      "design_refs": [
+        "action:reset-map-zoom"
       ]
     },
     {
@@ -2594,7 +2660,20 @@
               "fade": true
             },
             "styleCrossfadeMs": 400,
-            "loadFailure": "if the model cannot be loaded the view emits load-error"
+            "loadFailure": "if the model cannot be loaded the view emits load-error",
+            "zoom": {
+              "binding": "ui.mapZoom",
+              "range": [
+                1,
+                4
+              ],
+              "source": "two-handed pinch on the map, or the zoom buttons",
+              "rule": "the disc keeps its size; above 1x its surface and strata wall are rebuilt from the hike's height grid for the enlarged window and cut at the rim, with the model's own map and strata materials",
+              "centre": "the hiker (or the place being told), kept so the window stays inside the landscape",
+              "relief": "heights scale with the zoom, capped at 0.3 m of relief",
+              "markers": "pins, cards, hiker and story dots follow the enlarged terrain and hide when their spot leaves the disc",
+              "easing": "eases towards the target; rebuilt at most every 50 ms"
+            }
           },
           "markers": {
             "badgeDiameterDp": 32,
@@ -2664,12 +2743,14 @@
           "selectedWaypointId": "ui.selectedWaypointId",
           "rotationDeg": "ui.mapRotationDeg",
           "dimmed": "ui.revealedPlaceId",
-          "loadStatus": "selectedHike.landscapeStatus"
+          "loadStatus": "selectedHike.landscapeStatus",
+          "zoom": "ui.mapZoom"
         },
         "events": {
           "waypoint-tap": "select-waypoint",
           "rotate": "rotate-map",
-          "load-error": "landscape-failed"
+          "load-error": "landscape-failed",
+          "pinch": "zoom-map"
         },
         "layout": {
           "mode": "stack"
@@ -3308,6 +3389,7 @@
         },
         "children": [
           "map-compass",
+          "zoom-buttons",
           "play-button",
           "pause-button",
           "strip-track",
@@ -3360,6 +3442,56 @@
           "heightDp": 56
         },
         "accessibilityLabel": "Compass. Drag to turn the map; tap to face north."
+      },
+      "zoom-buttons": {
+        "kind": "layout",
+        "layout": {
+          "mode": "row",
+          "gapDp": 8,
+          "align": "center"
+        },
+        "children": [
+          "zoom-out-button",
+          "zoom-in-button"
+        ]
+      },
+      "zoom-out-button": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-zoom-out",
+        "props": {
+          "size": "regular",
+          "stringKey": "zoom_out",
+          "l10nAccessibility": {
+            "zh-Hans": "缩小"
+          }
+        },
+        "bindings": {
+          "disabled": "ui.mapZoom <= 1"
+        },
+        "events": {
+          "click-action": "zoom-map"
+        },
+        "accessibilityLabel": "Zoom out"
+      },
+      "zoom-in-button": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-zoom-in",
+        "props": {
+          "size": "regular",
+          "stringKey": "zoom_in",
+          "l10nAccessibility": {
+            "zh-Hans": "放大"
+          }
+        },
+        "bindings": {
+          "disabled": "ui.mapZoom >= 4"
+        },
+        "events": {
+          "click-action": "zoom-map"
+        },
+        "accessibilityLabel": "Zoom in"
       },
       "play-button": {
         "kind": "spatialui",
@@ -4522,6 +4654,21 @@
         "payload": {
           "onSuccess": "t-retry"
         }
+      },
+      "zoom-map": {
+        "type": "custom",
+        "binding": "ui.mapZoom",
+        "payload": {
+          "from": "event.detail.factor",
+          "rule": "clamp(value * factor, 1, 4)"
+        }
+      },
+      "reset-map-zoom": {
+        "type": "set",
+        "binding": "ui.mapZoom",
+        "payload": {
+          "value": 1
+        }
       }
     },
     "responsiveRules": {
@@ -4922,6 +5069,16 @@
         "kind": "image",
         "src": "design/preview-assets/yulong-xueshan-spruce-meadow-map-terrain.webp",
         "alt": "Yulong Xueshan Spruce Meadow map"
+      },
+      "icon-zoom-out": {
+        "kind": "icon",
+        "src": "icon70://7.0/ic_minus",
+        "alt": "Zoom out"
+      },
+      "icon-zoom-in": {
+        "kind": "icon",
+        "src": "icon70://7.0/ic_plus",
+        "alt": "Zoom in"
       }
     }
   }
