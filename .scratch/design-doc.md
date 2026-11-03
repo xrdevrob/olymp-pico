@@ -533,3 +533,13 @@ life size. Leaving fades the scene, then the surround, back to the room.
 The progress slider is gone: the coloured elevation profile is the progress control (tap or drag).
 Waypoint popovers have a close button, a fixed 260 dp width, and also close on a tap on the map or
 on their marker.
+
+## Revision 12
+
+Zoom inside the diorama (PICO review). A full-space map Stage was built first and removed: it was a
+second copy of the map. Now `zoom-buttons` (− / +, `ic_minus` / `ic_plus`) sit after the compass in
+`strip-bottom-row`, and a two-handed pinch on `trail-landscape` does the same (`zoom-map`, 1x to 4x,
+1.5x a step; `reset-map-zoom` on leaving the hike). The disc keeps its size; above 1x its surface and
+strata wall are rebuilt from the hike's height grid for the enlarged window and cut at the rim, with
+the model's own materials. Checked in the emulator at 2.25x and 4x: clean rim, strata follow the new
+edge, markers stay on the terrain; at 4x the map texture softens (enlarged past its resolution).

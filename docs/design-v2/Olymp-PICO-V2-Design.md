@@ -1,7 +1,7 @@
 # Olymp for PICO: V2 Design Document
 
 **Platform:** PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6. Not Unity.
-**Package:** `olymp-pico-v2.apk` (release build, 111 MB), `olymp-pico-v2-demo.mp4` (58 s), this document.
+**Package:** `olymp-pico-v2.apk` (release build, 113 MB), `olymp-pico-v2-demo.mp4` (58 s), this document.
 
 ## 1. The idea
 
@@ -90,7 +90,11 @@ the viewer's choice. Nothing goes immersive on its own.
   became small pins with years ("1865 · 1871"), one compact card for the event being told, and a
   one-line bar with a year scrubber. Looking at a pin names its event; clicking it moves the
   timeline there.
-- **Timelines open turned toward the story.** Each map opens with its summit at the back and the
+- **Zoom inside the diorama, not out of it.** A first version opened the map in full space, 2 m
+  across in the room. It was a second copy of the map with its own placement and controls, so it
+  became a zoom inside the diorama: the disc keeps its size and place, and the terrain enlarges
+  within it (1× to 4×), cut at its rim, centred on the hiker or the place being told.
+- **Timelines open turned toward the story. Each map opens with its summit at the back and the
   lower ground, with its stations and huts, facing the viewer.
 - **Panorama by default, splat only where depth shows.** A splat made from one photo only shows
   depth for things close by: leaning 30 cm moves something 100 m away by about 0.2°. The two places
@@ -122,7 +126,7 @@ the viewer's choice. Nothing goes immersive on its own.
 - **Dioramas look like a museum relief.** The terrain has sandstone strata on its sides with a
   survey grid. It has two styles: stylized terrain (the default) and satellite.
 - **Input.** Standard SpatialUI pointer interactions (checked with the emulator's controller ray). The map turns by dragging it, or with the compass,
-  which also resets to north. Hit targets are at least 56 dp, and text is at least 12 dp.
+  which also resets to north. Pinching the map with both hands, or − / + in the bar, zooms into it. Hit targets are at least 56 dp, and text is at least 12 dp.
 - **Accessibility.** Screen-reader labels on map pins, stats and icon buttons. The daylight verdict is
   given in words ("Tight: only 40 min before sunset"), not only in colour.
 
@@ -165,6 +169,7 @@ the viewer's choice. Nothing goes immersive on its own.
   Unit tests cover the use cases and the catalogue.
 - **Tested in the PICO Emulator** (PICO OS 6.1). **It has not been tested on a headset yet.** To
   check there: scene orientation and colour, frame rate with the two splat scenes, and label legibility over real passthrough.
+- **Zoom** is checked in the emulator with the − / + buttons; pinch needs a headset to test.
 - **Known limits.** Yulong's Spruce Meadow has no scene, because no photo verifiably shows it.
   SDK 6.1.9 has no splat shader, so scene transitions animate transform and opacity only.
 
