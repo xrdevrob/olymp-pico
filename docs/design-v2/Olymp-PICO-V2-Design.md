@@ -1,7 +1,7 @@
 # Olymp for PICO: V2 Design Document
 
 **Platform:** PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6. Not Unity.
-**Package:** `olymp-pico-v2.apk` (release build, 113 MB), `olymp-pico-v2-demo.mp4` (59 s), this document.
+**Package:** `olymp-pico-v2.apk` (release build, 113 MB), `olymp-pico-v2-demo.mp4` (38 s), this document.
 
 ## 1. The idea
 
