@@ -1,6 +1,7 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import android.content.res.AssetManager
+import com.pico.spatial.core.ecs.BoundingBox
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.resource.Material
@@ -18,9 +19,12 @@ import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-// The zoomed disc: rings from the centre to the rim, each with the same number of segments.
+// The zoomed disc: rings from the centre to the rim, each with the same number of segments; a sixth
+// of the vertices while the zoom moves, since each upload (on the main thread) costs time in proportion.
 private const val RINGS = 60
 private const val SEGMENTS = 180
+internal const val MOVING_RINGS = 24
+internal const val MOVING_SEGMENTS = 72
 // The rim wall's strata texture (tools/strata.py): one repeat across, and its height from the base.
 private const val STRATA_WIDTH_M = 0.12f
 private const val STRATA_HEIGHT_M = 0.30f
@@ -120,6 +124,7 @@ internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val flo
  * like the model, enlarged and cut at the disc's edge.
  */
 internal class ZoomedLandscape(private val heights: TerrainHeights, private val radius: Float) {
+    private val bounds = BoundingBox(Vector3(-radius, 0f, -radius), Vector3(radius, MAX_RELIEF_M + heights.lowest + 0.05f, radius))
     val entity = Entity()
     private val surface = Entity()
     private val wall = Entity()
@@ -141,8 +146,12 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         wallMaterial = materials.getOrNull(1)?.also { m -> wallMesh?.let { wall.components.set(ModelComponent(it, m)) } }
     }
 
-    fun build(view: ZoomView) {
-        val n = RINGS * SEGMENTS + 1
+    /**
+     * The surface and wall for [view], [rings] by [segments] (fewer while the zoom moves); pure, so it
+     * can be computed off the main thread, then shown with [show].
+     */
+    fun meshes(view: ZoomView, rings: Int = RINGS, segments: Int = SEGMENTS): ZoomMeshes {
+        val n = rings * segments + 1
         val positions = ArrayList<Vector3>(n)
         val normals = ArrayList<Vector3>(n)
         val uvs = ArrayList<Vector2>(n)
@@ -159,35 +168,35 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             normals += Vector3(-dx / len, 1 / len, -dz / len)
         }
         add(0f, 0f)
-        for (ring in 1..RINGS) {
-            val r = radius * ring / RINGS
-            for (seg in 0 until SEGMENTS) {
-                val a = seg * 2 * PI.toFloat() / SEGMENTS
+        for (ring in 1..rings) {
+            val r = radius * ring / rings
+            for (seg in 0 until segments) {
+                val a = seg * 2 * PI.toFloat() / segments
                 add(r * cos(a), r * sin(a))
             }
         }
-        val indices = ArrayList<Int>(6 * RINGS * SEGMENTS)
-        fun ringIndex(ring: Int, seg: Int) = 1 + (ring - 1) * SEGMENTS + (seg % SEGMENTS)
-        for (seg in 0 until SEGMENTS) indices += listOf(0, ringIndex(1, seg + 1), ringIndex(1, seg))
-        for (ring in 1 until RINGS) for (seg in 0 until SEGMENTS) {
+        val indices = ArrayList<Int>(6 * rings * segments)
+        fun ringIndex(ring: Int, seg: Int) = 1 + (ring - 1) * segments + (seg % segments)
+        for (seg in 0 until segments) indices += listOf(0, ringIndex(1, seg + 1), ringIndex(1, seg))
+        for (ring in 1 until rings) for (seg in 0 until segments) {
             val a = ringIndex(ring, seg)
             val b = ringIndex(ring, seg + 1)
             val c = ringIndex(ring + 1, seg)
             val d = ringIndex(ring + 1, seg + 1)
             indices += listOf(a, b, c, b, d, c)
         }
-        surfaceMesh = update(surface, surfaceMesh, MeshModel(positions, indices, normals, null, uvs), surfaceMaterial)
+        val surfaceModel = MeshModel(positions, indices, normals, null, uvs)
 
         // The wall: from the rim down to the base plate, strata mapped in metres like the model's.
-        val rim = (0..SEGMENTS).map { positions[ringIndex(RINGS, it)] }
+        val rim = (0..segments).map { positions[ringIndex(rings, it)] }
         val circumference = 2 * PI.toFloat() * radius
         val repeats = maxOf(1, Math.round(circumference / STRATA_WIDTH_M))
         val wallPositions = ArrayList<Vector3>(2 * rim.size)
         val wallNormals = ArrayList<Vector3>(2 * rim.size)
         val wallUvs = ArrayList<Vector2>(2 * rim.size)
         rim.forEachIndexed { i, top ->
-            val out = Vector3(cos(i * 2 * PI.toFloat() / SEGMENTS), 0f, sin(i * 2 * PI.toFloat() / SEGMENTS))
-            val u = i.toFloat() / SEGMENTS * repeats
+            val out = Vector3(cos(i * 2 * PI.toFloat() / segments), 0f, sin(i * 2 * PI.toFloat() / segments))
+            val u = i.toFloat() / segments * repeats
             wallPositions += top
             wallPositions += Vector3(top.x, 0f, top.z)
             wallNormals += out
@@ -195,17 +204,23 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             wallUvs += Vector2(u, 1 - minOf(top.y, STRATA_HEIGHT_M) / STRATA_HEIGHT_M)
             wallUvs += Vector2(u, 1f)
         }
-        val wallIndices = ArrayList<Int>(6 * SEGMENTS)
-        for (i in 0 until SEGMENTS) {
+        val wallIndices = ArrayList<Int>(6 * segments)
+        for (i in 0 until segments) {
             val t0 = 2 * i
             wallIndices += listOf(t0, t0 + 2, t0 + 1, t0 + 2, t0 + 3, t0 + 1)
         }
-        wallMesh = update(wall, wallMesh, MeshModel(wallPositions, wallIndices, wallNormals, null, wallUvs), wallMaterial)
+        return ZoomMeshes(surfaceModel, MeshModel(wallPositions, wallIndices, wallNormals, null, wallUvs))
+    }
+
+    /** Uploads [meshes] (the slow part: about 14 us a vertex in the emulator). */
+    fun show(meshes: ZoomMeshes) {
+        surfaceMesh = update(surface, surfaceMesh, meshes.surface, surfaceMaterial)
+        wallMesh = update(wall, wallMesh, meshes.wall, wallMaterial)
     }
 
     private fun update(target: Entity, mesh: MeshResource?, model: MeshModel, material: Material?): MeshResource? {
-        if (mesh != null && mesh.replaceWithMeshModel(model)) return mesh
-        val created = runCatching { MeshResource.createWithMeshModel(model, null, "zoomed-landscape") }.getOrNull() ?: return mesh
+        if (mesh != null && mesh.replaceWithMeshModel(model, bounds)) return mesh
+        val created = runCatching { MeshResource.createWithMeshModel(model, bounds, "zoomed-landscape") }.getOrNull() ?: return mesh
         material?.let { target.components.set(ModelComponent(created, it)) }
         return created
     }
@@ -221,6 +236,9 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         }
     }
 }
+
+/** A zoomed landscape's surface and wall, ready to upload. */
+internal class ZoomMeshes(val surface: MeshModel, val wall: MeshModel)
 
 /** Whether two views differ enough to rebuild the zoomed landscape. */
 internal fun ZoomView.differsFrom(other: ZoomView) =

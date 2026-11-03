@@ -80,6 +80,7 @@ import kotlin.math.sin
 import kotlin.math.PI
 import androidx.compose.animation.core.AnimationVector1D
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import androidx.compose.runtime.rememberUpdatedState
 
@@ -127,11 +128,12 @@ private val POPOVER_WIDTH = 260.dp
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
-// Zoom inside the diorama: up to MAX_ZOOM, easing per tick, the disc rebuilt at most every
-// ZOOM_REBUILD_MS while it moves; the map's hit box is this tall to cover the zoomed relief.
+// Zoom inside the diorama: up to MAX_ZOOM on a critically damped spring (it starts gently), the disc rebuilt off the main thread as
+// often as a build finishes (coarser while it moves); the map's hit box is this tall to cover the
+// zoomed relief.
 internal const val MAX_ZOOM = 4f
+private const val ZOOM_STIFFNESS = 30f
 private const val ZOOM_EASE = 0.12f
-private const val ZOOM_REBUILD_MS = 50L
 private const val ZOOMED_HIT_HEIGHT_M = 0.33f
 
 
@@ -185,16 +187,27 @@ private class LandscapeScene {
     var heights: TerrainHeights? = null
     var zoomed: ZoomedLandscape? = null
     var view = ZoomView.Unzoomed
-    /** Zoom and centre (model metres) as shown, easing towards the requested zoom and the hiker. */
+    /** Zoom (and its spring's velocity) and centre (model metres) as shown, moving towards the requested zoom and the hiker. */
     var zoomShown = 1f
+    var zoomVelocity = 0f
     var centreX = 0f
     var centreZ = 0f
-    var builtAt = 0L
+    /** A zoomed disc is being built; whether the one shown is the coarse, moving one. */
+    var building = false
+    var builtCoarse = false
     val points = HashMap<Entity, ModelPoint>()
     /** Markers whose place is outside the zoomed disc. */
     val outside = HashSet<Entity>()
 
     val isZoomed get() = view.k > 1f
+
+    /** Shows [v] (its disc already built when zoomed) and re-places the markers for it. */
+    fun showZoom(v: ZoomView) {
+        view = v
+        zoomed?.entity?.enabled = v.k > 1f
+        model?.enabled = v.k <= 1f
+        points.forEach { (entity, p) -> place(entity, p) }
+    }
 
     /** Places [entity] at model point [p] for the current zoom and remembers it, for later zooms. */
     fun pin(entity: Entity, p: ModelPoint): Entity {
@@ -528,7 +541,7 @@ internal fun TrailLandscape(
                 scene.hikerAt = p
                 scene.hiker?.let { scene.pin(it, p) }
             }
-            updateZoom(scene, currentZoom(), p ?: scene.hikerAt, now)
+            updateZoom(this, scene, currentZoom(), p ?: scene.hikerAt, dt)
             animateHiker(scene, now)
             scene.storyAt = currentStoryAt()
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
@@ -686,31 +699,48 @@ private fun animateHiker(scene: LandscapeScene, now: Long) {
 
 /**
  * Eases the shown zoom towards [target] and the centre towards the hiker ([at]), and when the view
- * has moved enough (at most every [ZOOM_REBUILD_MS]) rebuilds the zoomed disc and re-places the
- * markers. At zoom 1 the landscape model itself is shown, as built.
+ * has moved, builds the zoomed disc for it off the main thread (one build at a time, coarse while the
+ * zoom moves, in full once it settles), then shows it and re-places the markers. At zoom 1 the
+ * landscape model itself is shown, as built.
  */
-private fun updateZoom(scene: LandscapeScene, target: Float, at: ModelPoint?, now: Long) {
+private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Float, at: ModelPoint?, dt: Float) {
     val heights = scene.heights ?: return
     val zoomed = scene.zoomed ?: return
-    val ease = ZOOM_EASE
-    scene.zoomShown += (target.coerceIn(1f, MAX_ZOOM) - scene.zoomShown) * ease
-    if (abs(scene.zoomShown - target) < 0.001f) scene.zoomShown = target.coerceIn(1f, MAX_ZOOM)
+    val goal = target.coerceIn(1f, MAX_ZOOM)
+    val accel = ZOOM_STIFFNESS * (goal - scene.zoomShown) - 2f * sqrt(ZOOM_STIFFNESS) * scene.zoomVelocity
+    scene.zoomVelocity += accel * dt
+    scene.zoomShown = (scene.zoomShown + scene.zoomVelocity * dt).coerceIn(1f, MAX_ZOOM)
+    if (abs(scene.zoomShown - goal) < 0.002f && abs(scene.zoomVelocity) < 0.01f) {
+        scene.zoomShown = goal
+        scene.zoomVelocity = 0f
+    }
+    var settled = scene.zoomShown == goal
     at?.let { p ->
         val m = modelPosition(p, scene.size)
-        scene.centreX += (m.x - scene.centreX) * ease
-        scene.centreZ += (m.z - scene.centreZ) * ease
+        scene.centreX += (m.x - scene.centreX) * ZOOM_EASE
+        scene.centreZ += (m.z - scene.centreZ) * ZOOM_EASE
+        settled = settled && abs(m.x - scene.centreX) < 0.0004f && abs(m.z - scene.centreZ) < 0.0004f
     }
-    if (now - scene.builtAt < ZOOM_REBUILD_MS) return
+    if (scene.building) return
     val radius = scene.size.x / 2f
     val view = if (scene.zoomShown <= 1.001f) ZoomView.Unzoomed
     else ZoomView.of(heights, scene.zoomShown, scene.centreX, scene.centreZ, radius, heights.lowest)
-    if (!view.differsFrom(scene.view) && view.k > 1f == scene.isZoomed) return
-    scene.builtAt = now
-    scene.view = view
-    if (view.k > 1f) zoomed.build(view)
-    zoomed.entity.enabled = view.k > 1f
-    scene.model?.enabled = view.k <= 1f
-    scene.points.forEach { (entity, p) -> scene.place(entity, p) }
+    if (view.k <= 1f) {
+        if (scene.isZoomed) scene.showZoom(view)
+        return
+    }
+    if (!view.differsFrom(scene.view) && scene.isZoomed && !(settled && scene.builtCoarse)) return
+    scene.building = true
+    scope.launch {
+        val meshes = withContext(Dispatchers.Default) {
+            if (settled) zoomed.meshes(view) else zoomed.meshes(view, MOVING_RINGS, MOVING_SEGMENTS)
+        }
+        // On the main thread: the SDK creates and updates mesh components only there.
+        zoomed.show(meshes)
+        scene.builtCoarse = !settled
+        scene.showZoom(view)
+        scene.building = false
+    }
 }
 
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */

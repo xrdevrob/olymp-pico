@@ -23,11 +23,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.layout.ContentScale
@@ -45,6 +48,7 @@ import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
@@ -171,9 +175,15 @@ private fun EventCard(
     onWalk: () -> Unit,
 ) {
     val large = pictureOpen && event.image != null
+    // Decoded with the card, so a card that opens large has its picture (and so its size) from its
+    // first frame instead of growing over the terrain once the picture arrives.
+    val then by rememberAssetImage(event.image?.asset)
+    val now by rememberAssetImage(event.now?.asset)
+    val currentLarge by rememberUpdatedState(large)
     var settled by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(CARD_SETTLE_MS)
+        snapshotFlow { !currentLarge || then != null }.first { it }
         settled = true
     }
     val shown by animateFloatAsState(if (settled) 1f else 0f, tween(CARD_FADE_MS), label = "card")
@@ -202,7 +212,7 @@ private fun EventCard(
             }
             Text(event.title.text(), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 2)
             if (large) {
-                LargePicture(event, onSmaller = { onPicture(false) })
+                LargePicture(event, then = then, now = now, onSmaller = { onPicture(false) })
             } else {
                 Text(
                     event.body.text(),
@@ -244,10 +254,10 @@ private fun EventCard(
 
 /** The event's picture, large, with its caption and credit; tapping it makes the card small again. */
 @Composable
-private fun LargePicture(event: StoryChapter, onSmaller: () -> Unit) {
+private fun LargePicture(event: StoryChapter, then: ImageBitmap?, now: ImageBitmap?, onSmaller: () -> Unit) {
     var showNow by rememberSaveable(event.title.en) { mutableStateOf(false) }
     val picture = (if (showNow) event.now else null) ?: event.image ?: return
-    val bitmap by rememberAssetImage(picture.asset)
+    val bitmap = if (showNow && event.now != null) now else then
     val smaller = stringResource(R.string.timeline_close_picture)
     Column(Modifier.padding(end = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (event.now != null) {
