@@ -9,6 +9,7 @@ where the data comes from, what it may be used for, and how to rebuild it.
 |---|---|---|---|---|
 | Switzerland | Matterhorn · Hörnliweg, Eiger Trail, Pilatus · Tomlishorn, Rigi · Kulm–Kaltbad, Säntis · via Tierwis | `aerial` (default), `terrain` | swisstopo DTM2 (via Olymp; Matterhorn re-sampled on a larger tile, below) | Olymp (swissTLM3D network) |
 | China | Huangshan · Front Mountain Trail, Taishan · Red Gate Stairway, Huashan · North to West Peak, Emeishan · Golden Summit, Yulong Xueshan · Spruce Meadow | `terrain` only | Copernicus DEM GLO-30 | OpenStreetMap |
+| Japan | Fuji · Yoshida Trail, Takao · Trail 1, Tateyama · Murodō to Oyama, Misen · Daishōin Route, Asahidake · from Sugatami | `terrain` only | Copernicus DEM GLO-30 | OpenStreetMap |
 
 Each hike has, per style, a landscape model (`<id>-landscape[-terrain].glb`, 0.5 m on the long side)
 and a carousel puck (`<id>-puck[-terrain].glb`, 0.16 m disc, 1.5× vertical exaggeration). Aerial
@@ -67,6 +68,23 @@ tools/hike_facts.py       researched practical facts per hike (catalogue `facts`
    plus `summit` and extra diagnostics in `source`: OSM way ids, highway metres by class, raw
    ascent, steepest 30 m grade, the published reference figures). `build_models.py` and
    `build_catalogue.py` then handle China and Switzerland with the same code.
+
+### Japan data (`build_japan.py`)
+
+The same pipeline as China (`build_japan.py` imports `build_china.py` and only lists the mountains).
+OSM in Japan is WGS-84. `china_fetch.py fuji takao tateyama misen asahidake` caches the inputs; for
+new areas it reads only the window around the area from each DEM tile (the tiles are
+cloud-optimised GeoTIFFs; whole-tile downloads stalled). Paths named 通行止 / 閉鎖 (closed) are not
+routed. Fuji's tile (9 km) is centred on the summit so the whole cone shows. GLO-30 has the sea at
+0 m; the terrain style colours it water blue (Miyajima).
+
+| Hike | Route km (computed / published) | Ascent (m) | Start → finish |
+|---|---|---|---|
+| Fuji · Yoshida Trail | 7.72 / ~6.5 + ~1 round the crater | +1,512 | Fifth Station 2,305 → Kengamine 3,776 |
+| Takao · Trail 1 | 4.75 / 3.8 from Kiyotaki | +440 | Takaosanguchi 197 → summit 599 |
+| Tateyama · Murodō to Oyama | 2.74 / ~3 | +550 | Murodō 2,450 → Oyama 3,003 |
+| Misen · Daishōin Route | 2.60 / ~2.5 | +499 | Daishō-in 40 → summit 535 |
+| Asahidake · from Sugatami | 2.88 / ~2.8 | +688 | Sugatami 1,600 → summit 2,291 |
 
 ### Matterhorn tile (`build_swiss_tile.py`)
 

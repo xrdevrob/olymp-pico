@@ -7,7 +7,7 @@ figure { margin: 8pt 0; break-inside: avoid; } figcaption { font-size: 8.5pt; co
 code { font-size: 9pt; background: #f2f2f4; padding: 0 2pt; border-radius: 2pt; } li { margin: 2pt 0; }
 </style><h1>Olymp for PICO: V2 Design Document</h1>
 <p><strong>Platform:</strong> PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6. Not Unity.
-<strong>Package:</strong> <code>olymp-pico-v2.apk</code> (release build, 113 MB), <code>olymp-pico-v2-demo.mp4</code> (38 s), this document.</p>
+<strong>Package:</strong> <code>olymp-pico-v2.apk</code> (release build, 135 MB), <code>olymp-pico-v2-demo.mp4</code> (38 s), this document.</p>
 <h2>1. The idea</h2>
 <p>Pick a famous mountain from a 3D carousel on your table, then explore its classic hike on a
 real-terrain landscape. Each mountain also tells its history on the map. When you arrive, you can
@@ -23,14 +23,15 @@ V2 adds what makes each mountain worth visiting: its history, its sounds and its
 <li><strong>Hikers planning a real trip</strong> who want to understand a route before they go: how steep it
   is, where it climbs, and whether they will finish before sunset.</li>
 <li><strong>Bilingual audiences.</strong> All text is in English and Simplified Chinese, and the app follows the
-  system language. There are five Swiss classics (Matterhorn, Eiger, Rigi, Pilatus, Säntis) and
-  five Chinese mountains (Huangshan, Taishan, Huashan, Emeishan, Yulong Xueshan).</li>
+  system language. There are five Swiss classics (Matterhorn, Eiger, Rigi, Pilatus, Säntis), five
+  Chinese mountains (Huangshan, Taishan, Huashan, Emeishan, Yulong Xueshan) and five Japanese ones
+  (Fuji, Takao, Tateyama, Misen, Asahidake), added after PICO's review asked for more regions.</li>
 </ul>
 <h2>3. Experience flow</h2>
 <ol>
 <li><strong>Choose.</strong> Five mountain dioramas made from real elevation data stand on a ring. Drag to spin
-   it, tap a mountain to bring it to the front, and switch between Switzerland and China. Both
-   countries stay loaded, so the switch is a fade, not a reload.</li>
+   it, tap a mountain to bring it to the front, and switch between Switzerland, China and Japan.
+   The countries stay loaded, so the switch is a fade, not a reload.</li>
 <li><strong>Explore.</strong> The dioramas sink into the base plate and the ring closes. Then the chosen hike's
    terrain rises out of the plate, with its trail and waypoints.</li>
 <li><strong>History first.</strong> Every mountain opens on its <strong>timeline</strong>, with 10 to 14 dated events.
@@ -164,12 +165,12 @@ the viewer's choice. Nothing goes immersive on its own.</p>
   the viewer.</li>
 <li><strong>No surprise immersion.</strong> The arrival countdown is cancelled by any input, and "Stay on map" is
   always offered.</li>
-<li><strong>Continuity over reloads.</strong> Carousel items are keyed by mountain, both countries stay loaded,
+<li><strong>Continuity over reloads.</strong> Carousel items are keyed by mountain, the countries stay loaded,
   and the next hike's terrain is prepared hidden in advance. Every transition is a motion
   (sink, rise, fade), never a blank frame.</li>
 <li><strong>A goal to come back for.</strong> The passport collects summits stamped by walking a hike or
   following its story to the end. Collected summits stand on gold pedestals, and the long goal is
-  all ten.</li>
+  all fifteen.</li>
 </ul>
 <figure><img src="img/03-timeline-pins.jpg" alt="Timeline pins with their years; the event being told has a card above its pin"><figcaption>Timeline pins with their years; the event being told has a card above its pin</figcaption></figure>
 <h2>7. Visual and interaction language</h2>
@@ -199,14 +200,14 @@ the viewer's choice. Nothing goes immersive on its own.</p>
 <tbody>
 <tr>
 <td>Terrain</td>
-<td>swisstopo (Switzerland), Copernicus GLO-30 DEM (China)</td>
+<td>swisstopo (Switzerland), Copernicus GLO-30 DEM (China, Japan)</td>
 </tr>
 <tr>
 <td>Trails, railways, cableways</td>
 <td>Olymp's surveyed routes, OpenStreetMap (© OpenStreetMap contributors, ODbL)</td>
 </tr>
 <tr>
-<td>Timelines (10 mountains, 120 events)</td>
+<td>Timelines (15 mountains, 182 events)</td>
 <td>Written for the app from published histories; one fictional event (Jin Yong's Huashan contest) is marked as fiction</td>
 </tr>
 <tr>
@@ -214,8 +215,8 @@ the viewer's choice. Nothing goes immersive on its own.</p>
 <td>Wikimedia Commons, the Met, the Palace Museum, the Appenzell Ausserrhoden cantonal library, Stéphane Passet's 1913 autochromes and others, with every picture credited</td>
 </tr>
 <tr>
-<td>Place scenes (10)</td>
-<td>Commons photos and panoramas, shown as panorama spheres or, at Taishan and the Eiger, turned into 3D Gaussian splats with Apple SHARP, with photographer and licence credited in the app</td>
+<td>Place scenes (13)</td>
+<td>Commons photos and panoramas (in Japan, partial summit panoramas wrapped round the viewer), shown as panorama spheres or, at Taishan and the Eiger, turned into 3D Gaussian splats with Apple SHARP, with photographer and licence credited in the app</td>
 </tr>
 <tr>
 <td>Soundscapes</td>
@@ -278,7 +279,11 @@ the viewer's choice. Nothing goes immersive on its own.</p>
 </tr>
 <tr>
 <td>None</td>
-<td>Timelines for all ten mountains, with pictures and Then / Now</td>
+<td>Timelines for all fifteen mountains, with pictures and Then / Now</td>
+</tr>
+<tr>
+<td>Switzerland and China</td>
+<td>Japan as a third country: Fuji, Takao, Tateyama, Misen and Asahidake</td>
 </tr>
 <tr>
 <td>None</td>
@@ -296,8 +301,8 @@ the viewer's choice. Nothing goes immersive on its own.</p>
 </table>
 <h2>12. Roadmap</h2>
 <ul>
-<li><strong>V3:</strong> test and tune on a headset (frame rate, scene orientation, legibility), scenes at more
-  waypoints, and an accessibility pass with real screen-reader use.</li>
+<li><strong>V3:</strong> test and tune on a headset (frame rate, scene orientation, legibility), place scenes for
+  Tateyama and Takao (no wide enough summit panorama exists yet), scenes at more waypoints, and an accessibility pass with real screen-reader use.</li>
 <li><strong>V4:</strong> PICO Store submission. The listing text and art are drafted; the specification, content
   rating and pricing are still to do.</li>
 </ul>

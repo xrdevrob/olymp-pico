@@ -1,7 +1,7 @@
 # Olymp for PICO: V2 Design Document
 
 **Platform:** PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6. Not Unity.
-**Package:** `olymp-pico-v2.apk` (release build, 113 MB), `olymp-pico-v2-demo.mp4` (38 s), this document.
+**Package:** `olymp-pico-v2.apk` (release build, 135 MB), `olymp-pico-v2-demo.mp4` (38 s), this document.
 
 ## 1. The idea
 
@@ -22,14 +22,15 @@ V2 adds what makes each mountain worth visiting: its history, its sounds and its
 - **Hikers planning a real trip** who want to understand a route before they go: how steep it
   is, where it climbs, and whether they will finish before sunset.
 - **Bilingual audiences.** All text is in English and Simplified Chinese, and the app follows the
-  system language. There are five Swiss classics (Matterhorn, Eiger, Rigi, Pilatus, Säntis) and
-  five Chinese mountains (Huangshan, Taishan, Huashan, Emeishan, Yulong Xueshan).
+  system language. There are five Swiss classics (Matterhorn, Eiger, Rigi, Pilatus, Säntis), five
+  Chinese mountains (Huangshan, Taishan, Huashan, Emeishan, Yulong Xueshan) and five Japanese ones
+  (Fuji, Takao, Tateyama, Misen, Asahidake), added after PICO's review asked for more regions.
 
 ## 3. Experience flow
 
 1. **Choose.** Five mountain dioramas made from real elevation data stand on a ring. Drag to spin
-   it, tap a mountain to bring it to the front, and switch between Switzerland and China. Both
-   countries stay loaded, so the switch is a fade, not a reload.
+   it, tap a mountain to bring it to the front, and switch between Switzerland, China and Japan.
+   The countries stay loaded, so the switch is a fade, not a reload.
 2. **Explore.** The dioramas sink into the base plate and the ring closes. Then the chosen hike's
    terrain rises out of the plate, with its trail and waypoints.
 3. **History first.** Every mountain opens on its **timeline**, with 10 to 14 dated events.
@@ -106,12 +107,12 @@ the viewer's choice. Nothing goes immersive on its own.
   the viewer.
 - **No surprise immersion.** The arrival countdown is cancelled by any input, and "Stay on map" is
   always offered.
-- **Continuity over reloads.** Carousel items are keyed by mountain, both countries stay loaded,
+- **Continuity over reloads.** Carousel items are keyed by mountain, the countries stay loaded,
   and the next hike's terrain is prepared hidden in advance. Every transition is a motion
   (sink, rise, fade), never a blank frame.
 - **A goal to come back for.** The passport collects summits stamped by walking a hike or
   following its story to the end. Collected summits stand on gold pedestals, and the long goal is
-  all ten.
+  all fifteen.
 
 ![Timeline pins with their years; the event being told has a card above its pin](img/03-timeline-pins.jpg)
 
@@ -136,11 +137,11 @@ the viewer's choice. Nothing goes immersive on its own.
 
 | Content | Source |
 | --- | --- |
-| Terrain | swisstopo (Switzerland), Copernicus GLO-30 DEM (China) |
+| Terrain | swisstopo (Switzerland), Copernicus GLO-30 DEM (China, Japan) |
 | Trails, railways, cableways | Olymp's surveyed routes, OpenStreetMap (© OpenStreetMap contributors, ODbL) |
-| Timelines (10 mountains, 120 events) | Written for the app from published histories; one fictional event (Jin Yong's Huashan contest) is marked as fiction |
+| Timelines (15 mountains, 182 events) | Written for the app from published histories; one fictional event (Jin Yong's Huashan contest) is marked as fiction |
 | Historic pictures | Wikimedia Commons, the Met, the Palace Museum, the Appenzell Ausserrhoden cantonal library, Stéphane Passet's 1913 autochromes and others, with every picture credited |
-| Place scenes (10) | Commons photos and panoramas, shown as panorama spheres or, at Taishan and the Eiger, turned into 3D Gaussian splats with Apple SHARP, with photographer and licence credited in the app |
+| Place scenes (13) | Commons photos and panoramas (in Japan, partial summit panoramas wrapped round the viewer), shown as panorama spheres or, at Taishan and the Eiger, turned into 3D Gaussian splats with Apple SHARP, with photographer and licence credited in the app |
 | Soundscapes | Five Commons field recordings made into seamless loops |
 | Walking time, sunset | Swiss Alpine Club rule; NOAA sunset at the trailhead in its local time zone |
 
@@ -182,15 +183,16 @@ the viewer's choice. Nothing goes immersive on its own.
 | Carousel, terrain, Play the hike, plan vs sunset | All of V1, with every transition reworked into one continuous motion |
 | Destination splats planned | 10 place scenes (9 hike finishes and one hike start; 8 panoramas and 2 splats), opening in an immersive Stage |
 | One volume | Still one volume, with cards and sheets inside it, plus the immersive place Stage |
-| None | Timelines for all ten mountains, with pictures and Then / Now |
+| None | Timelines for all fifteen mountains, with pictures and Then / Now |
+| Switzerland and China | Japan as a third country: Fuji, Takao, Tateyama, Misen and Asahidake |
 | None | Summit moment and summit passport |
 | Spatial audio planned for V3 | Spatial audio per hike, brought forward into V2 |
 | Icon and store listing planned | Olymp's 3D launcher icon, checked in the app library; PICO Store listing drafted |
 
 ## 12. Roadmap
 
-- **V3:** test and tune on a headset (frame rate, scene orientation, legibility), scenes at more
-  waypoints, and an accessibility pass with real screen-reader use.
+- **V3:** test and tune on a headset (frame rate, scene orientation, legibility), place scenes for
+  Tateyama and Takao (no wide enough summit panorama exists yet), scenes at more waypoints, and an accessibility pass with real screen-reader use.
 - **V4:** PICO Store submission. The listing text and art are drafted; the specification, content
   rating and pricing are still to do.
 
