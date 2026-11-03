@@ -23778,7 +23778,30 @@
          0.4996,
          0.9984,
          0.4984
-        ]
+        ],
+        "splat": {
+         "asset": "models/fuji-yoshida-trail-finish-pano.glb",
+         "format": "panorama",
+         "camera": {
+          "position": [
+           0.0,
+           0.0,
+           0.0
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 1.0,
+         "credit": {
+          "title": "File:Mount Fuji crater.jpg",
+          "author": "Sitao Xiang; Ririkuku",
+          "license": "CC BY-SA 4.0 / CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_crater.jpg"
+         }
+        }
        }
       ],
       "startLatLon": [
@@ -24391,6 +24414,1483 @@
        0.0,
        -1.0
       ],
+      "story": {
+       "id": "fuji-history",
+       "timeline": true,
+       "titleEn": "Fuji: the sacred mountain",
+       "titleZh": "富士山：圣山",
+       "routeModel": [
+        [
+         0.4995,
+         0.9988,
+         0.499
+        ],
+        [
+         0.4848,
+         0.9556,
+         0.4807
+        ],
+        [
+         0.4701,
+         0.9271,
+         0.4624
+        ],
+        [
+         0.4554,
+         0.8938,
+         0.4441
+        ],
+        [
+         0.4406,
+         0.8553,
+         0.4257
+        ],
+        [
+         0.4259,
+         0.8035,
+         0.4074
+        ],
+        [
+         0.4112,
+         0.7506,
+         0.3891
+        ],
+        [
+         0.3965,
+         0.7121,
+         0.3708
+        ],
+        [
+         0.3818,
+         0.6762,
+         0.3525
+        ],
+        [
+         0.3671,
+         0.6403,
+         0.3342
+        ],
+        [
+         0.3523,
+         0.603,
+         0.3159
+        ],
+        [
+         0.3376,
+         0.5697,
+         0.2975
+        ],
+        [
+         0.3229,
+         0.5369,
+         0.2792
+        ],
+        [
+         0.3082,
+         0.5068,
+         0.2609
+        ],
+        [
+         0.2935,
+         0.4773,
+         0.2426
+        ],
+        [
+         0.2788,
+         0.4483,
+         0.2243
+        ],
+        [
+         0.2641,
+         0.4205,
+         0.206
+        ],
+        [
+         0.2493,
+         0.3964,
+         0.1876
+        ],
+        [
+         0.2346,
+         0.3781,
+         0.1693
+        ],
+        [
+         0.2199,
+         0.3621,
+         0.151
+        ],
+        [
+         0.2052,
+         0.3451,
+         0.1327
+        ],
+        [
+         0.1905,
+         0.327,
+         0.1144
+        ],
+        [
+         0.1758,
+         0.3121,
+         0.0961
+        ],
+        [
+         0.1611,
+         0.3041,
+         0.0777
+        ],
+        [
+         0.1463,
+         0.275,
+         0.0594
+        ],
+        [
+         0.1316,
+         0.2519,
+         0.0411
+        ],
+        [
+         0.1287,
+         0.2519,
+         0.037
+        ],
+        [
+         0.1441,
+         0.2693,
+         0.0548
+        ],
+        [
+         0.1594,
+         0.3024,
+         0.0726
+        ],
+        [
+         0.1748,
+         0.3116,
+         0.0903
+        ],
+        [
+         0.1902,
+         0.3249,
+         0.1081
+        ],
+        [
+         0.2055,
+         0.3411,
+         0.1259
+        ],
+        [
+         0.2209,
+         0.3607,
+         0.1437
+        ],
+        [
+         0.2362,
+         0.3755,
+         0.1615
+        ],
+        [
+         0.2516,
+         0.3931,
+         0.1793
+        ],
+        [
+         0.2669,
+         0.4208,
+         0.197
+        ],
+        [
+         0.2823,
+         0.4485,
+         0.2148
+        ],
+        [
+         0.2976,
+         0.4743,
+         0.2326
+        ],
+        [
+         0.313,
+         0.501,
+         0.2504
+        ],
+        [
+         0.3283,
+         0.5325,
+         0.2682
+        ],
+        [
+         0.3437,
+         0.5663,
+         0.286
+        ],
+        [
+         0.359,
+         0.6013,
+         0.3038
+        ],
+        [
+         0.3744,
+         0.6385,
+         0.3215
+        ],
+        [
+         0.3898,
+         0.6772,
+         0.3393
+        ],
+        [
+         0.4051,
+         0.7221,
+         0.3571
+        ],
+        [
+         0.4205,
+         0.7674,
+         0.3749
+        ],
+        [
+         0.4358,
+         0.807,
+         0.3927
+        ],
+        [
+         0.4512,
+         0.8508,
+         0.4105
+        ],
+        [
+         0.4665,
+         0.9027,
+         0.4282
+        ],
+        [
+         0.4819,
+         0.9524,
+         0.446
+        ],
+        [
+         0.4972,
+         0.9851,
+         0.4638
+        ],
+        [
+         0.5126,
+         0.9509,
+         0.4816
+        ],
+        [
+         0.5279,
+         0.9658,
+         0.4994
+        ],
+        [
+         0.5423,
+         0.9709,
+         0.5179
+        ],
+        [
+         0.5545,
+         0.9208,
+         0.5379
+        ],
+        [
+         0.5668,
+         0.8787,
+         0.558
+        ],
+        [
+         0.579,
+         0.8386,
+         0.5781
+        ],
+        [
+         0.5912,
+         0.7957,
+         0.5981
+        ],
+        [
+         0.6034,
+         0.7545,
+         0.6182
+        ],
+        [
+         0.6157,
+         0.7078,
+         0.6383
+        ],
+        [
+         0.6279,
+         0.6433,
+         0.6583
+        ],
+        [
+         0.6401,
+         0.5872,
+         0.6784
+        ],
+        [
+         0.6523,
+         0.5371,
+         0.6984
+        ],
+        [
+         0.6646,
+         0.4923,
+         0.7185
+        ],
+        [
+         0.6768,
+         0.4792,
+         0.7386
+        ],
+        [
+         0.6761,
+         0.4786,
+         0.7224
+        ],
+        [
+         0.6728,
+         0.5148,
+         0.6991
+        ],
+        [
+         0.6696,
+         0.561,
+         0.6758
+        ],
+        [
+         0.6663,
+         0.6099,
+         0.6526
+        ],
+        [
+         0.6631,
+         0.6722,
+         0.6293
+        ],
+        [
+         0.6598,
+         0.7259,
+         0.606
+        ],
+        [
+         0.6566,
+         0.7422,
+         0.5828
+        ],
+        [
+         0.6533,
+         0.7639,
+         0.5595
+        ],
+        [
+         0.6501,
+         0.7865,
+         0.5362
+        ],
+        [
+         0.6468,
+         0.7992,
+         0.513
+        ],
+        [
+         0.6436,
+         0.8187,
+         0.4897
+        ],
+        [
+         0.6403,
+         0.8297,
+         0.4664
+        ],
+        [
+         0.637,
+         0.838,
+         0.4432
+        ],
+        [
+         0.6338,
+         0.8315,
+         0.4199
+        ],
+        [
+         0.6305,
+         0.8205,
+         0.3966
+        ],
+        [
+         0.6273,
+         0.793,
+         0.3733
+        ],
+        [
+         0.6154,
+         0.8097,
+         0.377
+        ],
+        [
+         0.5992,
+         0.8534,
+         0.394
+        ],
+        [
+         0.583,
+         0.8991,
+         0.4111
+        ],
+        [
+         0.5669,
+         0.9494,
+         0.4281
+        ],
+        [
+         0.5507,
+         0.9724,
+         0.4451
+        ],
+        [
+         0.5345,
+         0.916,
+         0.4622
+        ],
+        [
+         0.5183,
+         0.9339,
+         0.4792
+        ],
+        [
+         0.5021,
+         0.993,
+         0.4962
+        ],
+        [
+         0.502,
+         0.9808,
+         0.4795
+        ],
+        [
+         0.505,
+         0.9711,
+         0.4562
+        ],
+        [
+         0.508,
+         0.978,
+         0.4329
+        ],
+        [
+         0.511,
+         0.9515,
+         0.4096
+        ],
+        [
+         0.5141,
+         0.9145,
+         0.3863
+        ],
+        [
+         0.5171,
+         0.87,
+         0.363
+        ],
+        [
+         0.5201,
+         0.8194,
+         0.3397
+        ],
+        [
+         0.5231,
+         0.7695,
+         0.3164
+        ],
+        [
+         0.5261,
+         0.7268,
+         0.2931
+        ],
+        [
+         0.5291,
+         0.6884,
+         0.2698
+        ],
+        [
+         0.5321,
+         0.6476,
+         0.2465
+        ],
+        [
+         0.5351,
+         0.6104,
+         0.2232
+        ],
+        [
+         0.5381,
+         0.5754,
+         0.1999
+        ],
+        [
+         0.5412,
+         0.543,
+         0.1766
+        ],
+        [
+         0.5442,
+         0.5139,
+         0.1533
+        ],
+        [
+         0.5472,
+         0.4759,
+         0.13
+        ],
+        [
+         0.5502,
+         0.45,
+         0.1067
+        ],
+        [
+         0.5529,
+         0.4295,
+         0.0856
+        ],
+        [
+         0.5499,
+         0.4519,
+         0.1089
+        ],
+        [
+         0.5469,
+         0.4794,
+         0.1322
+        ],
+        [
+         0.5438,
+         0.5166,
+         0.1555
+        ],
+        [
+         0.5408,
+         0.5462,
+         0.1788
+        ],
+        [
+         0.5378,
+         0.5788,
+         0.2021
+        ],
+        [
+         0.5347,
+         0.6134,
+         0.2254
+        ],
+        [
+         0.5317,
+         0.6519,
+         0.2487
+        ],
+        [
+         0.5287,
+         0.6918,
+         0.272
+        ],
+        [
+         0.5257,
+         0.7306,
+         0.2953
+        ],
+        [
+         0.5226,
+         0.7736,
+         0.3185
+        ],
+        [
+         0.5196,
+         0.8243,
+         0.3418
+        ],
+        [
+         0.5166,
+         0.8747,
+         0.3651
+        ],
+        [
+         0.5135,
+         0.9187,
+         0.3884
+        ],
+        [
+         0.5105,
+         0.9531,
+         0.4117
+        ],
+        [
+         0.5075,
+         0.9759,
+         0.435
+        ],
+        [
+         0.5044,
+         0.9727,
+         0.4583
+        ],
+        [
+         0.5014,
+         0.9816,
+         0.4816
+        ],
+        [
+         0.4994,
+         0.9974,
+         0.4973
+        ],
+        [
+         0.5024,
+         0.9807,
+         0.474
+        ],
+        [
+         0.5054,
+         0.9734,
+         0.4507
+        ],
+        [
+         0.5085,
+         0.9772,
+         0.4274
+        ],
+        [
+         0.5115,
+         0.9487,
+         0.4041
+        ],
+        [
+         0.5145,
+         0.9047,
+         0.3808
+        ],
+        [
+         0.5176,
+         0.8576,
+         0.3575
+        ],
+        [
+         0.5206,
+         0.8061,
+         0.3342
+        ],
+        [
+         0.5236,
+         0.7591,
+         0.3109
+        ],
+        [
+         0.5266,
+         0.7172,
+         0.2876
+        ],
+        [
+         0.5297,
+         0.6787,
+         0.2643
+        ],
+        [
+         0.5327,
+         0.6377,
+         0.241
+        ],
+        [
+         0.5357,
+         0.6036,
+         0.2177
+        ],
+        [
+         0.5388,
+         0.5685,
+         0.1944
+        ],
+        [
+         0.5418,
+         0.5348,
+         0.1711
+        ],
+        [
+         0.5448,
+         0.5061,
+         0.1478
+        ],
+        [
+         0.5479,
+         0.4684,
+         0.1245
+        ],
+        [
+         0.5509,
+         0.4455,
+         0.1012
+        ],
+        [
+         0.5594,
+         0.4308,
+         0.0827
+        ],
+        [
+         0.5821,
+         0.3915,
+         0.0764
+        ],
+        [
+         0.6047,
+         0.3644,
+         0.0701
+        ],
+        [
+         0.6273,
+         0.3427,
+         0.0638
+        ],
+        [
+         0.65,
+         0.3209,
+         0.0575
+        ],
+        [
+         0.6726,
+         0.2968,
+         0.0512
+        ],
+        [
+         0.6952,
+         0.28,
+         0.0449
+        ],
+        [
+         0.7179,
+         0.2608,
+         0.0386
+        ],
+        [
+         0.7405,
+         0.2328,
+         0.0323
+        ],
+        [
+         0.7341,
+         0.2336,
+         0.034
+        ],
+        [
+         0.7115,
+         0.2659,
+         0.0403
+        ],
+        [
+         0.6889,
+         0.2855,
+         0.0466
+        ],
+        [
+         0.6662,
+         0.3051,
+         0.053
+        ],
+        [
+         0.6436,
+         0.3256,
+         0.0593
+        ],
+        [
+         0.621,
+         0.3504,
+         0.0656
+        ],
+        [
+         0.5983,
+         0.3688,
+         0.0719
+        ],
+        [
+         0.5757,
+         0.4066,
+         0.0782
+        ],
+        [
+         0.5531,
+         0.4293,
+         0.0845
+        ]
+       ],
+       "chapters": [
+        {
+         "at": 0.0,
+         "year": 663,
+         "focus": [
+          0.4995,
+          0.9988,
+          0.499
+         ],
+         "timeEn": "663 (legend)",
+         "timeZh": "663 年（传说）",
+         "titleEn": "The first ascent",
+         "titleZh": "首次登顶",
+         "bodyEn": "Legend gives the first ascent to En no Gyōja, a mountain ascetic said to fly up the mountain by night. Fuji is already a god to be worshipped from below.",
+         "bodyZh": "传说第一个登顶的是修验道之祖役行者，据说他夜里飞上山顶。那时富士山已是人们在山下遥拜的神。"
+        },
+        {
+         "at": 0.161,
+         "year": 864,
+         "focus": [
+          0.1227,
+          0.2644,
+          0.03
+         ],
+         "timeEn": "864–866",
+         "timeZh": "864–866 年",
+         "titleEn": "The Jōgan eruption",
+         "titleZh": "贞观大喷发",
+         "bodyEn": "A great eruption on the north-west flank pours lava into a lake at the foot, splitting it in two. On the lava grows the Aokigahara forest.",
+         "bodyZh": "西北山腰的一次大喷发，熔岩流入山脚的湖泊，把它一分为二。熔岩上后来长出了青木原树海。"
+        },
+        {
+         "at": 0.3314,
+         "year": 1149,
+         "focus": [
+          0.5385,
+          0.9794,
+          0.5116
+         ],
+         "timeEn": "1149",
+         "timeZh": "1149 年",
+         "titleEn": "A temple on the summit",
+         "titleZh": "山顶的寺院",
+         "bodyEn": "The monk Matsudai Shōnin climbs Fuji again and again and builds the Dainichi-ji temple on the crater rim. Pilgrims follow, in white, to worship at the top.",
+         "bodyZh": "末代上人多次登上富士山，在火山口边缘修建了大日寺。此后，身着白衣的朝圣者纷纷登山参拜。",
+         "image": {
+          "asset": "images/history/fuji-mandala.jpg",
+          "captionEn": "Fuji pilgrimage mandala, attributed to Kanō Motonobu, 16th century",
+          "captionZh": "富士参诣曼荼罗，传狩野元信绘，16 世纪",
+          "author": "Attributed to Kanō Motonobu",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Fuji_Sankei_Mandara_from_Fujisan_Hongu_Sengen_Taisha.png"
+         }
+        },
+        {
+         "at": 0.4035,
+         "year": 1707,
+         "focus": [
+          0.6788,
+          0.4785,
+          0.7419
+         ],
+         "timeEn": "16 December 1707",
+         "timeZh": "1707 年 12 月 16 日",
+         "titleEn": "The Hōei eruption",
+         "titleZh": "宝永大喷发",
+         "bodyEn": "Fuji's last eruption blasts a new crater into its south-east flank. For two weeks ash falls on the villages below and as far as Edo, 100 km away.",
+         "bodyZh": "富士山最近一次喷发在东南山腰炸出一个新火山口。两周里，火山灰落满山下的村庄，远至百公里外的江户。",
+         "image": {
+          "asset": "images/history/fuji-hoei-1707.jpg",
+          "captionEn": "The Hōei eruption, painted at the time",
+          "captionZh": "当时所绘的宝永大喷发",
+          "author": "Unknown artist, 1707",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%AE%9D%E6%B0%B8%E5%99%B4%E7%81%AB%E4%B9%8B%E5%9B%B3.jpg"
+         },
+         "now": {
+          "asset": "images/history/fuji-hoei-now.jpg",
+          "captionEn": "The Hōei craters today",
+          "captionZh": "今天的宝永火口",
+          "author": "Alpsdake",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Mount_Hoei_and_Second_Crater_of_Hoei.jpg"
+         }
+        },
+        {
+         "at": 0.5052,
+         "year": 1733,
+         "focus": [
+          0.6262,
+          0.7801,
+          0.3656
+         ],
+         "timeEn": "1733",
+         "timeZh": "1733 年",
+         "titleEn": "The pilgrims' societies",
+         "titleZh": "富士讲",
+         "bodyEn": "The ascetic Jikigyō Miroku fasts to death at Eboshi-iwa on the Yoshida Trail. His teaching spreads the Fuji-kō, groups who save up to send their members to the top.",
+         "bodyZh": "修行者食行身禄在吉田口登山道的乌帽子岩绝食入定。他的教义使富士讲盛行起来，讲社成员集资轮流派人登顶。",
+         "image": {
+          "asset": "images/history/fuji-hokusai-pilgrims.jpg",
+          "captionEn": "Pilgrims climbing Fuji, Hokusai, about 1830",
+          "captionZh": "葛饰北斋《诸人登山》，约 1830 年",
+          "author": "Katsushika Hokusai",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Shojin_tozan_LCCN2008661028.jpg"
+         }
+        },
+        {
+         "at": 0.5545,
+         "year": 1831,
+         "focus": [
+          0.4995,
+          0.9988,
+          0.499
+         ],
+         "timeEn": "About 1831",
+         "timeZh": "约 1831 年",
+         "titleEn": "Thirty-six Views",
+         "titleZh": "富岳三十六景",
+         "bodyEn": "Hokusai publishes his Thirty-six Views of Mount Fuji, among them the Red Fuji at dawn. The prints travel the world and make the mountain Japan's emblem.",
+         "bodyZh": "葛饰北斋出版《富岳三十六景》，其中包括晨光中的“赤富士”。这些版画传遍世界，使富士山成为日本的象征。",
+         "image": {
+          "asset": "images/history/fuji-red-fuji.jpg",
+          "captionEn": "Fine Wind, Clear Morning (Red Fuji), Hokusai",
+          "captionZh": "葛饰北斋《凯风快晴》（赤富士）",
+          "author": "Katsushika Hokusai",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Fine_Wind,_Clear_Morning_(Gaif%C5%AB_kaisei)_-_Google_Art_Project.jpg"
+         },
+         "now": {
+          "asset": "images/history/fuji-kawaguchi-now.jpg",
+          "captionEn": "Fuji from Lake Kawaguchi today",
+          "captionZh": "今天从河口湖望富士山",
+          "author": "Alpsdake",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_(2015-10-26).jpg"
+         }
+        },
+        {
+         "at": 0.5545,
+         "year": 1832,
+         "focus": [
+          0.4995,
+          0.9988,
+          0.499
+         ],
+         "timeEn": "Autumn 1832",
+         "timeZh": "1832 年秋",
+         "titleEn": "A woman on the summit",
+         "titleZh": "女性登顶",
+         "bodyEn": "Women are barred from the upper mountain. Takayama Tatsu, dressed as a man, climbs with a Fuji-kō group and becomes the first woman on record at the top.",
+         "bodyZh": "那时女性被禁止登上山的上部。高山たつ女扮男装，随富士讲登山，成为有记载的第一位登顶女性。"
+        },
+        {
+         "at": 0.5545,
+         "year": 1860,
+         "focus": [
+          0.4995,
+          0.9988,
+          0.499
+         ],
+         "timeEn": "September 1860",
+         "timeZh": "1860 年 9 月",
+         "titleEn": "The first foreigner",
+         "titleZh": "第一位外国人",
+         "bodyEn": "Sir Rutherford Alcock, Britain's first envoy to Japan, climbs Fuji, the first foreigner known to do so. Lady Fanny Parkes is the first foreign woman, in 1867.",
+         "bodyZh": "英国首任驻日公使阿礼国登上富士山，是已知第一位登顶的外国人。1867 年，帕克斯夫人成为第一位登顶的外国女性。",
+         "image": {
+          "asset": "images/history/fuji-omiya-1890.jpg",
+          "captionEn": "Fuji from Ōmiya, Kusakabe Kimbei, about 1890",
+          "captionZh": "日下部金兵卫摄：从大宫望富士山，约 1890 年",
+          "author": "Kusakabe Kimbei",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Omiya_by_Kusakabe_Kimbei_c1890.png"
+         }
+        },
+        {
+         "at": 0.6664,
+         "year": 1872,
+         "focus": [
+          0.5531,
+          0.4293,
+          0.0845
+         ],
+         "timeEn": "1872",
+         "timeZh": "1872 年",
+         "titleEn": "Open to all",
+         "titleZh": "向所有人开放",
+         "bodyEn": "A government decree ends the ban on women on sacred mountains. Pilgrims in white still climb with staffs and bells, now joined by walkers and scientists.",
+         "bodyZh": "政府法令废除了禁止女性登圣山的规定。身着白衣、手持金刚杖和铃铛的朝圣者仍在登山，如今又多了登山者和科学家。",
+         "image": {
+          "asset": "images/history/fuji-pilgrim-1890.jpg",
+          "captionEn": "A pilgrim going up Fuji, Kusakabe Kimbei, about 1890",
+          "captionZh": "日下部金兵卫摄：登富士山的朝圣者，约 1890 年",
+          "author": "Kusakabe Kimbei",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Kusakabe_Kimbei_-_1_Pilgrim_going_up_Fujiyama.jpg"
+         }
+        },
+        {
+         "at": 0.7788,
+         "year": 1932,
+         "focus": [
+          0.4989,
+          0.9981,
+          0.5011
+         ],
+         "timeEn": "1932",
+         "timeZh": "1932 年",
+         "titleEn": "Weather on the summit",
+         "titleZh": "山顶气象站",
+         "bodyEn": "A weather station opens on Kengamine, the highest point, and is staffed all year for 72 years. In 1964 a radar dome is added that can see typhoons 800 km away.",
+         "bodyZh": "气象站在最高点剑峰建成，常年有人值守长达 72 年。1964 年又建起雷达圆顶，可观测800 公里外的台风。",
+         "image": {
+          "asset": "images/history/fuji-radar.jpg",
+          "captionEn": "The radar dome, now in Fujiyoshida",
+          "captionZh": "雷达圆顶，现移至富士吉田",
+          "author": "Jungle",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Fujisan_radar_dome.jpg"
+         }
+        },
+        {
+         "at": 0.8913,
+         "year": 1964,
+         "focus": [
+          0.5531,
+          0.4293,
+          0.0845
+         ],
+         "timeEn": "1964",
+         "timeZh": "1964 年",
+         "titleEn": "A road to the Fifth Station",
+         "titleZh": "通往五合目的公路",
+         "bodyEn": "The Fuji Subaru Line opens, a toll road up to 2,305 m. Most climbers now start at the Fifth Station, halfway up the old pilgrims' trail.",
+         "bodyZh": "富士斯巴鲁线开通，这条收费公路通到海拔 2,305 米。如今大多数登山者从五合目出发，那里正是古老朝圣道的中途。",
+         "image": {
+          "asset": "images/history/fuji-fifth-station.jpg",
+          "captionEn": "The Subaru Line Fifth Station",
+          "captionZh": "斯巴鲁线五合目",
+          "author": "Abasaa",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Fuji_Subaru_Line_Fifth_Station_01.JPG"
+         }
+        },
+        {
+         "at": 0.9457,
+         "year": 2013,
+         "focus": [
+          0.7486,
+          0.2299,
+          0.03
+         ],
+         "timeEn": "June 2013",
+         "timeZh": "2013 年 6 月",
+         "titleEn": "World Heritage",
+         "titleZh": "世界遗产",
+         "bodyEn": "Fujisan is listed as World Heritage, 'sacred place and source of artistic inspiration', with its shrines, trails and lakes, such as the Kitaguchi Hongū shrine where the Yoshida Trail begins.",
+         "bodyZh": "富士山以“信仰的对象与艺术的源泉”列入世界遗产，包括山麓的神社、登山道和湖泊，例如吉田口登山道起点的北口本宫富士浅间神社。",
+         "image": {
+          "asset": "images/history/fuji-kitaguchi.jpg",
+          "captionEn": "The torii of Kitaguchi Hongū Fuji Sengen shrine",
+          "captionZh": "北口本宫富士浅间神社的鸟居",
+          "author": "江戸村のとくぞう",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Kitaguchi_Hongu_Fuji_Sengen_jinja_Torii.jpg"
+         }
+        },
+        {
+         "at": 1.0,
+         "year": 2026,
+         "focus": [
+          0.5531,
+          0.4293,
+          0.0845
+         ],
+         "timeEn": "Today",
+         "timeZh": "今天",
+         "titleEn": "The Yoshida Trail",
+         "titleZh": "吉田路线",
+         "bodyEn": "The trail climbs from the Fifth Station past the huts of the 7th and 8th stations to the crater rim, open July to September. Climbers book ahead and pay a fee.",
+         "bodyZh": "步道从五合目出发，经过七合目、八合目的山屋，登上火山口边缘，每年 7 月至 9 月开放。登山者需提前预约并缴费。",
+         "image": {
+          "asset": "images/history/fuji-crater.jpg",
+          "captionEn": "The crater and Kengamine",
+          "captionZh": "火山口与剑峰",
+          "author": "名古屋太郎",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Crater_of_Mount_Fuji_%26_Kengamine.jpg"
+         },
+         "place": 4,
+         "today": true
+        }
+       ],
+       "pins": [
+        {
+         "kind": "place",
+         "nameEn": "Okumiya shrine",
+         "nameZh": "奥宫",
+         "fromChapter": 2,
+         "model": [
+          0.5385,
+          0.9794,
+          0.5116
+         ]
+        },
+        {
+         "kind": "place",
+         "nameEn": "Hōei crater · 1707",
+         "nameZh": "宝永火口 · 1707",
+         "fromChapter": 3,
+         "model": [
+          0.6788,
+          0.4785,
+          0.7419
+         ]
+        },
+        {
+         "kind": "place",
+         "nameEn": "Eboshi-iwa",
+         "nameZh": "乌帽子岩",
+         "fromChapter": 4,
+         "model": [
+          0.6262,
+          0.7801,
+          0.3656
+         ]
+        },
+        {
+         "kind": "place",
+         "nameEn": "Weather station",
+         "nameZh": "气象站",
+         "fromChapter": 9,
+         "model": [
+          0.4989,
+          0.9981,
+          0.5011
+         ]
+        }
+       ],
+       "lines": [
+        {
+         "fromChapter": 10,
+         "kind": "route",
+         "model": [
+          [
+           0.141,
+           0.2619,
+           0.0498
+          ],
+          [
+           0.1428,
+           0.2675,
+           0.0725
+          ],
+          [
+           0.1365,
+           0.2692,
+           0.0897
+          ],
+          [
+           0.1254,
+           0.2743,
+           0.1152
+          ],
+          [
+           0.1226,
+           0.2781,
+           0.1325
+          ],
+          [
+           0.1274,
+           0.2803,
+           0.149
+          ],
+          [
+           0.1285,
+           0.2823,
+           0.1552
+          ],
+          [
+           0.1253,
+           0.2835,
+           0.1651
+          ],
+          [
+           0.131,
+           0.2942,
+           0.218
+          ],
+          [
+           0.1311,
+           0.2955,
+           0.2264
+          ],
+          [
+           0.1257,
+           0.2992,
+           0.248
+          ],
+          [
+           0.1296,
+           0.3058,
+           0.2788
+          ],
+          [
+           0.1394,
+           0.3128,
+           0.3038
+          ],
+          [
+           0.1445,
+           0.3149,
+           0.3387
+          ],
+          [
+           0.1472,
+           0.3188,
+           0.3477
+          ],
+          [
+           0.1515,
+           0.3222,
+           0.3436
+          ],
+          [
+           0.1513,
+           0.3211,
+           0.3279
+          ],
+          [
+           0.1526,
+           0.3253,
+           0.3071
+          ],
+          [
+           0.1532,
+           0.3291,
+           0.2846
+          ],
+          [
+           0.1582,
+           0.3344,
+           0.2593
+          ],
+          [
+           0.1679,
+           0.3394,
+           0.2425
+          ],
+          [
+           0.1722,
+           0.3439,
+           0.2202
+          ],
+          [
+           0.1804,
+           0.3474,
+           0.2135
+          ],
+          [
+           0.1786,
+           0.3472,
+           0.2017
+          ],
+          [
+           0.1805,
+           0.3472,
+           0.1937
+          ],
+          [
+           0.1971,
+           0.3523,
+           0.1784
+          ],
+          [
+           0.2056,
+           0.3549,
+           0.1576
+          ],
+          [
+           0.2109,
+           0.3576,
+           0.1572
+          ],
+          [
+           0.2067,
+           0.3584,
+           0.1724
+          ],
+          [
+           0.2029,
+           0.363,
+           0.1917
+          ],
+          [
+           0.1949,
+           0.3703,
+           0.212
+          ],
+          [
+           0.1926,
+           0.3709,
+           0.2239
+          ],
+          [
+           0.1962,
+           0.3738,
+           0.242
+          ],
+          [
+           0.1956,
+           0.3752,
+           0.255
+          ],
+          [
+           0.1945,
+           0.3756,
+           0.2627
+          ],
+          [
+           0.1995,
+           0.3809,
+           0.2625
+          ],
+          [
+           0.2027,
+           0.3832,
+           0.2515
+          ],
+          [
+           0.2015,
+           0.3833,
+           0.2402
+          ],
+          [
+           0.2005,
+           0.384,
+           0.221
+          ],
+          [
+           0.2065,
+           0.3893,
+           0.2115
+          ],
+          [
+           0.2219,
+           0.3887,
+           0.2021
+          ],
+          [
+           0.2384,
+           0.3924,
+           0.1898
+          ],
+          [
+           0.2535,
+           0.3963,
+           0.1814
+          ],
+          [
+           0.2563,
+           0.3967,
+           0.1681
+          ],
+          [
+           0.2668,
+           0.4014,
+           0.1634
+          ],
+          [
+           0.2863,
+           0.4066,
+           0.1547
+          ],
+          [
+           0.2969,
+           0.4058,
+           0.1524
+          ],
+          [
+           0.3093,
+           0.4072,
+           0.1558
+          ],
+          [
+           0.3155,
+           0.4064,
+           0.1552
+          ],
+          [
+           0.3407,
+           0.4075,
+           0.1398
+          ],
+          [
+           0.3635,
+           0.4086,
+           0.1293
+          ],
+          [
+           0.3882,
+           0.4097,
+           0.1296
+          ],
+          [
+           0.4169,
+           0.4107,
+           0.127
+          ],
+          [
+           0.4348,
+           0.4102,
+           0.1155
+          ],
+          [
+           0.4605,
+           0.4096,
+           0.1027
+          ],
+          [
+           0.4701,
+           0.4122,
+           0.0966
+          ],
+          [
+           0.5012,
+           0.4194,
+           0.0946
+          ],
+          [
+           0.5364,
+           0.428,
+           0.0884
+          ],
+          [
+           0.549,
+           0.4293,
+           0.0857
+          ],
+          [
+           0.5538,
+           0.4305,
+           0.0866
+          ],
+          [
+           0.5558,
+           0.4299,
+           0.084
+          ],
+          [
+           0.5544,
+           0.4293,
+           0.0819
+          ]
+         ]
+        }
+       ],
+       "creditEn": "From the histories of Mount Fuji, its pilgrims, painters and observers",
+       "creditZh": "据富士山及其朝圣者、画家与观测者史料改写",
+       "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Fuji",
+        "https://en.wikipedia.org/wiki/Mount_Fuji_Radar_System",
+        "https://en.wikipedia.org/wiki/H%C5%8Dei_eruption",
+        "https://www.worldhistory.org/Mount_Fuji/",
+        "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9024",
+        "https://whc.unesco.org/en/list/1418/"
+       ]
+      },
       "ambience": {
        "bed": "audio/alpine-wind.ogg",
        "accents": []

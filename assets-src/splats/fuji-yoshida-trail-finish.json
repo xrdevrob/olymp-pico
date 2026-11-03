@@ -1,0 +1,53 @@
+{
+  "hike": "fuji-yoshida-trail",
+  "place": "Kengamine",
+  "asset": "models/fuji-yoshida-trail-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 2771344,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
+  "transform": {
+    "scale": 1.0
+  },
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "strip",
+    "strips": [
+      {
+        "title": "File:Mount Fuji crater.jpg",
+        "hfovDeg": 195.0,
+        "horizon": 0.25,
+        "lonDeg": 0.0
+      },
+      {
+        "title": "File:Panorama from top of Fuji.jpg",
+        "hfovDeg": 200.0,
+        "horizon": 0.42,
+        "lonDeg": 180.0
+      }
+    ]
+  },
+  "credit": {
+    "title": "File:Mount Fuji crater.jpg",
+    "author": "Sitao Xiang; Ririkuku",
+    "license": "CC BY-SA 4.0 / CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_crater.jpg"
+  }
+}

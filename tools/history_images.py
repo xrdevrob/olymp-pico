@@ -186,6 +186,19 @@ PICTURES = {
     "emei-puxian-2006": {"title": "File:Emei summit puxian.JPG"},
     "emei-monkeys-1935": {"title": "File:洗象池月前臺之猿猴.jpg", "author": "峨眉山 guidebook, 1935"},
     "emei-macaque": {"title": "File:Mount Emei Macaque.jpg"},
+    # Fuji
+    "fuji-mandala": {"title": "File:Fuji Sankei Mandara from Fujisan Hongu Sengen Taisha.png", "author": "Attributed to Kanō Motonobu"},
+    "fuji-hoei-1707": {"title": "File:富士山宝永噴火之図.jpg", "author": "Unknown artist, 1707"},
+    "fuji-hoei-now": {"title": "File:Mount Hoei and Second Crater of Hoei.jpg"},
+    "fuji-hokusai-pilgrims": {"title": "File:Shojin tozan LCCN2008661028.jpg", "author": "Katsushika Hokusai"},
+    "fuji-red-fuji": {"title": "File:Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project.jpg", "author": "Katsushika Hokusai"},
+    "fuji-kawaguchi-now": {"title": "File:Mount Fuji from Lake Kawaguchi (2015-10-26).jpg"},
+    "fuji-omiya-1890": {"title": "File:Mount Fuji from Omiya by Kusakabe Kimbei c1890.png", "author": "Kusakabe Kimbei"},
+    "fuji-pilgrim-1890": {"title": "File:Kusakabe Kimbei - 1 Pilgrim going up Fujiyama.jpg", "author": "Kusakabe Kimbei"},
+    "fuji-radar": {"title": "File:Fujisan radar dome.jpg", "author": "Jungle"},
+    "fuji-fifth-station": {"title": "File:Fuji Subaru Line Fifth Station 01.JPG"},
+    "fuji-kitaguchi": {"title": "File:Kitaguchi Hongu Fuji Sengen jinja Torii.jpg"},
+    "fuji-crater": {"title": "File:Crater of Mount Fuji & Kengamine.jpg"},
 }
 
 

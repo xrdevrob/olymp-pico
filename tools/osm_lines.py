@@ -24,6 +24,13 @@ USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline line build)"
 
 # hike -> bbox (south, west, north, east) and lines: tag filter, start and end (lat, lon).
 LINES = {
+    "fuji-yoshida-trail": {
+        "bbox": (35.38, 138.70, 35.44, 138.76),
+        "lines": {
+            # The Fuji Subaru Line toll road (1964) up to the Fifth Station.
+            "subaru-line": {"tags": {"ref": "707"}, "from": (35.4134, 138.7398), "to": (35.3953, 138.7330)},
+        },
+    },
     "rigi-kulm-kaltbad": {
         "bbox": (47.02, 8.42, 47.07, 8.56),
         "lines": {

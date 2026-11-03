@@ -1520,4 +1520,165 @@ TIMELINES = {
             "https://en.wikipedia.org/wiki/Baoguo_Temple_(Mount_Emei)",
         ],
     },
+    "fuji-yoshida-trail": {
+        "id": "fuji-history",
+        "titleEn": "Fuji: the sacred mountain",
+        "titleZh": "富士山：圣山",
+        "creditEn": "From the histories of Mount Fuji, its pilgrims, painters and observers",
+        "creditZh": "据富士山及其朝圣者、画家与观测者史料改写",
+        "osm": "fuji-yoshida-trail",
+        "places": {
+            "okumiya": (35.35966, 138.73121),    # Okumiya shrine on the crater rim, where Dainichi-ji stood
+            "hoei": (35.34098, 138.74510),       # floor of the first Hōei crater, 1707
+            "eboshi": (35.3715, 138.7399),       # Eboshi-iwa, about 3,200 m on the Yoshida Trail
+            "station": (35.36051, 138.72729),    # the weather station on Kengamine
+            "aokigahara": (35.47, 138.62),       # the Jōgan lava field, off the map to the north-west
+            "kitaguchi": (35.4730, 138.8001),    # Kitaguchi Hongū Fuji Sengen shrine, the old start, off the map
+        },
+        "events": [
+            {
+                "year": 663, "place": "summit",
+                "dateEn": "663 (legend)", "dateZh": "663 年（传说）",
+                "titleEn": "The first ascent", "titleZh": "首次登顶",
+                "bodyEn": "Legend gives the first ascent to En no Gyōja, a mountain ascetic said to fly up "
+                          "the mountain by night. Fuji is already a god to be worshipped from below.",
+                "bodyZh": "传说第一个登顶的是修验道之祖役行者，据说他夜里飞上山顶。那时富士山已是人们在山下"
+                          "遥拜的神。",
+            },
+            {
+                "year": 864, "place": "aokigahara",
+                "dateEn": "864–866", "dateZh": "864–866 年",
+                "titleEn": "The Jōgan eruption", "titleZh": "贞观大喷发",
+                "bodyEn": "A great eruption on the north-west flank pours lava into a lake at the foot, "
+                          "splitting it in two. On the lava grows the Aokigahara forest.",
+                "bodyZh": "西北山腰的一次大喷发，熔岩流入山脚的湖泊，把它一分为二。熔岩上后来长出了青木原"
+                          "树海。",
+            },
+            {
+                "year": 1149, "place": "okumiya",
+                "dateEn": "1149", "dateZh": "1149 年",
+                "titleEn": "A temple on the summit", "titleZh": "山顶的寺院",
+                "bodyEn": "The monk Matsudai Shōnin climbs Fuji again and again and builds the Dainichi-ji "
+                          "temple on the crater rim. Pilgrims follow, in white, to worship at the top.",
+                "bodyZh": "末代上人多次登上富士山，在火山口边缘修建了大日寺。此后，身着白衣的朝圣者纷纷登山"
+                          "参拜。",
+                "image": ("fuji-mandala", "Fuji pilgrimage mandala, attributed to Kanō Motonobu, 16th century", "富士参诣曼荼罗，传狩野元信绘，16 世纪"),
+                "pins": [("okumiya", "place", "Okumiya shrine", "奥宫")],
+            },
+            {
+                "year": 1707, "place": "hoei",
+                "dateEn": "16 December 1707", "dateZh": "1707 年 12 月 16 日",
+                "titleEn": "The Hōei eruption", "titleZh": "宝永大喷发",
+                "bodyEn": "Fuji's last eruption blasts a new crater into its south-east flank. For two weeks "
+                          "ash falls on the villages below and as far as Edo, 100 km away.",
+                "bodyZh": "富士山最近一次喷发在东南山腰炸出一个新火山口。两周里，火山灰落满山下的村庄，远至"
+                          "百公里外的江户。",
+                "image": ("fuji-hoei-1707", "The Hōei eruption, painted at the time", "当时所绘的宝永大喷发"),
+                "now_image": ("fuji-hoei-now", "The Hōei craters today", "今天的宝永火口"),
+                "pins": [("hoei", "place", "Hōei crater · 1707", "宝永火口 · 1707")],
+            },
+            {
+                "year": 1733, "place": "eboshi",
+                "dateEn": "1733", "dateZh": "1733 年",
+                "titleEn": "The pilgrims' societies", "titleZh": "富士讲",
+                "bodyEn": "The ascetic Jikigyō Miroku fasts to death at Eboshi-iwa on the Yoshida Trail. His "
+                          "teaching spreads the Fuji-kō, groups who save up to send their members to the top.",
+                "bodyZh": "修行者食行身禄在吉田口登山道的乌帽子岩绝食入定。他的教义使富士讲盛行起来，讲社成员"
+                          "集资轮流派人登顶。",
+                "image": ("fuji-hokusai-pilgrims", "Pilgrims climbing Fuji, Hokusai, about 1830", "葛饰北斋《诸人登山》，约 1830 年"),
+                "pins": [("eboshi", "place", "Eboshi-iwa", "乌帽子岩")],
+            },
+            {
+                "year": 1831, "place": "summit",
+                "dateEn": "About 1831", "dateZh": "约 1831 年",
+                "titleEn": "Thirty-six Views", "titleZh": "富岳三十六景",
+                "bodyEn": "Hokusai publishes his Thirty-six Views of Mount Fuji, among them the Red Fuji at "
+                          "dawn. The prints travel the world and make the mountain Japan's emblem.",
+                "bodyZh": "葛饰北斋出版《富岳三十六景》，其中包括晨光中的“赤富士”。这些版画传遍世界，使富士山"
+                          "成为日本的象征。",
+                "image": ("fuji-red-fuji", "Fine Wind, Clear Morning (Red Fuji), Hokusai", "葛饰北斋《凯风快晴》（赤富士）"),
+                "now_image": ("fuji-kawaguchi-now", "Fuji from Lake Kawaguchi today", "今天从河口湖望富士山"),
+            },
+            {
+                "year": 1832, "place": "summit",
+                "dateEn": "Autumn 1832", "dateZh": "1832 年秋",
+                "titleEn": "A woman on the summit", "titleZh": "女性登顶",
+                "bodyEn": "Women are barred from the upper mountain. Takayama Tatsu, dressed as a man, climbs "
+                          "with a Fuji-kō group and becomes the first woman on record at the top.",
+                "bodyZh": "那时女性被禁止登上山的上部。高山たつ女扮男装，随富士讲登山，成为有记载的第一位登顶"
+                          "女性。",
+            },
+            {
+                "year": 1860, "place": "summit",
+                "dateEn": "September 1860", "dateZh": "1860 年 9 月",
+                "titleEn": "The first foreigner", "titleZh": "第一位外国人",
+                "bodyEn": "Sir Rutherford Alcock, Britain's first envoy to Japan, climbs Fuji, the first "
+                          "foreigner known to do so. Lady Fanny Parkes is the first foreign woman, in 1867.",
+                "bodyZh": "英国首任驻日公使阿礼国登上富士山，是已知第一位登顶的外国人。1867 年，帕克斯夫人"
+                          "成为第一位登顶的外国女性。",
+                "image": ("fuji-omiya-1890", "Fuji from Ōmiya, Kusakabe Kimbei, about 1890", "日下部金兵卫摄：从大宫望富士山，约 1890 年"),
+            },
+            {
+                "year": 1872, "place": "start",
+                "dateEn": "1872", "dateZh": "1872 年",
+                "titleEn": "Open to all", "titleZh": "向所有人开放",
+                "bodyEn": "A government decree ends the ban on women on sacred mountains. Pilgrims in white "
+                          "still climb with staffs and bells, now joined by walkers and scientists.",
+                "bodyZh": "政府法令废除了禁止女性登圣山的规定。身着白衣、手持金刚杖和铃铛的朝圣者仍在登山，"
+                          "如今又多了登山者和科学家。",
+                "image": ("fuji-pilgrim-1890", "A pilgrim going up Fuji, Kusakabe Kimbei, about 1890", "日下部金兵卫摄：登富士山的朝圣者，约 1890 年"),
+            },
+            {
+                "year": 1932, "place": "station",
+                "dateEn": "1932", "dateZh": "1932 年",
+                "titleEn": "Weather on the summit", "titleZh": "山顶气象站",
+                "bodyEn": "A weather station opens on Kengamine, the highest point, and is staffed all year "
+                          "for 72 years. In 1964 a radar dome is added that can see typhoons 800 km away.",
+                "bodyZh": "气象站在最高点剑峰建成，常年有人值守长达 72 年。1964 年又建起雷达圆顶，可观测"
+                          "800 公里外的台风。",
+                "image": ("fuji-radar", "The radar dome, now in Fujiyoshida", "雷达圆顶，现移至富士吉田"),
+                "pins": [("station", "place", "Weather station", "气象站")],
+            },
+            {
+                "year": 1964, "place": "start",
+                "dateEn": "1964", "dateZh": "1964 年",
+                "titleEn": "A road to the Fifth Station", "titleZh": "通往五合目的公路",
+                "bodyEn": "The Fuji Subaru Line opens, a toll road up to 2,305 m. Most climbers now start "
+                          "at the Fifth Station, halfway up the old pilgrims' trail.",
+                "bodyZh": "富士斯巴鲁线开通，这条收费公路通到海拔 2,305 米。如今大多数登山者从五合目出发，"
+                          "那里正是古老朝圣道的中途。",
+                "routes": ["subaru-line"],
+                "image": ("fuji-fifth-station", "The Subaru Line Fifth Station", "斯巴鲁线五合目"),
+            },
+            {
+                "year": 2013, "place": "kitaguchi",
+                "dateEn": "June 2013", "dateZh": "2013 年 6 月",
+                "titleEn": "World Heritage", "titleZh": "世界遗产",
+                "bodyEn": "Fujisan is listed as World Heritage, 'sacred place and source of artistic "
+                          "inspiration', with its shrines, trails and lakes, such as the Kitaguchi Hongū shrine "
+                          "where the Yoshida Trail begins.",
+                "bodyZh": "富士山以“信仰的对象与艺术的源泉”列入世界遗产，包括山麓的神社、登山道和湖泊，例如"
+                          "吉田口登山道起点的北口本宫富士浅间神社。",
+                "image": ("fuji-kitaguchi", "The torii of Kitaguchi Hongū Fuji Sengen shrine", "北口本宫富士浅间神社的鸟居"),
+            },
+            {
+                "year": 2026, "place": "start", "today": True, "now": True,
+                "dateEn": "Today", "dateZh": "今天",
+                "titleEn": "The Yoshida Trail", "titleZh": "吉田路线",
+                "bodyEn": "The trail climbs from the Fifth Station past the huts of the 7th and 8th stations "
+                          "to the crater rim, open July to September. Climbers book ahead and pay a fee.",
+                "bodyZh": "步道从五合目出发，经过七合目、八合目的山屋，登上火山口边缘，每年 7 月至 9 月开放。"
+                          "登山者需提前预约并缴费。",
+                "image": ("fuji-crater", "The crater and Kengamine", "火山口与剑峰"),
+            },
+        ],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Fuji",
+            "https://en.wikipedia.org/wiki/Mount_Fuji_Radar_System",
+            "https://en.wikipedia.org/wiki/H%C5%8Dei_eruption",
+            "https://www.worldhistory.org/Mount_Fuji/",
+            "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9024",
+            "https://whc.unesco.org/en/list/1418/",
+        ],
+    },
 }

@@ -874,5 +874,77 @@
     "author": "Pksois23",
     "license": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:Mount_Emei_Macaque.jpg"
+  },
+  "fuji-mandala": {
+    "asset": "images/history/fuji-mandala.jpg",
+    "author": "Attributed to Kanō Motonobu",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Fuji_Sankei_Mandara_from_Fujisan_Hongu_Sengen_Taisha.png"
+  },
+  "fuji-hoei-1707": {
+    "asset": "images/history/fuji-hoei-1707.jpg",
+    "author": "Unknown artist, 1707",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%AE%9D%E6%B0%B8%E5%99%B4%E7%81%AB%E4%B9%8B%E5%9B%B3.jpg"
+  },
+  "fuji-hoei-now": {
+    "asset": "images/history/fuji-hoei-now.jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Hoei_and_Second_Crater_of_Hoei.jpg"
+  },
+  "fuji-hokusai-pilgrims": {
+    "asset": "images/history/fuji-hokusai-pilgrims.jpg",
+    "author": "Katsushika Hokusai",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Shojin_tozan_LCCN2008661028.jpg"
+  },
+  "fuji-red-fuji": {
+    "asset": "images/history/fuji-red-fuji.jpg",
+    "author": "Katsushika Hokusai",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Fine_Wind,_Clear_Morning_(Gaif%C5%AB_kaisei)_-_Google_Art_Project.jpg"
+  },
+  "fuji-kawaguchi-now": {
+    "asset": "images/history/fuji-kawaguchi-now.jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_(2015-10-26).jpg"
+  },
+  "fuji-omiya-1890": {
+    "asset": "images/history/fuji-omiya-1890.jpg",
+    "author": "Kusakabe Kimbei",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Omiya_by_Kusakabe_Kimbei_c1890.png"
+  },
+  "fuji-pilgrim-1890": {
+    "asset": "images/history/fuji-pilgrim-1890.jpg",
+    "author": "Kusakabe Kimbei",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Kusakabe_Kimbei_-_1_Pilgrim_going_up_Fujiyama.jpg"
+  },
+  "fuji-radar": {
+    "asset": "images/history/fuji-radar.jpg",
+    "author": "Jungle",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fujisan_radar_dome.jpg"
+  },
+  "fuji-fifth-station": {
+    "asset": "images/history/fuji-fifth-station.jpg",
+    "author": "Abasaa",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Fuji_Subaru_Line_Fifth_Station_01.JPG"
+  },
+  "fuji-kitaguchi": {
+    "asset": "images/history/fuji-kitaguchi.jpg",
+    "author": "江戸村のとくぞう",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kitaguchi_Hongu_Fuji_Sengen_jinja_Torii.jpg"
+  },
+  "fuji-crater": {
+    "asset": "images/history/fuji-crater.jpg",
+    "author": "名古屋太郎",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Crater_of_Mount_Fuji_%26_Kengamine.jpg"
   }
 }
