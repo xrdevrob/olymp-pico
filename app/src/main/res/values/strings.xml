@@ -10,6 +10,7 @@
     <!-- Carousel -->
     <string name="country_switzerland">Switzerland</string>
     <string name="country_china">China</string>
+    <string name="country_japan">Japan</string>
     <string name="carousel_accessibility">Mountain carousel. Swipe or tap a mountain to bring it to the front.</string>
     <string name="carousel_mountain_meta">%1$s · Summit %2$s</string>
     <string name="carousel_terrain_pending">Terrain in preparation — this landscape arrives in a later update.</string>
@@ -47,9 +48,9 @@
     <string name="credits_title">Credits</string>
     <string name="credits_swiss_heading">Switzerland</string>
     <string name="credits_swiss_body">Elevation, hiking routes and SWISSIMAGE aerial imagery © swisstopo.</string>
-    <string name="credits_copernicus_heading">Elevation, China</string>
+    <string name="credits_copernicus_heading">Elevation, China and Japan</string>
     <string name="credits_copernicus_body">Contains modified Copernicus DEM data: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</string>
-    <string name="credits_osm_heading">Trails, China</string>
+    <string name="credits_osm_heading">Trails, China and Japan</string>
     <string name="credits_osm_body">© OpenStreetMap contributors. Trail, railway and cable car data are available under the Open Database License (openstreetmap.org/copyright).</string>
     <string name="credits_places_heading">Place scenes</string>
     <string name="credits_places_body">Scenes made from these photos and panoramas (Wikimedia Commons):</string>

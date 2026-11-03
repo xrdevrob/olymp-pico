@@ -3,10 +3,10 @@
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 12
+  "revision": 13
  },
  "experience": {
-  "subject": "Famous mountain hikes in Switzerland and China, shown as real-terrain miniatures",
+  "subject": "Famous mountain hikes in Switzerland, China and Japan, shown as real-terrain miniatures",
   "user": "Curious hiker or armchair traveller using PICO OS 6 in Shared Space",
   "context": "Seated or standing at a desk or coffee table; the volume sits like a tabletop diorama about an arm's length to 1.5 m away, beside other apps",
   "singleJob": "Pick a famous mountain from a 3D carousel, then understand its featured hike on a real-terrain landscape",
@@ -535,7 +535,7 @@
  ],
  "dataCases": {
   "normal": {
-   "description": "The shipped catalogue: five Swiss hikes (Aerial + Terrain styles, swisstopo) and five Chinese hikes (Terrain only, Copernicus DEM + OpenStreetMap), all with real pucks and landscapes. The catalogue ships no place splats yet; one SAMPLE splat on the Hörnliweg finish (Hörnlihütte) exercises the place view and the arrival reveal.",
+   "description": "The shipped catalogue: five Swiss hikes (Aerial + Terrain styles, swisstopo) five Chinese and five Japanese hikes (Terrain only, Copernicus DEM + OpenStreetMap), all with real pucks and landscapes. The catalogue ships no place splats yet; one SAMPLE splat on the Hörnliweg finish (Hörnlihütte) exercises the place view and the arrival reveal.",
    "catalogueLoad": "ok",
    "mountains": {
     "switzerland": [
@@ -17204,17 +17204,20 @@
    "props": {
     "options": [
      "Switzerland",
-     "China"
+     "China",
+     "Japan"
     ],
     "l10n": {
      "zh-Hans": [
       "瑞士",
-      "中国"
+      "中国",
+      "日本"
      ]
     },
     "stringKeys": [
      "country_switzerland",
-     "country_china"
+     "country_china",
+     "country_japan"
     ],
     "size": "regular"
    },
@@ -17226,7 +17229,7 @@
    },
    "layout": {
     "mode": "row",
-    "widthDp": 200
+    "widthDp": 300
    }
   },
   {

@@ -543,3 +543,9 @@ second copy of the map. Now `zoom-buttons` (− / +, `ic_minus` / `ic_plus`) sit
 strata wall are rebuilt from the hike's height grid for the enlarged window and cut at the rim, with
 the model's own materials. Checked in the emulator at 2.25x and 4x: clean rim, strata follow the new
 edge, markers stay on the terrain; at 4x the map texture softens (enlarged past its resolution).
+
+## Revision 13
+
+Japan joins the carousel as a third country (Fuji, Takao, Tateyama, Misen, Asahidake; terrain style,
+Copernicus DEM and OpenStreetMap): `country-toggle` has three segments and is 300 dp wide. Passport
+totals, credits and the plan's estimated-grade note follow the catalogue.

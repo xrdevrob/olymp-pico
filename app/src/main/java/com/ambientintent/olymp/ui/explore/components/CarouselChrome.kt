@@ -26,7 +26,7 @@ import com.pico.spatial.ui.design.SegmentControl
 import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 
-/** `country-toggle`: Switzerland | China. */
+/** `country-toggle`: Switzerland | China | Japan. */
 @Composable
 internal fun CountryToggle(country: Country, onSelect: (Country) -> Unit, modifier: Modifier = Modifier) {
     SegmentControl(modifier = modifier) {
@@ -39,6 +39,11 @@ internal fun CountryToggle(country: Country, onSelect: (Country) -> Unit, modifi
             selected = country == Country.China,
             onClick = { onSelect(Country.China) },
             title = { Text(stringResource(R.string.country_china)) },
+        )
+        SegmentItem(
+            selected = country == Country.Japan,
+            onClick = { onSelect(Country.Japan) },
+            title = { Text(stringResource(R.string.country_japan)) },
         )
     }
 }
@@ -78,7 +83,7 @@ internal fun CarouselBar(
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPassport) {
             Icon(painter = painterResource(R.drawable.ic_mountain), contentDescription = stringResource(R.string.passport_title))
         }
-        CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(200.dp))
+        CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(300.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(

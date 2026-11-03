@@ -9,7 +9,7 @@ class PassportUseCaseTest {
 
     @Test
     fun `counts walkable summits and ignores stamps for unknown mountains`() {
-        assertEquals(PassportUseCase.Tally(0, 10), tally(bundledCatalogue, emptySet()))
-        assertEquals(PassportUseCase.Tally(2, 10), tally(bundledCatalogue, setOf("matterhorn", "taishan", "atlantis")))
+        assertEquals(PassportUseCase.Tally(0, 15), tally(bundledCatalogue, emptySet()))
+        assertEquals(PassportUseCase.Tally(2, 15), tally(bundledCatalogue, setOf("matterhorn", "taishan", "atlantis")))
     }
 }

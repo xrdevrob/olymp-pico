@@ -226,7 +226,7 @@ class ExploreViewModelTest {
         val first = vm.state.value.arrival!!
         assertEquals(true, first.newStamp)
         assertEquals(2, first.stamped)
-        assertEquals(10, first.total)
+        assertEquals(15, first.total)
         assertEquals(setOf("eiger", "matterhorn"), passport.load()) // saved
 
         vm.onEvent(ExploreEvent.TogglePlay) // again: already stamped

@@ -19,4 +19,11 @@ SOUNDSCAPES = {
     "huashan-north-to-west-peak": {"bed": "pine-wind", "accents": [{"sound": "temple-bell", "milestone": "finish"}]},
     "emeishan-golden-summit": {"bed": "pine-wind", "accents": [{"sound": "temple-bell", "milestone": "finish"}]},
     "yulong-xueshan-spruce-meadow": {"bed": "alpine-wind", "accents": []},
+    # Japan: wind on the volcanoes and the alpine ridge, forest wind and bells at the Buddhist temples
+    # (Yakuōin, Daishō-in); none at Oyama, a Shinto shrine.
+    "fuji-yoshida-trail": {"bed": "alpine-wind", "accents": []},
+    "takao-trail-1": {"bed": "pine-wind", "accents": [{"sound": "temple-bell", "milestone": 2}]},
+    "tateyama-murodo-oyama": {"bed": "alpine-wind", "accents": []},
+    "misen-daishoin-route": {"bed": "pine-wind", "accents": [{"sound": "temple-bell", "milestone": "start"}]},
+    "asahidake-sugatami": {"bed": "alpine-wind", "accents": []},
 }

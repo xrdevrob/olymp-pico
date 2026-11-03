@@ -1,7 +1,7 @@
 """Build app/src/main/assets/catalogue.json: the mountains shown in the carousel.
 
 Hike data (Olymp schema v3) comes from Olymp's bundled Swiss files (read-only) and from
-assets-src/terrain (China, written by build_china.py); model files and placement frames from the
+assets-src/terrain (China and Japan, written by build_china.py and build_japan.py); model files and placement frames from the
 manifest written by build_models.py. Each hike lists its map styles (first = default). The finish
 milestone gets a "splat" (scene, camera pose and photo credit) when tools/splats/ has built one
 (sidecars in assets-src/splats/).
@@ -83,12 +83,18 @@ MILESTONE_ZH = {
     "South Peak": "南峰", "West Peak": "西峰",
     "Leidongping": "雷洞坪", "Jieyin Hall": "接引殿", "Taiziping": "太子坪", "Golden Summit": "金顶",
     "Spruce Meadow ropeway": "云杉坪索道", "Spruce Meadow": "云杉坪",
+    "Fifth Station": "五合目", "7th Station": "七合目", "Original 8th Station": "本八合目",
+    "Crater rim": "火山口边缘", "Kengamine": "剑峰",
+    "Takaosanguchi": "高尾山口", "Kompira viewpoint": "金比罗台", "Yakuōin": "药王院", "Takao summit": "高尾山顶",
+    "Murodō": "室堂", "Haraidō shrine": "祓堂", "Ichinokoshi": "一之越", "Oyama shrine": "雄山神社",
+    "Daishō-in": "大圣院", "Dainichidō": "大日堂", "Misen summit": "弥山山顶",
+    "Sugatami station": "姿见站", "Sugatami pond": "姿见池", "Asahidake summit": "旭岳山顶",
 }
 
 
 def region_en(region: str) -> str:
     """The country is shown by the country toggle beside it: "Valais, Switzerland" -> "Valais"."""
-    return region.rsplit(", ", 1)[0] if region.endswith((", Switzerland", ", China")) else region
+    return region.rsplit(", ", 1)[0] if region.endswith((", Switzerland", ", China", ", Japan")) else region
 
 
 def milestone_names(name: str) -> dict:
@@ -119,6 +125,32 @@ CHINA = {
         "hikeNameZh": "云杉坪", "routeTypeZh": "往返 · 栈道",
     },
 }
+
+
+# Japan: as China (hike data from build_japan.py).
+JAPAN = {
+    "fuji-yoshida-trail": {
+        "mountainId": "fuji", "regionZh": "山梨县",
+        "hikeNameZh": "吉田路线", "routeTypeZh": "单程 · 火山砾石路",
+    },
+    "takao-trail-1": {
+        "mountainId": "takao", "regionZh": "东京都",
+        "hikeNameZh": "1号路", "routeTypeZh": "单程 · 铺装路与台阶",
+    },
+    "tateyama-murodo-oyama": {
+        "mountainId": "tateyama", "regionZh": "富山县",
+        "hikeNameZh": "室堂至雄山", "routeTypeZh": "单程 · 岩石山路",
+    },
+    "misen-daishoin-route": {
+        "mountainId": "misen", "regionZh": "广岛县",
+        "hikeNameZh": "大圣院路线", "routeTypeZh": "单程 · 石阶步道",
+    },
+    "asahidake-sugatami": {
+        "mountainId": "asahidake", "regionZh": "北海道",
+        "hikeNameZh": "姿见出发", "routeTypeZh": "单程 · 火山砾石路",
+    },
+}
+TIME_ZONES = {**{h: "Asia/Shanghai" for h in CHINA}, **{h: "Asia/Tokyo" for h in JAPAN}}
 
 
 def elevation_profile(data: dict) -> list[list[float]]:
@@ -198,7 +230,7 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "milestones": milestones,
         # Route start (WGS-84, from the first route point) and local time zone, for sunrise/sunset etc.
         "startLatLon": start_lat_lon(data),
-        "timeZone": "Asia/Shanghai" if entry["id"] in CHINA else "Europe/Zurich",
+        "timeZone": TIME_ZONES.get(entry["id"], "Europe/Zurich"),
         "facts": hike_facts(entry["id"]),
         "profile": elevation_profile(data),
         "routeModel": route_model_points(data, entry["frame"], size),
@@ -648,6 +680,8 @@ def main() -> None:
              "mountains": mountains(manifest, SWISS, lambda hike_id, _: hike_id.split("-")[0])},
             {"id": "china", "nameEn": "China", "nameZh": "中国",
              "mountains": mountains(manifest, CHINA, lambda _, extra: extra["mountainId"])},
+            {"id": "japan", "nameEn": "Japan", "nameZh": "日本",
+             "mountains": mountains(manifest, JAPAN, lambda _, extra: extra["mountainId"])},
         ],
         # Field recordings used by the soundscapes, for the in-app credits.
         "sounds": sound_credits(),

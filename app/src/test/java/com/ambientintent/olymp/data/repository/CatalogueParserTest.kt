@@ -84,7 +84,7 @@ class CatalogueParserTest {
 
     @Test
     fun `bundled catalogue has five mountains per country`() {
-        assertEquals(listOf(Country.Switzerland, Country.China), bundledCatalogue.map { it.country })
+        assertEquals(listOf(Country.Switzerland, Country.China, Country.Japan), bundledCatalogue.map { it.country })
         bundledCatalogue.forEach { assertEquals(5, it.mountains.size) }
     }
 
@@ -115,6 +115,18 @@ class CatalogueParserTest {
             assertEquals(64, hike.route.size)
         }
         assertEquals("黄山", china.mountains.first().name.zh)
+    }
+
+    @Test
+    fun `japan mountains have terrain-only hikes in Tokyo time`() {
+        val japan = bundledCatalogue.first { it.country == Country.Japan }
+        japan.mountains.forEach {
+            val hike = requireNotNull(it.hike) { it.id }
+            assertEquals(listOf(MapStyleId.Terrain), hike.styles.map { s -> s.id })
+            assertTrue(hike.styles.first().attribution.contains("Copernicus"))
+            assertEquals("Asia/Tokyo", hike.timeZone)
+        }
+        assertEquals("Fuji", japan.mountains.first().name.en)
     }
 
     @Test(expected = IllegalArgumentException::class)

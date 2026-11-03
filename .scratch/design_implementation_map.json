@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "26682f3cb7bb190af74921718df55c877561411df788591cc1628a06dcc8d3b7"
+    "sha256": "a74f7f68c140e9404fa36ce319489607af8a719891310c072d16706d8f7838ee"
   },
   "source_mappings": [
     {
@@ -507,7 +507,8 @@
         "SegmentControl(modifier = modifier)",
         "R.string.country_switzerland",
         "R.string.country_china",
-        "Modifier.width(200.dp)"
+        "R.string.country_japan",
+        "Modifier.width(300.dp)"
       ],
       "design_refs": [
         "node:country-toggle"
@@ -2146,17 +2147,20 @@
         "props": {
           "options": [
             "Switzerland",
-            "China"
+            "China",
+            "Japan"
           ],
           "l10n": {
             "zh-Hans": [
               "瑞士",
-              "中国"
+              "中国",
+              "日本"
             ]
           },
           "stringKeys": [
             "country_switzerland",
-            "country_china"
+            "country_china",
+            "country_japan"
           ],
           "size": "regular"
         },
@@ -2168,7 +2172,7 @@
         },
         "layout": {
           "mode": "row",
-          "widthDp": 200
+          "widthDp": 300
         },
         "accessibilityLabel": "Country"
       },

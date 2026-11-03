@@ -57,6 +57,7 @@ object CatalogueParser {
             country = when (id) {
                 "switzerland" -> Country.Switzerland
                 "china" -> Country.China
+                "japan" -> Country.Japan
                 else -> error("Unknown country $id")
             },
             name = LocalizedText(nameEn, nameZh),

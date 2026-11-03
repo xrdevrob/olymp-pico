@@ -1,6 +1,6 @@
 package com.ambientintent.olymp.domain.model
 
-enum class Country { Switzerland, China }
+enum class Country { Switzerland, China, Japan }
 
 /** Copy that ships in both supported languages. */
 data class LocalizedText(val en: String, val zh: String) {

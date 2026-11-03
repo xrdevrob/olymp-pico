@@ -144,7 +144,7 @@ internal fun PlannerContent(
                 PlanDetails(
                     hike = hike,
                     plan = plan,
-                    estimatedGrade = state.country == Country.China,
+                    estimatedGrade = state.country != Country.Switzerland,
                     onStepDeparture = onStepDeparture,
                     modifier = Modifier.padding(bottom = 24.dp),
                 )

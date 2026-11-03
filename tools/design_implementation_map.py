@@ -91,7 +91,7 @@ add(C + "VolumeBar.kt", ["VolumeBar"],
 CC = C + "CarouselChrome.kt"
 add(CC, ["CarouselBar"], ["modifier.width(960.dp).padding(start = 12.dp, end = 24.dp, top = 16.dp, bottom = 16.dp)", "horizontalArrangement = Arrangement.spacedBy(20.dp)"], ["node:bar-content"])
 add(CC, ["CarouselBar"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits", "R.drawable.ic_info_circle"], ["node:credits-button", "asset:icon-info"])
-add(CC, ["CountryToggle"], ["SegmentControl(modifier = modifier)", "R.string.country_switzerland", "R.string.country_china", "Modifier.width(200.dp)"], ["node:country-toggle"])
+add(CC, ["CountryToggle"], ["SegmentControl(modifier = modifier)", "R.string.country_switzerland", "R.string.country_china", "R.string.country_japan", "Modifier.width(300.dp)"], ["node:country-toggle"])
 add(CC, ["CarouselBar"], ["Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp))"], ["node:bar-mountain"])
 add(CC, ["CarouselBar"], ["text = mountain.name.text()", "PicoTheme.typography.headlineSmall"], ["node:mountain-name"])
 add(CC, ["CarouselBar"], ["R.string.carousel_mountain_meta"], ["node:mountain-meta"])

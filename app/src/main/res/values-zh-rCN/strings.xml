@@ -8,6 +8,7 @@
 
     <string name="country_switzerland">瑞士</string>
     <string name="country_china">中国</string>
+    <string name="country_japan">日本</string>
     <string name="carousel_accessibility">山峰轮播。滑动或点按山峰，将其移到最前。</string>
     <string name="carousel_mountain_meta">%1$s · 海拔 %2$s</string>
     <string name="carousel_terrain_pending">地形制作中——该地形将在后续更新中推出。</string>
@@ -43,9 +44,9 @@
     <string name="credits_title">致谢</string>
     <string name="credits_swiss_heading">瑞士</string>
     <string name="credits_swiss_body">高程、徒步路线及 SWISSIMAGE 航拍影像 © swisstopo。</string>
-    <string name="credits_copernicus_heading">中国高程数据</string>
+    <string name="credits_copernicus_heading">中国和日本高程数据</string>
     <string name="credits_copernicus_body">包含经修改的 Copernicus DEM 数据：© DLR e.V. 2010–2014 及 © Airbus Defence and Space GmbH 2014–2018，由欧盟和欧洲航天局在 COPERNICUS 计划下提供；保留所有权利。</string>
-    <string name="credits_osm_heading">中国步道数据</string>
+    <string name="credits_osm_heading">中国和日本步道数据</string>
     <string name="credits_osm_body">© OpenStreetMap 贡献者。步道、铁路和缆车数据依据开放数据库许可协议（ODbL）提供（openstreetmap.org/copyright）。</string>
     <string name="credits_places_heading">地点实景</string>
     <string name="credits_places_body">实景根据以下照片和全景图制作（维基共享资源）：</string>

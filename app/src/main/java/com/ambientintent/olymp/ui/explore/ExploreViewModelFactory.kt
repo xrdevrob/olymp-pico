@@ -63,7 +63,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * Debug and staging builds only: events replayed after launch, one per line, so emulator
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
-         * Commands: `country switzerland|china`, `rotate <steps>`, `front <index>`, `explore`,
+         * Commands: `country switzerland|china|japan`, `rotate <steps>`, `front <index>`, `explore`,
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`,
          * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene;
          * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
