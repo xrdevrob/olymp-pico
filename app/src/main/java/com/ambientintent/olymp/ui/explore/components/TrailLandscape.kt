@@ -37,6 +37,7 @@ import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.StoryPinKind
+import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
 import com.pico.spatial.ui.design.Button
 import androidx.compose.foundation.layout.Row
@@ -44,7 +45,6 @@ import com.ambientintent.olymp.ui.theme.OlympColors
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.explore.HANDOVER_HOLD_MS
-import com.ambientintent.olymp.ui.place.PlaceStageSession
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
@@ -118,9 +118,6 @@ private const val RISE_FADE_SHARE = 0.08f
 private const val MARKERS_FROM = 0.7f
 private const val MIN_MARKER_SCALE = 0.001f
 private const val TICK_MS = 16L
-// Soundscape levels on the map: a quiet bed under clearer accents.
-private const val BED_VOLUME = 0.35f
-private const val ACCENT_VOLUME = 0.7f
 // Critically damped turn spring (per second squared), like Compose's StiffnessLow without bounce.
 private const val TURN_STIFFNESS = 200f
 // Fixed so the header row (kind label + close) can't stretch the popover across the volume.
@@ -174,8 +171,6 @@ private class LandscapeScene {
     var markersOn = false
     /** Markers are at full size: the rise has finished. */
     var markersRisen = false
-    /** The hike's soundscape on the map (wind over it, accents at their waypoints). */
-    val sounds = Soundscape()
     /** Root yaw in degrees (right-handed about +y): north-up angle minus the user's rotation. */
     var yawDeg = 0f
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
@@ -200,6 +195,32 @@ private class LandscapeScene {
     val outside = HashSet<Entity>()
 
     val isZoomed get() = view.k > 1f
+
+    /** Weather over the terrain, and the highest point of the terrain as shown (for [peakView]). */
+    var weather: WeatherLayer? = null
+    var peak = 0f
+    var peakView: ZoomView? = null
+
+    /** Height of the terrain as shown at (x, z), model metres in the map's frame. */
+    fun groundAt(x: Float, z: Float): Float {
+        val h = heights ?: return 0f
+        val v = view
+        return if (v.k <= 1f) h.at(x, z) else v.position(h, v.cx + x / v.k, v.cz + z / v.k).y
+    }
+
+    /** The highest point of the terrain as shown, sampled again whenever the view changes. */
+    fun shownPeak(): Float {
+        if (peakView == view) return peak
+        peakView = view
+        val r = size.x / 2f
+        var hi = 0f
+        for (ring in 0..8) for (seg in 0 until 24) {
+            val a = seg * 2 * PI.toFloat() / 24
+            hi = maxOf(hi, groundAt(r * ring / 8 * kotlin.math.cos(a), r * ring / 8 * sin(a)))
+        }
+        peak = if (heights == null) size.y else hi
+        return peak
+    }
 
     /** Shows [v] (its disc already built when zoomed) and re-places the markers for it. */
     fun showZoom(v: ZoomView) {
@@ -269,6 +290,8 @@ internal fun TrailLandscape(
     zoom: () -> Float = { 1f },
     /** Two-handed pinch on the map scales the zoom by this factor. */
     onZoomBy: (Float) -> Unit = {},
+    /** Weather over the terrain, read on every tick. */
+    weather: () -> WeatherKind = { WeatherKind.Clear },
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -346,6 +369,13 @@ internal fun TrailLandscape(
                     root.addChild(zoomed.entity)
                     scene.zoomed = zoomed
                 }
+                // Weather over the terrain, in the map's frame up to the volume's ceiling; the wind blows
+                // from the west, as it mostly does over all three countries' mountains.
+                WeatherTemplates.load()?.let { templates ->
+                    val layer = WeatherLayer(templates, size.x / 2f, 2f * abs(corner.y) / fit, -hike.northZ, hike.northX)
+                    root.addChild(layer.entity)
+                    scene.weather = layer
+                }
                 hike.milestones.forEachIndexed { index, milestone ->
                     attachments.entity(waypointId(index))?.let {
                         root.addChild(scene.pin(it, milestone.model))
@@ -370,17 +400,6 @@ internal fun TrailLandscape(
                 buildHiker(hiker, scene)
                 scene.markers += hiker
                 scene.hiker = hiker
-                // Soundscape: the bed from above the map's centre, accents from their waypoints, in
-                // the map's frame, so they turn with it and sound from where they are on the terrain.
-                hike.ambience?.let { ambience ->
-                    scene.sounds.addObject(root, ambience.bed, Vector3(0f, size.y * 0.6f, 0f), BED_VOLUME)
-                    ambience.accents.forEach { accent ->
-                        hike.milestones.getOrNull(accent.milestone)?.let { m ->
-                            val p = modelPosition(m.model, size)
-                            scene.sounds.addObject(root, accent.asset, Vector3(p.x, p.y + size.y * 0.1f, p.z), ACCENT_VOLUME)
-                        }
-                    }
-                }
                 scene.root = root
                 scene.model = model
                 scene.modelAsset = landscapeAsset
@@ -523,6 +542,7 @@ internal fun TrailLandscape(
     val currentPosition by rememberUpdatedState(position)
     val currentStoryAt by rememberUpdatedState(storyAt)
     val currentZoom by rememberUpdatedState(zoom)
+    val currentWeather by rememberUpdatedState(weather)
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
@@ -550,9 +570,8 @@ internal fun TrailLandscape(
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
-            // Heard while the map is up, fading with its rise and sink; quiet while a place scene
-            // (which has its own soundscape) is open and this volume is minimised.
-            scene.sounds.setLevel(if (PlaceStageSession.isOpen.value) 0f else scene.appear)
+            // Weather once the terrain has risen; it fades out as the map sinks.
+            scene.weather?.update(dt, currentWeather(), scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak())
         }
     }
 
@@ -580,7 +599,6 @@ internal fun TrailLandscape(
 
     DisposableEffect(scene) {
         onDispose {
-            scene.sounds.release()
             scene.root?.destroy(true)
         }
     }

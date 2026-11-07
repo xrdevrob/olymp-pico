@@ -13,7 +13,6 @@ import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.HistoryImage
 import com.ambientintent.olymp.domain.model.Milestone
-import com.ambientintent.olymp.domain.model.SoundCredit
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.Sheet
@@ -23,7 +22,6 @@ import com.pico.spatial.ui.design.windows.Sheet
 internal fun CreditsSheet(
     versionName: String,
     places: List<Milestone>,
-    sounds: List<SoundCredit> = emptyList(),
     pictures: List<HistoryImage> = emptyList(),
     onDismiss: () -> Unit,
 ) {
@@ -41,7 +39,6 @@ internal fun CreditsSheet(
             Credit(R.string.credits_copernicus_heading, R.string.credits_copernicus_body)
             Credit(R.string.credits_osm_heading, R.string.credits_osm_body)
             if (places.isNotEmpty()) PlaceCredits(places)
-            if (sounds.isNotEmpty()) SoundCredits(sounds)
             if (pictures.isNotEmpty()) PictureCredits(pictures)
             Text(
                 text = stringResource(R.string.credits_version, versionName),
@@ -69,22 +66,6 @@ private fun PictureCredits(pictures: List<HistoryImage>) {
         pictures.forEach { picture ->
             Text(
                 text = stringResource(R.string.credits_place_line, picture.caption.text(), picture.author, picture.license),
-                style = PicoTheme.typography.bodyMedium,
-                color = PicoTheme.colorScheme.labelSecondary,
-            )
-        }
-    }
-}
-
-/** Recordists of the field recordings the soundscapes are made from. */
-@Composable
-private fun SoundCredits(sounds: List<SoundCredit>) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(R.string.credits_sounds_heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
-        Text(stringResource(R.string.credits_sounds_body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
-        sounds.forEach { sound ->
-            Text(
-                text = stringResource(R.string.credits_place_line, sound.what, sound.author, sound.license),
                 style = PicoTheme.typography.bodyMedium,
                 color = PicoTheme.colorScheme.labelSecondary,
             )

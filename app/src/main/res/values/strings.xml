@@ -118,8 +118,6 @@
     <string name="passport_open_stamp">Not yet summited</string>
     <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
     <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
-    <string name="credits_sounds_heading">Sounds</string>
-    <string name="credits_sounds_body">Field recordings from Wikimedia Commons, made into loops:</string>
     <string name="guide_tab">Field guide</string>
     <string name="plan_tab">Plan</string>
     <string name="guide_show_on_map">Show on the map</string>
@@ -145,4 +143,19 @@
     <string name="timeline_year_bce">%1$d BCE</string>
     <string name="zoom_in">Zoom in</string>
     <string name="zoom_out">Zoom out</string>
+    <string name="weather_open">Weather: %1$s</string>
+    <string name="weather_title">Weather on the trail</string>
+    <string name="weather_clear">Clear</string>
+    <string name="weather_clouds">Cloud</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_snow">Snow</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_usual">Usually: %1$s</string>
+    <string name="weather_note_clear">Sun and long views. There is little shade above the tree line: take water and sun protection.</string>
+    <string name="weather_note_clouds">Views come and go. In cloud, keep to the marked trail: waymarks are hard to see.</string>
+    <string name="weather_note_rain">Rock and steps turn slippery. Allow more time, and turn back if a storm builds.</string>
+    <string name="weather_note_snow">Snow can close the trail outside its season (%1$s). Check conditions before you set out.</string>
+    <string name="weather_note_snow_any">Snow and ice make the trail slippery. Check conditions before you set out.</string>
+    <string name="weather_note_wind">Gusts are strongest on ridges and at the summit; keep away from edges.</string>
+    <string name="weather_note_wind_lift">Gusts are strongest on ridges and at the summit, and lifts may stop running in strong wind.</string>
 </resources>

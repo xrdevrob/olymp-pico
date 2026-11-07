@@ -114,8 +114,6 @@
     <string name="passport_open_stamp">尚未登顶</string>
     <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
     <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
-    <string name="credits_sounds_heading">声音</string>
-    <string name="credits_sounds_body">来自维基共享资源的现场录音，制作为循环音效：</string>
     <string name="guide_tab">导览</string>
     <string name="plan_tab">行程</string>
     <string name="guide_show_on_map">在地图上查看</string>
@@ -141,4 +139,19 @@
     <string name="timeline_year_bce">前%1$d</string>
     <string name="zoom_in">放大</string>
     <string name="zoom_out">缩小</string>
+    <string name="weather_open">天气：%1$s</string>
+    <string name="weather_title">步道天气</string>
+    <string name="weather_clear">晴</string>
+    <string name="weather_clouds">云</string>
+    <string name="weather_rain">雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_wind">风</string>
+    <string name="weather_usual">通常：%1$s</string>
+    <string name="weather_note_clear">阳光充足，视野开阔。林线以上几乎没有遮阴：请带足饮水并做好防晒。</string>
+    <string name="weather_note_clouds">视野时有时无。在云中请沿标记步道行走：路标不易看清。</string>
+    <string name="weather_note_rain">岩石和台阶会变得湿滑。多留些时间，若雷雨将至请折返。</string>
+    <string name="weather_note_snow">在开放季节（%1$s）之外，积雪可能导致步道关闭。出发前请查询路况。</string>
+    <string name="weather_note_snow_any">冰雪会让步道湿滑。出发前请查询路况。</string>
+    <string name="weather_note_wind">山脊和峰顶阵风最强；请远离崖边。</string>
+    <string name="weather_note_wind_lift">山脊和峰顶阵风最强，大风时缆车可能停运。</string>
 </resources>

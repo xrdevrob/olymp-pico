@@ -18,6 +18,7 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MapStyle
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Button
@@ -54,6 +55,9 @@ internal fun ControlStrip(
     /** The diorama's zoom, and a step of it (see [ZoomButtons]). */
     mapZoom: Float = 1f,
     onZoomBy: (Float) -> Unit = {},
+    /** Weather over the map, and picking another (see [WeatherButton]). */
+    weather: WeatherKind = WeatherKind.Clear,
+    onSelectWeather: (WeatherKind) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -98,6 +102,7 @@ internal fun ControlStrip(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
             ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)
+            WeatherButton(hike = hike, shown = weather, onSelect = onSelectWeather)
             val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
             IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
                 Icon(

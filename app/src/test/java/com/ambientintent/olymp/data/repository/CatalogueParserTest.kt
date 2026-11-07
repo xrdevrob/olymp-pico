@@ -34,24 +34,29 @@ class CatalogueParserTest {
     }
 
     @Test
-    fun `every story credits where it is retold from`() {
-        bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.story }.forEach {
-            assertTrue("${it.id} has no credit", it.credit.en.isNotBlank())
+    fun `every hike has its usual weather, with a note in both languages and the models it is drawn with`() {
+        bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike }.forEach { hike ->
+            val weather = hike.weather
+            assertNotNull("${hike.id} has no weather", weather)
+            assertTrue(hike.id, weather!!.note.en.isNotBlank() && weather.note.zh.isNotBlank())
+        }
+        val kinds = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.weather?.typical }.toSet()
+        assertTrue("every condition is someone's usual weather", kinds.containsAll(com.ambientintent.olymp.domain.model.WeatherKind.entries))
+        (listOf("rain", "snow", "wind") + (0..2).flatMap { listOf("cloud-$it", "cloud-dark-$it") }).forEach {
+            assertTrue(it, java.io.File("src/main/assets/models/weather-$it.glb").isFile)
         }
     }
 
     @Test
-    fun `every hike has a soundscape whose loops ship and are credited`() {
-        val hikes = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike }
-        val credited = CatalogueParser.parseSounds(com.ambientintent.olymp.bundledCatalogueText).map { it.asset }.toSet()
-        hikes.forEach { hike ->
-            val ambience = hike.ambience
-            assertNotNull("${hike.id} has no soundscape", ambience)
-            (listOf(ambience!!.bed) + ambience.accents.map { it.asset }).forEach { asset ->
-                assertTrue("$asset is not in the app's assets", java.io.File("src/main/assets/$asset").isFile)
-                assertTrue("$asset has no credit", asset in credited)
-            }
-            ambience.accents.forEach { assertTrue(it.milestone in hike.milestones.indices) }
+    fun `no sounds ship any more`() {
+        assertTrue(!java.io.File("src/main/assets/audio").exists())
+        assertTrue(!com.ambientintent.olymp.bundledCatalogueText.contains("audio/"))
+    }
+
+    @Test
+    fun `every story credits where it is retold from`() {
+        bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.story }.forEach {
+            assertTrue("${it.id} has no credit", it.credit.en.isNotBlank())
         }
     }
 

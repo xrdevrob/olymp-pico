@@ -125,6 +125,8 @@ class ExploreViewModel(
                         progress = hikeProgress(hike, 0f),
                         mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
                         mapZoom = 1f,
+                        // Each hike opens in its usual weather.
+                        weather = null,
                     )
                 }
                 // A mountain with a timeline opens on its history; the trail is its last stop.
@@ -159,6 +161,8 @@ class ExploreViewModel(
             }
 
             ExploreEvent.ResetMapZoom -> _state.update { it.copy(mapZoom = 1f) }
+
+            is ExploreEvent.SelectWeather -> _state.update { if (it.mode !is ExploreMode.Hike) it else it.copy(weather = event.kind) }
 
             // Back to north along the shorter way round.
             ExploreEvent.ResetMapNorth -> _state.update {
@@ -424,8 +428,7 @@ class ExploreViewModel(
         viewModelScope.launch {
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
-                    val sounds = runCatching { loadCatalogue.sounds() }.getOrDefault(emptyList())
-                    _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load(), soundCredits = sounds) }
+                    _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load()) }
                     refreshPlan()
                     replay(startupEvents)
                 }

@@ -10,6 +10,7 @@ import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
 import com.ambientintent.olymp.data.repository.PreferencesPassportRepository
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.MapStyleId
+import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import com.ambientintent.olymp.ui.explore.components.AnimClock
@@ -101,6 +102,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "chapter" -> arg?.toIntOrNull()?.let { ExploreEvent.StoryGoTo(it) }
                 "story-play" -> ExploreEvent.StoryTogglePlay
                 "story-exit" -> ExploreEvent.ExitStory
+                "weather" -> WeatherKind.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
+                    ?.let { ExploreEvent.SelectWeather(it) }
                 "style" -> MapStyleId.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
                     ?.let { ExploreEvent.SelectMapStyle(it) }
                 else -> null

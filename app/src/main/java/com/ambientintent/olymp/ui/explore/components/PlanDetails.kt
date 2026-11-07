@@ -132,7 +132,7 @@ private fun clock(time: LocalTime): String = time.format(DateTimeFormatter.ofPat
 
 /** "Jul – Sep" (zh "7月至9月"), or a list when the season wraps or has gaps. */
 @Composable
-private fun months(months: Set<Int>): String {
+internal fun months(months: Set<Int>): String {
     val locale = LocalConfiguration.current.locales[0]
     val sorted = months.sorted()
     fun name(m: Int) = Month.of(m).getDisplayName(TextStyle.SHORT, locale)

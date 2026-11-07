@@ -1,11 +1,11 @@
 package com.ambientintent.olymp.ui.explore
 
 import com.ambientintent.olymp.domain.model.Country
-import com.ambientintent.olymp.domain.model.SoundCredit
 import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 
@@ -39,6 +39,8 @@ data class ExploreUiState(
     val mapRotationDeg: Float = 0f,
     /** Zoom into the diorama (1 = the whole landscape, up to [MAP_ZOOM_MAX]), centred on the hiker. */
     val mapZoom: Float = 1f,
+    /** Weather the viewer picked for the explored hike; null shows the hike's usual weather ([shownWeather]). */
+    val weather: WeatherKind? = null,
     /** "Play the hike" is running. */
     val playing: Boolean = false,
     /** Planned departure, minutes after midnight in the trailhead's time zone. */
@@ -51,8 +53,6 @@ data class ExploreUiState(
     val pictureOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
     val summited: Set<String> = emptySet(),
-    /** Credits for the soundscapes' field recordings. */
-    val soundCredits: List<SoundCredit> = emptyList(),
     val passportOpen: Boolean = false,
     /** Play the hike reached the finish: its popover celebrates, and counts down to its scene. */
     val arrival: Arrival? = null,
@@ -75,6 +75,10 @@ data class ExploreUiState(
     /** The mountain the planner window shows: the hike being explored, else the carousel's front. */
     val focusedMountain: Mountain?
         get() = if (mode == ExploreMode.Carousel) frontMountain else activeMountain
+
+    /** Weather over the explored hike's terrain: the viewer's pick, else the trail's usual weather. */
+    val shownWeather: WeatherKind
+        get() = weather ?: activeMountain?.hike?.weather?.typical ?: WeatherKind.Clear
 
     val activeMountain: Mountain?
         get() {
@@ -140,6 +144,8 @@ sealed interface ExploreEvent {
     /** Zoom the diorama by [factor] (a pinch, or a zoom button's step); clamped to 1..[MAP_ZOOM_MAX]. */
     data class ZoomMap(val factor: Float) : ExploreEvent
     data object ResetMapZoom : ExploreEvent
+    /** Show [kind] of weather over the explored hike's terrain. */
+    data class SelectWeather(val kind: WeatherKind) : ExploreEvent
     data object TogglePlay : ExploreEvent
     /** Move the planned departure by whole steps of [HikePlanUseCase.DEPARTURE_STEP_MIN]. */
     data class StepDeparture(val steps: Int) : ExploreEvent

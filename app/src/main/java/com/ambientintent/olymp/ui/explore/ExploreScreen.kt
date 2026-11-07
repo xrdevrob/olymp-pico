@@ -70,6 +70,7 @@ import com.ambientintent.olymp.ui.place.PlaceStageSession
 import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
 import com.ambientintent.olymp.domain.model.Milestone
+import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -95,16 +96,6 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     // place directly: when it is dismissed (e.g. leaving the hike), the Stage dissolves and closes.
     LaunchedEffect(vm) {
         vm.state.map { it.revealedPlace }.distinctUntilChanged().collect { if (it == null) PlaceStageSession.requestClose() }
-    }
-    // Sound effects follow the state, so they play whatever caused the change (a tap, Play, a script).
-    val sounds = remember { UiSounds(app) }
-    DisposableEffect(sounds) { onDispose { sounds.release() } }
-    LaunchedEffect(vm, sounds) {
-        var last = vm.state.value
-        vm.state.collect { next ->
-            sounds.play(soundsFor(last, next))
-            last = next
-        }
     }
     // The 3D views read the latest state on their own ticks, not only when the UI recomposes.
     ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier, live = { vm.state.value })
@@ -200,7 +191,6 @@ internal fun ExploreContent(
         CreditsSheet(
             versionName = BuildConfig.VERSION_NAME,
             places = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.filter { it.splat != null },
-            sounds = state.soundCredits,
             pictures = state.catalogues.flatMap { it.mountains }.flatMap { it.hike?.story?.chapters.orEmpty() }
                 .flatMap { listOfNotNull(it.image, it.now) }.distinctBy { it.asset },
             onDismiss = { creditsOpen = false },
@@ -251,6 +241,8 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         onOpenStory = { onEvent(ExploreEvent.StartStory) },
         mapZoom = state.mapZoom,
         onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
+        weather = state.shownWeather,
+        onSelectWeather = { onEvent(ExploreEvent.SelectWeather(it)) },
     )
 }
 
@@ -426,6 +418,8 @@ private fun LandscapeLayer(
             onExitStory = { onEvent(ExploreEvent.ExitStory) },
             zoom = { if (live().mode is ExploreMode.Hike) live().mapZoom else 1f },
             onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
+            // Weather over the trail view; a story's map stays clear, so its pins and pictures read.
+            weather = { live().let { if (it.mode is ExploreMode.Hike && it.story == null) it.shownWeather else WeatherKind.Clear } },
         )
     }
 }
@@ -443,8 +437,6 @@ private fun AnimatedContentScope.LandscapeState(
     val placeIndex = state.revealedPlace
     PlaceStageLauncher(
         place = placeIndex?.let { hike.milestones.getOrNull(it) }.takeIf { visible },
-        // The place's soundscape: the hike's bed, and the accents anchored to this waypoint.
-        sounds = hike.ambience?.let { a -> listOf(a.bed) + a.accents.filter { it.milestone == placeIndex }.map { it.asset } }.orEmpty(),
         onEvent = onEvent,
     )
 }
@@ -454,11 +446,11 @@ private fun AnimatedContentScope.LandscapeState(
  * the Stage closes, the place view ends here too.
  */
 @Composable
-private fun PlaceStageLauncher(place: Milestone?, sounds: List<String>, onEvent: (ExploreEvent) -> Unit) {
+private fun PlaceStageLauncher(place: Milestone?, onEvent: (ExploreEvent) -> Unit) {
     val navigator = LocalSpatialNavigator.current
     val name = (place?.splat?.name ?: place?.name)?.text()
     LaunchedEffect(place) {
-        val args = place?.let { PlaceStageArgs.of(it, name.orEmpty(), sounds) } ?: return@LaunchedEffect
+        val args = place?.let { PlaceStageArgs.of(it, name.orEmpty()) } ?: return@LaunchedEffect
         val result = navigator.openStage(PLACE_STAGE_ID, StageStyle.Mixed, args.toBundle())
         if (result !is OpenStageResult.Allowed) onEvent(ExploreEvent.HidePlace)
     }

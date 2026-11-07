@@ -55,11 +55,17 @@ data class Hike(
     val facts: HikeFacts? = null,
     /** A historic event told on this hike's landscape (Story mode), if there is one. */
     val story: Story? = null,
-    /** Soundscape on the map and in the place scenes; null for a silent hike. */
-    val ambience: Ambience? = null,
     /** What to know about the mountain, in the planner window; null when there is no guide yet. */
     val guide: Guide? = null,
+    /** The trail's usual weather, shown over the terrain; null for a hike without it (clear skies). */
+    val weather: HikeWeather? = null,
 )
+
+/** Weather drawn over the terrain. [Clear] draws nothing. */
+enum class WeatherKind { Clear, Clouds, Rain, Snow, Wind }
+
+/** What the weather is usually like on a trail ([typical]), and what that means there ([note]). */
+data class HikeWeather(val typical: WeatherKind, val note: LocalizedText)
 
 /** A field guide: short sections, each linked to the story chapter it belongs to, if any. */
 data class Guide(val sections: List<GuideSection>, val sources: List<String>)
@@ -189,12 +195,3 @@ data class PhotoCredit(val title: String, val author: String, val license: Strin
 data class ModelPoint(val x: Float, val y: Float, val z: Float)
 
 data class ProfilePoint(val distanceKm: Double, val elevationM: Int)
-
-/** A hike's soundscape: a quiet [bed] over the whole map, and [accents] anchored to waypoints. */
-data class Ambience(val bed: String, val accents: List<SoundAccent>)
-
-/** A sound heard from a waypoint on the map ([milestone] index), and around the viewer in its place scene. */
-data class SoundAccent(val asset: String, val milestone: Int)
-
-/** A field recording's credit (Wikimedia Commons). */
-data class SoundCredit(val asset: String, val what: String, val author: String, val license: String, val url: String)

@@ -22,7 +22,7 @@ from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
 from hike_stories import STORIES
 from hike_guides import GUIDES
 from hike_timelines import TIMELINES
-from hike_sounds import SOUNDSCAPES
+from hike_weather import WEATHER
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "assets-src/models/manifest.json"
@@ -238,7 +238,8 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "northXZ": entry["frame"]["northXZ"],
         **({"story": timeline_entry(TIMELINES[entry["id"]], data, entry["frame"], size, milestones)} if entry["id"] in TIMELINES
            else {"story": story_entry(STORIES[entry["id"]], data, entry["frame"], size)} if entry["id"] in STORIES else {}),
-        **({"ambience": ambience(entry["id"], milestones)} if entry["id"] in SOUNDSCAPES else {}),
+        # What the weather is usually like on this trail (tools/hike_weather.py), shown over the terrain.
+        "weather": WEATHER[entry["id"]],
         **({"guide": guide_entry(entry["id"])} if entry["id"] in GUIDES else {}),
     }
 
@@ -645,32 +646,6 @@ def short_attribution(full: str) -> str:
     return full
 
 
-SOUND_CREDITS = ROOT / "assets-src/audio/credits.json"
-
-
-def ambience(hike_id: str, milestones: list[dict]) -> dict:
-    """The hike's soundscape (tools/hike_sounds.py), with accents resolved to milestone indices."""
-    spec = SOUNDSCAPES[hike_id]
-
-    def asset(name: str) -> str:
-        path = f"audio/{name}.ogg"
-        assert (APP_ASSETS / path).exists(), path
-        return path
-
-    def index(m) -> int:
-        i = {"start": 0, "finish": len(milestones) - 1}.get(m, m)
-        assert 0 <= i < len(milestones), (hike_id, m)
-        return i
-
-    return {"bed": asset(spec["bed"]),
-            "accents": [{"asset": asset(a["sound"]), "milestone": index(a["milestone"])} for a in spec["accents"]]}
-
-
-def sound_credits() -> list[dict]:
-    credits = json.loads(SOUND_CREDITS.read_text())
-    return [{"asset": f"audio/{name}.ogg", **{k: c[k] for k in ("what", "author", "license", "url")}} for name, c in credits.items()]
-
-
 def main() -> None:
     manifest = json.loads(MANIFEST.read_text())
     catalogue = {
@@ -683,8 +658,6 @@ def main() -> None:
             {"id": "japan", "nameEn": "Japan", "nameZh": "日本",
              "mountains": mountains(manifest, JAPAN, lambda _, extra: extra["mountainId"])},
         ],
-        # Field recordings used by the soundscapes, for the in-app credits.
-        "sounds": sound_credits(),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")

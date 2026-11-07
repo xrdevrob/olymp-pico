@@ -68,6 +68,21 @@ class ExploreViewModelTest {
     }
 
     @Test
+    fun `a hike opens in its usual weather, keeps the viewer's pick, and the next visit starts usual again`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.SelectWeather(com.ambientintent.olymp.domain.model.WeatherKind.Rain))
+        assertNull(vm.state.value.weather) // nothing to change on the carousel
+        vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn: wind on the Hörnli ridge
+        assertEquals(com.ambientintent.olymp.domain.model.WeatherKind.Wind, vm.state.value.shownWeather)
+        vm.onEvent(ExploreEvent.SelectWeather(com.ambientintent.olymp.domain.model.WeatherKind.Snow))
+        assertEquals(com.ambientintent.olymp.domain.model.WeatherKind.Snow, vm.state.value.shownWeather)
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(com.ambientintent.olymp.domain.model.WeatherKind.Wind, vm.state.value.shownWeather)
+    }
+
+    @Test
     fun `the planner follows the carousel front, then the explored hike`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()

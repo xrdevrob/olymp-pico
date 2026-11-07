@@ -83,6 +83,76 @@ def sphere(radius: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return p, n.astype(np.float32), tri.astype(np.uint32).reshape(-1)
 
 
+def two_sided(p: np.ndarray, n: np.ndarray, tri: np.ndarray):
+    """[p, n, tri] plus the same triangles wound the other way, so a flat piece shows from both sides."""
+    back = tri.reshape(-1, 3)[:, [0, 2, 1]].reshape(-1) + len(p)
+    return (np.concatenate([p, p]).astype(np.float32), np.concatenate([n, -n]).astype(np.float32),
+            np.concatenate([tri, back]).astype(np.uint32))
+
+
+def crossed_quads() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A rain streak: two crossed quads 1 wide and 1 tall (y 0..1), seen from any side."""
+    p = np.array([[-0.5, 0, 0], [0.5, 0, 0], [0.5, 1, 0], [-0.5, 1, 0],
+                  [0, 0, -0.5], [0, 0, 0.5], [0, 1, 0.5], [0, 1, -0.5]], np.float32)
+    n = np.array([[0, 0, 1]] * 4 + [[1, 0, 0]] * 4, np.float32)
+    tri = np.array([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7], np.uint32)
+    return two_sided(p, n, tri)
+
+
+def octahedron(radius: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A snowflake: an octahedron with flat-shaded faces, so it glints as it turns."""
+    v = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], np.float32) * radius
+    faces = [(0, 2, 4), (4, 2, 1), (1, 2, 5), (5, 2, 0), (4, 3, 0), (1, 3, 4), (5, 3, 1), (0, 3, 5)]
+    p = np.array([v[i] for f in faces for i in f], np.float32)
+    n = np.repeat([np.cross(v[b] - v[a], v[c] - v[a]) / np.linalg.norm(np.cross(v[b] - v[a], v[c] - v[a])) for a, b, c in faces], 3, 0)
+    return p, n.astype(np.float32), np.arange(len(p), dtype=np.uint32)
+
+
+def wind_ribbon(width: float = 0.035, wave: float = 0.03, steps: int = 24) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A gust: a thin ribbon along +x (0..1) with a gentle S-wave, flat and upright, seen from any side."""
+    x = np.linspace(0, 1, steps + 1)
+    z = wave * np.sin(2 * math.pi * x)
+    ps, ns, ts = [], [], []
+    for axis in (1, 2):  # a flat strip (spread across z) and an upright one (spread up y)
+        base = sum(len(q) for q in ps)
+        q = []
+        for xi, zi in zip(x, z):
+            for side in (-0.5, 0.5):
+                off = [0.0, 0.0, 0.0]
+                off[axis] = side * width
+                q.append([xi + off[0], off[1], zi + off[2]])
+        ps.append(np.array(q, np.float32))
+        ns.append(np.tile([0, 1, 0] if axis == 2 else [0, 0, 1], (len(q), 1)).astype(np.float32))
+        t = []
+        for i in range(steps):
+            a, b, c, d = base + 2 * i, base + 2 * i + 1, base + 2 * i + 2, base + 2 * i + 3
+            t += [a, c, b, b, c, d]
+        ts.append(np.array(t, np.uint32))
+    return two_sided(np.concatenate(ps), np.concatenate(ns), np.concatenate(ts))
+
+
+def cloud(puffs: list[tuple[float, float, float, float]]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A diorama cloud: flattened spheres (x, y, z, radius), about 1 across, its base at y = 0."""
+    ps, ns, ts, base = [], [], [], 0
+    for x, y, z, r in puffs:
+        p, n, t = sphere(r)
+        squash = np.array([1.0, 0.62, 1.0], np.float32)
+        ps.append(p * squash + np.array([x, y, z], np.float32))
+        nn = n / squash
+        ns.append((nn / np.linalg.norm(nn, axis=1, keepdims=True)).astype(np.float32))
+        ts.append(t + base)
+        base += len(p)
+    return np.concatenate(ps), np.concatenate(ns), np.concatenate(ts).astype(np.uint32)
+
+
+# Cloud shapes (puffs as x, y, z, radius), each about 1 across.
+CLOUDS = [
+    [(0.0, 0.2, 0.0, 0.3), (-0.28, 0.12, 0.05, 0.22), (0.3, 0.12, -0.04, 0.24), (0.1, 0.1, 0.22, 0.2), (-0.1, 0.1, -0.2, 0.2)],
+    [(-0.15, 0.18, 0.0, 0.26), (0.18, 0.2, 0.05, 0.28), (0.42, 0.1, 0.0, 0.16), (-0.42, 0.09, -0.04, 0.15), (0.0, 0.08, -0.2, 0.18)],
+    [(0.0, 0.16, 0.0, 0.24), (-0.22, 0.1, 0.12, 0.18), (0.22, 0.1, 0.1, 0.2), (0.05, 0.1, -0.2, 0.19)],
+]
+
+
 def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float,
               color: list[float] = GLASS_LINEAR, emissive: list[float] | None = None, blend: bool = True) -> None:
     p, n, i = mesh
@@ -142,6 +212,23 @@ def main() -> None:
     amber = [0.95, 0.52, 0.12]
     write_glb(OUT / "story-dot-route.glb", "story-dot-route", sphere(), alpha=1.0, roughness=0.5, color=amber,
               emissive=[c * 0.45 for c in amber], blend=False)
+
+    # Weather over the terrain (WeatherLayer.kt): templates cloned, sized and moved by the app, lit
+    # from within so they read over sunlit and shaded slopes alike.
+    rain = [0.72, 0.84, 1.0]
+    write_glb(OUT / "weather-rain.glb", "weather-rain", crossed_quads(), alpha=0.55, roughness=0.4, color=rain,
+              emissive=[c * 0.6 for c in rain])
+    snow = [1.0, 1.0, 1.0]
+    write_glb(OUT / "weather-snow.glb", "weather-snow", octahedron(), alpha=0.95, roughness=0.6, color=snow,
+              emissive=[c * 0.55 for c in snow])
+    write_glb(OUT / "weather-wind.glb", "weather-wind", wind_ribbon(), alpha=0.7, roughness=0.8, color=snow,
+              emissive=[c * 0.8 for c in snow])
+    white, grey = [0.97, 0.97, 0.98], [0.40, 0.43, 0.49]
+    for i, shape in enumerate(CLOUDS):
+        write_glb(OUT / f"weather-cloud-{i}.glb", f"weather-cloud-{i}", cloud(shape), alpha=0.82, roughness=1.0, color=white,
+                  emissive=[c * 0.3 for c in white])
+        write_glb(OUT / f"weather-cloud-dark-{i}.glb", f"weather-cloud-dark-{i}", cloud(shape), alpha=0.88, roughness=1.0,
+                  color=grey, emissive=[c * 0.15 for c in grey])
 
 
 if __name__ == "__main__":
