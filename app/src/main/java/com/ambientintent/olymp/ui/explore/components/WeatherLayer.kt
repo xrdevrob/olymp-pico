@@ -1,17 +1,11 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import com.ambientintent.olymp.domain.model.WeatherKind
-import com.pico.spatial.core.ecs.BoundingBox
 import com.pico.spatial.core.ecs.Entity
-import com.pico.spatial.core.ecs.ModelComponent
+import com.pico.spatial.core.ecs.LookAtComponent
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
-import com.pico.spatial.core.ecs.resource.Material
-import com.pico.spatial.core.ecs.resource.MeshModel
-import com.pico.spatial.core.ecs.resource.MeshResource
-import com.pico.spatial.core.math.Color4
 import com.pico.spatial.core.math.EulerAngles
-import com.pico.spatial.core.math.Vector2
 import com.pico.spatial.core.math.Vector3
 import kotlin.math.PI
 import kotlin.math.atan2
@@ -21,9 +15,6 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 // All lengths are model metres in the map's frame (the landscape disc is [radius] across its half).
 // Rain: streaks falling from the cloud base to the ground, where they vanish into the terrain.
@@ -49,23 +40,26 @@ private const val FADE_S = 0.6f
 private const val CEILING_MARGIN = 0.03f
 // Share of the disc the weather keeps to, so nothing pokes out of the diorama's edge.
 private const val DISC_FILL = 0.94f
-// Cloud layers: rebuilt this often as they drift (the upload is the costly part), as rings x segments.
-private const val CLOUD_FRAME_MS = 250L
-private const val CLOUD_RINGS = 22
-private const val CLOUD_SEGMENTS = 60
+// Cloud: banks of billows drift at this speed (model metres a second) times the bank's drift.
+private const val CLOUD_DRIFT = 0.008f
+// A billow fades where the ground rises within this share of its size below it, and where it nears the rim.
+private const val BILLOW_GROUND_FADE = 0.6f
+private const val PUFF_VARIANTS = 3
 
 /**
  * Templates the weather is made from, loaded once per map: rain, snow and gusts (tools/build_stage.py),
- * and the white and storm-grey cloud materials (tools/build_weather.py).
+ * and white and storm-grey billows of cloud (tools/build_weather.py).
  */
 internal class WeatherTemplates(
     val rain: Entity,
     val snow: Entity,
     val wind: Entity,
-    val mist: Entity,
-    val darkMist: Entity,
+    val puffs: List<Entity>,
+    val lowPuffs: List<Entity>,
+    val darkPuffs: List<Entity>,
+    val darkLowPuffs: List<Entity>,
 ) {
-    val all get() = listOf(rain, snow, wind, mist, darkMist)
+    val all get() = listOf(rain, snow, wind) + puffs + lowPuffs + darkPuffs + darkLowPuffs
 
     companion object {
         suspend fun load(): WeatherTemplates? {
@@ -74,141 +68,170 @@ internal class WeatherTemplates(
                 rain = model("weather-rain") ?: return null,
                 snow = model("weather-snow") ?: return null,
                 wind = model("weather-wind") ?: return null,
-                mist = model("weather-mist") ?: return null,
-                darkMist = model("weather-mist-dark") ?: return null,
+                puffs = (0 until PUFF_VARIANTS).map { model("weather-puff-$it") ?: return null },
+                lowPuffs = (0 until PUFF_VARIANTS).map { model("weather-puff-low-$it") ?: return null },
+                darkPuffs = (0 until PUFF_VARIANTS).map { model("weather-puff-dark-$it") ?: return null },
+                darkLowPuffs = (0 until PUFF_VARIANTS).map { model("weather-puff-dark-low-$it") ?: return null },
             )
         }
     }
 }
 
 /**
- * A cloud layer: its top at [level] times the terrain's highest point as shown, [thickness] of it (the
- * cloud fades out where the ground rises within that much of the top), [opacity] at most, its texture
- * [tile] metres across, drifting [drift] times the wind speed (negative: against it), [dark] for rain.
+ * A bank of cloud: [clusters] heaps of [billows] billows each, their bases at [level] times the terrain's
+ * highest point as shown and piled [depth] times it higher, each billow [size] times the disc's radius,
+ * spread [spread] times it around its heap, at most [opacity], drifting [drift] times the wind (negative:
+ * against it), [dark] for storm cloud.
  */
-private data class LayerSpec(val level: Float, val thickness: Float, val opacity: Float, val tile: Float, val drift: Float, val dark: Boolean = false)
+private data class BankSpec(
+    val level: Float,
+    val depth: Float,
+    val clusters: Int,
+    val billows: Int,
+    val size: Float,
+    val spread: Float,
+    val opacity: Float,
+    val drift: Float,
+    val dark: Boolean = false,
+)
 
-private fun layersFor(kind: WeatherKind) = when (kind) {
+private fun banksFor(kind: WeatherKind) = when (kind) {
     WeatherKind.Clear -> emptyList()
-    // A sea of cloud in the valleys, the summits above it, and a thinner layer drifting over it.
-    WeatherKind.Clouds -> listOf(LayerSpec(0.45f, 0.06f, 1f, 0.32f, 1f), LayerSpec(0.68f, 0.05f, 0.55f, 0.45f, -0.6f))
-    // Low grey cloud wrapping the upper mountain, and dark cloud above it, where the rain comes from.
-    WeatherKind.Rain -> listOf(LayerSpec(0.7f, 0.07f, 0.85f, 0.3f, 1f, dark = true), LayerSpec(0.92f, 0.08f, 0.8f, 0.42f, -0.5f, dark = true))
-    WeatherKind.Snow -> listOf(LayerSpec(0.72f, 0.07f, 0.85f, 0.3f, 1f), LayerSpec(0.92f, 0.08f, 0.6f, 0.42f, -0.5f, dark = true))
-    // Torn cloud streaming over the ridges.
-    WeatherKind.Wind -> listOf(LayerSpec(0.7f, 0.06f, 0.5f, 0.38f, 4f))
+    // Heaps of fair-weather cumulus about the upper mountain, the summit showing between them, and a
+    // few wisps lower down in the valleys.
+    WeatherKind.Clouds -> listOf(
+        BankSpec(0.55f, 0.22f, clusters = 9, billows = 9, size = 0.38f, spread = 0.16f, opacity = 0.95f, drift = 1f),
+        BankSpec(0.3f, 0.08f, clusters = 6, billows = 5, size = 0.30f, spread = 0.20f, opacity = 0.6f, drift = 0.6f),
+    )
+    // A low, heavy grey ceiling over the whole map, the rain falling from its base, the summit in it.
+    WeatherKind.Rain -> listOf(
+        BankSpec(0.62f, 0.3f, clusters = 12, billows = 10, size = 0.46f, spread = 0.19f, opacity = 0.95f, drift = 1f, dark = true),
+        BankSpec(0.4f, 0.1f, clusters = 5, billows = 5, size = 0.34f, spread = 0.18f, opacity = 0.55f, drift = 0.7f, dark = true),
+    )
+    WeatherKind.Snow -> listOf(
+        BankSpec(0.64f, 0.28f, clusters = 11, billows = 10, size = 0.46f, spread = 0.19f, opacity = 0.9f, drift = 0.8f),
+        BankSpec(0.85f, 0.12f, clusters = 6, billows = 6, size = 0.42f, spread = 0.19f, opacity = 0.7f, drift = 0.8f, dark = true),
+    )
+    // Torn cloud racing over the ridges, stretched along the wind.
+    WeatherKind.Wind -> listOf(BankSpec(0.75f, 0.1f, clusters = 7, billows = 6, size = 0.32f, spread = 0.22f, opacity = 0.6f, drift = 4f))
 }
 
 /**
- * One cloud layer: a disc mesh at a fixed height over the terrain, textured with tileable cloud. Each
- * vertex's alpha is the cloud's depth above the ground there (faded out where a slope rises into the
- * cloud, and at the rim), so the terrain passes through it softly, with no edge where they meet. It
- * drifts by moving its texture, rebuilt off the main thread a few times a second.
+ * Cloud as a bank of billows: soft, top-lit puffs of cumulus, each turned to the viewer, heaped into
+ * clusters that drift with the wind, so cloud has depth from every side, wraps round the summit, and is
+ * seen through in its thin parts. A billow fades where the ground rises into it (the cloud parts round
+ * the peak rather than cutting through it) and towards the disc's rim; a heap blown off the disc comes
+ * back in upwind.
  */
-private class CloudLayer(private val spec: LayerSpec, private val material: Material, private val radius: Float) {
-    val entity = Entity()
-    private var mesh: MeshResource? = null
-    private var level = 0f
-    private var alphas: FloatArray? = null
-    private var u = 0f
-    private var v = 0f
-    private var building = false
-    private var lastBuildMs: Long? = null
-
-    /** Recomputes the cloud's height and where it thins against the terrain (when the view changes). */
-    fun place(top: Float, ground: (Float, Float) -> Float) {
-        level = top
-        val a = FloatArray(1 + CLOUD_RINGS * CLOUD_SEGMENTS)
-        forEachVertex { i, x, z, r ->
-            val depth = (top - ground(x, z)) / spec.thickness
-            val rim = 1f - smooth(((r / radius) - 0.7f) / 0.22f)
-            a[i] = spec.opacity * smooth(depth) * rim
-        }
-        alphas = a
+private class CloudBank(
+    private val spec: BankSpec,
+    /** Billows for the heaps' lit crowns, and for their shaded bases. */
+    crowns: List<Entity>,
+    bases: List<Entity>,
+    private val parent: Entity,
+    private val radius: Float,
+    private val random: Random,
+    private val onCreated: (Entity) -> Unit,
+) {
+    private class Billow(val entity: Entity, val dx: Float, val dy: Float, val dz: Float, val size: Float, val phase: Float, val density: Float) {
+        val transform: TransformComponent? = entity.components[TransformComponent::class.java]
+        val opacity = OpacityControllerComponent(0f).also { entity.components.set(it) }
+        var shown = -1f
     }
 
-    fun update(scope: CoroutineScope, nowMs: Long, dt: Float, windX: Float, windZ: Float) {
-        u -= windX * spec.drift * CLOUD_DRIFT * dt / spec.tile
-        v -= windZ * spec.drift * CLOUD_DRIFT * dt / spec.tile
-        val a = alphas ?: return
-        if (building || lastBuildMs?.let { nowMs - it < CLOUD_FRAME_MS } == true) return
-        building = true
-        lastBuildMs = nowMs
-        val (du, dv, y) = Triple(u, v, level)
-        scope.launch {
-            val model = withContext(Dispatchers.Default) { meshModel(a, y, du, dv) }
-            show(model, y)
-            building = false
+    private class Heap(var x: Float, var z: Float, val billows: List<Billow>)
+
+    private val disc = radius * DISC_FILL
+    private val heaps = mutableListOf<Heap>()
+    private var time = 0f
+
+    init {
+        repeat(spec.clusters) {
+            val (x, z) = inDisc(disc * 0.9f)
+            val spread = spec.spread * radius
+            val billows = (0 until spec.billows).mapNotNull {
+                // Bigger billows low in the middle, smaller ones on the crown and the flanks.
+                val out = sqrt(random.nextFloat())
+                val a = random.nextFloat() * 2f * PI.toFloat()
+                val up = random.nextFloat() * (1f - 0.6f * out)
+                val templates = if (up < 0.3f) bases else crowns
+                val e = templates[random.nextInt(templates.size)].clone(Entity.CloneOptions()) ?: return@mapNotNull null
+                e.components.set(LookAtComponent().apply { setViewerAsTarget(); alignLocalUpToWorldUp = true })
+                parent.addChild(e)
+                onCreated(e)
+                val size = spec.size * radius * (1.15f - 0.45f * out - 0.3f * up) * (0.85f + 0.3f * random.nextFloat())
+                // Stretched along the wind a little: heaps are longer than they are wide.
+                Billow(e, out * spread * cos(a) * 1.3f, up, out * spread * sin(a), size, random.nextFloat() * 6.28f, 0.75f + 0.25f * random.nextFloat())
+            }
+            heaps += Heap(x, z, billows)
         }
     }
 
-    private fun meshModel(a: FloatArray, y: Float, du: Float, dv: Float): MeshModel {
-        val n = a.size
-        val positions = ArrayList<Vector3>(n)
-        val normals = ArrayList<Vector3>(n)
-        val uvs = ArrayList<Vector2>(n)
-        val colors = ArrayList<Color4>(n)
-        val up = Vector3(0f, 1f, 0f)
-        forEachVertex { i, x, z, _ ->
-            positions += Vector3(x, y, z)
-            normals += up
-            uvs += Vector2(x / spec.tile + du, z / spec.tile + dv)
-            colors += Color4(1f, 1f, 1f, a[i])
-        }
-        val indices = ArrayList<Int>(6 * CLOUD_RINGS * CLOUD_SEGMENTS)
-        fun ring(r: Int, s: Int) = 1 + (r - 1) * CLOUD_SEGMENTS + (s % CLOUD_SEGMENTS)
-        fun clear(vararg i: Int) = i.all { a[it] <= 0.001f }
-        for (s in 0 until CLOUD_SEGMENTS) {
-            val (p, q) = ring(1, s + 1) to ring(1, s)
-            if (!clear(0, p, q)) indices += listOf(0, p, q)
-        }
-        for (r in 1 until CLOUD_RINGS) for (s in 0 until CLOUD_SEGMENTS) {
-            val p = ring(r, s)
-            val q = ring(r, s + 1)
-            val c = ring(r + 1, s)
-            val d = ring(r + 1, s + 1)
-            // Triangles wholly clear of cloud are left out: less to draw.
-            if (!clear(p, q, c)) indices += listOf(p, q, c)
-            if (!clear(q, d, c)) indices += listOf(q, d, c)
-        }
-        if (indices.isEmpty()) indices += listOf(0, 0, 0)
-        return MeshModel(positions, indices, normals, null, uvs, null, colors)
-    }
-
-    private fun show(model: MeshModel, y: Float) {
-        val bounds = BoundingBox(Vector3(-radius, y - 0.01f, -radius), Vector3(radius, y + 0.01f, radius))
-        val current = mesh
-        if (current != null && current.replaceWithMeshModel(model, bounds)) return
-        val created = runCatching { MeshResource.createWithMeshModel(model, bounds, "cloud-layer") }.getOrNull() ?: return
-        entity.components.set(ModelComponent(created, arrayOf(material)))
-        mesh = created
-    }
-
-    private inline fun forEachVertex(f: (Int, Float, Float, Float) -> Unit) {
-        f(0, 0f, 0f, 0f)
-        for (r in 1..CLOUD_RINGS) {
-            val rr = radius * r / CLOUD_RINGS
-            for (s in 0 until CLOUD_SEGMENTS) {
-                val t = s * 2 * PI.toFloat() / CLOUD_SEGMENTS
-                f(1 + (r - 1) * CLOUD_SEGMENTS + s, rr * cos(t), rr * sin(t), rr)
+    fun update(dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float, peak: Float, ceiling: Float) {
+        time += dt
+        val base = peak * spec.level
+        val depth = peak * spec.depth
+        heaps.forEach { h ->
+            h.x += windX * spec.drift * CLOUD_DRIFT * dt
+            h.z += windZ * spec.drift * CLOUD_DRIFT * dt
+            if (hypot(h.x, h.z) > disc * 1.05f) {
+                // Back in upwind, somewhere across the wind's path.
+                val across = (random.nextFloat() * 2f - 1f) * disc * 0.7f
+                val sign = if (spec.drift >= 0f) -1f else 1f
+                h.x = sign * windX * disc * 0.95f - windZ * across
+                h.z = sign * windZ * disc * 0.95f + windX * across
+            }
+            h.billows.forEach { b ->
+                // Turn the heap's offsets with the wind, so heaps stretch along it.
+                val x = h.x + b.dx * windX - b.dz * windZ
+                val z = h.z + b.dx * windZ + b.dz * windX
+                val breathe = 1f + 0.05f * sin(time * 0.35f + b.phase)
+                val size = b.size * breathe
+                val y = (base + b.dy * depth).coerceAtMost(ceiling - size * 0.35f)
+                val g = ground(x, z)
+                val clear = smooth((y - size * 0.15f - g) / (size * BILLOW_GROUND_FADE))
+                // Its whole width inside the disc: faded out before its edge would pass the rim.
+                val rim = 1f - smooth(((hypot(x, z) + size * 0.4f) / disc - 0.68f) / 0.3f)
+                val o = spec.opacity * b.density * clear * rim
+                if (kotlin.math.abs(o - b.shown) > 0.01f) {
+                    b.opacity.opacity = o
+                    b.shown = o
+                }
+                b.entity.enabled = o > 0.005f
+                if (b.entity.enabled) {
+                    b.transform?.setPosition(Vector3(x, y, z))
+                    b.transform?.setScaleVector(Vector3(size, size, size))
+                }
             }
         }
+    }
+
+    /** A point under one of the heaps (where rain or snow comes from), kept inside the disc; null if none. */
+    fun pointUnder(): Pair<Float, Float>? {
+        val h = heaps.randomOrNull(random) ?: return null
+        val (dx, dz) = inDisc(spec.spread * radius * 1.1f)
+        val x = h.x + dx
+        val z = h.z + dz
+        return if (hypot(x, z) < disc * 0.92f) Pair(x, z) else null
+    }
+
+    fun destroy() = heaps.forEach { h -> h.billows.forEach { it.entity.destroy(true) } }
+
+    private fun inDisc(r: Float): Pair<Float, Float> {
+        val a = random.nextFloat() * 2f * PI.toFloat()
+        val d = r * sqrt(random.nextFloat())
+        return Pair(d * cos(a), d * sin(a))
     }
 
     private fun smooth(x: Float): Float {
         val t = x.coerceIn(0f, 1f)
         return t * t * (3f - 2f * t)
     }
-
-    private companion object {
-        /** Cloud drifts at this speed (metres a second in the model) times the layer's [LayerSpec.drift]. */
-        const val CLOUD_DRIFT = 0.006f
-    }
 }
 
 /**
  * Weather over the diorama's terrain: clouds, rain, snow or wind, in the map's frame (so it turns with
- * the map). Cloud is drawn as layers that thin out against the terrain ([CloudLayer]); rain, snow and
+ * the map). Cloud is drawn as banks of billows heaped in 3D ([CloudBank]); rain, snow and
  * gusts are pooled clones of small models moved on the map's timer. Rain and snow stop where they meet
  * the terrain as shown, zoomed or not; everything keeps to the disc.
  *
@@ -245,20 +268,17 @@ internal class WeatherLayer(
     private val opacity = OpacityControllerComponent(0f).also { entity.components.set(it) }
     private val random = Random(7)
     private val disc = radius * DISC_FILL
-    private val mistMaterial = ZoomedLandscape.modelMaterials(templates.mist).firstOrNull()
-    private val darkMistMaterial = ZoomedLandscape.modelMaterials(templates.darkMist).firstOrNull()
 
     /** Condition drawn now, and how far it has faded in (0..1). */
     private var shown = WeatherKind.Clear
     private var fade = 0f
     private val particles = mutableListOf<Particle>()
-    private val layers = mutableListOf<CloudLayer>()
-    private var placedFor: Any? = null
+    private val banks = mutableListOf<CloudBank>()
 
     /**
      * Moves the weather on by [dt] seconds towards [kind]; [visible] fades it out (a map not yet
      * risen, or sinking). Switching condition fades the old one out before the new one fades in.
-     * [view] identifies the terrain as shown: when it changes (a zoom), the clouds are placed again.
+     * [view] identifies the terrain as shown (unused: clouds follow [ground] every frame).
      */
     fun update(scope: CoroutineScope, nowMs: Long, dt: Float, kind: WeatherKind, visible: Boolean, ground: (Float, Float) -> Float, peak: Float, view: Any) {
         val wanted = if (visible) kind else WeatherKind.Clear
@@ -271,36 +291,32 @@ internal class WeatherLayer(
         opacity.opacity = fade * fade * (3f - 2f * fade)
         entity.enabled = shown != WeatherKind.Clear && fade > 0f
         if (!entity.enabled) return
-        if (view != placedFor) place(ground, peak, view)
         when (shown) {
             WeatherKind.Rain -> rain(dt, ground, peak)
             WeatherKind.Snow -> snow(dt, ground, peak)
             WeatherKind.Wind -> wind(dt, ground)
             else -> Unit
         }
-        layers.forEach { it.update(scope, nowMs, dt, windX, windZ) }
+        banks.forEach { it.update(dt, windX, windZ, ground, peak, ceiling - CEILING_MARGIN) }
     }
 
     fun destroy() = entity.destroy(true)
 
-    private fun layerTop(spec: LayerSpec, peak: Float) = (peak * spec.level).coerceIn(0.01f, ceiling - CEILING_MARGIN)
-
-    private fun place(ground: (Float, Float) -> Float, peak: Float, view: Any) {
-        placedFor = view
-        layers.forEachIndexed { i, layer -> layer.place(layerTop(layersFor(shown)[i], peak), ground) }
-    }
-
-    /** Rain and snow fall from the lowest cloud layer's top (from inside the cloud). */
+    /** Rain and snow fall from the lowest cloud bank's base (from inside the cloud). */
     private fun precipitationTop(peak: Float) =
-        layersFor(shown).minOfOrNull { layerTop(it, peak) } ?: minOf(peak + 0.06f, ceiling - CEILING_MARGIN - 0.03f)
+        banksFor(shown).minOfOrNull { (peak * it.level).coerceIn(0.01f, ceiling - CEILING_MARGIN) }
+            ?: minOf(peak + 0.06f, ceiling - CEILING_MARGIN - 0.03f)
 
     private fun start(kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float) {
         particles.forEach { it.entity.destroy(true) }
-        layers.forEach { it.entity.destroy(true) }
+        banks.forEach { it.destroy() }
         particles.clear()
-        layers.clear()
-        placedFor = null
+        banks.clear()
         shown = kind
+        banksFor(kind).forEach { spec ->
+            banks += if (spec.dark) CloudBank(spec, templates.darkPuffs, templates.darkLowPuffs, entity, radius, random, onCreated)
+            else CloudBank(spec, templates.puffs, templates.lowPuffs, entity, radius, random, onCreated)
+        }
         val (count, template) = when (kind) {
             WeatherKind.Rain -> RAIN_COUNT to templates.rain
             WeatherKind.Snow -> SNOW_COUNT to templates.snow
@@ -311,12 +327,6 @@ internal class WeatherLayer(
             val p = clone(template) ?: return@repeat
             spawn(p, kind, ground, peak, first = true)
             particles += p
-        }
-        layersFor(kind).forEach { spec ->
-            val material = (if (spec.dark) darkMistMaterial else mistMaterial) ?: return@forEach
-            val layer = CloudLayer(spec, material, radius)
-            entity.addChild(layer.entity)
-            layers += layer
         }
     }
 
@@ -334,7 +344,9 @@ internal class WeatherLayer(
     }
 
     private fun spawn(p: Particle, kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float, first: Boolean) {
-        val (x, z) = inDisc(disc)
+        // Rain and snow fall from under the main bank's heaps, not out of clear sky.
+        val under = if (kind == WeatherKind.Rain || kind == WeatherKind.Snow) banks.firstOrNull()?.pointUnder() else null
+        val (x, z) = under ?: inDisc(disc)
         p.x = x
         p.z = z
         p.phase = random.nextFloat() * 2f * PI.toFloat()

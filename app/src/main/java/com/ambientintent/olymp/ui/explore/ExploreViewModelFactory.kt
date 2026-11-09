@@ -74,7 +74,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china|japan`, `rotate <steps>`, `front <index>`, `explore`,
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `time <hours ahead>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `hide-place`,
-         * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene;
+         * `story`, `chapter <index>`, `story-exit`; `place-look` looks around each place scene;
          * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
          * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
          */

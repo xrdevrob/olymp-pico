@@ -25,7 +25,8 @@ class CatalogueParserTest {
 
     @Test
     fun `the weather models ship`() {
-        listOf("rain", "snow", "wind", "mist", "mist-dark").forEach {
+        val billows = (0 until 3).flatMap { listOf("puff-$it", "puff-low-$it", "puff-dark-$it", "puff-dark-low-$it") }
+        (listOf("rain", "snow", "wind") + billows).forEach {
             assertTrue(it, java.io.File("src/main/assets/models/weather-$it.glb").isFile)
         }
     }

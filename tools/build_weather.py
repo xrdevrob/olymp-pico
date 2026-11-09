@@ -1,10 +1,9 @@
-"""Build the cloud material the weather over the terrain is drawn with (WeatherLayer.kt, CloudLayer).
+"""Build the billows the cloud over the terrain is heaped from (WeatherLayer.kt, CloudBank).
 
-weather-mist(-dark).glb  a small quad carrying the cloud material: a tileable fractal-noise texture of
-                         billows and gaps (white, or storm grey), sampled with repeat so the app can
-                         drift it. The app takes the material and draws it on a layer mesh it builds
-                         over the terrain, whose vertex alpha fades the cloud where the ground rises
-                         into it and at the disc's rim (so no flat sheet ever cuts through a slope).
+weather-puff(-dark)(-low)-N.glb  an upright quad carrying one billow of cumulus (white, or storm grey), lit from
+                           above with its own shadow below; the app turns each to the viewer and heaps
+                           them into banks, so cloud has depth from every side; -low
+                           is the shaded underside of a heap.
 
     uv run --project tools python tools/build_weather.py
 """
@@ -46,13 +45,35 @@ def smoothstep(e0: float, e1: float, x: np.ndarray) -> np.ndarray:
     return t * t * (3 - 2 * t)
 
 
-def mist_texture(seed: int, light: np.ndarray, shade: np.ndarray, cover: float) -> bytes:
-    """Billows filling [cover] of the tile, soft-edged; dense cores bright, thin vapour darker and bluer."""
-    n = tileable_fbm(SIZE, seed)
-    cut = np.quantile(n, 1 - cover)
-    body = smoothstep(cut - 0.06, cut + 0.14, n)
-    alpha = 0.9 * body
-    t = np.clip(0.2 + 0.8 * body, 0, 1)[..., None]
+PUFF = 256
+
+
+def puff_texture(seed: int, light: np.ndarray, shade: np.ndarray) -> bytes:
+    """One billow of cumulus, seen from the side: a few soft lobes eroded by noise, lit from above (white
+    crowns, a blue-grey underside flattened like a cloud base), so a bank of them reads as a volume."""
+    rng = np.random.default_rng(seed)
+    y, x = np.mgrid[0:PUFF, 0:PUFF] / (PUFF - 1) * 2 - 1  # y down
+    # A smooth union of soft lobes (summed gaussians), crowned higher in the middle.
+    density = np.zeros((PUFF, PUFF))
+    for _ in range(9):
+        cx = rng.uniform(-0.42, 0.42)
+        cy = rng.uniform(-0.05, 0.25) - 0.35 * (1 - abs(cx) / 0.42) * rng.uniform(0.3, 1)
+        r = rng.uniform(0.18, 0.3)
+        density += np.exp(-((x - cx) ** 2 + ((y - cy) * 1.15) ** 2) / (2 * r * r))
+    density /= density.max()
+    # Billows within billows: broad noise erodes the outline, finer noise the fringe.
+    broad = tileable_fbm(PUFF, seed + 100, slope=3.2, lowest=2)
+    fine = tileable_fbm(PUFF, seed + 200, slope=2.2, lowest=6)
+    density = density + 0.32 * (broad - 0.5) + 0.06 * (fine - 0.5)
+    density *= smoothstep(0.98, 0.7, np.hypot(x, y * 1.1))  # nothing reaches the quad's edge
+    density *= smoothstep(0.55, 0.3, y)  # a flat base
+    alpha = smoothstep(0.12, 0.78, density) ** 1.3 * 0.9
+    # Self-shadow: light from above, so cloud with more cloud above it is darker (a march up the column).
+    above = np.zeros_like(density)
+    for k in range(1, 24):
+        above += np.clip(np.roll(density, k * 3, axis=0), 0, None) * (np.arange(PUFF)[:, None] >= k * 3)
+    t = np.clip(1.15 - 0.09 * above - 0.25 * (y + 0.2), 0, 1) ** 1.2
+    t = t[..., None]
     rgb = shade * (1 - t) + light * t
     img = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
     buf = io.BytesIO()
@@ -60,11 +81,15 @@ def mist_texture(seed: int, light: np.ndarray, shade: np.ndarray, cover: float) 
     return buf.getvalue()
 
 
-def write_glb(path: Path, name: str, texture: bytes, emissive: float) -> None:
-    p = np.array([[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, 0.5]], np.float32)
-    n = np.tile([0, 1, 0], (4, 1)).astype(np.float32)
+def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: bool = False) -> None:
+    if upright:  # a quad standing in the XY plane, facing +Z (turned to the viewer by the app)
+        p = np.array([[-0.5, 0.5, 0], [0.5, 0.5, 0], [0.5, -0.5, 0], [-0.5, -0.5, 0]], np.float32)
+        n = np.tile([0, 0, 1], (4, 1)).astype(np.float32)
+    else:
+        p = np.array([[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, 0.5]], np.float32)
+        n = np.tile([0, 1, 0], (4, 1)).astype(np.float32)
     uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], np.float32)
-    idx = np.array([0, 2, 1, 0, 3, 2], np.uint32)
+    idx = np.array([0, 2, 1, 0, 3, 2] if not upright else [0, 3, 2, 0, 2, 1], np.uint32)
     blobs = [p.tobytes(), n.tobytes(), uv.tobytes(), idx.tobytes(), texture]
     offsets, buf = [], b""
     for b in blobs:
@@ -106,8 +131,12 @@ def write_glb(path: Path, name: str, texture: bytes, emissive: float) -> None:
 
 
 def main() -> None:
-    write_glb(OUT / "weather-mist.glb", "weather-mist", mist_texture(11, WHITE, WHITE_SHADE, cover=0.55), 0.4)
-    write_glb(OUT / "weather-mist-dark.glb", "weather-mist-dark", mist_texture(23, GREY, GREY_SHADE, cover=0.7), 0.22)
+    # Crowns (white, lit) and bases (the heap's shaded underside), in white and in storm grey.
+    for i, seed in enumerate([5, 9, 14]):
+        write_glb(OUT / f"weather-puff-{i}.glb", f"weather-puff-{i}", puff_texture(seed, WHITE, WHITE_SHADE * 0.92), 0.45, upright=True)
+        write_glb(OUT / f"weather-puff-low-{i}.glb", f"weather-puff-low-{i}", puff_texture(seed + 20, WHITE_SHADE * 1.08, WHITE_SHADE * 0.72), 0.3, upright=True)
+        write_glb(OUT / f"weather-puff-dark-{i}.glb", f"weather-puff-dark-{i}", puff_texture(seed + 40, GREY, GREY_SHADE), 0.25, upright=True)
+        write_glb(OUT / f"weather-puff-dark-low-{i}.glb", f"weather-puff-dark-low-{i}", puff_texture(seed + 60, GREY_SHADE * 1.25, GREY_SHADE * 0.8), 0.15, upright=True)
 
 
 if __name__ == "__main__":
