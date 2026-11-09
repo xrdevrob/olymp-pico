@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><title>Olymp for PICO: V3 Update Notes</title><style>@page { size: A4; margin: 16mm 15mm; }
+body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; }
+h1 { font-size: 22pt; margin: 0 0 6pt; } h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 3pt; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6pt 0; break-inside: avoid; } th, td { border: 1px solid #d0d0d0; padding: 4pt 5pt; vertical-align: top; text-align: left; } th { background: #f2f2f4; }
+img { display:block; margin:0 auto; max-width:100%; max-height:62mm; border-radius: 6pt; } figcaption { text-align:center; } p:has(img) { break-inside: avoid; margin: 8pt 0 2pt; }
+figure { margin: 8pt 0; break-inside: avoid; } figcaption { font-size: 8.5pt; color: #555; margin-top: 2pt; }
+code { font-size: 9pt; background: #f2f2f4; padding: 0 2pt; border-radius: 2pt; } li { margin: 2pt 0; }
+</style><h1>Olymp for PICO: V3 Update Notes</h1>
+<p><strong>Platform:</strong> PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6.<br>
+<strong>Package:</strong> <code>olymp-pico-v3.apk</code> (release build, 133 MB), <code>olymp-pico-v3-demo.mp4</code> (54 s), these notes.<br>
+<strong>Code:</strong> https://github.com/xrdevrob/olymp-pico</p>
+<p>V3 follows PICO's review of V2: Yağız's screen recording from the device, and his suggestion to show
+weather over the terrain, tied to the trail information. My own aim for this round was calmer: less on
+screen, and the map showing what is really there right now.</p>
+<figure><img src="img/01-carousel.jpg" alt="The carousel bar now holds only the country and the front mountain"><figcaption>The carousel bar now holds only the country and the front mountain</figcaption></figure>
+<h2>What's new</h2>
+<p><strong>Real conditions on the mountain.</strong> The map shows the weather and the daylight at the hike's
+trailhead. Nothing is made up. The weather comes live from Open-Meteo: clear, cloud, rain, snow or
+wind, with the temperature, the wind and its direction. The daylight comes from the sun's real
+position at that hour.</p>
+<p><strong>Weather over the terrain.</strong> Cloud is heaped in 3D from soft, top-lit billows, white crowns over grey
+bases, drifting with the live wind and parting round the summit. Rain falls from under storm-grey
+heaps until it meets the terrain; snow sways down; wind streams gusts over the slopes. The weather
+turns with the map, follows the terrain when zoomed and stays inside the diorama.</p>
+<figure><img src="img/03-trail.jpg" alt="Heaped cumulus round the Matterhorn, with the sun on its dome"><figcaption>Heaped cumulus round the Matterhorn, with the sun on its dome</figcaption></figure>
+<p><strong>Sun, moon and shadows.</strong> A small sun stands on a dome over the diorama in its real compass direction
+and height, with the day's path traced in dots. The moon appears as a crescent in its real phase.
+The terrain is shaded from the sun's real direction, and ridges cast shadows that are long in the
+morning and evening and short at midday. The light warms through the golden hour, turns rose at
+sunset and dark blue at night.</p>
+<p><strong>The next two days, on a curve.</strong> The Weather tab shows the hour, the temperature and the weather.
+Below it is the sun's height over the next 48 hours, drawn as a curve over the horizon with sunrise
+and sunset marked, after the sunrise module of Apple's Weather app. Dragging along the curve moves
+the light, the shadows and the forecast weather together.</p>
+<figure><img src="img/04-weather.jpg" alt="Late afternoon on the daylight curve: golden light and long shadows"><figcaption>Late afternoon on the daylight curve: golden light and long shadows</figcaption></figure>
+<p><strong>One feature at a time.</strong> A small vertical tab rail beside the terrain switches the bar below between
+<strong>Trail</strong> (stats, compass, elevation profile, terrain or satellite), <strong>Weather</strong> and <strong>History</strong> (the
+timeline). Each bar is short, and the map stays the view.</p>
+<p><strong>Less chrome.</strong> I removed the playback controls, the zoom buttons, the plan sheet, the Explore button,
+the page dots and the passport sheet:</p>
+<ul>
+<li>The hiker goes wherever you scrub the elevation profile or tap a pin.</li>
+<li>Zoom is the two-handed pinch.</li>
+<li>Trail facts (difficulty, season, getting there, the lift back, huts) moved into the start and finish pins.</li>
+<li>Tapping the front mountain explores it, and tapping another brings it to the front.</li>
+</ul>
+<p>Reaching the finish is still the summit moment, and it stamps the summit.</p>
+<figure><img src="img/05-rain.jpg" alt="Rain from storm-grey cloud"><figcaption>Rain from storm-grey cloud</figcaption></figure>
+<p><strong>Sound removed.</strong> The soundscapes and interface sounds were distracting in use, so Olymp is silent
+again.</p>
+<figure><img src="img/06-place.jpg" alt="Standing at the Hörnli hut, at life size"><figcaption>Standing at the Hörnli hut, at life size</figcaption></figure>
+<h2>On the V2 feedback</h2>
+<table>
+<thead>
+<tr>
+<th>Feedback</th>
+<th>In V3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weather animations over the terrain, tied to the trail information</td>
+<td>Done, with live data: cloud, rain, snow and wind over the terrain, plus the daylight, sun, moon and shadows for any hour of the next two days. Each condition also says what it means on that trail.</td>
+</tr>
+<tr>
+<td>Zooming in looks laggy as the terrain moves</td>
+<td>Not solved yet. The zoom is now pinch-only, and its smoothness on a headset is the first thing I want to fix in V4.</td>
+</tr>
+<tr>
+<td>Pinch to rotate the terrain is sometimes hard</td>
+<td>Not changed yet. The compass in the Trail bar still turns the map. Rotation will get a larger grab area in V4.</td>
+</tr>
+<tr>
+<td>A narrator for the hike and the place</td>
+<td>Not in V3. I removed sound in this round because it distracted from the map. A narrated tour that the user starts is a candidate for V4.</td>
+</tr>
+</tbody>
+</table>
+<h2>How it is built</h2>
+<ul>
+<li>The weather is drawn in code, because the SDK plays particles only from Editor bundles, and an
+  emitter would not follow this terrain or its zoom. Rain, snow and gusts are pooled models. Cloud
+  billows face the viewer with <code>LookAtComponent</code> and don't write depth, so they blend without hard edges.</li>
+<li>The shading is the terrain's own vertex colour, ray-marched towards the sun over the height grid. The
+  SDK's directional lights had no visible effect on the terrain in the emulator.</li>
+<li>Sun position follows NOAA; the moon follows Meeus, checked against PyEphem to within a degree.</li>
+<li><strong>Network.</strong> The weather is Olymp's first network access (<code>INTERNET</code>). Only the trailhead's coordinates
+  are sent, a forecast is kept for 15 minutes, and with no connection the bar says so and no weather is
+  drawn. Open-Meteo is credited (CC BY 4.0).</li>
+</ul>
+<h2>Status</h2>
+<ul>
+<li>Unit tests pass, and every weather, time of day and tab was checked in the PICO Emulator (OS 6.1).</li>
+<li><strong>Not yet tested on a headset:</strong> pinch zoom (the emulator cannot pinch), the frame rate with rain and
+  cloud, and how the cloud reads at arm's length.</li>
+<li><strong>Before release:</strong> Open-Meteo's free API is for non-commercial use, so a store release needs its paid
+  plan or another provider.</li>
+</ul>
+<h2>Next (V4, final)</h2>
+<p>Headset testing and tuning (zoom smoothness, rotation grab, frame rate), an accessibility pass, and the
+PICO Store submission.</p>
