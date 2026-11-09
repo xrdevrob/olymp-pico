@@ -5,6 +5,7 @@ import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.LookAtComponent
 import com.pico.spatial.core.ecs.OpacityControllerComponent
 import com.pico.spatial.core.ecs.TransformComponent
+import com.pico.spatial.core.ecs.resource.PhysicallyBasedMaterial
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import kotlin.math.PI
@@ -157,6 +158,9 @@ private class CloudBank(
                 val templates = if (up < 0.3f) bases else crowns
                 val e = templates[random.nextInt(templates.size)].clone(Entity.CloneOptions()) ?: return@mapNotNull null
                 e.components.set(LookAtComponent().apply { setViewerAsTarget(); alignLocalUpToWorldUp = true })
+                // Soft-edged quads blended over each other: none may write depth, or a billow's clear
+                // corners would hide the billows behind it in hard rectangles.
+                ZoomedLandscape.modelMaterials(e).forEach { (it as? PhysicallyBasedMaterial)?.setDepthWrite(false) }
                 parent.addChild(e)
                 onCreated(e)
                 val size = spec.size * radius * (1.15f - 0.45f * out - 0.3f * up) * (0.85f + 0.3f * random.nextFloat())
@@ -187,9 +191,20 @@ private class CloudBank(
                 val z = h.z + b.dx * windZ + b.dz * windX
                 val breathe = 1f + 0.05f * sin(time * 0.35f + b.phase)
                 val size = b.size * breathe
-                val y = (base + b.dy * depth).coerceAtMost(ceiling - size * 0.35f)
-                val g = ground(x, z)
-                val clear = smooth((y - size * 0.15f - g) / (size * BILLOW_GROUND_FADE))
+                // The highest ground under the billow's width (it turns to face the viewer, so any side
+                // of it may meet a slope). Cloud rides up over rising ground, as it does on a mountain,
+                // keeping its lower half clear of the terrain; where it would have to climb more than
+                // the bank's depth to clear it, it thins away instead.
+                val reach = size * 0.4f
+                var g = ground(x, z)
+                for (k in 0 until 8) {
+                    val t = k * PI.toFloat() / 4f
+                    g = maxOf(g, ground(x + reach * cos(t), z + reach * sin(t)))
+                }
+                val nominal = base + b.dy * depth
+                val needed = g + size * 0.32f
+                val y = maxOf(nominal, minOf(needed, nominal + depth)).coerceAtMost(ceiling - size * 0.35f)
+                val clear = smooth(1f - (needed - y) / (size * BILLOW_GROUND_FADE))
                 // Its whole width inside the disc: faded out before its edge would pass the rim.
                 val rim = 1f - smooth(((hypot(x, z) + size * 0.4f) / disc - 0.68f) / 0.3f)
                 val o = spec.opacity * b.density * clear * rim
