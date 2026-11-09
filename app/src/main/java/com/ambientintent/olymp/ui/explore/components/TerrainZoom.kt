@@ -4,12 +4,20 @@ import android.content.res.AssetManager
 import com.pico.spatial.core.ecs.BoundingBox
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.ModelComponent
+import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.resource.Material
 import com.pico.spatial.core.ecs.resource.MeshModel
 import com.pico.spatial.core.ecs.resource.MeshResource
 import com.pico.spatial.core.math.Vector2
 import com.pico.spatial.core.math.Vector3
 import java.nio.ByteBuffer
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
 import java.nio.ByteOrder
 import kotlin.math.PI
 import kotlin.math.abs
@@ -19,12 +27,17 @@ import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-// The zoomed disc: rings from the centre to the rim, each with the same number of segments; a sixth
-// of the vertices while the zoom moves, since each upload (on the main thread) costs time in proportion.
+// The zoomed disc: rings from the centre to the rim, each with the same number of segments, in SECTORS
+// sectors once the zoom rests (uploaded a few a frame), and far fewer, in one piece, while it moves.
+internal const val SECTORS = 18
+// Frames a freshly uploaded layer waits before it is shown (its meshes reach the screen after its transform).
+private const val SWAP_FRAMES = 3
+// Main-thread time a frame may spend uploading a full layer's sectors (at least one is uploaded).
+private const val UPLOAD_BUDGET_NS = 3_000_000L
 private const val RINGS = 60
 private const val SEGMENTS = 180
-internal const val MOVING_RINGS = 24
-internal const val MOVING_SEGMENTS = 72
+internal const val MOVING_RINGS = 18
+internal const val MOVING_SEGMENTS = 54
 // The rim wall's strata texture (tools/strata.py): one repeat across, and its height from the base.
 private const val STRATA_WIDTH_M = 0.12f
 private const val STRATA_HEIGHT_M = 0.30f
@@ -119,22 +132,60 @@ internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val flo
 }
 
 /**
- * The diorama's zoomed landscape: the disc's surface and its strata wall, rebuilt from [heights] for a
+ * The diorama's zoomed landscape: the disc's surface and its strata wall, built from [heights] for a
  * [ZoomView] and drawn with the landscape model's own materials (its map and its strata), so it looks
  * like the model, enlarged and cut at the disc's edge.
+ *
+ * Three things make it smooth:
+ * - Every frame, the layer shown is moved and scaled as a whole from the view it was built for to the
+ *   view shown now ([ZoomView.toward]), so the zoom moves on every frame; rebuilds only sharpen it and
+ *   true its rim.
+ * - A replaced mesh reaches the screen a frame or two after its transform does, so new meshes are
+ *   uploaded into a hidden layer and shown [SWAP_FRAMES] frames later: two coarse one-piece layers take
+ *   turns while the zoom moves, and a full layer of [SECTORS] sectors is used once it rests.
+ * - Uploading is slow (about 2 ms a call plus 10 us a vertex in the emulator, on the main thread, where
+ *   the SDK needs it): a coarse layer goes up in two calls, a full one a few sectors a frame.
  */
 internal class ZoomedLandscape(private val heights: TerrainHeights, private val radius: Float) {
-    private val bounds = BoundingBox(Vector3(-radius, 0f, -radius), Vector3(radius, MAX_RELIEF_M + heights.lowest + 0.05f, radius))
+    private val bounds = BoundingBox(Vector3(-radius, -0.05f, -radius), Vector3(radius, MAX_RELIEF_M + heights.lowest + 0.05f, radius))
     val entity = Entity()
-    private val surface = Entity()
-    private val wall = Entity()
-    private var surfaceMesh: MeshResource? = null
-    private var wallMesh: MeshResource? = null
 
-    init {
-        entity.addChild(surface)
-        entity.addChild(wall)
+    private class Part(val entity: Entity) {
+        var mesh: MeshResource? = null
     }
+
+    private inner class Layer(sectors: Int, val coarse: Boolean) {
+        val group = Entity().also {
+            entity.addChild(it)
+            it.enabled = false
+        }
+        val transform: TransformComponent? = group.components[TransformComponent::class.java]
+        val surface = List(sectors) { Part(Entity().also { e -> group.addChild(e) }) }
+        val wall = Part(Entity().also { e -> group.addChild(e) })
+        val parts get() = surface + wall
+        var view: ZoomView? = null
+        var sun: Vector3? = null
+
+        fun follow(to: ZoomView) {
+            val built = view ?: return
+            val t = built.toward(to)
+            transform?.setScaleVector(Vector3(t.sx, t.sy, t.sx))
+            transform?.setPosition(Vector3(t.tx, t.ty, t.tz))
+        }
+    }
+
+    private val coarse = listOf(Layer(1, coarse = true), Layer(1, coarse = true))
+    private val full = Layer(SECTORS, coarse = false)
+    private val layers = coarse + full
+
+    /** The layer on screen, if any; the one being uploaded, its parts still to go, and when it finished. */
+    private var shown: Layer? = null
+    private var pending: Layer? = null
+    private val queue = ArrayDeque<Pair<Part, MeshModel>>()
+    private var uploadedAt = 0
+    private var frame = 0
+    private var building = false
+    private var generation = 0
 
     /** Takes the map and strata materials from [model] (the landscape GLB: terrain, then side). */
     private var surfaceMaterial: Material? = null
@@ -142,95 +193,194 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
 
     fun useMaterialsOf(model: Entity) {
         val materials = modelMaterials(model)
-        surfaceMaterial = materials.getOrNull(0)?.also { m -> surfaceMesh?.let { surface.components.set(ModelComponent(it, m)) } }
-        wallMaterial = materials.getOrNull(1)?.also { m -> wallMesh?.let { wall.components.set(ModelComponent(it, m)) } }
+        surfaceMaterial = materials.getOrNull(0)
+        wallMaterial = materials.getOrNull(1)
+        layers.forEach { layer -> layer.parts.forEach { attach(layer, it) } }
+    }
+
+    private fun attach(layer: Layer, part: Part) {
+        val mesh = part.mesh ?: return
+        val material = (if (part === layer.wall) wallMaterial else surfaceMaterial) ?: return
+        part.entity.components.set(ModelComponent(mesh, material))
+    }
+
+    /** Every mesh exists (see [prepare]); until then nothing is built. */
+    val prepared get() = layers.all { layer -> layer.parts.all { it.mesh != null } }
+
+    /** A layer is on screen in the model's place. */
+    val showing get() = shown != null
+
+    /**
+     * Creates every mesh, as a placeholder, so later builds only replace them (quick). Creating a mesh
+     * waits for the scene to update; on the main thread, which runs that update, it stalled up to a
+     * second each, so they are created all at once on background threads and attached on the main one.
+     */
+    suspend fun prepare() {
+        val placeholder = MeshModel(
+            listOf(Vector3(0f, 0f, 0f), Vector3(0.0001f, 0f, 0f), Vector3(0f, 0f, 0.0001f)),
+            listOf(0, 1, 2),
+            listOf(Vector3(0f, 1f, 0f), Vector3(0f, 1f, 0f), Vector3(0f, 1f, 0f)),
+            null,
+            listOf(Vector2(0f, 0f), Vector2(0f, 0f), Vector2(0f, 0f)),
+        )
+        val all = layers.flatMap { layer -> layer.parts.map { layer to it } }.filter { it.second.mesh == null }
+        val t0 = System.nanoTime()
+        val created = coroutineScope {
+            all.mapIndexed { i, _ ->
+                async(Dispatchers.IO) { runCatching { MeshResource.createWithMeshModel(placeholder, bounds, "zoomed-landscape-$i") }.getOrNull() }
+            }.awaitAll()
+        }
+        created.forEachIndexed { i, mesh ->
+            val (layer, part) = all[i]
+            part.mesh = mesh ?: return@forEachIndexed
+            attach(layer, part)
+        }
+        if (PerfMeter.enabled) android.util.Log.i("OlympPerf", "prepared ${created.count { it != null }} meshes in ${(System.nanoTime() - t0) / 1_000_000}ms")
     }
 
     /**
-     * The surface and wall for [view], [rings] by [segments] (fewer while the zoom moves); pure, so it
-     * can be computed off the main thread, then shown with [show].
+     * One frame: uploads what is waiting, shows a layer once its meshes have had time to arrive, moves
+     * every layer to [view], and starts a rebuild when the layer shown is not right for it (another
+     * view or sun, or coarse once [settled]). [wantDisc] false puts the disc away. Returns whether a
+     * layer is on screen.
      */
-    fun meshes(view: ZoomView, rings: Int = RINGS, segments: Int = SEGMENTS, toSun: Vector3? = null): ZoomMeshes {
-        val n = rings * segments + 1
-        val positions = ArrayList<Vector3>(n)
-        val normals = ArrayList<Vector3>(n)
-        val uvs = ArrayList<Vector2>(n)
-        // The sun's shade, as each vertex's colour (multiplying the map), when the sun is out.
-        val colors = toSun?.let { ArrayList<com.pico.spatial.core.math.Color4>(n) }
-        val shade = toSun?.let { sun ->
-            val r = radius
-            SunShade(sun, { px, pz -> view.position(heights, view.cx + px / view.k, view.cz + pz / view.k).y }, MAX_RELIEF_M + heights.lowest, r)
+    fun update(scope: CoroutineScope, view: ZoomView, settled: Boolean, sun: Vector3?, wantDisc: Boolean, perf: PerfMeter): Boolean {
+        frame++
+        if (!wantDisc) {
+            if (shown != null || pending != null || building) {
+                layers.forEach { it.group.enabled = false; it.view = null }
+                shown = null
+                pending = null
+                queue.clear()
+                generation++
+                building = false
+            }
+            return false
         }
-        fun add(px: Float, pz: Float) {
-            // Output (px, pz) shows model point c + p / k.
-            val x = view.cx + px / view.k
-            val z = view.cz + pz / view.k
-            val p = view.position(heights, x, z)
-            positions += p
-            uvs += heights.uv(x, z)
-            if (shade != null) colors?.add(SunShade.tint(shade.darkness(px, p.y, pz)))
-            val e = NORMAL_STEP_M / view.k
-            val dx = (heights.at(x + e, z) - heights.at(x - e, z)) * view.kh / (2 * NORMAL_STEP_M)
-            val dz = (heights.at(x, z + e) - heights.at(x, z - e)) * view.kh / (2 * NORMAL_STEP_M)
-            val len = sqrt(dx * dx + 1 + dz * dz)
-            normals += Vector3(-dx / len, 1 / len, -dz / len)
-        }
-        add(0f, 0f)
-        for (ring in 1..rings) {
-            val r = radius * ring / rings
-            for (seg in 0 until segments) {
-                val a = seg * 2 * PI.toFloat() / segments
-                add(r * cos(a), r * sin(a))
+        pending?.let { layer ->
+            if (queue.isNotEmpty()) {
+                val start = System.nanoTime()
+                while (true) {
+                    val (part, model) = queue.removeFirstOrNull() ?: break
+                    perf.time(if (layer.coarse) "uploadCoarse" else "upload") { part.mesh?.replaceWithMeshModel(model, bounds) }
+                    if (!layer.coarse && System.nanoTime() - start > UPLOAD_BUDGET_NS) break
+                }
+                if (queue.isEmpty()) uploadedAt = frame
+            } else if (frame - uploadedAt >= SWAP_FRAMES) {
+                layer.follow(view)
+                layer.group.enabled = true
+                shown?.takeIf { it !== layer }?.group?.enabled = false
+                shown = layer
+                pending = null
             }
         }
-        val indices = ArrayList<Int>(6 * rings * segments)
-        fun ringIndex(ring: Int, seg: Int) = 1 + (ring - 1) * segments + (seg % segments)
-        for (seg in 0 until segments) indices += listOf(0, ringIndex(1, seg + 1), ringIndex(1, seg))
-        for (ring in 1 until rings) for (seg in 0 until segments) {
-            val a = ringIndex(ring, seg)
-            val b = ringIndex(ring, seg + 1)
-            val c = ringIndex(ring + 1, seg)
-            val d = ringIndex(ring + 1, seg + 1)
-            indices += listOf(a, b, c, b, d, c)
-        }
-        val surfaceModel = MeshModel(positions, indices, normals, null, uvs, null, colors)
+        shown?.follow(view)
 
-        // The wall: from the rim down to the base plate, strata mapped in metres like the model's.
-        val rim = (0..segments).map { positions[ringIndex(rings, it)] }
+        val current = shown
+        val needs = current == null || current.view?.differsFrom(view) != false ||
+            (settled && current.coarse) || !sameSun(current.sun, sun)
+        if (!needs || !prepared || building || pending != null) return shown != null
+        val layer = if (settled) full else coarse.first { it !== shown }
+        building = true
+        val gen = generation
+        scope.launch {
+            val models = withContext(Dispatchers.Default) {
+                perf.time(if (layer.coarse) "buildCoarse" else "build") {
+                    if (layer.coarse) build(layer, view, MOVING_RINGS, MOVING_SEGMENTS, sun) else build(layer, view, RINGS, SEGMENTS, sun)
+                }
+            }
+            if (gen != generation) return@launch
+            layer.view = view
+            layer.sun = sun
+            queue.clear()
+            queue.addAll(models)
+            pending = layer
+            building = false
+        }
+        return shown != null
+    }
+
+    /** The surface sectors and wall of [layer] for [view], shaded by the sun at [toSun] if given; pure (off the main thread). */
+    private fun build(layer: Layer, view: ZoomView, rings: Int, segments: Int, toSun: Vector3?): List<Pair<Part, MeshModel>> {
+        val shade = toSun?.let { sun ->
+            SunShade(sun, { px, pz -> view.position(heights, view.cx + px / view.k, view.cz + pz / view.k).y }, MAX_RELIEF_M + heights.lowest, radius)
+        }
+        val sectors = layer.surface.size
+        val perSector = segments / sectors
+        val out = ArrayList<Pair<Part, MeshModel>>(sectors + 1)
+        for (sector in 0 until sectors) {
+            val first = sector * perSector
+            val columns = perSector + 1 // its own copy of the seam with the next sector
+            val n = rings * columns + 1
+            val positions = ArrayList<Vector3>(n)
+            val normals = ArrayList<Vector3>(n)
+            val uvs = ArrayList<Vector2>(n)
+            val colors = shade?.let { ArrayList<com.pico.spatial.core.math.Color4>(n) }
+            fun add(px: Float, pz: Float) {
+                // Output (px, pz) shows model point c + p / k.
+                val x = view.cx + px / view.k
+                val z = view.cz + pz / view.k
+                val p = view.position(heights, x, z)
+                positions += p
+                uvs += heights.uv(x, z)
+                if (shade != null) colors?.add(SunShade.tint(shade.darkness(px, p.y, pz)))
+                val e = NORMAL_STEP_M / view.k
+                val dx = (heights.at(x + e, z) - heights.at(x - e, z)) * view.kh / (2 * NORMAL_STEP_M)
+                val dz = (heights.at(x, z + e) - heights.at(x, z - e)) * view.kh / (2 * NORMAL_STEP_M)
+                val len = sqrt(dx * dx + 1 + dz * dz)
+                normals += Vector3(-dx / len, 1 / len, -dz / len)
+            }
+            add(0f, 0f)
+            for (ring in 1..rings) {
+                val r = radius * ring / rings
+                for (c in 0 until columns) {
+                    val a = (first + c) * 2 * PI.toFloat() / segments
+                    add(r * cos(a), r * sin(a))
+                }
+            }
+            fun at(ring: Int, c: Int) = 1 + (ring - 1) * columns + c
+            val indices = ArrayList<Int>(6 * rings * perSector)
+            for (c in 0 until perSector) indices += listOf(0, at(1, c + 1), at(1, c))
+            for (ring in 1 until rings) for (c in 0 until perSector) {
+                val a = at(ring, c)
+                val b = at(ring, c + 1)
+                val cc = at(ring + 1, c)
+                val d = at(ring + 1, c + 1)
+                indices += listOf(a, b, cc, b, d, cc)
+            }
+            out += layer.surface[sector] to MeshModel(positions, indices, normals, null, uvs, null, colors)
+        }
+        out += layer.wall to wallModel(view, segments)
+        return out
+    }
+
+    /** The wall from the disc's rim down to the base plate, strata mapped in metres like the model's. */
+    private fun wallModel(view: ZoomView, segments: Int): MeshModel {
         val circumference = 2 * PI.toFloat() * radius
         val repeats = maxOf(1, Math.round(circumference / STRATA_WIDTH_M))
-        val wallPositions = ArrayList<Vector3>(2 * rim.size)
-        val wallNormals = ArrayList<Vector3>(2 * rim.size)
-        val wallUvs = ArrayList<Vector2>(2 * rim.size)
-        rim.forEachIndexed { i, top ->
-            val out = Vector3(cos(i * 2 * PI.toFloat() / segments), 0f, sin(i * 2 * PI.toFloat() / segments))
+        val positions = ArrayList<Vector3>(2 * segments + 2)
+        val normals = ArrayList<Vector3>(2 * segments + 2)
+        val uvs = ArrayList<Vector2>(2 * segments + 2)
+        for (i in 0..segments) {
+            val a = i * 2 * PI.toFloat() / segments
+            val c = cos(a)
+            val sn = sin(a)
+            val top = view.position(heights, view.cx + radius * c / view.k, view.cz + radius * sn / view.k)
+            val outward = Vector3(c, 0f, sn)
             val u = i.toFloat() / segments * repeats
-            wallPositions += top
-            wallPositions += Vector3(top.x, 0f, top.z)
-            wallNormals += out
-            wallNormals += out
-            wallUvs += Vector2(u, 1 - minOf(top.y, STRATA_HEIGHT_M) / STRATA_HEIGHT_M)
-            wallUvs += Vector2(u, 1f)
+            positions += top
+            positions += Vector3(top.x, 0f, top.z)
+            normals += outward
+            normals += outward
+            uvs += Vector2(u, 1 - minOf(top.y, STRATA_HEIGHT_M) / STRATA_HEIGHT_M)
+            uvs += Vector2(u, 1f)
         }
-        val wallIndices = ArrayList<Int>(6 * segments)
+        val indices = ArrayList<Int>(6 * segments)
         for (i in 0 until segments) {
             val t0 = 2 * i
-            wallIndices += listOf(t0, t0 + 2, t0 + 1, t0 + 2, t0 + 3, t0 + 1)
+            indices += listOf(t0, t0 + 2, t0 + 1, t0 + 2, t0 + 3, t0 + 1)
         }
-        return ZoomMeshes(surfaceModel, MeshModel(wallPositions, wallIndices, wallNormals, null, wallUvs))
-    }
-
-    /** Uploads [meshes] (the slow part: about 14 us a vertex in the emulator). */
-    fun show(meshes: ZoomMeshes) {
-        surfaceMesh = update(surface, surfaceMesh, meshes.surface, surfaceMaterial)
-        wallMesh = update(wall, wallMesh, meshes.wall, wallMaterial)
-    }
-
-    private fun update(target: Entity, mesh: MeshResource?, model: MeshModel, material: Material?): MeshResource? {
-        if (mesh != null && mesh.replaceWithMeshModel(model, bounds)) return mesh
-        val created = runCatching { MeshResource.createWithMeshModel(model, bounds, "zoomed-landscape") }.getOrNull() ?: return mesh
-        material?.let { target.components.set(ModelComponent(created, it)) }
-        return created
+        return MeshModel(positions, indices, normals, null, uvs)
     }
 
     companion object {
@@ -242,11 +392,25 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             entity.getChildren().forEach { child -> modelMaterials(child).takeIf { it.isNotEmpty() }?.let { return it } }
             return emptyList()
         }
+
+        private fun sameSun(a: Vector3?, b: Vector3?) =
+            (a == null) == (b == null) && (a == null || b == null || abs(a.x - b.x) + abs(a.y - b.y) + abs(a.z - b.z) <= 1e-5f)
     }
 }
 
-/** A zoomed landscape's surface and wall, ready to upload. */
-internal class ZoomMeshes(val surface: MeshModel, val wall: MeshModel)
+/** Scale and offset (x and z alike, y apart) taking geometry shown for one view to another; see [ZoomView.toward]. */
+internal data class ZoomShift(val sx: Float, val sy: Float, val tx: Float, val ty: Float, val tz: Float)
+
+/**
+ * The affine map from this view's geometry to [to]'s: a point shown at (x, y, z) for this view shows
+ * model point (x / k + cx, (y - base) / kh + floor, z / k + cz), which [to] shows at
+ * (x * sx + tx, y * sy + ty, z * sx + tz).
+ */
+internal fun ZoomView.toward(to: ZoomView): ZoomShift {
+    val sx = to.k / k
+    val sy = to.kh / kh
+    return ZoomShift(sx, sy, (cx - to.cx) * to.k, to.base - sy * base + (floor - to.floor) * to.kh, (cz - to.cz) * to.k)
+}
 
 /** Whether two views differ enough to rebuild the zoomed landscape. */
 internal fun ZoomView.differsFrom(other: ZoomView) =

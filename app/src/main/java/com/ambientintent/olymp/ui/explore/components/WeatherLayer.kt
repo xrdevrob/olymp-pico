@@ -9,6 +9,7 @@ import com.pico.spatial.core.ecs.resource.PhysicallyBasedMaterial
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -36,6 +37,8 @@ private const val GUST_LENGTH = 0.13f
 private const val GUST_LIFE_S = 2.2f
 private const val GUST_LIFT_MIN = 0.012f
 private const val GUST_LIFT_MAX = 0.05f
+// Main-thread time a frame may spend making a new condition's clouds and drops.
+private const val GROW_BUDGET_NS = 3_000_000L
 // Fade between conditions (seconds), and the room between the clouds and the volume's ceiling.
 private const val FADE_S = 0.6f
 private const val CEILING_MARGIN = 0.03f
@@ -46,6 +49,8 @@ private const val CLOUD_DRIFT = 0.008f
 // A billow fades where the ground rises within this share of its size below it, and where it nears the rim.
 private const val BILLOW_GROUND_FADE = 0.6f
 private const val PUFF_VARIANTS = 3
+// Each billow samples the ground under it every GROUND_EVERY frames, in turn with the others.
+private const val GROUND_EVERY = 4
 
 /**
  * Templates the weather is made from, loaded once per map: rain, snow and gusts (tools/build_stage.py),
@@ -139,6 +144,9 @@ private class CloudBank(
         val transform: TransformComponent? = entity.components[TransformComponent::class.java]
         val opacity = OpacityControllerComponent(0f).also { entity.components.set(it) }
         var shown = -1f
+        /** The highest ground under the billow, sampled every few frames (it drifts a hair a frame). */
+        var ground = Float.NaN
+        var sentSize = -1f
     }
 
     private class Heap(var x: Float, var z: Float, val billows: List<Billow>)
@@ -146,9 +154,18 @@ private class CloudBank(
     private val disc = radius * DISC_FILL
     private val heaps = mutableListOf<Heap>()
     private var time = 0f
+    private var frame = 0
 
-    init {
-        repeat(spec.clusters) {
+    private val crowns = crowns
+    private val bases = bases
+
+    /** Every heap has been made (they are made one at a time, see [grow]). */
+    val grown get() = heaps.size >= spec.clusters
+
+    /** Makes the next heap: cloning its billows takes a few milliseconds, so heaps are made a few a frame. */
+    fun grow() {
+        if (grown) return
+        run {
             val (x, z) = inDisc(disc * 0.9f)
             val spread = spec.spread * radius
             val billows = (0 until spec.billows).mapNotNull {
@@ -174,6 +191,8 @@ private class CloudBank(
 
     fun update(dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float, peak: Float, ceiling: Float) {
         time += dt
+        frame++
+        var index = 0
         val base = peak * spec.level
         val depth = peak * spec.depth
         heaps.forEach { h ->
@@ -196,12 +215,16 @@ private class CloudBank(
                 // of it may meet a slope). Cloud rides up over rising ground, as it does on a mountain,
                 // keeping its lower half clear of the terrain; where it would have to climb more than
                 // the bank's depth to clear it, it thins away instead.
-                val reach = size * 0.4f
-                var g = ground(x, z)
-                for (k in 0 until 8) {
-                    val t = k * PI.toFloat() / 4f
-                    g = maxOf(g, ground(x + reach * cos(t), z + reach * sin(t)))
+                if (b.ground.isNaN() || (index++ + frame) % GROUND_EVERY == 0) {
+                    val reach = size * 0.4f
+                    var g = ground(x, z)
+                    for (k in 0 until 8) {
+                        val t = k * PI.toFloat() / 4f
+                        g = maxOf(g, ground(x + reach * cos(t), z + reach * sin(t)))
+                    }
+                    b.ground = g
                 }
+                val g = b.ground
                 val nominal = base + b.dy * depth
                 val needed = g + size * 0.32f
                 val y = maxOf(nominal, minOf(needed, nominal + depth)).coerceAtMost(ceiling - size * 0.35f)
@@ -209,14 +232,18 @@ private class CloudBank(
                 // Its whole width inside the disc: faded out before its edge would pass the rim.
                 val rim = 1f - smooth(((hypot(x, z) + size * 0.4f) / disc - 0.68f) / 0.3f)
                 val o = spec.opacity * b.density * clear * rim
-                if (kotlin.math.abs(o - b.shown) > 0.01f) {
+                if (abs(o - b.shown) > 0.01f) {
                     b.opacity.opacity = o
                     b.shown = o
                 }
                 b.entity.enabled = o > 0.005f
                 if (b.entity.enabled) {
                     b.transform?.setPosition(Vector3(x, y, z))
-                    b.transform?.setScaleVector(Vector3(size, size, size))
+                    // Breathing is slow: the scale is sent only when it has changed visibly.
+                    if (abs(size - b.sentSize) > size * 0.004f) {
+                        b.transform?.setScaleVector(Vector3(size, size, size))
+                        b.sentSize = size
+                    }
                 }
             }
         }
@@ -299,6 +326,8 @@ internal class WeatherLayer(
     private var fade = 0f
     private val particles = mutableListOf<Particle>()
     private val banks = mutableListOf<CloudBank>()
+    private var toSpawn = 0
+    private var spawnTemplate: Entity? = null
 
     /**
      * Moves the weather on by [dt] seconds towards [kind]; [visible] fades it out (a map not yet
@@ -316,6 +345,7 @@ internal class WeatherLayer(
         opacity.opacity = fade * fade * (3f - 2f * fade)
         entity.enabled = shown != WeatherKind.Clear && fade > 0f
         if (!entity.enabled) return
+        grow(shown, ground, peak)
         when (shown) {
             WeatherKind.Rain -> rain(dt, ground, peak)
             WeatherKind.Snow -> snow(dt, ground, peak)
@@ -355,8 +385,26 @@ internal class WeatherLayer(
             WeatherKind.Wind -> GUST_COUNT to templates.wind
             else -> 0 to null
         }
-        if (template != null) repeat(count) {
-            val p = clone(template) ?: return@repeat
+        toSpawn = if (template != null) count else 0
+        spawnTemplate = template
+    }
+
+    /**
+     * Makes what the condition still lacks, cloud heaps first, then the falling rain or snow, within
+     * [GROW_BUDGET_NS] a frame: cloning a few hundred entities at once stalled a frame for half a second.
+     */
+    private fun grow(kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float) {
+        val start = System.nanoTime()
+        while (System.nanoTime() - start < GROW_BUDGET_NS) {
+            val bank = banks.firstOrNull { !it.grown }
+            if (bank != null) {
+                bank.grow()
+                continue
+            }
+            val template = spawnTemplate ?: return
+            if (toSpawn <= 0) return
+            toSpawn--
+            val p = clone(template) ?: continue
             spawn(p, kind, ground, peak, first = true)
             particles += p
         }

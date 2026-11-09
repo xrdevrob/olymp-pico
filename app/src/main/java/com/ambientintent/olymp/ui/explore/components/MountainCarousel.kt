@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +52,6 @@ import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.foundation.layout.zOffset
-import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -85,7 +85,6 @@ private const val FLING_SECONDS = 0.18f
 // Rotation spring (items, per second): Compose's StiffnessLow with a little overshoot.
 private const val SPRING_STIFFNESS = 200f
 private const val SPRING_DAMPING_RATIO = 0.82f
-private const val FRAME_MS = 16L
 
 /** The ring's fractional rotation, following its target with a damped spring (or the hand while dragged). */
 private class RingMotion(var position: Float) {
@@ -158,6 +157,9 @@ internal fun MountainCarousel(
     val layout = remember { CarouselLayoutUseCase(minOpacity = MIN_OPACITY, minScale = MIN_SCALE) }
     val scene = remember { CarouselScene() }
     val motion = remember { RingMotion(rotation.toFloat()) }
+    val perf = remember { PerfMeter("carousel") }
+    val frames = remember { ViewFrames() }
+    DisposableEffect(frames) { onDispose { frames.close() } }
     var ready by remember { mutableStateOf(false) }
     val description = stringResource(R.string.carousel_accessibility)
     val fadeNow by rememberUpdatedState(fade)
@@ -166,18 +168,19 @@ internal fun MountainCarousel(
     val currentOnTap by rememberUpdatedState(onTapItem)
     val currentOnRotate by rememberUpdatedState(onRotateBy)
 
-    // Every ~16 ms: step the rotation spring towards the selected item and place the entities.
-    // A timer, not the Compose frame clock: in a volume that clock slows to about 1 Hz when no 2D
-    // content changes, which would make the 3D motion stutter.
+    // Every rendered frame (see ViewFrames): step the rotation spring towards the selected item and place the entities.
+    // Not the Compose frame clock: in a volume that clock slows to about 1 Hz when no 2D content changes.
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
         while (true) {
-            delay(FRAME_MS)
-            val now = AnimClock.now()
-            motion.step(currentRotation.toFloat(), ((now - last) / 1000f).coerceAtMost(0.05f))
-            last = now
-            apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
+            frames.next()
+            perf.frame {
+                val now = AnimClock.now()
+                motion.step(currentRotation.toFloat(), ((now - last) / 1000f).coerceAtMost(0.05f))
+                last = now
+                apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
+            }
         }
     }
 
@@ -244,6 +247,7 @@ internal fun MountainCarousel(
         SpatialView(
             modifier = Modifier.fillMaxSize(),
             initial = { content, _ ->
+                frames.attach(content)
                 // The view's local origin is its centre; its corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
                 scene.plate = PLATE_FILL * 2f * min(abs(corner.x), abs(corner.z))

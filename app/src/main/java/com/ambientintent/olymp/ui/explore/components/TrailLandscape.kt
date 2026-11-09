@@ -73,6 +73,7 @@ import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
 import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.CollisionComponent
 import androidx.compose.ui.platform.LocalContext
+import kotlin.math.exp
 import kotlin.math.sqrt
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
@@ -131,6 +132,19 @@ private const val MAP_DRAG_DEG_PER_DP = 0.35f
 // zoomed relief.
 internal const val MAX_ZOOM = 4f
 private const val ZOOM_STIFFNESS = 30f
+// While the hands pinch, the zoom follows them closely (time constant about 1 / sqrt(stiffness) s).
+private const val PINCH_ZOOM_STIFFNESS = 900f
+private const val PINCH_ACTIVE_NS = 150_000_000L
+// While a hand turns the map it follows almost 1:1; a flick glides on, slowing over GLIDE_DECAY_S.
+private const val HAND_TURN_STIFFNESS = 1600f
+private const val GLIDE_DECAY_S = 0.35f
+private const val GLIDE_MIN_DEG_S = 30f
+private const val GLIDE_MAX_DEG_S = 540f
+private const val GLIDE_STOP_DEG_S = 3f
+// A drag released after resting this long doesn't glide.
+private const val DRAG_REST_NS = 80_000_000L
+// How often the hand's turn and zoom are handed to the view model while the hand moves.
+private const val FLUSH_MS = 120L
 private const val ZOOM_EASE = 0.12f
 private const val ZOOMED_HIT_HEIGHT_M = 0.33f
 
@@ -186,11 +200,28 @@ private class LandscapeScene {
     /** Zoom (and its spring's velocity) and centre (model metres) as shown, moving towards the requested zoom and the hiker. */
     var zoomShown = 1f
     var zoomVelocity = 0f
+    /** The view's rendered frames, which step the map's motion. */
+    val frames = ViewFrames()
+    /**
+     * Hand input not yet handed to the view model: turning (degrees) and zoom (a factor). The map
+     * follows these at once; the view model hears of them a few times a second, so a drag or a pinch
+     * doesn't recompose the screen on every event.
+     */
+    var pendingTurn = 0f
+    var pendingZoom = 1f
+    var dragging = false
+    /** Turning speed of the hand (degrees a second), carried on as a glide after release. */
+    var turnRate = 0f
+    var glide = 0f
+    var lastDragNs = 0L
+    var lastPinchNs = 0L
+    var lastFlushMs = 0L
+    var perf = PerfMeter("map")
     var centreX = 0f
     var centreZ = 0f
-    /** A zoomed disc is being built; whether the one shown is the coarse, moving one. */
-    var building = false
-    var builtCoarse = false
+    /** The view the landscape model was last moved to (it stands in for the disc until one is built). */
+    var modelView: ZoomView? = null
+    var modelShown: Entity? = null
     val points = HashMap<Entity, ModelPoint>()
     /** Markers whose place is outside the zoomed disc. */
     val outside = HashSet<Entity>()
@@ -231,17 +262,12 @@ private class LandscapeScene {
 
     /** The way to the sun while it lights the terrain (up, and not behind rain or snow cloud); null otherwise. */
     var sunDir: Vector3? = null
-    /** The sun the terrain disc was last shaded for. */
-    var shadedFor: Vector3? = null
     /** The disc is shown in the model's place: zoomed, or shaded by the sun. */
     var discShown = false
 
-    /** Shows [v] (its disc already built when zoomed or shaded) and re-places the markers for it. */
-    fun showZoom(v: ZoomView, disc: Boolean = v.k > 1f) {
+    /** Shows the terrain at [v] from now on: the markers move to it (the terrain follows in updateZoom). */
+    fun showView(v: ZoomView) {
         view = v
-        discShown = disc
-        zoomed?.entity?.enabled = disc
-        model?.enabled = !disc
         points.forEach { (entity, p) -> place(entity, p) }
     }
 
@@ -318,7 +344,7 @@ internal fun TrailLandscape(
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
     val context = LocalContext.current
-    val scene = remember(hike.id) { LandscapeScene() }
+    val scene = remember(hike.id) { LandscapeScene().also { it.perf = PerfMeter("map-${hike.id}") } }
     val size = Vector3(hike.landscapeSizeM[0], hike.landscapeSizeM[1], hike.landscapeSizeM[2])
     val appear = remember(hike.id) { Animatable(0f) }
     var ready by remember(hike.id) { mutableStateOf(false) }
@@ -343,15 +369,39 @@ internal fun TrailLandscape(
             // close an open popover. 3D content only receives input through spatial gestures aimed at
             // an interactable entity with a collision shape: the map's hit box.
             .pointerInput(hike.id) {
-                detectSpatialDragGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { drag ->
-                    onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP) // the map follows the hand
+                detectSpatialDragGesture(
+                    context,
+                    targetedToEntity = TargetEntity.any { it == scene.hitBox },
+                    onDragStart = { _, _ ->
+                        scene.dragging = true
+                        scene.glide = 0f
+                        scene.turnRate = 0f
+                        scene.lastDragNs = System.nanoTime()
+                    },
+                    onDragEnd = {
+                        scene.dragging = false
+                        // A flick carries on as a glide; a drag that came to rest doesn't.
+                        val still = System.nanoTime() - scene.lastDragNs > DRAG_REST_NS
+                        scene.glide = if (still || abs(scene.turnRate) < GLIDE_MIN_DEG_S) 0f else scene.turnRate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
+                    },
+                ) { drag ->
+                    // The map follows the hand.
+                    val now = System.nanoTime()
+                    val deg = -drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP
+                    val dt = ((now - scene.lastDragNs) / 1e9f).coerceIn(0.004f, 0.1f)
+                    scene.turnRate = 0.6f * scene.turnRate + 0.4f * (deg / dt)
+                    scene.lastDragNs = now
+                    scene.pendingTurn += deg
                 }
             }
             .pointerInput(hike.id) {
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { onDismissWaypoint() }
             }
             .pointerInput(hike.id) {
-                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { pinch -> onZoomBy(pinch.scaleValue) }
+                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { pinch ->
+                    scene.pendingZoom *= pinch.scaleValue
+                    scene.lastPinchNs = System.nanoTime()
+                }
             },
     ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
@@ -382,6 +432,7 @@ internal fun TrailLandscape(
                 root.addChild(hitBox)
                 scene.hitBox = hitBox
                 scene.size = size
+                scene.frames.attach(content)
                 // Zoom: the landscape's heights, and a rebuilt disc shown in the model's place when zoomed.
                 scene.heights = withContext(Dispatchers.IO) { TerrainHeights.load(context.assets, "models/${hike.id}-heights.bin") }
                 scene.heights?.let { heights ->
@@ -571,9 +622,9 @@ internal fun TrailLandscape(
         }
     }
 
-    // Every ~16 ms: turn the map towards the compass rotation with a soft spring (drags stay fluid,
-    // resets gradual), move the hiker, and place everything. A timer, not the Compose frame clock,
-    // which slows to about 1 Hz in a volume; the latest state is read directly, not via recomposition.
+    // Every rendered frame (see ViewFrames): turn the map towards the rotation (close behind a hand, a
+    // soft spring otherwise), move the hiker, and place everything. Not the Compose frame clock, which
+    // slows to about 1 Hz in a volume; the latest state is read directly, not via recomposition.
     val currentRotation by rememberUpdatedState(rotationDeg)
     val currentPosition by rememberUpdatedState(position)
     val currentStoryAt by rememberUpdatedState(storyAt)
@@ -582,25 +633,54 @@ internal fun TrailLandscape(
     val currentWindFrom by rememberUpdatedState(windFromDeg)
     val currentTime by rememberUpdatedState(time)
     val currentShowSky by rememberUpdatedState(showSky)
+    val currentOnRotate by rememberUpdatedState(onRotateMap)
+    val currentOnZoom by rememberUpdatedState(onZoomBy)
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
         while (true) {
-            delay(TICK_MS)
+            scene.frames.next()
+            scene.perf.frame {
             val now = AnimClock.now()
             val dt = ((now - last) / 1000f).coerceAtMost(0.05f)
             last = now
-            val target = currentRotation()
-            val accel = -TURN_STIFFNESS * (scene.turned - target) - 2f * sqrt(TURN_STIFFNESS) * scene.turnVelocity
+            // A released flick glides on, slowing.
+            if (!scene.dragging && scene.glide != 0f) {
+                scene.pendingTurn += scene.glide * dt
+                scene.glide *= exp(-dt / GLIDE_DECAY_S)
+                if (abs(scene.glide) < GLIDE_STOP_DEG_S) scene.glide = 0f
+            }
+            val handOn = scene.dragging || scene.glide != 0f
+            // The hand's turn and zoom, not yet handed to the view model, are already shown.
+            val zoomNow = currentZoom()
+            scene.pendingZoom = (zoomNow * scene.pendingZoom).coerceIn(1f, MAX_ZOOM) / zoomNow
+            val target = currentRotation() + scene.pendingTurn
+            // Close behind the hand while it turns the map (a light spring smooths the input), softer otherwise.
+            val stiffness = if (handOn) HAND_TURN_STIFFNESS else TURN_STIFFNESS
+            val accel = -stiffness * (scene.turned - target) - 2f * sqrt(stiffness) * scene.turnVelocity
             scene.turnVelocity += accel * dt
             scene.turned += scene.turnVelocity * dt
+            if (now - scene.lastFlushMs >= FLUSH_MS || !handOn) {
+                scene.lastFlushMs = now
+                if (scene.pendingTurn != 0f) {
+                    val turn = scene.pendingTurn
+                    scene.pendingTurn = 0f
+                    currentOnRotate(turn)
+                }
+                if (scene.pendingZoom != 1f) {
+                    val factor = scene.pendingZoom
+                    scene.pendingZoom = 1f
+                    currentOnZoom(factor)
+                }
+            }
             scene.yawDeg = northUpYawDeg(hike) - scene.turned
             val p = currentPosition()
             if (p != null && p != scene.hikerAt) {
                 scene.hikerAt = p
                 scene.hiker?.let { scene.pin(it, p) }
             }
-            updateZoom(this, scene, currentZoom(), p ?: scene.hikerAt, dt)
+            val pinching = System.nanoTime() - scene.lastPinchNs < PINCH_ACTIVE_NS
+            updateZoom(this, scene, currentZoom() * scene.pendingZoom, p ?: scene.hikerAt, dt, pinching)
             animateHiker(scene, now)
             scene.storyAt = currentStoryAt()
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
@@ -619,7 +699,13 @@ internal fun TrailLandscape(
                 layer.setWind(wx, wz)
             }
             scene.weather?.update(this, now, dt, currentWeather(), scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak(), scene.view)
+            }
         }
+    }
+
+    // The zoomed disc's meshes, created once in the background (see ZoomedLandscape.prepare).
+    LaunchedEffect(ready) {
+        if (ready) scene.zoomed?.prepare()
     }
 
     // Crossfade to another map style: load the new model, fade it in over the old one, then drop the old one.
@@ -632,7 +718,7 @@ internal fun TrailLandscape(
         scene.modelAsset = landscapeAsset
         // Zoomed, the new style shows on the rebuilt disc at once (the model stays hidden).
         scene.zoomed?.useMaterialsOf(next)
-        next.enabled = !scene.discShown
+        next.enabled = !scene.discShown // placed for the view shown by the next update
         scene.daylight?.track(next)
         val fadeIn = OpacityControllerComponent(0f).also { next.components.set(it) }
         val fadeOut = OpacityControllerComponent(1f).also { old.components.set(it) }
@@ -647,6 +733,7 @@ internal fun TrailLandscape(
 
     DisposableEffect(scene) {
         onDispose {
+            scene.frames.close()
             scene.root?.destroy(true)
         }
     }
@@ -764,16 +851,18 @@ private fun animateHiker(scene: LandscapeScene, now: Long) {
 }
 
 /**
- * Eases the shown zoom towards [target] and the centre towards the hiker ([at]), and when the view
- * has moved, builds the zoomed disc for it off the main thread (one build at a time, coarse while the
- * zoom moves, in full once it settles), then shows it and re-places the markers. At zoom 1 the
- * landscape model itself is shown, as built.
+ * Moves the shown zoom towards [target] on a spring (close behind the hands while they pinch) and the
+ * centre towards the hiker ([at]), every frame. The terrain follows at once: the zoomed disc's layer
+ * shown, or the landscape model until a disc is up, is moved and scaled from the view it was built for
+ * to the one shown now, while the disc is rebuilt for the view (see [ZoomedLandscape.update]).
  */
-private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Float, at: ModelPoint?, dt: Float) {
+private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Float, at: ModelPoint?, dt: Float, pinching: Boolean = false) {
     val heights = scene.heights ?: return
     val zoomed = scene.zoomed ?: return
     val goal = target.coerceIn(1f, MAX_ZOOM)
-    val accel = ZOOM_STIFFNESS * (goal - scene.zoomShown) - 2f * sqrt(ZOOM_STIFFNESS) * scene.zoomVelocity
+    // Close behind the hands while they pinch; a gentle spring for the reset and scripted zooms.
+    val stiffness = if (pinching) PINCH_ZOOM_STIFFNESS else ZOOM_STIFFNESS
+    val accel = stiffness * (goal - scene.zoomShown) - 2f * sqrt(stiffness) * scene.zoomVelocity
     scene.zoomVelocity += accel * dt
     scene.zoomShown = (scene.zoomShown + scene.zoomVelocity * dt).coerceIn(1f, MAX_ZOOM)
     if (abs(scene.zoomShown - goal) < 0.002f && abs(scene.zoomVelocity) < 0.01f) {
@@ -787,32 +876,32 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
         scene.centreZ += (m.z - scene.centreZ) * ZOOM_EASE
         settled = settled && abs(m.x - scene.centreX) < 0.0004f && abs(m.z - scene.centreZ) < 0.0004f
     }
-    if (scene.building) return
     val radius = scene.size.x / 2f
     val view = if (scene.zoomShown <= 1.001f) ZoomView.Unzoomed
     else ZoomView.of(heights, scene.zoomShown, scene.centreX, scene.centreZ, radius, heights.lowest)
+    if (view != scene.view) scene.showView(view)
+
     // The rebuilt disc is shown when zoomed, and at 1x while the sun shades it (the model cannot be shaded).
     val sun = scene.sunDir
-    val disc = view.k > 1f || sun != null
-    if (!disc) {
-        if (scene.discShown) scene.showZoom(view, disc = false)
-        return
+    val wantDisc = view.k > 1f || sun != null
+    val disc = zoomed.update(scope, view, settled, sun, wantDisc, scene.perf)
+    if (disc != scene.discShown) {
+        scene.discShown = disc
+        zoomed.entity.enabled = disc
     }
-    val last = scene.shadedFor
-    val sunMoved = (sun == null) != (last == null) ||
-        (sun != null && last != null && (abs(sun.x - last.x) + abs(sun.y - last.y) + abs(sun.z - last.z)) > 1e-5f)
-    if (!sunMoved && !view.differsFrom(scene.view) && scene.discShown && !(settled && scene.builtCoarse)) return
-    scene.building = true
-    scope.launch {
-        val meshes = withContext(Dispatchers.Default) {
-            if (settled) zoomed.meshes(view, toSun = sun) else zoomed.meshes(view, MOVING_RINGS, MOVING_SEGMENTS, toSun = sun)
+    val model = scene.model
+    if (model != null) {
+        model.enabled = !disc
+        if (!disc && (model !== scene.modelShown || view != scene.modelView)) {
+            // The model is the landscape unzoomed: until a disc is up it is moved to the view instead.
+            val t = ZoomView.Unzoomed.toward(view)
+            model.components[TransformComponent::class.java]?.apply {
+                setScaleVector(Vector3(t.sx, t.sy, t.sx))
+                setPosition(Vector3(t.tx, t.ty, t.tz))
+            }
+            scene.modelShown = model
+            scene.modelView = view
         }
-        // On the main thread: the SDK creates and updates mesh components only there.
-        zoomed.show(meshes)
-        scene.builtCoarse = !settled
-        scene.shadedFor = sun
-        scene.showZoom(view, disc = true)
-        scene.building = false
     }
 }
 

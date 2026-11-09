@@ -46,6 +46,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
             if (parts.firstOrNull() != "place-eyes") null
             else parts.getOrNull(1)?.toFloatOrNull()?.let { it to (parts.getOrNull(2)?.toFloatOrNull() ?: 0f) }
         }
+        // `perf-log`: log the 3D motion loops' frame rate and main-thread time (tag OlympPerf).
+        com.ambientintent.olymp.ui.explore.components.PerfMeter.enabled = lines.any { it.trim() == "perf-log" }
         AnimClock.scale = lines.firstNotNullOfOrNull { l ->
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()
         }?.coerceIn(1f, 50f) ?: 1f
