@@ -13,7 +13,6 @@
     <string name="carousel_mountain_meta">%1$s · 海拔 %2$s</string>
     <string name="carousel_terrain_pending">地形制作中——该地形将在后续更新中推出。</string>
     <string name="carousel_placeholder_puck">地形制作中</string>
-    <string name="carousel_explore_hike">探索路线</string>
     <string name="carousel_load_failed">无法加载山峰。</string>
     <string name="carousel_retry">重试</string>
 
@@ -87,13 +86,7 @@
     <string name="place_mode_panorama">全景</string>
     <string name="arrival_label">已到达</string>
     <string name="arrival_summary">%1$s · 爬升 %2$s · 步行 %3$s</string>
-    <string name="passport_title">登顶护照</string>
-    <string name="passport_tally">已登顶 %1$d / %2$d 座</string>
-    <string name="passport_hint">用“播放路线”走完一条路线，即可为该山峰盖章。</string>
-    <string name="passport_complete">所有山峰均已盖章，恭喜！</string>
-    <string name="passport_row">%1$s · %2$s</string>
     <string name="passport_stamped">已登顶</string>
-    <string name="passport_open_stamp">尚未登顶</string>
     <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
     <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
     <string name="carousel_story">" · 故事：%1$s"</string>

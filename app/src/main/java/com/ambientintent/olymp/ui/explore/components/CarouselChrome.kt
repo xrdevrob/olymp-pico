@@ -17,10 +17,8 @@ import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.ui.theme.OlympButtons
-import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
-import com.pico.spatial.ui.design.PageControl
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.SegmentControl
 import com.pico.spatial.ui.design.SegmentItem
@@ -50,21 +48,17 @@ internal fun CountryToggle(country: Country, onSelect: (Country) -> Unit, modifi
 
 /**
  * `carousel-caption`, hosted in the window `Toolbar` at the front of the volume so it reads on
- * glass: country, the front mountain and its featured hike, the pager and Explore.
+ * glass: country, the front mountain and its featured hike. Tapping the front mountain explores it
+ * and tapping another brings it to the front, so the bar carries no Explore button or pager.
  */
 @Composable
 internal fun CarouselBar(
     country: Country,
     onSelectCountry: (Country) -> Unit,
     mountain: Mountain,
-    index: Int,
-    count: Int,
-    onSelectIndex: (Int) -> Unit,
-    onExplore: () -> Unit,
     onOpenCredits: () -> Unit,
     /** Summit passport: this mountain's hike was walked to the finish. */
     summited: Boolean = false,
-    onOpenPassport: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -75,9 +69,6 @@ internal fun CarouselBar(
         val creditsLabel = stringResource(R.string.credits_open)
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits) {
             Icon(painter = painterResource(R.drawable.ic_info_circle), contentDescription = creditsLabel)
-        }
-        IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPassport) {
-            Icon(painter = painterResource(R.drawable.ic_mountain), contentDescription = stringResource(R.string.passport_title))
         }
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(300.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -133,12 +124,6 @@ internal fun CarouselBar(
                     maxLines = 1,
                 )
             }
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(colors = OlympButtons.colors(), onClick = onExplore, enabled = mountain.hike != null) {
-                Text(stringResource(R.string.carousel_explore_hike))
-            }
-            PageControl(currentIndex = index, onClickAction = onSelectIndex, totalDots = count)
         }
     }
 }

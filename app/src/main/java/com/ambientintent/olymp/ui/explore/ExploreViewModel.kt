@@ -216,7 +216,6 @@ class ExploreViewModel(
 
             is ExploreEvent.ShowPicture -> _state.update { it.copy(pictureOpen = event.open && it.story != null) }
 
-            is ExploreEvent.ShowPassport -> _state.update { it.copy(passportOpen = event.open) }
             ExploreEvent.Retry -> load()
 
             ExploreEvent.StartStory -> {

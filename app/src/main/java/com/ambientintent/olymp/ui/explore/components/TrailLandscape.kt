@@ -399,7 +399,7 @@ internal fun TrailLandscape(
                 // from the west, as it mostly does over all three countries' mountains.
                 WeatherTemplates.load()?.let { templates ->
                     templates.all.forEach { daylight.track(it, DaylightTint.WEATHER_LIFT) }
-                    val layer = WeatherLayer(templates, size.x / 2f, 2f * abs(corner.y) / fit, -hike.northZ, hike.northX, onCreated = { daylight.track(it, DaylightTint.WEATHER_LIFT) })
+                    val layer = WeatherLayer(templates, size.x / 2f, 2f * abs(corner.y) / fit, -hike.northZ, hike.northX, onCreated = { daylight.track(it, DaylightTint.WEATHER_LIFT) }, onDestroying = daylight::forget)
                     root.addChild(layer.entity)
                     scene.weather = layer
                 }

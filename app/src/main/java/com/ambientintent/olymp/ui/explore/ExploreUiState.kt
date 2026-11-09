@@ -55,7 +55,6 @@ data class ExploreUiState(
     val pictureOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
     val summited: Set<String> = emptySet(),
-    val passportOpen: Boolean = false,
     /** Play the hike reached the finish: its popover celebrates, and counts down to its scene. */
     val arrival: Arrival? = null,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
@@ -125,7 +124,6 @@ data class Arrival(
 )
 
 sealed interface ExploreEvent {
-    data class ShowPassport(val open: Boolean) : ExploreEvent
     data class SelectCountry(val country: Country) : ExploreEvent
     /** Rotate by whole items, e.g. ±1 from a swipe. */
     data class RotateBy(val steps: Int) : ExploreEvent

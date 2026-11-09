@@ -50,6 +50,12 @@ internal class DaylightTint(private val hike: Hike) {
         }
     }
 
+    /** Stops tinting the materials under [entity]: call before destroying it, as that closes them. */
+    fun forget(entity: Entity) {
+        val gone = collect(entity).toSet()
+        targets.removeAll { it.material in gone }
+    }
+
     /** Follows the sun at [time]: at once when the time is moved, else every few seconds as it rises and sets. */
     fun update(nowMs: Long, time: Instant, force: Boolean = false) {
         val moved = time != lastTime && kotlin.math.abs(time.toEpochMilli() - (lastTime?.toEpochMilli() ?: 0L)) > MOVED_MS
@@ -59,8 +65,10 @@ internal class DaylightTint(private val hike: Hike) {
         val next = tintFor(hike.sunAt(time).elevationDeg)
         if (next == tint && !force) return
         tint = next
-        targets.forEach(::apply)
+        applyAll()
     }
+
+    private fun applyAll() = targets.forEach(::apply)
 
     private fun apply(t: Target) {
         val c = if (t.lift <= 0f) tint else Color4(

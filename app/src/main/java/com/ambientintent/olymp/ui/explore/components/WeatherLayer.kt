@@ -133,6 +133,7 @@ private class CloudBank(
     private val radius: Float,
     private val random: Random,
     private val onCreated: (Entity) -> Unit,
+    private val onDestroying: (Entity) -> Unit,
 ) {
     private class Billow(val entity: Entity, val dx: Float, val dy: Float, val dz: Float, val size: Float, val phase: Float, val density: Float) {
         val transform: TransformComponent? = entity.components[TransformComponent::class.java]
@@ -230,7 +231,14 @@ private class CloudBank(
         return if (hypot(x, z) < disc * 0.92f) Pair(x, z) else null
     }
 
-    fun destroy() = heaps.forEach { h -> h.billows.forEach { it.entity.destroy(true) } }
+    fun forgetAll() = heaps.forEach { h -> h.billows.forEach { onDestroying(it.entity) } }
+
+    fun destroy() = heaps.forEach { h ->
+        h.billows.forEach {
+            onDestroying(it.entity)
+            it.entity.destroy(true)
+        }
+    }
 
     private fun inDisc(r: Float): Pair<Float, Float> {
         val a = random.nextFloat() * 2f * PI.toFloat()
@@ -251,7 +259,8 @@ private class CloudBank(
  * the terrain as shown, zoomed or not; everything keeps to the disc.
  *
  * [ceiling] is the top of the volume; [windX], [windZ] the way the wind blows (a unit vector);
- * [onCreated] is told of every model made, so the daylight can tint it.
+ * [onCreated] is told of every model made, so the daylight can tint it, and [onDestroying] of every one
+ * about to be destroyed (its materials close with it), so the daylight lets go of it first.
  */
 internal class WeatherLayer(
     private val templates: WeatherTemplates,
@@ -260,6 +269,7 @@ internal class WeatherLayer(
     private var windX: Float,
     private var windZ: Float,
     private val onCreated: (Entity) -> Unit = {},
+    private val onDestroying: (Entity) -> Unit = {},
 ) {
     /** Turns the wind to blow along (x, z) (a unit vector in the map's frame); gusts take it as they renew. */
     fun setWind(x: Float, z: Float) {
@@ -315,7 +325,11 @@ internal class WeatherLayer(
         banks.forEach { it.update(dt, windX, windZ, ground, peak, ceiling - CEILING_MARGIN) }
     }
 
-    fun destroy() = entity.destroy(true)
+    fun destroy() {
+        particles.forEach { onDestroying(it.entity) }
+        banks.forEach { it.forgetAll() }
+        entity.destroy(true)
+    }
 
     /** Rain and snow fall from the lowest cloud bank's base (from inside the cloud). */
     private fun precipitationTop(peak: Float) =
@@ -323,14 +337,17 @@ internal class WeatherLayer(
             ?: minOf(peak + 0.06f, ceiling - CEILING_MARGIN - 0.03f)
 
     private fun start(kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float) {
-        particles.forEach { it.entity.destroy(true) }
+        particles.forEach {
+            onDestroying(it.entity)
+            it.entity.destroy(true)
+        }
         banks.forEach { it.destroy() }
         particles.clear()
         banks.clear()
         shown = kind
         banksFor(kind).forEach { spec ->
-            banks += if (spec.dark) CloudBank(spec, templates.darkPuffs, templates.darkLowPuffs, entity, radius, random, onCreated)
-            else CloudBank(spec, templates.puffs, templates.lowPuffs, entity, radius, random, onCreated)
+            banks += if (spec.dark) CloudBank(spec, templates.darkPuffs, templates.darkLowPuffs, entity, radius, random, onCreated, onDestroying)
+            else CloudBank(spec, templates.puffs, templates.lowPuffs, entity, radius, random, onCreated, onDestroying)
         }
         val (count, template) = when (kind) {
             WeatherKind.Rain -> RAIN_COUNT to templates.rain

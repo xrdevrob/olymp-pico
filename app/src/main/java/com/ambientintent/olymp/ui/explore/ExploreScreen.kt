@@ -40,8 +40,6 @@ import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.ui.explore.components.CarouselBar
 import com.ambientintent.olymp.ui.explore.components.ControlStrip
 import com.ambientintent.olymp.ui.explore.components.CreditsSheet
-import com.ambientintent.olymp.domain.usecase.PassportUseCase
-import com.ambientintent.olymp.ui.explore.components.PassportSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
@@ -189,14 +187,6 @@ internal fun ExploreContent(
             }
         }
     }
-    if (state.passportOpen) {
-        PassportSheet(
-            catalogues = state.catalogues,
-            summited = state.summited,
-            tally = remember(state.catalogues, state.summited) { PassportUseCase()(state.catalogues, state.summited) },
-            onDismiss = { onEvent(ExploreEvent.ShowPassport(false)) },
-        )
-    }
     if (creditsOpen) {
         CreditsSheet(
             versionName = BuildConfig.VERSION_NAME,
@@ -217,13 +207,8 @@ private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) ->
         country = state.country,
         onSelectCountry = { onEvent(ExploreEvent.SelectCountry(it)) },
         mountain = mountains[index],
-        index = index,
-        count = mountains.size,
-        onSelectIndex = { onEvent(ExploreEvent.BringToFront(it)) },
-        onExplore = { onEvent(ExploreEvent.RequestExplore) },
         onOpenCredits = onOpenCredits,
         summited = mountains[index].id in state.summited,
-        onOpenPassport = { onEvent(ExploreEvent.ShowPassport(true)) },
     )
 }
 

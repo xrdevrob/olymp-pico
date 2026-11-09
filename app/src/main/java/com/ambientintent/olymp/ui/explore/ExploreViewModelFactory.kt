@@ -100,7 +100,6 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }
                 "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
                 "rotate-map" -> arg?.toFloatOrNull()?.let { ExploreEvent.RotateMap(it) }
-                "passport" -> ExploreEvent.ShowPassport(true)
                 "picture" -> ExploreEvent.ShowPicture(true)
                 "close-picture" -> ExploreEvent.ShowPicture(false)
                 "place" -> arg?.toIntOrNull()?.let { ExploreEvent.ShowPlace(it) }
