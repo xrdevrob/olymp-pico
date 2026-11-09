@@ -6,8 +6,12 @@ import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.WeatherKind
-import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
+import com.ambientintent.olymp.domain.model.LiveWeather
+import com.ambientintent.olymp.domain.model.Forecast
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
+
+/** What the hike's ornament shows, picked in the side tab bar: one feature at a time. */
+enum class HikeTab { Trail, Weather, History }
 
 sealed interface ExploreMode {
     data object Carousel : ExploreMode
@@ -18,8 +22,8 @@ sealed interface ExploreMode {
 
 /** Most the diorama zooms in: a quarter of the landscape across. */
 const val MAP_ZOOM_MAX = 4f
-/** Each zoom button press. */
-const val MAP_ZOOM_STEP = 1.5f
+/** The time slider reaches this many hours ahead of now. */
+const val VIEW_HOURS_MAX = 48
 
 data class ExploreUiState(
     val loading: Boolean = true,
@@ -39,16 +43,16 @@ data class ExploreUiState(
     val mapRotationDeg: Float = 0f,
     /** Zoom into the diorama (1 = the whole landscape, up to [MAP_ZOOM_MAX]), centred on the hiker. */
     val mapZoom: Float = 1f,
-    /** Weather the viewer picked for the explored hike; null shows the hike's usual weather ([shownWeather]). */
+    /** Weather forced over the map by a debug launch script (`weather rain`); null shows the weather now. */
     val weather: WeatherKind? = null,
+    /** Weather now and hour by hour ahead at trailheads, by hike id, fetched as each hike is explored. */
+    val liveWeather: Map<String, Forecast> = emptyMap(),
+    /** The hour the map shows (time slider, epoch ms, on the hour); null is now. Light and weather follow it. */
+    val viewTimeMs: Long? = null,
+    /** The hike ornament's tab (Trail or Weather; History is [story] being open, see [shownTab]). */
+    val hikeTab: HikeTab = HikeTab.Trail,
     /** "Play the hike" is running. */
     val playing: Boolean = false,
-    /** Planned departure, minutes after midnight in the trailhead's time zone. */
-    val departureMinutes: Int = HikePlanUseCase.DEFAULT_DEPARTURE_MIN,
-    /** Plan for [focusedMountain]'s hike at [departureMinutes]. */
-    val plan: HikePlanUseCase.Plan? = null,
-    /** The plan sheet (waypoints, start time vs sunset, field guide) is open over the volume. */
-    val planOpen: Boolean = false,
     /** A timeline's event card shows its picture large; it stays large while stepping through events. */
     val pictureOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
@@ -72,13 +76,25 @@ data class ExploreUiState(
     val frontIndex: Int
         get() = if (mountains.isEmpty()) 0 else Math.floorMod(rotation, mountains.size)
 
-    /** The mountain the planner window shows: the hike being explored, else the carousel's front. */
+    /** The mountain in focus: the hike being explored, else the carousel's front. */
     val focusedMountain: Mountain?
         get() = if (mode == ExploreMode.Carousel) frontMountain else activeMountain
 
-    /** Weather over the explored hike's terrain: the viewer's pick, else the trail's usual weather. */
+    /** The weather now at the explored hike's trailhead, once fetched. */
+    val activeForecast: Forecast?
+        get() = activeMountain?.hike?.id?.let { liveWeather[it] }
+
+    /** The tab the hike ornament shows: History while a story or timeline is open, else [hikeTab]. */
+    val shownTab: HikeTab
+        get() = if (story != null) HikeTab.History else hikeTab
+
+    /** The weather at the trailhead at the time shown ([viewTimeMs], or now); null until known, or offline. */
+    val shownReading: LiveWeather?
+        get() = activeForecast?.let { f -> viewTimeMs?.let(f::at) ?: f.current }
+
+    /** Weather over the explored hike's terrain at the time shown; nothing until it is known (or offline). */
     val shownWeather: WeatherKind
-        get() = weather ?: activeMountain?.hike?.weather?.typical ?: WeatherKind.Clear
+        get() = weather ?: shownReading?.kind ?: WeatherKind.Clear
 
     val activeMountain: Mountain?
         get() {
@@ -144,12 +160,13 @@ sealed interface ExploreEvent {
     /** Zoom the diorama by [factor] (a pinch, or a zoom button's step); clamped to 1..[MAP_ZOOM_MAX]. */
     data class ZoomMap(val factor: Float) : ExploreEvent
     data object ResetMapZoom : ExploreEvent
-    /** Show [kind] of weather over the explored hike's terrain. */
-    data class SelectWeather(val kind: WeatherKind) : ExploreEvent
+    /** Show [tab] in the hike ornament (History opens the story or timeline; the others close it). */
+    data class SelectTab(val tab: HikeTab) : ExploreEvent
+    /** Debug launch scripts only: force [kind] of weather over the map (to record each one); null shows the weather now. */
+    data class SelectWeather(val kind: WeatherKind?) : ExploreEvent
     data object TogglePlay : ExploreEvent
-    /** Move the planned departure by whole steps of [HikePlanUseCase.DEPARTURE_STEP_MIN]. */
-    data class StepDeparture(val steps: Int) : ExploreEvent
-    data class ShowPlan(val open: Boolean) : ExploreEvent
+    /** Show the map [hours] ahead of now (0..[VIEW_HOURS_MAX], on the hour; 0 is now): its light and forecast weather. */
+    data class SetViewHours(val hours: Int) : ExploreEvent
     data class ShowPicture(val open: Boolean) : ExploreEvent
     data class ShowPlace(val index: Int) : ExploreEvent
     data object HidePlace : ExploreEvent

@@ -20,9 +20,7 @@ import numpy as np
 from hike_data import bilinear, climb, elevation_grid, load_hike_data, lonlat_to_tile, route_profile, route_xz, tile_to_lonlat
 from hike_facts import FACTS, FACT_KEYS, FACT_LIMITS
 from hike_stories import STORIES
-from hike_guides import GUIDES
 from hike_timelines import TIMELINES
-from hike_weather import WEATHER
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "assets-src/models/manifest.json"
@@ -238,30 +236,7 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "northXZ": entry["frame"]["northXZ"],
         **({"story": timeline_entry(TIMELINES[entry["id"]], data, entry["frame"], size, milestones)} if entry["id"] in TIMELINES
            else {"story": story_entry(STORIES[entry["id"]], data, entry["frame"], size)} if entry["id"] in STORIES else {}),
-        # What the weather is usually like on this trail (tools/hike_weather.py), shown over the terrain.
-        "weather": WEATHER[entry["id"]],
-        **({"guide": guide_entry(entry["id"])} if entry["id"] in GUIDES else {}),
     }
-
-
-def guide_entry(hike_id: str) -> dict:
-    """The hike's field guide (hike_guides.py); a section's chapter must exist in the hike's story."""
-    guide = GUIDES[hike_id]
-    chapters = (len(TIMELINES[hike_id]["events"]) if hike_id in TIMELINES
-                else len(STORIES[hike_id]["chapters"]) if hike_id in STORIES else 0)
-    sections = []
-    for s in guide["sections"]:
-        assert len(s["titleEn"]) <= 24 and s["titleZh"], (hike_id, s["id"])
-        assert 0 < len(s["bodyEn"]) <= 360 and s["bodyZh"], (hike_id, s["id"])
-        assert s.get("chapter") is None or 0 <= s["chapter"] < chapters, (hike_id, s["id"])
-        sections.append({
-            "id": s["id"], "titleEn": s["titleEn"], "titleZh": s["titleZh"],
-            **({"chapter": s["chapter"]} if s.get("chapter") is not None else {}),
-            "bodyEn": s["bodyEn"], "bodyZh": s["bodyZh"],
-            "facts": [{"labelEn": a, "labelZh": b, "valueEn": c, "valueZh": d} for a, b, c, d in s["facts"]],
-        })
-    assert guide["sources"] and all(u.startswith("https://") for u in guide["sources"]), hike_id
-    return {"sections": sections, "sources": guide["sources"]}
 
 
 STORY_SAMPLES = 160

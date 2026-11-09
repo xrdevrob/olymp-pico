@@ -1,10 +1,12 @@
 package com.ambientintent.olymp.ui.explore
 
 import com.ambientintent.olymp.domain.model.ModelPoint
+import com.ambientintent.olymp.domain.model.Hike
+import com.ambientintent.olymp.data.repository.NoWeatherRepository
+import com.ambientintent.olymp.data.repository.WeatherRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambientintent.olymp.domain.usecase.CarouselLayoutUseCase
-import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
 import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.PassportUseCase
@@ -24,17 +26,22 @@ import kotlinx.coroutines.launch
 private const val FRAME_MS = 16L
 // Fraction of the remaining turn applied per frame while following the hiker.
 private const val FOLLOW_EASE = 0.035f
+// Live weather is fetched again after this long.
+private const val LIVE_WEATHER_MAX_AGE_MS = 15 * 60 * 1000L
+private const val HOUR_MS = 60 * 60 * 1000L
 
 class ExploreViewModel(
     private val loadCatalogue: LoadCatalogueUseCase,
     private val hikeProgress: HikeProgressUseCase,
     private val playback: HikePlaybackUseCase = HikePlaybackUseCase(),
-    private val planHike: HikePlanUseCase = HikePlanUseCase(),
     private val storyPlayback: StoryPlaybackUseCase = StoryPlaybackUseCase(),
     private val passport: PassportRepository = InMemoryPassportRepository(),
     private val tallyPassport: PassportUseCase = PassportUseCase(),
     /** Events replayed once the catalogue has loaded (debug launch scripts). */
     private val startupEvents: List<ExploreEvent> = emptyList(),
+    /** Current weather at the trailheads; [NoWeatherRepository] keeps every hike in its usual weather. */
+    private val weatherNow: WeatherRepository = NoWeatherRepository,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ExploreUiState())
@@ -42,6 +49,16 @@ class ExploreViewModel(
 
     init {
         load()
+    }
+
+    /** Fetches the weather now at [hike]'s trailhead, unless a recent reading is at hand. */
+    private fun fetchLiveWeather(hike: Hike) {
+        val known = _state.value.liveWeather[hike.id]
+        if (known != null && clock() - known.fetchedAtMs < LIVE_WEATHER_MAX_AGE_MS) return
+        viewModelScope.launch {
+            val forecast = weatherNow.forecast(hike.startLat, hike.startLon) ?: return@launch
+            _state.update { it.copy(liveWeather = it.liveWeather + (hike.id to forecast)) }
+        }
     }
 
     private var playJob: Job? = null
@@ -125,16 +142,18 @@ class ExploreViewModel(
                         progress = hikeProgress(hike, 0f),
                         mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),
                         mapZoom = 1f,
-                        // Each hike opens in its usual weather.
                         weather = null,
+                        viewTimeMs = null,
+                        hikeTab = HikeTab.Trail,
                     )
                 }
+                _state.value.activeMountain?.hike?.let(::fetchLiveWeather)
                 // A mountain with a timeline opens on its history; the trail is its last stop.
                 if (_state.value.activeMountain?.hike?.story?.timeline == true) onEvent(ExploreEvent.StartStory)
             }
 
             ExploreEvent.BackToCarousel -> _state.update {
-                it.copy(mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false, pictureOpen = false)
+                it.copy(mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, pictureOpen = false)
             }
 
             ExploreEvent.LandscapeFailed -> _state.update {
@@ -181,13 +200,6 @@ class ExploreViewModel(
                 it.copy(progress = hikeProgress(hike, hikeProgress.fractionOf(hike, milestone)))
             }
 
-            is ExploreEvent.StepDeparture -> _state.update {
-                if (it.focusedMountain?.hike == null) return@update it
-                val departure = (it.departureMinutes + event.steps * HikePlanUseCase.DEPARTURE_STEP_MIN)
-                    .coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)
-                it.copy(departureMinutes = departure)
-            }
-
             is ExploreEvent.ShowPlace -> _state.update {
                 val milestone = it.activeMountain?.hike?.milestones?.getOrNull(event.index)
                 if (it.mode !is ExploreMode.Hike || milestone?.splat == null) it
@@ -196,8 +208,21 @@ class ExploreViewModel(
 
             ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }
 
-            is ExploreEvent.ShowPlan -> _state.update {
-                it.copy(planOpen = event.open && it.focusedMountain?.hike != null)
+            is ExploreEvent.SelectTab -> {
+                if (_state.value.mode is ExploreMode.Hike) {
+                    if (event.tab == HikeTab.History) {
+                        if (_state.value.story == null) onEvent(ExploreEvent.StartStory)
+                    } else {
+                        if (_state.value.story != null) onEvent(ExploreEvent.ExitStory)
+                        _state.update { it.copy(hikeTab = event.tab) }
+                    }
+                }
+            }
+
+            is ExploreEvent.SetViewHours -> _state.update {
+                val hours = event.hours.coerceIn(0, VIEW_HOURS_MAX)
+                val hour = clock() / HOUR_MS * HOUR_MS
+                it.copy(viewTimeMs = if (hours == 0) null else hour + hours * HOUR_MS)
             }
 
             is ExploreEvent.ShowPicture -> _state.update { it.copy(pictureOpen = event.open && it.story != null) }
@@ -244,20 +269,8 @@ class ExploreViewModel(
 
             ExploreEvent.ExitStory -> Unit // handled with the other exits above
         }
-        refreshPlan()
     }
 
-    /** Keeps [ExploreUiState.plan] on the focused hike and departure, recomputed only when either changes. */
-    private fun refreshPlan() {
-        val s = _state.value
-        val hike = s.focusedMountain?.hike
-        val key = hike?.id to s.departureMinutes
-        if (key == planKey && (hike == null) == (s.plan == null)) return
-        planKey = key
-        _state.update { it.copy(plan = hike?.let { h -> planHike(h, it.departureMinutes) }) }
-    }
-
-    private var planKey: Pair<String?, Int>? = null
 
     /** Replays launch-script events in order, honouring [ExploreEvent.Wait] pauses. */
     private fun replay(events: List<ExploreEvent>) {
@@ -429,7 +442,6 @@ class ExploreViewModel(
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
                     _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load()) }
-                    refreshPlan()
                     replay(startupEvents)
                 }
                 .onFailure { e -> _state.update { it.copy(loading = false, error = e.message ?: e.toString()) } }

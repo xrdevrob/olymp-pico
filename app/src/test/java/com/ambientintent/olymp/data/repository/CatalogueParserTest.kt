@@ -13,7 +13,7 @@ import org.junit.Test
 class CatalogueParserTest {
 
     @Test
-    fun `Taishan's timeline runs from Confucius to the stairway today, with a field guide that follows it`() {
+    fun `Taishan's timeline runs from Confucius to the stairway today`() {
         val hike = bundledCatalogue.flatMap { it.mountains }.first { it.id == "taishan" }.hike!!
         val story = hike.story!!
         assertTrue(story.timeline)
@@ -21,28 +21,11 @@ class CatalogueParserTest {
         assertTrue(story.chapters.last().today)
         assertEquals(1, story.lines.size) // the Zhongtianmen cableway
         assertTrue(story.credit.en.isNotBlank() && story.credit.zh.isNotBlank())
-        val guide = hike.guide!!
-        assertTrue(guide.sections.size >= 5)
-        guide.sections.forEach { section ->
-            assertTrue(section.body.zh.isNotBlank() && section.facts.isNotEmpty())
-            section.chapter?.let { assertTrue("${section.id} links a missing chapter", it in story.chapters.indices) }
-        }
-        // Sections follow the timeline, so each chapter opens the right one.
-        val linked = guide.sections.mapNotNull { it.chapter }
-        assertEquals(linked.sorted(), linked)
-        assertTrue(guide.sources.all { it.startsWith("https://") })
     }
 
     @Test
-    fun `every hike has its usual weather, with a note in both languages and the models it is drawn with`() {
-        bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike }.forEach { hike ->
-            val weather = hike.weather
-            assertNotNull("${hike.id} has no weather", weather)
-            assertTrue(hike.id, weather!!.note.en.isNotBlank() && weather.note.zh.isNotBlank())
-        }
-        val kinds = bundledCatalogue.flatMap { it.mountains }.mapNotNull { it.hike?.weather?.typical }.toSet()
-        assertTrue("every condition is someone's usual weather", kinds.containsAll(com.ambientintent.olymp.domain.model.WeatherKind.entries))
-        (listOf("rain", "snow", "wind") + (0..2).flatMap { listOf("cloud-$it", "cloud-dark-$it") }).forEach {
+    fun `the weather models ship`() {
+        listOf("rain", "snow", "wind", "mist", "mist-dark").forEach {
             assertTrue(it, java.io.File("src/main/assets/models/weather-$it.glb").isFile)
         }
     }

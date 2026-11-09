@@ -122,6 +122,7 @@ private const val TICK_MS = 16L
 private const val TURN_STIFFNESS = 200f
 // Fixed so the header row (kind label + close) can't stretch the popover across the volume.
 private val POPOVER_WIDTH = 260.dp
+private val POPOVER_FACTS_WIDTH = 340.dp
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
@@ -196,6 +197,12 @@ private class LandscapeScene {
 
     val isZoomed get() = view.k > 1f
 
+    /** The light at the trailhead now, tinting the terrain and the weather. */
+    var daylight: DaylightTint? = null
+
+    /** The miniature sun and moon, where they are in the trailhead's sky at the time shown. */
+    var sky: SkyLayer? = null
+
     /** Weather over the terrain, and the highest point of the terrain as shown (for [peakView]). */
     var weather: WeatherLayer? = null
     var peak = 0f
@@ -222,11 +229,19 @@ private class LandscapeScene {
         return peak
     }
 
-    /** Shows [v] (its disc already built when zoomed) and re-places the markers for it. */
-    fun showZoom(v: ZoomView) {
+    /** The way to the sun while it lights the terrain (up, and not behind rain or snow cloud); null otherwise. */
+    var sunDir: Vector3? = null
+    /** The sun the terrain disc was last shaded for. */
+    var shadedFor: Vector3? = null
+    /** The disc is shown in the model's place: zoomed, or shaded by the sun. */
+    var discShown = false
+
+    /** Shows [v] (its disc already built when zoomed or shaded) and re-places the markers for it. */
+    fun showZoom(v: ZoomView, disc: Boolean = v.k > 1f) {
         view = v
-        zoomed?.entity?.enabled = v.k > 1f
-        model?.enabled = v.k <= 1f
+        discShown = disc
+        zoomed?.entity?.enabled = disc
+        model?.enabled = !disc
         points.forEach { (entity, p) -> place(entity, p) }
     }
 
@@ -290,8 +305,16 @@ internal fun TrailLandscape(
     zoom: () -> Float = { 1f },
     /** Two-handed pinch on the map scales the zoom by this factor. */
     onZoomBy: (Float) -> Unit = {},
+    /** Difficulty grades outside Switzerland are estimated (no official SAC grade). */
+    estimatedGrade: Boolean = false,
     /** Weather over the terrain, read on every tick. */
     weather: () -> WeatherKind = { WeatherKind.Clear },
+    /** Where the wind comes from now (degrees clockwise from north), or null for the prevailing west wind. */
+    windFromDeg: () -> Double? = { null },
+    /** The time the light is drawn for (the time slider's, or now). */
+    time: () -> java.time.Instant = { SunClock.now() },
+    /** The miniature sun and moon are shown (the trail and weather views; not over a timeline). */
+    showSky: () -> Boolean = { false },
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -369,12 +392,22 @@ internal fun TrailLandscape(
                     root.addChild(zoomed.entity)
                     scene.zoomed = zoomed
                 }
+                // Daylight: the light at the trailhead now, on the terrain and (below) the weather.
+                val daylight = DaylightTint(hike).also { it.update(AnimClock.now(), time(), force = true) }
+                daylight.track(model)
+                scene.daylight = daylight
                 // Weather over the terrain, in the map's frame up to the volume's ceiling; the wind blows
                 // from the west, as it mostly does over all three countries' mountains.
                 WeatherTemplates.load()?.let { templates ->
-                    val layer = WeatherLayer(templates, size.x / 2f, 2f * abs(corner.y) / fit, -hike.northZ, hike.northX)
+                    templates.all.forEach { daylight.track(it, DaylightTint.WEATHER_LIFT) }
+                    val layer = WeatherLayer(templates, size.x / 2f, 2f * abs(corner.y) / fit, -hike.northZ, hike.northX, onCreated = { daylight.track(it, DaylightTint.WEATHER_LIFT) })
                     root.addChild(layer.entity)
                     scene.weather = layer
+                }
+                SkyTemplates.load()?.let { templates ->
+                    val sky = SkyLayer(templates, hike, size.x / 2f, 2f * abs(corner.y) / fit)
+                    root.addChild(sky.entity)
+                    scene.sky = sky
                 }
                 hike.milestones.forEachIndexed { index, milestone ->
                     attachments.entity(waypointId(index))?.let {
@@ -447,6 +480,12 @@ internal fun TrailLandscape(
                                     },
                                     countdown = arrived?.secondsLeft,
                                     onStayOnMap = onStayOnMap,
+                                    // Trail facts: what to know before setting out at the start, what waits at the finish.
+                                    facts = when (milestone.kind) {
+                                        MilestoneKind.Start -> ({ StartFacts(hike, estimatedGrade = estimatedGrade) })
+                                        MilestoneKind.Finish -> if (arrived == null) ({ FinishFacts(hike) }) else null
+                                        MilestoneKind.Waypoint -> null
+                                    },
                                 )
                             }
                         }
@@ -543,6 +582,9 @@ internal fun TrailLandscape(
     val currentStoryAt by rememberUpdatedState(storyAt)
     val currentZoom by rememberUpdatedState(zoom)
     val currentWeather by rememberUpdatedState(weather)
+    val currentWindFrom by rememberUpdatedState(windFromDeg)
+    val currentTime by rememberUpdatedState(time)
+    val currentShowSky by rememberUpdatedState(showSky)
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
@@ -571,7 +613,15 @@ internal fun TrailLandscape(
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
             // Weather once the terrain has risen; it fades out as the map sinks.
-            scene.weather?.update(dt, currentWeather(), scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak())
+            scene.daylight?.update(now, currentTime())
+            scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak(), scene.view)
+            // The terrain is shaded by the sun the sky stands in (rebuilt by the zoom update when it moves).
+            scene.sunDir = scene.sky?.sunForShade
+            scene.weather?.let { layer ->
+                val (wx, wz) = windToward(hike, currentWindFrom() ?: WEST_WIND_FROM_DEG)
+                layer.setWind(wx, wz)
+            }
+            scene.weather?.update(this, now, dt, currentWeather(), scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak(), scene.view)
         }
     }
 
@@ -585,7 +635,8 @@ internal fun TrailLandscape(
         scene.modelAsset = landscapeAsset
         // Zoomed, the new style shows on the rebuilt disc at once (the model stays hidden).
         scene.zoomed?.useMaterialsOf(next)
-        next.enabled = !scene.isZoomed
+        next.enabled = !scene.discShown
+        scene.daylight?.track(next)
         val fadeIn = OpacityControllerComponent(0f).also { next.components.set(it) }
         val fadeOut = OpacityControllerComponent(1f).also { old.components.set(it) }
         root.addChild(next)
@@ -743,22 +794,44 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
     val radius = scene.size.x / 2f
     val view = if (scene.zoomShown <= 1.001f) ZoomView.Unzoomed
     else ZoomView.of(heights, scene.zoomShown, scene.centreX, scene.centreZ, radius, heights.lowest)
-    if (view.k <= 1f) {
-        if (scene.isZoomed) scene.showZoom(view)
+    // The rebuilt disc is shown when zoomed, and at 1x while the sun shades it (the model cannot be shaded).
+    val sun = scene.sunDir
+    val disc = view.k > 1f || sun != null
+    if (!disc) {
+        if (scene.discShown) scene.showZoom(view, disc = false)
         return
     }
-    if (!view.differsFrom(scene.view) && scene.isZoomed && !(settled && scene.builtCoarse)) return
+    val last = scene.shadedFor
+    val sunMoved = (sun == null) != (last == null) ||
+        (sun != null && last != null && (abs(sun.x - last.x) + abs(sun.y - last.y) + abs(sun.z - last.z)) > 1e-5f)
+    if (!sunMoved && !view.differsFrom(scene.view) && scene.discShown && !(settled && scene.builtCoarse)) return
     scene.building = true
     scope.launch {
         val meshes = withContext(Dispatchers.Default) {
-            if (settled) zoomed.meshes(view) else zoomed.meshes(view, MOVING_RINGS, MOVING_SEGMENTS)
+            if (settled) zoomed.meshes(view, toSun = sun) else zoomed.meshes(view, MOVING_RINGS, MOVING_SEGMENTS, toSun = sun)
         }
         // On the main thread: the SDK creates and updates mesh components only there.
         zoomed.show(meshes)
         scene.builtCoarse = !settled
-        scene.showZoom(view)
+        scene.shadedFor = sun
+        scene.showZoom(view, disc = true)
         scene.building = false
     }
+}
+
+/** The prevailing wind over all three countries' mountains blows from the west. */
+private const val WEST_WIND_FROM_DEG = 270.0
+
+/**
+ * The way a wind from [fromDeg] (clockwise from north) blows, as a unit vector in the landscape's x/z
+ * plane: towards the opposite bearing, made of the hike's north and east (east is north turned a
+ * quarter clockwise seen from above).
+ */
+private fun windToward(hike: Hike, fromDeg: Double): Pair<Float, Float> {
+    val b = Math.toRadians(fromDeg + 180.0)
+    val (nx, nz) = hike.northX to hike.northZ
+    val (ex, ez) = -nz to nx
+    return (kotlin.math.cos(b) * nx + sin(b) * ex).toFloat() to (kotlin.math.cos(b) * nz + sin(b) * ez).toFloat()
 }
 
 /** Model-local metres: the landscape GLB is centred on x/z with its bottom face at y = 0. */
@@ -860,6 +933,8 @@ private fun WaypointPopover(
     arrivalStamp: String? = null,
     countdown: Int? = null,
     onStayOnMap: () -> Unit = {},
+    /** The trail's facts for this pin (start or finish), under its name. */
+    facts: (@Composable () -> Unit)? = null,
 ) {
     SpatialPopup(
         onDismissRequest = onDismiss,
@@ -869,7 +944,7 @@ private fun WaypointPopover(
         defaultMinWidth = 220.dp,
     ) {
         Column(
-            Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
+            Modifier.width(if (facts != null) POPOVER_FACTS_WIDTH else POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -909,6 +984,9 @@ private fun WaypointPopover(
                     style = PicoTheme.typography.bodyLarge,
                     color = PicoTheme.colorScheme.labelSecondary,
                 )
+            }
+            facts?.let {
+                Box(Modifier.padding(top = 6.dp, end = 8.dp)) { it() }
             }
             onViewPlace?.let { view ->
                 Column(Modifier.padding(top = 4.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -38,6 +38,7 @@ internal fun CreditsSheet(
             Credit(R.string.credits_swiss_heading, R.string.credits_swiss_body)
             Credit(R.string.credits_copernicus_heading, R.string.credits_copernicus_body)
             Credit(R.string.credits_osm_heading, R.string.credits_osm_body)
+            Credit(R.string.credits_weather_heading, R.string.credits_weather_body)
             if (places.isNotEmpty()) PlaceCredits(places)
             if (pictures.isNotEmpty()) PictureCredits(pictures)
             Text(

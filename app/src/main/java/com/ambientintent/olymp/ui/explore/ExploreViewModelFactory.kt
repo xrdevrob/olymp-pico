@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
+import com.ambientintent.olymp.data.repository.NoWeatherRepository
+import com.ambientintent.olymp.data.repository.OpenMeteoWeatherRepository
 import com.ambientintent.olymp.data.repository.PreferencesPassportRepository
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.MapStyleId
@@ -14,14 +16,13 @@ import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import com.ambientintent.olymp.ui.explore.components.AnimClock
+import com.ambientintent.olymp.ui.explore.components.SunClock
 import com.ambientintent.olymp.ui.place.PlaceStageSession
 import java.io.File
 
 /**
- * Keeps one [ExploreViewModel] for the whole app. Each window (the map volume and the planner)
- * runs in its own activity, so an activity-scoped ViewModel would give each window its own state;
- * screens pass [ExploreViewModelFactory.Shared] as the owner, which links them: the planner follows
- * the map, and the map follows the planner.
+ * Keeps one [ExploreViewModel] for the whole app: the volume and the place Stage run in their own
+ * activities, and pass [ExploreViewModelFactory.Shared] as the owner so they share one state.
  */
 class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
     object Shared : ViewModelStoreOwner {
@@ -48,6 +49,11 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         AnimClock.scale = lines.firstNotNullOfOrNull { l ->
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()
         }?.coerceIn(1f, 50f) ?: 1f
+        // `sun-time 2026-11-07T15:40:00Z`: draw the daylight of that instant (to record dusk or night).
+        SunClock.fixed = lines.firstNotNullOfOrNull { l ->
+            l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "sun-time" }?.getOrNull(1)
+                ?.let { runCatching { java.time.Instant.parse(it) }.getOrNull() }
+        }
         val passport = PreferencesPassportRepository(app.getSharedPreferences("passport", Context.MODE_PRIVATE))
         // `passport-reset`: start the demo with an empty passport.
         if (lines.any { it.trim() == "passport-reset" }) passport.clear()
@@ -56,6 +62,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
             HikeProgressUseCase(),
             passport = passport,
             startupEvents = lines.mapNotNull(::parseDebugEvent),
+            // `weather-offline`: no live weather (demos that should show each hike's usual weather).
+            weatherNow = if (lines.any { it.trim() == "weather-offline" }) NoWeatherRepository else OpenMeteoWeatherRepository(),
         ) as T
     }
 
@@ -65,7 +73,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china|japan`, `rotate <steps>`, `front <index>`, `explore`,
-         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `plan`, `depart <steps>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `close-plan`, `hide-place`,
+         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `play`, `time <hours ahead>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `hide-place`,
          * `story`, `chapter <index>`, `story-play`, `story-exit`; `place-look` looks around each place scene;
          * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
          * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
@@ -86,24 +94,23 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "hide-place" -> ExploreEvent.HidePlace
                 "zoom" -> arg?.toFloatOrNull()?.let { ExploreEvent.ZoomMap(it) }
                 "zoom-reset" -> ExploreEvent.ResetMapZoom
+                "time" -> arg?.toIntOrNull()?.let { ExploreEvent.SetViewHours(it) }
+                "tab" -> HikeTab.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }?.let { ExploreEvent.SelectTab(it) }
                 "back" -> ExploreEvent.BackToCarousel
-                "close-plan" -> ExploreEvent.ShowPlan(false)
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }
                 "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
                 "rotate-map" -> arg?.toFloatOrNull()?.let { ExploreEvent.RotateMap(it) }
                 "play" -> ExploreEvent.TogglePlay
                 "passport" -> ExploreEvent.ShowPassport(true)
-                "plan" -> ExploreEvent.ShowPlan(true)
                 "picture" -> ExploreEvent.ShowPicture(true)
                 "close-picture" -> ExploreEvent.ShowPicture(false)
                 "place" -> arg?.toIntOrNull()?.let { ExploreEvent.ShowPlace(it) }
-                "depart" -> arg?.toIntOrNull()?.let { ExploreEvent.StepDeparture(it) }
                 "story" -> ExploreEvent.StartStory
                 "chapter" -> arg?.toIntOrNull()?.let { ExploreEvent.StoryGoTo(it) }
                 "story-play" -> ExploreEvent.StoryTogglePlay
                 "story-exit" -> ExploreEvent.ExitStory
-                "weather" -> WeatherKind.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
-                    ?.let { ExploreEvent.SelectWeather(it) }
+                "weather" -> if (arg == "now") ExploreEvent.SelectWeather(null)
+                    else WeatherKind.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }?.let { ExploreEvent.SelectWeather(it) }
                 "style" -> MapStyleId.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }
                     ?.let { ExploreEvent.SelectMapStyle(it) }
                 else -> null

@@ -55,31 +55,10 @@ data class Hike(
     val facts: HikeFacts? = null,
     /** A historic event told on this hike's landscape (Story mode), if there is one. */
     val story: Story? = null,
-    /** What to know about the mountain, in the planner window; null when there is no guide yet. */
-    val guide: Guide? = null,
-    /** The trail's usual weather, shown over the terrain; null for a hike without it (clear skies). */
-    val weather: HikeWeather? = null,
 )
 
 /** Weather drawn over the terrain. [Clear] draws nothing. */
 enum class WeatherKind { Clear, Clouds, Rain, Snow, Wind }
-
-/** What the weather is usually like on a trail ([typical]), and what that means there ([note]). */
-data class HikeWeather(val typical: WeatherKind, val note: LocalizedText)
-
-/** A field guide: short sections, each linked to the story chapter it belongs to, if any. */
-data class Guide(val sections: List<GuideSection>, val sources: List<String>)
-
-data class GuideSection(
-    val id: String,
-    val title: LocalizedText,
-    /** The story chapter this section belongs to (index into [Story.chapters]), or null. */
-    val chapter: Int?,
-    val body: LocalizedText,
-    val facts: List<GuideFact>,
-)
-
-data class GuideFact(val label: LocalizedText, val value: LocalizedText)
 
 /**
  * A historic event played out on a hike's landscape: a party moves along [route] (model points,
@@ -195,3 +174,24 @@ data class PhotoCredit(val title: String, val author: String, val license: Strin
 data class ModelPoint(val x: Float, val y: Float, val z: Float)
 
 data class ProfilePoint(val distanceKm: Double, val elevationM: Int)
+
+/**
+ * Weather at a hike's trailhead at one time ([atMs]; Open-Meteo): what Olymp draws ([kind]) and the
+ * numbers behind it. [windFromDeg] is where the wind comes from, clockwise from north.
+ */
+data class LiveWeather(
+    val kind: WeatherKind,
+    val temperatureC: Double,
+    val windKmh: Double,
+    val windFromDeg: Double,
+    val atMs: Long,
+)
+
+/** The weather at a trailhead now ([current]) and hour by hour ahead ([hourly]), as fetched at [fetchedAtMs]. */
+data class Forecast(val current: LiveWeather, val hourly: List<LiveWeather>, val fetchedAtMs: Long) {
+    /** The reading for [timeMs]: the hour nearest to it, or the weather now when it is within the hour. */
+    fun at(timeMs: Long): LiveWeather {
+        if (kotlin.math.abs(timeMs - current.atMs) < 30 * 60_000L || hourly.isEmpty()) return current
+        return hourly.minBy { kotlin.math.abs(it.atMs - timeMs) }
+    }
+}

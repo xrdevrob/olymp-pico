@@ -25,6 +25,7 @@ files have no suffix. Both styles of one hike use **identical geometry**, so mar
 | Hike facts (`hike.facts`) | tourism, operator and news pages listed per hike in `tools/hike_facts.py` (`sources`), researched 2026-10-20 | facts only, rewritten in our own words | — |
 | China elevation | Copernicus DEM GLO-30, public COGs `https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{lat}_00_E{lon}_00_DEM/…_DEM.tif` | Copernicus DEM licence: free, worldwide, incl. commercial use, with attribution | `Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors` |
 | China trails and waypoints | OpenStreetMap via the Overpass API (`overpass-api.de`) | ODbL 1.0: attribution, and the derived database (our route lines) stays ODbL | (same string as above) |
+| Weather at the trailheads, now and 48 h ahead (in the app, at run time) | Open-Meteo forecast API, `current=` and `hourly=` (3 days) temperature, WMO weather code, cloud cover, wind speed, direction and gusts at the hike's start coordinates (`OpenMeteoWeatherRepository`); fetched when a hike is explored, kept 15 min | CC BY 4.0, free for non-commercial use without a key (a commercial release needs Open-Meteo's API plan) | `Weather data: Open-Meteo.com (CC BY 4.0)` in the weather menu and the credits |
 
 The GLB `asset.copyright` field carries the same text (Swiss aerial: `Terrain and imagery © swisstopo`).
 Strings live in `tools/build_china.py` (`DEM_ATTRIBUTION`) and the Olymp source files.

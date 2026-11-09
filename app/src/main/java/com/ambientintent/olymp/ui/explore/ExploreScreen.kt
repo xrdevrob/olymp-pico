@@ -42,7 +42,6 @@ import com.ambientintent.olymp.ui.explore.components.ControlStrip
 import com.ambientintent.olymp.ui.explore.components.CreditsSheet
 import com.ambientintent.olymp.domain.usecase.PassportUseCase
 import com.ambientintent.olymp.ui.explore.components.PassportSheet
-import com.ambientintent.olymp.ui.explore.components.PlanSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
@@ -71,6 +70,12 @@ import com.ambientintent.olymp.ui.place.PlaceStageArgs
 import com.ambientintent.olymp.ui.place.PLACE_STAGE_ID
 import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.domain.model.WeatherKind
+import com.ambientintent.olymp.ui.explore.components.SunClock
+import com.ambientintent.olymp.ui.explore.components.WeatherStrip
+import com.ambientintent.olymp.ui.explore.components.SideTab
+import com.ambientintent.olymp.ui.explore.components.SideTabs
+import com.pico.spatial.ui.design.Icon
+import androidx.compose.ui.res.painterResource
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -166,11 +171,17 @@ internal fun ExploreContent(
                 // One bar window for both views, its content following the mode: each Augment is a
                 // system window that takes a moment to appear, so swapping content in the open bar
                 // makes Back and Explore change it in the same frame as the mode.
+                (state.mode as? ExploreMode.Hike)?.let { mode -> HikeTabs(state, mode, onEvent) }
                 if (state.mode !is ExploreMode.Unavailable) {
                     VolumeBar {
                         when (val mode = state.mode) {
                             ExploreMode.Carousel -> CarouselBarContent(state, onEvent, onOpenCredits = { creditsOpen = true })
-                            is ExploreMode.Hike -> if (state.story != null) StoryStrip(state, mode, compact, onEvent) else HikeStrip(state, mode, compact, onEvent)
+                            // One feature at a time, picked in the side tab bar.
+                            is ExploreMode.Hike -> when (state.shownTab) {
+                                HikeTab.Trail -> HikeStrip(state, mode, compact, onEvent)
+                                HikeTab.Weather -> WeatherStripHost(state, mode, compact, onEvent)
+                                HikeTab.History -> StoryStrip(state, mode, compact, onEvent)
+                            }
                             else -> Unit
                         }
                     }
@@ -178,7 +189,6 @@ internal fun ExploreContent(
             }
         }
     }
-    if (state.planOpen) PlanSheet(state = state, onEvent = onEvent)
     if (state.passportOpen) {
         PassportSheet(
             catalogues = state.catalogues,
@@ -212,7 +222,6 @@ private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) ->
         onSelectIndex = { onEvent(ExploreEvent.BringToFront(it)) },
         onExplore = { onEvent(ExploreEvent.RequestExplore) },
         onOpenCredits = onOpenCredits,
-        onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
         summited = mountains[index].id in state.summited,
         onOpenPassport = { onEvent(ExploreEvent.ShowPassport(true)) },
     )
@@ -237,12 +246,37 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
         playing = state.playing,
         onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
-        onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) },
-        onOpenStory = { onEvent(ExploreEvent.StartStory) },
-        mapZoom = state.mapZoom,
-        onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
-        weather = state.shownWeather,
-        onSelectWeather = { onEvent(ExploreEvent.SelectWeather(it)) },
+    )
+}
+
+/** The hike's side tabs (on the volume's left): Trail, Weather and, for a hike with one, its History. */
+@Composable
+private fun HikeTabs(state: ExploreUiState, mode: ExploreMode.Hike, onEvent: (ExploreEvent) -> Unit) {
+    val hike = state.mountains.firstOrNull { it.id == mode.mountainId }?.hike ?: return
+    val tabs = listOfNotNull(
+        Triple(HikeTab.Trail, R.drawable.ic_route, R.string.tab_trail),
+        Triple(HikeTab.Weather, R.drawable.ic_weather_clouds, R.string.tab_weather),
+        hike.story?.let { Triple(HikeTab.History, R.drawable.ic_clock, R.string.tab_history) },
+    )
+    SideTabs(
+        tabs.map { (tab, icon, label) ->
+            SideTab(icon = icon, label = label, selected = state.shownTab == tab, onClick = { onEvent(ExploreEvent.SelectTab(tab)) })
+        },
+    )
+}
+
+@Composable
+private fun WeatherStripHost(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit) {
+    val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
+    val hike = mountain.hike ?: return
+    WeatherStrip(
+        mountain = mountain,
+        hike = hike,
+        forecast = state.activeForecast,
+        viewTimeMs = state.viewTimeMs,
+        compact = compact,
+        onBack = { onEvent(ExploreEvent.BackToCarousel) },
+        onViewHours = { onEvent(ExploreEvent.SetViewHours(it)) },
     )
 }
 
@@ -263,8 +297,6 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             onStep = { onEvent(ExploreEvent.StoryStep(it)) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
             onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
-            mapZoom = state.mapZoom,
-            onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
         )
         return
     }
@@ -279,8 +311,6 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         onStep = { onEvent(ExploreEvent.StoryStep(it)) },
         onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
         onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
-            mapZoom = state.mapZoom,
-            onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
     )
 }
 
@@ -420,6 +450,11 @@ private fun LandscapeLayer(
             onZoomBy = { onEvent(ExploreEvent.ZoomMap(it)) },
             // Weather over the trail view; a story's map stays clear, so its pins and pictures read.
             weather = { live().let { if (it.mode is ExploreMode.Hike && it.story == null) it.shownWeather else WeatherKind.Clear } },
+            windFromDeg = { live().takeIf { it.activeMountain?.id == mountain.id }?.shownReading?.windFromDeg },
+            // Light for the time the slider shows (now, unless moved ahead).
+            time = { live().viewTimeMs?.let(java.time.Instant::ofEpochMilli) ?: SunClock.now() },
+            showSky = { live().let { it.mode is ExploreMode.Hike && it.story == null } },
+            estimatedGrade = state.country != Country.Switzerland,
         )
     }
 }

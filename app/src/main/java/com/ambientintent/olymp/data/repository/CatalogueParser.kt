@@ -14,11 +14,6 @@ import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.PhotoCredit
 import com.ambientintent.olymp.domain.model.PlaceSplat
 import com.ambientintent.olymp.domain.model.ProfilePoint
-import com.ambientintent.olymp.domain.model.Guide
-import com.ambientintent.olymp.domain.model.HikeWeather
-import com.ambientintent.olymp.domain.model.WeatherKind
-import com.ambientintent.olymp.domain.model.GuideFact
-import com.ambientintent.olymp.domain.model.GuideSection
 import com.ambientintent.olymp.domain.model.HistoryImage
 import com.ambientintent.olymp.domain.model.Story
 import com.ambientintent.olymp.domain.model.StoryChapter
@@ -108,8 +103,6 @@ object CatalogueParser {
         val timeZone: String,
         val facts: FactsDto,
         val story: StoryDto? = null,
-        val guide: GuideDto? = null,
-        val weather: WeatherDto? = null,
     ) {
         fun toDomain() = Hike(
             id = id,
@@ -132,48 +125,11 @@ object CatalogueParser {
             timeZone = timeZone,
             facts = facts.toDomain(),
             story = story?.toDomain(),
-            guide = guide?.toDomain(),
-            weather = weather?.toDomain(),
         )
     }
 
-    @Serializable
-    private data class GuideDto(val sections: List<GuideSectionDto>, val sources: List<String> = emptyList()) {
-        fun toDomain() = Guide(sections.map { it.toDomain() }.also { require(it.isNotEmpty()) { "A guide needs a section" } }, sources)
-    }
-
-    @Serializable
-    private data class GuideSectionDto(
-        val id: String,
-        val titleEn: String,
-        val titleZh: String,
-        val chapter: Int? = null,
-        val bodyEn: String,
-        val bodyZh: String,
-        val facts: List<GuideFactDto> = emptyList(),
-    ) {
-        fun toDomain() = GuideSection(
-            id = id,
-            title = LocalizedText(titleEn, titleZh),
-            chapter = chapter,
-            body = LocalizedText(bodyEn, bodyZh),
-            facts = facts.map { GuideFact(LocalizedText(it.labelEn, it.labelZh), LocalizedText(it.valueEn, it.valueZh)) },
-        )
-    }
-
-    @Serializable
-    private data class GuideFactDto(val labelEn: String, val labelZh: String, val valueEn: String, val valueZh: String)
 
 
-
-
-    @Serializable
-    private data class WeatherDto(val typical: String, val en: String, val zh: String) {
-        fun toDomain() = HikeWeather(
-            typical = WeatherKind.entries.firstOrNull { it.name.equals(typical, ignoreCase = true) } ?: WeatherKind.Clear,
-            note = LocalizedText(en, zh),
-        )
-    }
 
     @Serializable
     private data class StoryDto(

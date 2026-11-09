@@ -1,17 +1,11 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -19,19 +13,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
+import com.ambientintent.olymp.domain.model.Mountain
+import androidx.compose.foundation.layout.size
+import com.ambientintent.olymp.domain.model.LiveWeather
 import com.ambientintent.olymp.domain.model.WeatherKind
+import com.ambientintent.olymp.domain.usecase.SunPositionUseCase.Daylight
+import com.ambientintent.olymp.domain.usecase.MoonPositionUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
-import com.pico.spatial.ui.design.SegmentControl
-import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.design.windows.SpatialPopup
-import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
-import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.Instant
+import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import com.ambientintent.olymp.domain.model.Forecast
+import com.ambientintent.olymp.ui.explore.VIEW_HOURS_MAX
 
-private val MENU_WIDTH = 420.dp
 
 internal fun WeatherKind.icon() = when (this) {
     WeatherKind.Clear -> R.drawable.ic_weather_clear
@@ -49,70 +53,140 @@ private fun WeatherKind.label() = when (this) {
     WeatherKind.Wind -> R.string.weather_wind
 }
 
+private fun Daylight.label() = when (this) {
+    Daylight.Day -> R.string.daylight_day
+    Daylight.GoldenHour -> R.string.daylight_golden
+    Daylight.Twilight -> R.string.daylight_twilight
+    Daylight.Night -> R.string.daylight_night
+}
+
 /**
- * The weather over the map: a button showing the condition drawn now, opening a popover to pick
- * another, with what it means on this trail and what the trail's weather usually is.
+ * The weather ornament (the hike's Weather tab): the conditions at the trailhead for the hour shown,
+ * a slider from now to [VIEW_HOURS_MAX] hours ahead, and what they mean on the trail. Moving the slider
+ * shows that hour on the map: its daylight, and the weather forecast for it. Nothing here is made up.
  */
 @Composable
-internal fun WeatherButton(hike: Hike, shown: WeatherKind, onSelect: (WeatherKind) -> Unit) {
-    var open by remember(hike.id) { mutableStateOf(false) }
-    Box {
-        val label = stringResource(R.string.weather_open, stringResource(shown.label()))
-        IconButton(colors = OlympButtons.iconColors(), onClick = { open = !open }) {
-            Icon(painter = painterResource(shown.icon()), contentDescription = label)
+internal fun WeatherStrip(
+    mountain: Mountain,
+    hike: Hike,
+    forecast: Forecast?,
+    viewTimeMs: Long?,
+    compact: Boolean,
+    onBack: () -> Unit,
+    onViewHours: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val time = viewTimeMs?.let(Instant::ofEpochMilli) ?: SunClock.now()
+    val reading = forecast?.let { f -> viewTimeMs?.let(f::at) ?: f.current }
+    val zone = runCatching { ZoneId.of(hike.timeZone) }.getOrDefault(ZoneId.of("UTC"))
+    val dark = hike.sunAt(time).daylight.let { it == Daylight.Night || it == Daylight.Twilight }
+    Column(
+        modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            IconButton(colors = OlympButtons.iconColors(), onClick = onBack) {
+                Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back_to_mountains))
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    stringResource(R.string.strip_hike_name, mountain.name.text(), hike.name.text()),
+                    style = PicoTheme.typography.titleMedium,
+                    color = PicoTheme.colorScheme.labelPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    stringResource(R.string.weather_title),
+                    style = PicoTheme.typography.labelSmall,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    maxLines = 1,
+                )
+            }
+            // The hour shown, large and quiet: the sky's icon, the temperature, the weather and when.
+            val kind = reading?.kind
+            val icon = if (kind == WeatherKind.Clear && dark) R.drawable.ic_weather_night else (kind ?: WeatherKind.Clouds).icon()
+            Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(30.dp), tint = PicoTheme.colorScheme.labelPrimary)
+            reading?.let {
+                Text(
+                    stringResource(R.string.weather_degrees, Math.round(it.temperatureC).toInt()),
+                    style = PicoTheme.typography.headlineSmall,
+                    color = PicoTheme.colorScheme.labelPrimary,
+                )
+            }
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    reading?.let { stringResource(it.kind.label()) } ?: stringResource(R.string.time_no_weather),
+                    style = PicoTheme.typography.titleSmall,
+                    color = PicoTheme.colorScheme.labelPrimary,
+                    maxLines = 1,
+                )
+                Text(
+                    whenLabel(time, zone, now = viewTimeMs == null) + " · " + stringResource(hike.sunAt(time).daylight.label()),
+                    style = PicoTheme.typography.labelSmall,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    maxLines = 1,
+                )
+            }
         }
-        if (open) {
-            SpatialPopup(
-                onDismissRequest = { open = false },
-                popupPositionProvider = rememberSpatialPopupPositionProvider(verticalPlacement = VerticalPlacement.above(offset = (-8).dp)),
-                defaultMinWidth = 260.dp,
-            ) {
-                Column(
-                    Modifier.width(MENU_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            stringResource(R.string.weather_title),
-                            style = PicoTheme.typography.titleSmall,
-                            color = PicoTheme.colorScheme.labelPrimary,
-                            modifier = Modifier.weight(1f),
-                        )
-                        SheetCloseButton(onClose = { open = false })
-                    }
-                    SegmentControl(modifier = Modifier.padding(end = 8.dp).fillMaxWidth()) {
-                        WeatherKind.entries.forEach { kind ->
-                            SegmentItem(selected = kind == shown, onClick = { onSelect(kind) }, title = { Text(stringResource(kind.label())) })
-                        }
-                    }
-                    Text(
-                        conditionNote(hike, shown),
-                        style = PicoTheme.typography.bodyLarge,
-                        color = PicoTheme.colorScheme.labelPrimary,
-                        modifier = Modifier.padding(end = 8.dp),
-                    )
-                    hike.weather?.let { usual ->
-                        Text(
-                            stringResource(R.string.weather_usual, stringResource(usual.typical.label()).lowercase()) + " · " + usual.note.text(),
-                            style = PicoTheme.typography.bodyMedium,
-                            color = PicoTheme.colorScheme.labelSecondary,
-                            modifier = Modifier.padding(end = 8.dp),
-                        )
-                    }
-                }
+        // The next two days: the sun's curve over the horizon, scrubbed to show another hour.
+        val nowMs = System.currentTimeMillis()
+        val hoursAhead = viewTimeMs?.let { ((it - nowMs) / 3_600_000.0).roundToInt().coerceIn(0, VIEW_HOURS_MAX) } ?: 0
+        DaylightCurve(
+            hike = hike,
+            nowMs = nowMs,
+            hoursAhead = hoursAhead,
+            label = stringResource(R.string.time_slider),
+            onHours = { if (it != hoursAhead) onViewHours(it) },
+            modifier = Modifier.padding(start = 8.dp),
+        )
+        // One quiet line: the wind and the moon, what the weather means for the walk, and the source.
+        Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val moon = MoonPositionUseCase()(hike.startLat, hike.startLon, time)
+            val parts = listOfNotNull(
+                reading?.let { stringResource(R.string.weather_wind_line, stringResource(R.string.weather_wind_speed, Math.round(it.windKmh).toInt()), stringResource(compassPoint(it.windFromDeg))) },
+                stringResource(R.string.weather_moon, Math.round(moon.illuminated * 100).toInt()),
+                reading?.let { conditionNote(hike, it.kind, dark) } ?: stringResource(R.string.weather_unavailable),
+            )
+            Text(
+                parts.joinToString("  ·  "),
+                style = PicoTheme.typography.bodySmall,
+                color = PicoTheme.colorScheme.labelSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (reading != null) {
+                Text(stringResource(R.string.weather_source), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, maxLines = 1)
             }
         }
     }
 }
 
-/** What [kind] of weather means on [hike]: snow names its season, wind its lifts. */
+/** "Now", or the hour shown in the trailhead's time ("Sun 07:00"). */
 @Composable
-private fun conditionNote(hike: Hike, kind: WeatherKind): String = when (kind) {
-    WeatherKind.Clear -> stringResource(R.string.weather_note_clear)
+private fun whenLabel(time: Instant, zone: ZoneId, now: Boolean): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return if (now) stringResource(R.string.time_now) else ZonedDateTime.ofInstant(time, zone).format(DateTimeFormatter.ofPattern("EEE HH:mm", locale))
+}
+
+/** What [kind] of weather means on [hike] ([dark]: after sunset): snow names its season, wind its lifts. */
+@Composable
+private fun conditionNote(hike: Hike, kind: WeatherKind, dark: Boolean): String = when (kind) {
+    WeatherKind.Clear -> stringResource(if (dark) R.string.weather_note_clear_night else R.string.weather_note_clear)
     WeatherKind.Clouds -> stringResource(R.string.weather_note_clouds)
     WeatherKind.Rain -> stringResource(R.string.weather_note_rain)
     WeatherKind.Snow -> hike.facts?.bestMonths?.takeIf { it.isNotEmpty() && it.size < 12 }
         ?.let { stringResource(R.string.weather_note_snow, months(it)) }
         ?: stringResource(R.string.weather_note_snow_any)
     WeatherKind.Wind -> stringResource(if (hike.facts?.lift != null) R.string.weather_note_wind_lift else R.string.weather_note_wind)
+}
+
+/** The nearest of the eight compass points to [deg] (clockwise from north). */
+private fun compassPoint(deg: Double): Int {
+    val points = listOf(
+        R.string.compass_n, R.string.compass_ne, R.string.compass_e, R.string.compass_se,
+        R.string.compass_s, R.string.compass_sw, R.string.compass_w, R.string.compass_nw,
+    )
+    return points[Math.floorMod(Math.round(deg / 45.0).toInt(), 8)]
 }

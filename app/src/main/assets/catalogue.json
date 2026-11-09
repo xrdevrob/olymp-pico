@@ -4003,11 +4003,6 @@
         "https://en.wikipedia.org/wiki/Solvay_Hut",
         "https://www.gutenberg.org/ebooks/41234"
        ]
-      },
-      "weather": {
-       "typical": "wind",
-       "en": "On the Hörnli ridge the wind is strongest; a banner cloud streaming from the summit shows it.",
-       "zh": "霍恩利山脊上风最大；从峰顶飘出的旗云就是风的印记。"
       }
      }
     },
@@ -7110,11 +7105,6 @@
         "https://en.wikipedia.org/wiki/Toni_Kurz",
         "https://en.wikipedia.org/wiki/Eiger_Express"
        ]
-      },
-      "weather": {
-       "typical": "clouds",
-       "en": "Cloud often gathers on the North Face by midday; mornings give the clearest views of the wall.",
-       "zh": "北壁常在中午前后被云笼罩；早晨看岩壁最清楚。"
       }
      }
     },
@@ -9307,11 +9297,6 @@
         "https://de.wikipedia.org/wiki/Fr%C3%A4km%C3%BCntegg",
         "https://en.wikipedia.org/wiki/Pilatus_Railway"
        ]
-      },
-      "weather": {
-       "typical": "clouds",
-       "en": "In autumn the summit often rises above a sea of fog over Lake Lucerne.",
-       "zh": "秋天，山顶常常高出琉森湖上的雾海。"
       }
      }
     },
@@ -11908,11 +11893,6 @@
         "https://en.wikipedia.org/wiki/Rigi_Kulm_Hotel",
         "https://en.wikisource.org/wiki/A_Tramp_Abroad/XXVIII"
        ]
-      },
-      "weather": {
-       "typical": "clouds",
-       "en": "Rigi is known for its sea of fog: on many autumn and winter days the Kulm is in sun above it.",
-       "zh": "瑞吉山以雾海闻名：秋冬许多日子里，山顶在雾海之上阳光明媚。"
       }
      }
     },
@@ -13770,11 +13750,6 @@
         "https://de.wikipedia.org/wiki/Sender_S%C3%A4ntis",
         "https://en.wikipedia.org/wiki/S%C3%A4ntis"
        ]
-      },
-      "weather": {
-       "typical": "wind",
-       "en": "Säntis has had a weather station on its summit since 1882, and is one of Switzerland's windiest peaks.",
-       "zh": "森蒂斯山顶自1882年起设有气象站，是瑞士风最大的山峰之一。"
       }
      }
     }
@@ -15742,11 +15717,6 @@
         "https://zh.wikipedia.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E6%B8%B8%E8%AE%B0",
         "https://zh.wikipedia.org/wiki/%E5%A4%A9%E9%83%BD%E5%B3%B0"
        ]
-      },
-      "weather": {
-       "typical": "clouds",
-       "en": "Huangshan is famous for its sea of clouds, best seen from the peaks at dawn, after rain.",
-       "zh": "黄山以云海闻名，雨后清晨在峰顶最为壮观。"
       }
      }
     },
@@ -17782,177 +17752,6 @@
         "https://en.wikipedia.org/wiki/%C3%89douard_Chavannes",
         "https://en.wikipedia.org/wiki/Du_Fu"
        ]
-      },
-      "weather": {
-       "typical": "clear",
-       "en": "On clear nights hikers climb in the dark to watch the sunrise from the summit.",
-       "zh": "晴朗的夜晚，登山者摸黑上山，在山顶看日出。"
-      },
-      "guide": {
-       "sections": [
-        {
-         "id": "glance",
-         "titleEn": "At a glance",
-         "titleZh": "概览",
-         "chapter": 0,
-         "bodyEn": "Taishan rises steeply out of the plain of Shandong, the eastern one of China's Five Great Mountains. Emperors, sages and pilgrims have climbed it for over two thousand years, and its stairway is still walked by millions.",
-         "bodyZh": "泰山从山东平原上陡然拔起，是中国五岳中的东岳。两千多年来，帝王、圣贤和香客不断登临，如今每年仍有数百万人沿着它的石阶而上。",
-         "facts": [
-          {
-           "labelEn": "Height",
-           "labelZh": "海拔",
-           "valueEn": "1,545 m, Jade Emperor Peak",
-           "valueZh": "1,545 米，玉皇顶"
-          },
-          {
-           "labelEn": "Where",
-           "labelZh": "位置",
-           "valueEn": "Tai'an, Shandong",
-           "valueZh": "山东泰安"
-          },
-          {
-           "labelEn": "Stairway",
-           "labelZh": "石阶",
-           "valueEn": "About 6,600 steps, Red Gate to South Gate",
-           "valueZh": "红门至南天门约 6,600 级"
-          },
-          {
-           "labelEn": "World Heritage",
-           "labelZh": "世界遗产",
-           "valueEn": "Since 1987, cultural and natural",
-           "valueZh": "1987 年列入，文化与自然双遗产"
-          }
-         ]
-        },
-        {
-         "id": "history",
-         "titleEn": "Emperors",
-         "titleZh": "帝王",
-         "chapter": 1,
-         "bodyEn": "Feng and shan were the highest rites of the state: feng to Heaven on the summit, shan to Earth at the foot. Only a ruler who had brought peace was thought worthy of them, so few emperors dared.",
-         "bodyZh": "封与禅是古代国家最隆重的祭典：在山顶祭天为“封”，在山下祭地为“禅”。人们认为只有带来太平的君主才配举行，因此敢于封禅的帝王寥寥无几。",
-         "facts": [
-          {
-           "labelEn": "219 BCE",
-           "labelZh": "公元前 219 年",
-           "valueEn": "Qin Shi Huang, the first emperor",
-           "valueZh": "秦始皇"
-          },
-          {
-           "labelEn": "110 BCE",
-           "labelZh": "公元前 110 年",
-           "valueEn": "Emperor Wu of Han",
-           "valueZh": "汉武帝"
-          },
-          {
-           "labelEn": "666",
-           "labelZh": "666 年",
-           "valueEn": "Emperor Gaozong of Tang",
-           "valueZh": "唐高宗"
-          },
-          {
-           "labelEn": "1008",
-           "labelZh": "1008 年",
-           "valueEn": "Emperor Zhenzong of Song",
-           "valueZh": "宋真宗"
-          }
-         ]
-        },
-        {
-         "id": "nature",
-         "titleEn": "Trees",
-         "titleZh": "古树",
-         "chapter": 2,
-         "bodyEn": "Pines and cypresses line the stairway. Some are named and cared for like monuments: the Fifth Rank Pine was given its title by Qin Shi Huang, and cypresses said to have been planted by Emperor Wu of Han stand at the Dai Temple below.",
-         "bodyZh": "石阶两旁松柏成行，有些古树像文物一样被命名和保护：五大夫松的名号来自秦始皇，山下岱庙里还有相传为汉武帝所植的汉柏。",
-         "facts": [
-          {
-           "labelEn": "Fifth Rank Pine",
-           "labelZh": "五大夫松",
-           "valueEn": "Replanted about 250 years ago",
-           "valueZh": "约二百五十年前补种"
-          },
-          {
-           "labelEn": "Han cypresses",
-           "labelZh": "汉柏",
-           "valueEn": "At the Dai Temple, Tai'an",
-           "valueZh": "泰安岱庙"
-          }
-         ]
-        },
-        {
-         "id": "thinkers",
-         "titleEn": "Sages and poets",
-         "titleZh": "圣贤与诗人",
-         "chapter": 6,
-         "bodyEn": "Confucius came from Qufu, a day's walk to the south. Tradition says he climbed Taishan and found the world small. Du Fu's poem on gazing at the mountain is still learned by schoolchildren across China.",
-         "bodyZh": "孔子出生于泰山以南的曲阜。相传他登泰山而小天下。杜甫的《望岳》至今仍是中国学生必背的诗篇。",
-         "facts": [
-          {
-           "labelEn": "Confucius",
-           "labelZh": "孔子",
-           "valueEn": "551–479 BCE, born in Qufu",
-           "valueZh": "公元前 551–前 479 年，生于曲阜"
-          },
-          {
-           "labelEn": "Du Fu",
-           "labelZh": "杜甫",
-           "valueEn": "712–770, Wang Yue (Gazing at the Mountain)",
-           "valueZh": "712–770 年，《望岳》"
-          }
-         ]
-        },
-        {
-         "id": "beliefs",
-         "titleEn": "Beliefs",
-         "titleZh": "信仰",
-         "chapter": 7,
-         "bodyEn": "The mountain itself was worshipped as a god. Daoist and Buddhist temples line the way up, and on the summit Bixia Yuanjun, the goddess of Taishan, is asked for health, children and a safe journey home.",
-         "bodyZh": "泰山本身就被奉为神灵。登山路上道观佛寺林立，山顶的碧霞元君是泰山女神，人们向她祈求健康、子嗣和平安。",
-         "facts": [
-          {
-           "labelEn": "Bixia Temple",
-           "labelZh": "碧霞祠",
-           "valueEn": "The goddess of the mountain",
-           "valueZh": "泰山女神"
-          },
-          {
-           "labelEn": "Jade Emperor Temple",
-           "labelZh": "玉皇庙",
-           "valueEn": "On the summit, with the Wordless Stele",
-           "valueZh": "峰顶，前有无字碑"
-          }
-         ]
-        },
-        {
-         "id": "geology",
-         "titleEn": "Rock",
-         "titleZh": "岩石",
-         "bodyEn": "Taishan is a block of the Earth's crust tilted up along faults, which is why it rises so abruptly from the plain and why the last stretch, the Eighteen Bends, is so steep. Its rocks are among the oldest in China.",
-         "bodyZh": "泰山是一块沿断层抬升、倾斜的地壳断块，所以它从平原上拔地而起，最后一段十八盘也格外陡峭。这里的岩石是中国最古老的岩石之一。",
-         "facts": [
-          {
-           "labelEn": "Age of the rock",
-           "labelZh": "岩石年龄",
-           "valueEn": "About 2.5 billion years",
-           "valueZh": "约 25 亿年"
-          },
-          {
-           "labelEn": "Eighteen Bends",
-           "labelZh": "十八盘",
-           "valueEn": "1,827 steps",
-           "valueZh": "1,827 级"
-          }
-         ]
-        }
-       ],
-       "sources": [
-        "https://en.wikipedia.org/wiki/Mount_Tai",
-        "https://en.wikipedia.org/wiki/Feng_Shan",
-        "https://en.wikipedia.org/wiki/Confucius",
-        "https://en.wikipedia.org/wiki/Du_Fu",
-        "https://whc.unesco.org/en/list/437"
-       ]
       }
      }
     },
@@ -19797,11 +19596,6 @@
         "https://en.wikipedia.org/wiki/Chang_Kong_Cliff_Road",
         "https://en.wikipedia.org/wiki/The_Legend_of_the_Condor_Heroes"
        ]
-      },
-      "weather": {
-       "typical": "rain",
-       "en": "Summer storms make the stone stairs and chains slippery; the exposed ridges can close in bad weather.",
-       "zh": "夏季雷雨让石阶和铁链湿滑；天气不好时，险峻的山脊路段可能关闭。"
       }
      }
     },
@@ -21721,11 +21515,6 @@
         "https://en.wikipedia.org/wiki/Jinding",
         "https://en.wikipedia.org/wiki/Baoguo_Temple_(Mount_Emei)"
        ]
-      },
-      "weather": {
-       "typical": "clouds",
-       "en": "Mist wraps the Golden Summit on most days; on clear mornings a sea of clouds lies below the cliff.",
-       "zh": "金顶大多数日子云雾缭绕；晴朗的早晨，舍身崖下是一片云海。"
       }
      }
     },
@@ -23630,11 +23419,6 @@
         "https://en.wikipedia.org/wiki/1996_Lijiang_earthquake",
         "https://en.wikipedia.org/wiki/Old_Town_of_Lijiang"
        ]
-      },
-      "weather": {
-       "typical": "snow",
-       "en": "Snow lies on the peaks above the meadow all year; above 3,000 m the weather turns fast.",
-       "zh": "草甸上方的山峰终年积雪；海拔3000米以上天气变化很快。"
       }
      }
     }
@@ -25851,11 +25635,6 @@
         "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9024",
         "https://whc.unesco.org/en/list/1418/"
        ]
-      },
-      "weather": {
-       "typical": "clouds",
-       "en": "Cloud often rises from below by late morning; a cap cloud on the summit is a sign of bad weather.",
-       "zh": "上午晚些时候云常从山下升起；山顶出现笠云，预示天气将变坏。"
       }
      }
     },
@@ -27903,11 +27682,6 @@
         "https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%B5%B7%E8%87%AA%E7%84%B6%E6%AD%A9%E9%81%93",
         "https://japan-heritage-soto.jp/en/?p=3522"
        ]
-      },
-      "weather": {
-       "typical": "rain",
-       "en": "In the rainy season (June and July), Trail 1, paved most of the way, is the surest path in the wet.",
-       "zh": "梅雨季（6月和7月），大部分铺装的1号路是雨中最稳妥的路线。"
       }
      }
     },
@@ -30010,11 +29784,6 @@
         "https://en.wikipedia.org/wiki/Kurobe_Dam",
         "https://en.wikipedia.org/wiki/Tateyama_Kurobe_Alpine_Route"
        ]
-      },
-      "weather": {
-       "typical": "snow",
-       "en": "Snow lingers around Murodō into July; in spring the road up runs between walls of snow.",
-       "zh": "室堂一带的积雪可留到七月；春天，上山的公路从雪墙间穿过。"
       }
      }
     },
@@ -31965,11 +31734,6 @@
         "https://www.mlit.go.jp/tagengo-db/R1-00543.html",
         "https://gethiroshima.com/news/mt-misens-reikado-hall-destroyed-by-fire/"
        ]
-      },
-      "weather": {
-       "typical": "clear",
-       "en": "On clear days the summit looks out over the islands of the Seto Inland Sea.",
-       "zh": "晴天时，从山顶可以眺望濑户内海的群岛。"
       }
      }
     },
@@ -33804,11 +33568,6 @@
         "https://www.data.jma.go.jp/stats/data/mdrr/fsn_cap/records/104.html",
         "https://www.mlit.go.jp/tagengo-db/en/R3-00252.html"
        ]
-      },
-      "weather": {
-       "typical": "snow",
-       "en": "Daisetsuzan sees Japan's first snow, often in September; snow stays by the Sugatami ponds into July.",
-       "zh": "大雪山常在九月迎来日本的初雪；姿见池旁的积雪可留到七月。"
       }
      }
     }

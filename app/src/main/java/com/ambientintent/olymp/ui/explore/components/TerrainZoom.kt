@@ -150,17 +150,25 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
      * The surface and wall for [view], [rings] by [segments] (fewer while the zoom moves); pure, so it
      * can be computed off the main thread, then shown with [show].
      */
-    fun meshes(view: ZoomView, rings: Int = RINGS, segments: Int = SEGMENTS): ZoomMeshes {
+    fun meshes(view: ZoomView, rings: Int = RINGS, segments: Int = SEGMENTS, toSun: Vector3? = null): ZoomMeshes {
         val n = rings * segments + 1
         val positions = ArrayList<Vector3>(n)
         val normals = ArrayList<Vector3>(n)
         val uvs = ArrayList<Vector2>(n)
+        // The sun's shade, as each vertex's colour (multiplying the map), when the sun is out.
+        val colors = toSun?.let { ArrayList<com.pico.spatial.core.math.Color4>(n) }
+        val shade = toSun?.let { sun ->
+            val r = radius
+            SunShade(sun, { px, pz -> view.position(heights, view.cx + px / view.k, view.cz + pz / view.k).y }, MAX_RELIEF_M + heights.lowest, r)
+        }
         fun add(px: Float, pz: Float) {
             // Output (px, pz) shows model point c + p / k.
             val x = view.cx + px / view.k
             val z = view.cz + pz / view.k
-            positions += view.position(heights, x, z)
+            val p = view.position(heights, x, z)
+            positions += p
             uvs += heights.uv(x, z)
+            if (shade != null) colors?.add(SunShade.tint(shade.darkness(px, p.y, pz)))
             val e = NORMAL_STEP_M / view.k
             val dx = (heights.at(x + e, z) - heights.at(x - e, z)) * view.kh / (2 * NORMAL_STEP_M)
             val dz = (heights.at(x, z + e) - heights.at(x, z - e)) * view.kh / (2 * NORMAL_STEP_M)
@@ -185,7 +193,7 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             val d = ringIndex(ring + 1, seg + 1)
             indices += listOf(a, b, c, b, d, c)
         }
-        val surfaceModel = MeshModel(positions, indices, normals, null, uvs)
+        val surfaceModel = MeshModel(positions, indices, normals, null, uvs, null, colors)
 
         // The wall: from the rim down to the base plate, strata mapped in metres like the model's.
         val rim = (0..segments).map { positions[ringIndex(rings, it)] }

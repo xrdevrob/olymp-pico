@@ -53,9 +53,6 @@ internal fun StoryBar(
     onStep: (Int) -> Unit,
     onGoTo: (Int) -> Unit,
     onTogglePlay: () -> Unit,
-    /** The diorama's zoom, and a step of it (see [ZoomButtons]). */
-    mapZoom: Float = 1f,
-    onZoomBy: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val current = story.chapters[chapter]
@@ -82,7 +79,6 @@ internal fun StoryBar(
                     maxLines = 1,
                 )
             }
-            ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)
             IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(-1) }, enabled = chapter > 0) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.story_previous))
             }

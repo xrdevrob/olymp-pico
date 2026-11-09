@@ -83,6 +83,75 @@ def sphere(radius: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return p, n.astype(np.float32), tri.astype(np.uint32).reshape(-1)
 
 
+def hemisphere(lit: bool):
+    """Half of a 1-unit sphere: the +z half (lit) or the -z half, for a moon that shows its phase."""
+    p, n, tri = sphere()
+    t = tri.reshape(-1, 3)
+    centre_z = p[t].mean(1)[:, 2]
+    keep = centre_z >= 0 if lit else centre_z < 0
+    return p, n, t[keep].reshape(-1).astype(np.uint32)
+
+
+def starburst(core: float = 0.5, rays: int = 12, ray_length: float = 0.42, ray_radius: float = 0.11):
+    """A cartoon sun: a ball with short rounded-cone rays along the icosahedron's 12 directions."""
+    ps, ns, ts, base = [], [], [], 0
+    p, n, t = sphere(core)
+    ps.append(p); ns.append(n); ts.append(t); base += len(p)
+    phi = (1 + 5 ** 0.5) / 2
+    dirs = np.array([[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi],
+                     [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]], np.float64)
+    dirs /= np.linalg.norm(dirs, axis=1, keepdims=True)
+    seg = 12
+    for d in dirs[:rays]:
+        # An orthonormal frame around the ray.
+        a = np.array([1.0, 0, 0]) if abs(d[0]) < 0.9 else np.array([0, 1.0, 0])
+        u = np.cross(d, a); u /= np.linalg.norm(u)
+        v = np.cross(d, u)
+        root = d * (core * 0.85)
+        tip = d * (core + ray_length)
+        ring = [root + ray_radius * (np.cos(k * 2 * math.pi / seg) * u + np.sin(k * 2 * math.pi / seg) * v) for k in range(seg)]
+        verts = np.array(ring + [tip], np.float32)
+        normals = np.array([(r - root) / np.linalg.norm(r - root) * 0.8 + d * 0.6 for r in ring] + [d], np.float32)
+        normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+        tris = [[k, (k + 1) % seg, seg] for k in range(seg)]
+        ps.append(verts); ns.append(normals); ts.append(np.array(tris, np.uint32).reshape(-1) + base); base += len(verts)
+    return np.concatenate(ps).astype(np.float32), np.concatenate(ns).astype(np.float32), np.concatenate(ts).astype(np.uint32)
+
+
+def crescent(arc_deg: float = 210, steps: int = 40, ring: int = 16, thickness: float = 0.2):
+    """A cartoon crescent moon about 1 across: a tapered tube along an arc in the x-y plane, its bulge towards +z
+    once turned (the app turns +z to the sun), thickest in the middle with rounded points."""
+    ps, ns, ts = [], [], []
+    for i in range(steps + 1):
+        f = i / steps
+        a = math.radians(-arc_deg / 2 + arc_deg * f)
+        # Centre line: a circle of radius 0.4 around the origin, the bulge at +z (a = 0 points to +z).
+        c = np.array([0.0, 0.4 * math.sin(a), 0.4 * math.cos(a)])
+        tangent = np.array([0.0, math.cos(a), -math.sin(a)])
+        outward = np.array([0.0, math.sin(a), math.cos(a)])
+        side = np.array([1.0, 0.0, 0.0])
+        r = thickness * math.sin(math.pi * f) ** 0.7 + 0.004
+        for k in range(ring):
+            t = k * 2 * math.pi / ring
+            nrm = math.cos(t) * outward + math.sin(t) * side
+            ps.append(c + r * nrm)
+            ns.append(nrm)
+    for i in range(steps):
+        for k in range(ring):
+            a0 = i * ring + k
+            a1 = i * ring + (k + 1) % ring
+            b0 = (i + 1) * ring + k
+            b1 = (i + 1) * ring + (k + 1) % ring
+            ts += [a0, b0, a1, a1, b0, b1]
+    p = np.array(ps, np.float32)
+    n = np.array(ns, np.float32)
+    tri = np.array(ts, np.uint32).reshape(-1, 3)
+    face = np.cross(p[tri[:, 1]] - p[tri[:, 0]], p[tri[:, 2]] - p[tri[:, 0]])
+    flip = (face * n[tri[:, 0]]).sum(1) < 0
+    tri[flip] = tri[flip][:, [0, 2, 1]]
+    return p, n, tri.reshape(-1)
+
+
 def two_sided(p: np.ndarray, n: np.ndarray, tri: np.ndarray):
     """[p, n, tri] plus the same triangles wound the other way, so a flat piece shows from both sides."""
     back = tri.reshape(-1, 3)[:, [0, 2, 1]].reshape(-1) + len(p)
@@ -108,7 +177,7 @@ def octahedron(radius: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]
     return p, n.astype(np.float32), np.arange(len(p), dtype=np.uint32)
 
 
-def wind_ribbon(width: float = 0.035, wave: float = 0.03, steps: int = 24) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def wind_ribbon(width: float = 0.016, wave: float = 0.03, steps: int = 24) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """A gust: a thin ribbon along +x (0..1) with a gentle S-wave, flat and upright, seen from any side."""
     x = np.linspace(0, 1, steps + 1)
     z = wave * np.sin(2 * math.pi * x)
@@ -129,28 +198,6 @@ def wind_ribbon(width: float = 0.035, wave: float = 0.03, steps: int = 24) -> tu
             t += [a, c, b, b, c, d]
         ts.append(np.array(t, np.uint32))
     return two_sided(np.concatenate(ps), np.concatenate(ns), np.concatenate(ts))
-
-
-def cloud(puffs: list[tuple[float, float, float, float]]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """A diorama cloud: flattened spheres (x, y, z, radius), about 1 across, its base at y = 0."""
-    ps, ns, ts, base = [], [], [], 0
-    for x, y, z, r in puffs:
-        p, n, t = sphere(r)
-        squash = np.array([1.0, 0.62, 1.0], np.float32)
-        ps.append(p * squash + np.array([x, y, z], np.float32))
-        nn = n / squash
-        ns.append((nn / np.linalg.norm(nn, axis=1, keepdims=True)).astype(np.float32))
-        ts.append(t + base)
-        base += len(p)
-    return np.concatenate(ps), np.concatenate(ns), np.concatenate(ts).astype(np.uint32)
-
-
-# Cloud shapes (puffs as x, y, z, radius), each about 1 across.
-CLOUDS = [
-    [(0.0, 0.2, 0.0, 0.3), (-0.28, 0.12, 0.05, 0.22), (0.3, 0.12, -0.04, 0.24), (0.1, 0.1, 0.22, 0.2), (-0.1, 0.1, -0.2, 0.2)],
-    [(-0.15, 0.18, 0.0, 0.26), (0.18, 0.2, 0.05, 0.28), (0.42, 0.1, 0.0, 0.16), (-0.42, 0.09, -0.04, 0.15), (0.0, 0.08, -0.2, 0.18)],
-    [(0.0, 0.16, 0.0, 0.24), (-0.22, 0.1, 0.12, 0.18), (0.22, 0.1, 0.1, 0.2), (0.05, 0.1, -0.2, 0.19)],
-]
 
 
 def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float,
@@ -214,22 +261,27 @@ def main() -> None:
               emissive=[c * 0.45 for c in amber], blend=False)
 
     # Weather over the terrain (WeatherLayer.kt): templates cloned, sized and moved by the app, lit
-    # from within so they read over sunlit and shaded slopes alike.
+    # from within so they read over sunlit and shaded slopes alike. Clouds: tools/build_weather.py.
     rain = [0.72, 0.84, 1.0]
     write_glb(OUT / "weather-rain.glb", "weather-rain", crossed_quads(), alpha=0.55, roughness=0.4, color=rain,
               emissive=[c * 0.6 for c in rain])
     snow = [1.0, 1.0, 1.0]
     write_glb(OUT / "weather-snow.glb", "weather-snow", octahedron(), alpha=0.95, roughness=0.6, color=snow,
               emissive=[c * 0.55 for c in snow])
-    write_glb(OUT / "weather-wind.glb", "weather-wind", wind_ribbon(), alpha=0.7, roughness=0.8, color=snow,
+    write_glb(OUT / "weather-wind.glb", "weather-wind", wind_ribbon(), alpha=0.38, roughness=0.8, color=snow,
               emissive=[c * 0.8 for c in snow])
-    white, grey = [0.97, 0.97, 0.98], [0.40, 0.43, 0.49]
-    for i, shape in enumerate(CLOUDS):
-        write_glb(OUT / f"weather-cloud-{i}.glb", f"weather-cloud-{i}", cloud(shape), alpha=0.82, roughness=1.0, color=white,
-                  emissive=[c * 0.3 for c in white])
-        write_glb(OUT / f"weather-cloud-dark-{i}.glb", f"weather-cloud-dark-{i}", cloud(shape), alpha=0.88, roughness=1.0,
-                  color=grey, emissive=[c * 0.15 for c in grey])
 
+    # The sky over the diorama (SkyLayer.kt): a cartoon sun with a soft glow, a crescent moon that turns its
+    # bulge to the sun, and the day's sun path as faint dots.
+    sun = [1.0, 0.72, 0.18]
+    write_glb(OUT / "sky-sun.glb", "sky-sun", starburst(), alpha=1.0, roughness=1.0, color=sun, emissive=sun, blend=False)
+    write_glb(OUT / "sky-sun-glow.glb", "sky-sun-glow", sphere(), alpha=0.2, roughness=1.0, color=[1.0, 0.82, 0.4],
+              emissive=[1.0, 0.82, 0.4])
+    moon = [1.0, 0.96, 0.78]
+    write_glb(OUT / "sky-moon.glb", "sky-moon", crescent(), alpha=1.0, roughness=1.0, color=moon,
+              emissive=[c * 0.85 for c in moon], blend=False)
+    write_glb(OUT / "sky-path.glb", "sky-path", sphere(), alpha=0.55, roughness=1.0, color=[1.0, 0.85, 0.5],
+              emissive=[1.0, 0.85, 0.5])
 
 if __name__ == "__main__":
     main()

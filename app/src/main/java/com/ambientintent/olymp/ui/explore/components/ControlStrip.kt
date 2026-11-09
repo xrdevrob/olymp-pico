@@ -18,7 +18,6 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MapStyle
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
-import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Button
@@ -49,15 +48,6 @@ internal fun ControlStrip(
     onResetNorth: () -> Unit,
     playing: Boolean,
     onTogglePlay: () -> Unit,
-    onOpenPlan: () -> Unit,
-    /** Opens the hike's story; null for hikes without one. */
-    onOpenStory: (() -> Unit)?,
-    /** The diorama's zoom, and a step of it (see [ZoomButtons]). */
-    mapZoom: Float = 1f,
-    onZoomBy: (Float) -> Unit = {},
-    /** Weather over the map, and picking another (see [WeatherButton]). */
-    weather: WeatherKind = WeatherKind.Clear,
-    onSelectWeather: (WeatherKind) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -85,13 +75,6 @@ internal fun ControlStrip(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (onOpenStory != null && hike.story != null) {
-                Button(colors = OlympButtons.colors(), onClick = onOpenStory) { Text(hike.story.title.text(), maxLines = 1) }
-            }
-            val planLabel = stringResource(R.string.plan_open)
-            IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan) {
-                Icon(painter = painterResource(R.drawable.ic_rectangle_list), contentDescription = planLabel)
-            }
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
                 StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)
                 StripStat(R.drawable.ic_clock, duration(progress.totalMinutes), R.string.strip_stat_time_caption, compact)
@@ -101,8 +84,6 @@ internal fun ControlStrip(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
-            ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)
-            WeatherButton(hike = hike, shown = weather, onSelect = onSelectWeather)
             val playLabel = stringResource(if (playing) R.string.pause_hike else R.string.play_hike)
             IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
                 Icon(

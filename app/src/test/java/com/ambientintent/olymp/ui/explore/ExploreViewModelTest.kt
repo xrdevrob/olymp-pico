@@ -3,7 +3,7 @@ package com.ambientintent.olymp.ui.explore
 import com.ambientintent.olymp.FakeCatalogueRepository
 import com.ambientintent.olymp.data.repository.InMemoryPassportRepository
 import com.ambientintent.olymp.domain.model.Country
-import com.ambientintent.olymp.domain.usecase.HikePlanUseCase
+import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import kotlinx.coroutines.Dispatchers
@@ -68,41 +68,70 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `a hike opens in its usual weather, keeps the viewer's pick, and the next visit starts usual again`() = runTest {
-        val vm = viewModel()
+    fun `the map shows the weather at the hour shown, now or the forecast hour the slider rests on`() = runTest {
+        val hour = 3_600_000L
+        val start = 100 * hour
+        fun reading(kind: WeatherKind, at: Long) = com.ambientintent.olymp.domain.model.LiveWeather(kind, 4.0, 20.0, 250.0, atMs = at)
+        var asked = 0
+        val forecast = object : com.ambientintent.olymp.data.repository.WeatherRepository {
+            override suspend fun forecast(lat: Double, lon: Double): com.ambientintent.olymp.domain.model.Forecast {
+                asked++
+                return com.ambientintent.olymp.domain.model.Forecast(
+                    current = reading(WeatherKind.Rain, start),
+                    hourly = (0..48).map { h -> reading(if (h < 10) WeatherKind.Rain else WeatherKind.Snow, start + h * hour) },
+                    fetchedAtMs = start,
+                )
+            }
+        }
+        val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), weatherNow = forecast, clock = { start + 60_000L })
         advanceUntilIdle()
-        vm.onEvent(ExploreEvent.SelectWeather(com.ambientintent.olymp.domain.model.WeatherKind.Rain))
-        assertNull(vm.state.value.weather) // nothing to change on the carousel
-        vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn: wind on the Hörnli ridge
-        assertEquals(com.ambientintent.olymp.domain.model.WeatherKind.Wind, vm.state.value.shownWeather)
-        vm.onEvent(ExploreEvent.SelectWeather(com.ambientintent.olymp.domain.model.WeatherKind.Snow))
-        assertEquals(com.ambientintent.olymp.domain.model.WeatherKind.Snow, vm.state.value.shownWeather)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(WeatherKind.Clear, vm.state.value.shownWeather) // before the reading arrives
+        advanceUntilIdle()
+        assertEquals(WeatherKind.Rain, vm.state.value.shownWeather)
+        vm.onEvent(ExploreEvent.SetViewHours(12)) // the forecast turns to snow from hour 10
+        assertEquals(start + 12 * hour, vm.state.value.viewTimeMs)
+        assertEquals(WeatherKind.Snow, vm.state.value.shownWeather)
+        vm.onEvent(ExploreEvent.SetViewHours(0))
+        assertNull(vm.state.value.viewTimeMs)
+        assertEquals(WeatherKind.Rain, vm.state.value.shownWeather)
+        // A recent forecast is kept: exploring again does not ask again, and starts at now.
+        vm.onEvent(ExploreEvent.SetViewHours(5))
         vm.onEvent(ExploreEvent.BackToCarousel)
         vm.onEvent(ExploreEvent.ExploreFront)
-        assertEquals(com.ambientintent.olymp.domain.model.WeatherKind.Wind, vm.state.value.shownWeather)
+        advanceUntilIdle()
+        assertEquals(1, asked)
+        assertNull(vm.state.value.viewTimeMs)
     }
 
     @Test
-    fun `the planner follows the carousel front, then the explored hike`() = runTest {
+    fun `the side tabs show one feature at a time, and History is the open timeline`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
-        val matterhorn = vm.state.value.plan
-        assertNotNull(matterhorn) // planned from the carousel, before exploring
-
-        vm.onEvent(ExploreEvent.BringToFront(4)) // Säntis
-        val saentis = vm.state.value.plan
-        assertNotNull(saentis)
-        assertFalse(saentis == matterhorn)
-
-        vm.onEvent(ExploreEvent.ShowPlan(true))
-        assertEquals(true, vm.state.value.planOpen) // the planner window can open from the carousel
-
-        vm.onEvent(ExploreEvent.StepDeparture(2))
-        val later = vm.state.value.plan!!
-        assertEquals(saentis!!.departure.plusMinutes(2L * HikePlanUseCase.DEPARTURE_STEP_MIN), later.departure)
-
+        vm.onEvent(ExploreEvent.ExploreFront) // the Matterhorn opens on its timeline
+        assertEquals(HikeTab.History, vm.state.value.shownTab)
+        vm.onEvent(ExploreEvent.SelectTab(HikeTab.Weather))
+        assertNull(vm.state.value.story)
+        assertEquals(HikeTab.Weather, vm.state.value.shownTab)
+        vm.onEvent(ExploreEvent.SelectTab(HikeTab.Trail))
+        assertEquals(HikeTab.Trail, vm.state.value.shownTab)
+        vm.onEvent(ExploreEvent.SelectTab(HikeTab.History))
+        assertNotNull(vm.state.value.story)
+        assertEquals(HikeTab.History, vm.state.value.shownTab)
+        // Back and in again: the trail tab, or the timeline for a mountain that opens on one.
+        vm.onEvent(ExploreEvent.SelectTab(HikeTab.Weather))
+        vm.onEvent(ExploreEvent.BackToCarousel)
         vm.onEvent(ExploreEvent.ExploreFront)
-        assertEquals(later, vm.state.value.plan) // same hike, same departure
+        assertEquals(HikeTab.Trail, vm.state.value.hikeTab)
+    }
+
+    @Test
+    fun `offline, the map shows no weather`() = runTest {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        advanceUntilIdle()
+        assertEquals(WeatherKind.Clear, vm.state.value.shownWeather)
     }
 
     @Test
@@ -290,9 +319,9 @@ class ExploreViewModelTest {
         vm.onEvent(ExploreEvent.ZoomMap(2f))
         assertEquals(1f, vm.state.value.mapZoom)
         vm.onEvent(ExploreEvent.ExploreFront)
-        vm.onEvent(ExploreEvent.ZoomMap(MAP_ZOOM_STEP))
-        assertEquals(MAP_ZOOM_STEP, vm.state.value.mapZoom)
-        repeat(5) { vm.onEvent(ExploreEvent.ZoomMap(MAP_ZOOM_STEP)) }
+        vm.onEvent(ExploreEvent.ZoomMap(1.5f))
+        assertEquals(1.5f, vm.state.value.mapZoom)
+        repeat(5) { vm.onEvent(ExploreEvent.ZoomMap(1.5f)) }
         assertEquals(MAP_ZOOM_MAX, vm.state.value.mapZoom)
         vm.onEvent(ExploreEvent.ZoomMap(0.01f))
         assertEquals(1f, vm.state.value.mapZoom)
@@ -330,18 +359,6 @@ class ExploreViewModelTest {
         advanceTimeBy(5_000)
         assertFalse(vm.state.value.playing)
         assertEquals(0.2f, vm.state.value.progress?.fraction)
-    }
-
-    @Test
-    fun `departure steps re-plan the hike within the allowed range`() = runTest {
-        val vm = viewModel()
-        advanceUntilIdle()
-        vm.onEvent(ExploreEvent.ExploreFront)
-        assertEquals(java.time.LocalTime.of(8, 0), vm.state.value.plan?.departure)
-        vm.onEvent(ExploreEvent.StepDeparture(+3))
-        assertEquals(java.time.LocalTime.of(9, 30), vm.state.value.plan?.departure)
-        vm.onEvent(ExploreEvent.StepDeparture(-100))
-        assertEquals(4 * 60, vm.state.value.departureMinutes)
     }
 
     @Test
