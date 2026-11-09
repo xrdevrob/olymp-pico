@@ -51,8 +51,6 @@ data class ExploreUiState(
     val viewTimeMs: Long? = null,
     /** The hike ornament's tab (Trail or Weather; History is [story] being open, see [shownTab]). */
     val hikeTab: HikeTab = HikeTab.Trail,
-    /** "Play the hike" is running. */
-    val playing: Boolean = false,
     /** A timeline's event card shows its picture large; it stays large while stepping through events. */
     val pictureOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
@@ -113,19 +111,13 @@ data class StoryUiState(
     /** The party's place along the story route (0..1); travels towards the chapter's `at`. */
     val fraction: Float,
     val position: ModelPoint?,
-    /** Play advances to the next chapter by itself once this one has been read. */
-    val playing: Boolean = false,
     /** Set once the story has been followed to its last chapter, which stamps the summit passport. */
     val stamp: Arrival? = null,
 )
 
-/**
- * The summit moment. [finish] is the finish milestone's index; [secondsLeft] counts down to opening
- * its place scene around the viewer, null once the viewer chose to stay (or the finish has no scene).
- */
+/** The summit moment: the hiker has reached the finish milestone ([finish] is its index). */
 data class Arrival(
     val finish: Int,
-    val secondsLeft: Int?,
     /** The passport after this arrival: stamps out of all summits, and whether this one is new. */
     val stamped: Int = 0,
     val total: Int = 0,
@@ -133,8 +125,6 @@ data class Arrival(
 )
 
 sealed interface ExploreEvent {
-    /** Arrival: stop the countdown and stay on the map. */
-    data object StayOnMap : ExploreEvent
     data class ShowPassport(val open: Boolean) : ExploreEvent
     data class SelectCountry(val country: Country) : ExploreEvent
     /** Rotate by whole items, e.g. ±1 from a swipe. */
@@ -164,7 +154,6 @@ sealed interface ExploreEvent {
     data class SelectTab(val tab: HikeTab) : ExploreEvent
     /** Debug launch scripts only: force [kind] of weather over the map (to record each one); null shows the weather now. */
     data class SelectWeather(val kind: WeatherKind?) : ExploreEvent
-    data object TogglePlay : ExploreEvent
     /** Show the map [hours] ahead of now (0..[VIEW_HOURS_MAX], on the hour; 0 is now): its light and forecast weather. */
     data class SetViewHours(val hours: Int) : ExploreEvent
     data class ShowPicture(val open: Boolean) : ExploreEvent
@@ -174,7 +163,5 @@ sealed interface ExploreEvent {
     /** Open the explored hike's story at its first chapter. */
     data object StartStory : ExploreEvent
     data class StoryGoTo(val chapter: Int) : ExploreEvent
-    data class StoryStep(val steps: Int) : ExploreEvent
-    data object StoryTogglePlay : ExploreEvent
     data object ExitStory : ExploreEvent
 }

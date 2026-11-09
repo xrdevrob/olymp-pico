@@ -244,8 +244,6 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         mapRotationDeg = state.mapRotationDeg,
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
         onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
-        playing = state.playing,
-        onTogglePlay = { onEvent(ExploreEvent.TogglePlay) },
     )
 }
 
@@ -290,13 +288,10 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             mountain = mountain,
             story = story,
             chapter = told.chapter,
-            playing = told.playing,
             stamp = told.stamp,
             compact = compact,
-            onExit = { onEvent(ExploreEvent.ExitStory) },
-            onStep = { onEvent(ExploreEvent.StoryStep(it)) },
+            onBack = { onEvent(ExploreEvent.BackToCarousel) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
-            onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
         )
         return
     }
@@ -304,13 +299,10 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         mountain = mountain,
         story = story,
         chapter = told.chapter,
-        playing = told.playing,
         stamp = told.stamp,
         compact = compact,
-        onExit = { onEvent(ExploreEvent.ExitStory) },
-        onStep = { onEvent(ExploreEvent.StoryStep(it)) },
+            onBack = { onEvent(ExploreEvent.BackToCarousel) },
         onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
-        onTogglePlay = { onEvent(ExploreEvent.StoryTogglePlay) },
     )
 }
 
@@ -441,7 +433,6 @@ private fun LandscapeLayer(
             onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
             arrival = state.arrival.takeIf { visible },
             walkingMinutes = state.progress?.totalMinutes ?: 0,
-            onStayOnMap = { onEvent(ExploreEvent.StayOnMap) },
             onStoryGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
             pictureOpen = state.pictureOpen,
             onPicture = { onEvent(ExploreEvent.ShowPicture(it)) },

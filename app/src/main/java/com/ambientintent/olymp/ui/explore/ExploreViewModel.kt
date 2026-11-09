@@ -61,7 +61,6 @@ class ExploreViewModel(
         }
     }
 
-    private var playJob: Job? = null
     private var followMap = true
 
     fun onEvent(event: ExploreEvent) {
@@ -69,32 +68,22 @@ class ExploreViewModel(
         // put: its bar is still on screen, but switching country or mountain then would explore a
         // different mountain than the one sinking.
         if (_state.value.exploreRequested && event.changesCarousel()) return
-        // The arrival countdown only runs while the viewer just watches: anything they do stops it.
-        if (_state.value.arrival?.secondsLeft != null && event.keepsArrivalCountdown().not()) stopArrivalCountdown()
-        // Leaving the finish (or the hike) ends the arrival altogether.
+        // Leaving the hike ends the arrival (moving along the trail decides it below).
         when (event) {
-            is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel, ExploreEvent.TogglePlay,
-            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.StartStory, is ExploreEvent.ShowPlace ->
+            ExploreEvent.BackToCarousel, ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.StartStory, is ExploreEvent.ShowPlace ->
                 if (_state.value.arrival != null) _state.update { it.copy(arrival = null) }
-            else -> Unit
-        }
-        // Anything that takes over the hike view stops playback; the user's own scrub pauses it.
-        when (event) {
-            is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
-            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry -> stopPlayback()
             is ExploreEvent.RotateMap, ExploreEvent.ResetMapNorth -> followMap = false
             else -> Unit
         }
-        // Leaving the hike view ends its story; the story's own controls take over from hike playback.
+        // Leaving the hike view ends its story.
         when (event) {
             ExploreEvent.BackToCarousel, ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.ExitStory -> stopStory()
-            ExploreEvent.StartStory -> stopPlayback()
             else -> Unit
         }
         // Moving on from a place closes its 3D view.
         when (event) {
             is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
-            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.TogglePlay ->
+            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry ->
                 if (_state.value.revealedPlace != null) _state.update { it.copy(revealedPlace = null) }
             else -> Unit
         }
@@ -189,15 +178,15 @@ class ExploreViewModel(
                 it.copy(mapRotationDeg = it.mapRotationDeg - wrapped)
             }
 
-            is ExploreEvent.SetProgress -> _state.update {
-                val hike = it.activeMountain?.hike ?: return@update it
-                it.copy(progress = hikeProgress(hike, event.fraction))
+            is ExploreEvent.SetProgress -> {
+                val hike = _state.value.activeMountain?.hike ?: return
+                moveAlongTrail(hike, event.fraction)
             }
 
-            is ExploreEvent.JumpToMilestone -> _state.update {
-                val hike = it.activeMountain?.hike ?: return@update it
-                val milestone = hike.milestones.getOrNull(event.index) ?: return@update it
-                it.copy(progress = hikeProgress(hike, hikeProgress.fractionOf(hike, milestone)))
+            is ExploreEvent.JumpToMilestone -> {
+                val hike = _state.value.activeMountain?.hike ?: return
+                val milestone = hike.milestones.getOrNull(event.index) ?: return
+                moveAlongTrail(hike, hikeProgress.fractionOf(hike, milestone))
             }
 
             is ExploreEvent.ShowPlace -> _state.update {
@@ -227,10 +216,6 @@ class ExploreViewModel(
 
             is ExploreEvent.ShowPicture -> _state.update { it.copy(pictureOpen = event.open && it.story != null) }
 
-            ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()
-
-            ExploreEvent.StayOnMap -> Unit // the countdown already stopped above
-
             is ExploreEvent.ShowPassport -> _state.update { it.copy(passportOpen = event.open) }
             ExploreEvent.Retry -> load()
 
@@ -256,17 +241,6 @@ class ExploreViewModel(
 
             is ExploreEvent.StoryGoTo -> goToChapter(event.chapter)
 
-            is ExploreEvent.StoryStep -> _state.value.story?.let { goToChapter(it.chapter + event.steps) }
-
-            ExploreEvent.StoryTogglePlay -> _state.value.story?.let { story ->
-                if (story.playing) {
-                    storyPlayJob?.cancel()
-                    _state.update { s -> s.copy(story = s.story?.copy(playing = false)) }
-                } else {
-                    startStoryPlay()
-                }
-            }
-
             ExploreEvent.ExitStory -> Unit // handled with the other exits above
         }
     }
@@ -280,55 +254,28 @@ class ExploreViewModel(
         }
     }
 
-    private fun startPlayback() {
-        val start = _state.value
-        val hike = start.activeMountain?.hike ?: return
-        if (start.mode !is ExploreMode.Hike) return
-        val from = start.progress?.fraction?.takeIf { it < 1f } ?: 0f
-        val durationMs = playback.durationMs(hikeProgress(hike, 0f).totalMinutes)
-        followMap = true
-        _state.update { it.copy(playing = true, selectedWaypoint = null) }
-        playJob = viewModelScope.launch {
-            var fraction = from
-            while (fraction < 1f) {
-                delay(FRAME_MS)
-                fraction = (fraction + FRAME_MS.toFloat() / (durationMs * AnimClock.scale)).coerceAtMost(1f)
-                val progress = hikeProgress(hike, fraction)
-                _state.update { s ->
-                    val target = progress.position?.takeIf { followMap }
-                        ?.let { playback.followRotationDeg(it, hike.northX, hike.northZ, s.mapRotationDeg) }
-                    s.copy(
-                        progress = progress,
-                        mapRotationDeg = target?.let { s.mapRotationDeg + (it - s.mapRotationDeg) * FOLLOW_EASE } ?: s.mapRotationDeg,
-                    )
-                }
-            }
-            // Arrival, the summit moment: the finish popover celebrates and counts down to its scene
-            // around the viewer. The countdown is visible and any action stops it, so the immersive
-            // scene never opens by surprise.
-            val finish = hike.milestones.lastIndex.takeIf { it >= 0 } ?: return@launch
-            val hasScene = hike.milestones[finish].splat != null
-            // Walking a hike to its finish stamps the summit passport.
-            val stamp = stampSummit((start.mode as ExploreMode.Hike).mountainId, finish)
-            _state.update {
-                it.copy(
-                    playing = false,
-                    selectedWaypoint = finish,
-                    arrival = stamp.copy(secondsLeft = ARRIVAL_COUNTDOWN_S.takeIf { hasScene }),
-                )
-            }
-            if (hasScene) arrivalJob = viewModelScope.launch {
-                for (left in ARRIVAL_COUNTDOWN_S downTo 1) {
-                    _state.update { s -> s.copy(arrival = s.arrival?.copy(secondsLeft = left)) }
-                    delay((1000 * AnimClock.scale).toLong())
-                }
-                arrivalJob = null
-                onEvent(ExploreEvent.ShowPlace(finish))
-            }
+    /**
+     * Moves the hiker to [fraction] along the trail. Reaching the finish is the summit moment: the
+     * finish's card celebrates (with "Stand here" when it has a scene) and the summit passport is
+     * stamped; leaving the finish ends it.
+     */
+    private fun moveAlongTrail(hike: Hike, fraction: Float) {
+        val mode = _state.value.mode as? ExploreMode.Hike ?: return
+        val progress = hikeProgress(hike, fraction)
+        val finish = hike.milestones.lastIndex
+        val atFinish = finish >= 0 && progress.fraction >= ARRIVAL_FRACTION
+        val arrival = when {
+            !atFinish -> null
+            else -> _state.value.arrival ?: stampSummit(mode.mountainId, finish)
+        }
+        _state.update {
+            it.copy(
+                progress = progress,
+                arrival = arrival,
+                selectedWaypoint = if (atFinish && it.arrival == null) finish else it.selectedWaypoint,
+            )
         }
     }
-
-    private var arrivalJob: Job? = null
 
     /** Stamps [mountainId] in the passport and returns the tally for the finish at [finish]. */
     private fun stampSummit(mountainId: String, finish: Int): Arrival {
@@ -337,38 +284,21 @@ class ExploreViewModel(
         val summited = _state.value.summited + mountainId
         val tally = tallyPassport(_state.value.catalogues, summited)
         _state.update { it.copy(summited = summited) }
-        return Arrival(finish, null, tally.stamped, tally.total, newStamp)
-    }
-
-    private fun stopArrivalCountdown() {
-        arrivalJob?.cancel()
-        arrivalJob = null
-        _state.update { s -> s.copy(arrival = s.arrival?.copy(secondsLeft = null)) }
-    }
-
-    private fun stopPlayback() {
-        playJob?.cancel()
-        playJob = null
-        if (_state.value.playing) _state.update { it.copy(playing = false) }
+        return Arrival(finish, tally.stamped, tally.total, newStamp)
     }
 
     private var storyTravelJob: Job? = null
-    private var storyPlayJob: Job? = null
 
     /**
      * Shows [chapter] and walks the party there along the story route, the map turning to keep it
-     * in view. A user's own step stops Play.
+     * in view.
      */
-    private fun goToChapter(chapter: Int, fromPlay: Boolean = false): Job? {
+    private fun goToChapter(chapter: Int): Job? {
         val s = _state.value
         val story = s.activeMountain?.hike?.story ?: return null
         val current = s.story ?: return null
         val target = chapter.coerceIn(story.chapters.indices)
-        if (!fromPlay) {
-            storyPlayJob?.cancel()
-            storyPlayJob = null
-        }
-        _state.update { it.copy(story = it.story?.copy(chapter = target, playing = fromPlay && it.story.playing)) }
+        _state.update { it.copy(story = it.story?.copy(chapter = target)) }
         val from = current.fraction
         val to = story.chapters[target].at
         val durationMs = storyPlayback.travelMs(from, to)
@@ -407,31 +337,8 @@ class ExploreViewModel(
 
     private fun hike(s: ExploreUiState) = s.activeMountain?.hike
 
-    /** Play: read the current chapter, move on, and repeat until the last one has been read. */
-    private fun startStoryPlay() {
-        val story = _state.value.activeMountain?.hike?.story ?: return
-        val start = _state.value.story ?: return
-        // Playing from the end starts the story over.
-        val first = if (start.chapter == story.chapters.lastIndex) 0 else start.chapter
-        _state.update { it.copy(story = it.story?.copy(playing = true)) }
-        storyPlayJob = viewModelScope.launch {
-            var chapter = first
-            if (chapter != start.chapter) goToChapter(chapter, fromPlay = true)?.join()
-            while (true) {
-                storyTravelJob?.join()
-                delay((storyPlayback.readMs(story.chapters[chapter]) * AnimClock.scale).toLong())
-                if (chapter == story.chapters.lastIndex) break
-                chapter++
-                goToChapter(chapter, fromPlay = true)
-            }
-            _state.update { it.copy(story = it.story?.copy(playing = false)) }
-        }
-    }
-
     private fun stopStory() {
-        storyPlayJob?.cancel()
         storyTravelJob?.cancel()
-        storyPlayJob = null
         storyTravelJob = null
         if (_state.value.story != null) _state.update { it.copy(story = null, pictureOpen = false) }
     }
@@ -455,11 +362,5 @@ private fun ExploreEvent.changesCarousel() = when (this) {
     else -> false
 }
 
-/** Events that leave the arrival countdown running: the map turning on its own, script pauses. */
-private fun ExploreEvent.keepsArrivalCountdown() = when (this) {
-    is ExploreEvent.Wait, is ExploreEvent.ShowPlace -> true
-    else -> false
-}
-
-/** Seconds the summit moment counts down before stepping into the finish's scene. */
-private const val ARRIVAL_COUNTDOWN_S = 4
+/** The hiker this close to the end of the trail (0..1) has reached the finish. */
+private const val ARRIVAL_FRACTION = 0.995f

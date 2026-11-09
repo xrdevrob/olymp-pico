@@ -63,13 +63,11 @@ internal fun TimelineBar(
     mountain: Mountain,
     story: Story,
     chapter: Int,
-    playing: Boolean,
     stamp: Arrival?,
     compact: Boolean,
-    onExit: () -> Unit,
-    onStep: (Int) -> Unit,
+    /** Back to the mountains (the side tabs switch to the trail or weather). */
+    onBack: () -> Unit,
     onGoTo: (Int) -> Unit,
-    onTogglePlay: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val current = story.chapters[chapter]
@@ -78,8 +76,8 @@ internal fun TimelineBar(
         verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            IconButton(colors = OlympButtons.iconColors(), onClick = onExit) {
-                Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.timeline_exit))
+            IconButton(colors = OlympButtons.iconColors(), onClick = onBack) {
+                Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back_to_mountains))
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
@@ -99,22 +97,6 @@ internal fun TimelineBar(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-            }
-            IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(-1) }, enabled = chapter > 0) {
-                Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.timeline_previous))
-            }
-            IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay) {
-                Icon(
-                    painter = painterResource(if (playing) R.drawable.ic_player_pause else R.drawable.ic_player_play),
-                    contentDescription = stringResource(if (playing) R.string.story_pause else R.string.timeline_play),
-                )
-            }
-            IconButton(colors = OlympButtons.iconColors(), onClick = { onStep(1) }, enabled = chapter < story.chapters.lastIndex) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_left),
-                    contentDescription = stringResource(R.string.timeline_next),
-                    modifier = Modifier.rotate(180f),
-                )
             }
         }
         Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

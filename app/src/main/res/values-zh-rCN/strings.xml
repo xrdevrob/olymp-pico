@@ -35,8 +35,6 @@
     <string name="style_aerial">卫星</string>
     <string name="compass_accessibility">指南针。拖动以旋转地图，点按以朝向正北。</string>
     <string name="profile_accessibility">海拔剖面。点按或拖动以沿路线移动。</string>
-    <string name="play_hike">播放路线</string>
-    <string name="pause_hike">暂停路线</string>
 
     <string name="unavailable_title">无法打开该地形</string>
     <string name="unavailable_body">%1$s · %2$s 的地形未能加载。轮播中的位置已保留。</string>
@@ -82,20 +80,13 @@
     <string name="planner_waypoint_meta">%1$s · %2$s</string>
     <string name="planner_reached">已到达</string>
     <!-- Story mode -->
-    <string name="story_exit">返回路线</string>
     <string name="story_heading">%1$s · %2$s</string>
     <string name="story_chapter_of">第 %1$d / %2$d 章 · %3$s</string>
-    <string name="story_previous">上一章</string>
-    <string name="story_next">下一章</string>
-    <string name="story_play">播放故事</string>
-    <string name="story_pause">暂停故事</string>
     <string name="story_go_to">第 %1$d 章</string>
     <string name="place_mode_3d">三维</string>
     <string name="place_mode_panorama">全景</string>
     <string name="arrival_label">已到达</string>
     <string name="arrival_summary">%1$s · 爬升 %2$s · 步行 %3$s</string>
-    <string name="arrival_stand_here">身临其境（%1$d）</string>
-    <string name="arrival_stay">留在地图</string>
     <string name="passport_title">登顶护照</string>
     <string name="passport_tally">已登顶 %1$d / %2$d 座</string>
     <string name="passport_hint">用“播放路线”走完一条路线，即可为该山峰盖章。</string>
@@ -106,10 +97,6 @@
     <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
     <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
     <string name="carousel_story">" · 故事：%1$s"</string>
-    <string name="timeline_exit">返回步道</string>
-    <string name="timeline_previous">更早</string>
-    <string name="timeline_next">更晚</string>
-    <string name="timeline_play">按年份播放</string>
     <string name="timeline_see_today">看看今天</string>
     <string name="pin_has_scene">%1$s，可身临其境</string>
     <string name="timeline_walk_it">走这条步道</string>

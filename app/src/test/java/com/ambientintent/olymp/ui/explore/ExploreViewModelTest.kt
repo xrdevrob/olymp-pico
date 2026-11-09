@@ -229,73 +229,46 @@ class ExploreViewModelTest {
         assertEquals(opening, vm.state.value.mapRotationDeg, 1e-3f)
     }
 
-    /** Plays the Matterhorn hike to the finish, stopping before the arrival countdown ends. */
-    private fun kotlinx.coroutines.test.TestScope.playToFinish(vm: ExploreViewModel) {
-        vm.onEvent(ExploreEvent.ExploreFront)
-        vm.onEvent(ExploreEvent.TogglePlay)
-        assertEquals(true, vm.state.value.playing)
-        advanceTimeBy(5_000)
-        val midway = vm.state.value.progress!!.fraction
-        assertEquals(true, midway > 0f && midway < 1f)
-        while (vm.state.value.playing) advanceTimeBy(100)
-    }
-
     @Test
-    fun `play walks to the finish, which celebrates and counts down to its scene`() = runTest {
+    fun `bringing the hiker to the finish is the summit moment, and leaving it ends it`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
-        playToFinish(vm)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.SetProgress(0.5f))
+        assertNull(vm.state.value.arrival)
+        vm.onEvent(ExploreEvent.SetProgress(1f)) // scrubbed to the end of the profile
         val s = vm.state.value
         val finish = s.activeMountain!!.hike!!.milestones.lastIndex
-        assertEquals(1f, s.progress?.fraction)
-        assertEquals(finish, s.selectedWaypoint)
-        assertEquals(4, s.arrival?.secondsLeft) // the Hörnlihütte has a scene
-        assertNull(s.revealedPlace)
-        assertEquals(true, s.mapRotationDeg != 0f)
-
-        advanceTimeBy(2_500)
-        assertEquals(2, vm.state.value.arrival?.secondsLeft)
-        advanceUntilIdle()
-        assertEquals(finish, vm.state.value.revealedPlace) // stepped into the summit scene
+        assertEquals(finish, s.selectedWaypoint) // its card celebrates
+        assertNotNull(s.arrival)
+        assertNull(s.revealedPlace) // the scene opens only on request
+        vm.onEvent(ExploreEvent.SetProgress(1f)) // still there: the same moment
+        assertEquals(s.arrival, vm.state.value.arrival)
+        vm.onEvent(ExploreEvent.SetProgress(0.6f))
         assertNull(vm.state.value.arrival)
+        vm.onEvent(ExploreEvent.JumpToMilestone(finish))
+        assertNotNull(vm.state.value.arrival)
     }
 
     @Test
-    fun `walking a hike to its finish stamps the summit passport, once`() = runTest {
+    fun `reaching a hike's finish stamps the summit passport, once`() = runTest {
         val passport = InMemoryPassportRepository(setOf("eiger"))
         val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
         advanceUntilIdle()
         assertEquals(setOf("eiger"), vm.state.value.summited) // loaded from the device
-        playToFinish(vm)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.SetProgress(1f))
         val first = vm.state.value.arrival!!
         assertEquals(true, first.newStamp)
         assertEquals(2, first.stamped)
         assertEquals(15, first.total)
         assertEquals(setOf("eiger", "matterhorn"), passport.load()) // saved
 
-        vm.onEvent(ExploreEvent.TogglePlay) // again: already stamped
-        while (vm.state.value.playing) advanceTimeBy(100)
+        vm.onEvent(ExploreEvent.SetProgress(0.2f))
+        vm.onEvent(ExploreEvent.SetProgress(1f)) // again: already stamped
         val again = vm.state.value.arrival!!
         assertFalse(again.newStamp)
         assertEquals(2, again.stamped)
-    }
-
-    @Test
-    fun `staying on the map, or any other action, stops the arrival countdown`() = runTest {
-        val vm = viewModel()
-        advanceUntilIdle()
-        playToFinish(vm)
-        vm.onEvent(ExploreEvent.StayOnMap)
-        assertNull(vm.state.value.arrival?.secondsLeft)
-        advanceUntilIdle()
-        assertNull(vm.state.value.revealedPlace)
-
-        vm.onEvent(ExploreEvent.TogglePlay) // play again from the start
-        while (vm.state.value.playing) advanceTimeBy(100)
-        assertEquals(4, vm.state.value.arrival?.secondsLeft)
-        vm.onEvent(ExploreEvent.RotateMap(30f))
-        advanceUntilIdle()
-        assertNull(vm.state.value.revealedPlace)
     }
 
     @Test
@@ -349,19 +322,6 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `scrubbing pauses playback`() = runTest {
-        val vm = viewModel()
-        advanceUntilIdle()
-        vm.onEvent(ExploreEvent.ExploreFront)
-        vm.onEvent(ExploreEvent.TogglePlay)
-        advanceTimeBy(1_000)
-        vm.onEvent(ExploreEvent.SetProgress(0.2f))
-        advanceTimeBy(5_000)
-        assertFalse(vm.state.value.playing)
-        assertEquals(0.2f, vm.state.value.progress?.fraction)
-    }
-
-    @Test
     fun `the Matterhorn story walks the party chapter by chapter and ends with the hike`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
@@ -369,9 +329,8 @@ class ExploreViewModelTest {
         vm.onEvent(ExploreEvent.StartStory)
         val story = vm.state.value.activeMountain?.hike?.story!!
         assertEquals(0, vm.state.value.story?.chapter)
-        assertEquals(false, vm.state.value.story?.playing)
 
-        vm.onEvent(ExploreEvent.StoryStep(1))
+        vm.onEvent(ExploreEvent.StoryGoTo(1))
         assertEquals(1, vm.state.value.story?.chapter)
         advanceTimeBy(10_000)
         assertEquals(story.chapters[1].at, vm.state.value.story!!.fraction, 1e-4f)
@@ -385,30 +344,13 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `story play reads each chapter and moves on, and leaving the hike stops it`() = runTest {
-        val vm = viewModel()
-        advanceUntilIdle()
-        vm.onEvent(ExploreEvent.ExploreFront)
-        vm.onEvent(ExploreEvent.StartStory)
-        vm.onEvent(ExploreEvent.StoryTogglePlay)
-        assertEquals(true, vm.state.value.story?.playing)
-        advanceTimeBy(21_000) // longer than any chapter's reading time
-        assertEquals(1, vm.state.value.story?.chapter)
-
-        vm.onEvent(ExploreEvent.BackToCarousel)
-        assertNull(vm.state.value.story)
-        advanceUntilIdle()
-        assertNull(vm.state.value.story)
-    }
-
-    @Test
     fun `following a story to its last chapter stamps the summit passport`() = runTest {
         val passport = InMemoryPassportRepository()
         val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
         advanceUntilIdle()
         vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn
         vm.onEvent(ExploreEvent.StartStory)
-        vm.onEvent(ExploreEvent.StoryStep(1))
+        vm.onEvent(ExploreEvent.StoryGoTo(1))
         advanceTimeBy(10_000)
         assertNull(vm.state.value.story?.stamp)
         assertEquals(emptySet<String>(), passport.load())

@@ -295,7 +295,6 @@ internal fun TrailLandscape(
     /** The summit moment: the finish's popover celebrates and counts down to its scene. */
     arrival: Arrival? = null,
     walkingMinutes: Int = 0,
-    onStayOnMap: () -> Unit = {},
     /** Timelines: move to an event, show its picture large in its card, or leave for the trail. */
     onStoryGoTo: (Int) -> Unit = {},
     pictureOpen: Boolean = false,
@@ -478,8 +477,6 @@ internal fun TrailLandscape(
                                     arrivalStamp = arrived?.takeIf { it.total > 0 }?.let {
                                         stringResource(if (it.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, it.stamped, it.total)
                                     },
-                                    countdown = arrived?.secondsLeft,
-                                    onStayOnMap = onStayOnMap,
                                     // Trail facts: what to know before setting out at the start, what waits at the finish.
                                     facts = when (milestone.kind) {
                                         MilestoneKind.Start -> ({ StartFacts(hike, estimatedGrade = estimatedGrade) })
@@ -927,12 +924,10 @@ private fun WaypointPopover(
     distanceKm: Double,
     onDismiss: () -> Unit,
     onViewPlace: (() -> Unit)?,
-    /** Arrival only: what the hike took, and seconds left before its scene opens (null: no countdown). */
+    /** Arrival only: what the hike took. */
     arrivalSummary: String? = null,
     /** Arrival only: the summit passport line ("Stamp 3 of 10"). */
     arrivalStamp: String? = null,
-    countdown: Int? = null,
-    onStayOnMap: () -> Unit = {},
     /** The trail's facts for this pin (start or finish), under its name. */
     facts: (@Composable () -> Unit)? = null,
 ) {
@@ -990,13 +985,8 @@ private fun WaypointPopover(
             }
             onViewPlace?.let { view ->
                 Column(Modifier.padding(top = 4.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(colors = OlympButtons.colors(), onClick = view, modifier = if (countdown != null) Modifier.fillMaxWidth() else Modifier) {
-                        Text(if (countdown != null) stringResource(R.string.arrival_stand_here, countdown) else stringResource(R.string.place_view))
-                    }
-                    if (countdown != null) {
-                        Button(colors = OlympButtons.colors(), onClick = onStayOnMap, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(R.string.arrival_stay))
-                        }
+                    Button(colors = OlympButtons.colors(), onClick = view) {
+                        Text(stringResource(R.string.place_view))
                     }
                 }
             }

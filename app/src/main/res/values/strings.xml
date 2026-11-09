@@ -38,8 +38,6 @@
     <string name="style_aerial">Satellite</string>
     <string name="compass_accessibility">Compass. Drag to turn the map; tap to face north.</string>
     <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
-    <string name="play_hike">Play the hike</string>
-    <string name="pause_hike">Pause the hike</string>
 
     <!-- Landscape unavailable -->
     <string name="unavailable_title">Couldn\'t open this landscape</string>
@@ -86,20 +84,13 @@
     <string name="planner_waypoint_meta">%1$s · %2$s</string>
     <string name="planner_reached">Reached</string>
     <!-- Story mode -->
-    <string name="story_exit">Back to the hike</string>
     <string name="story_heading">%1$s · %2$s</string>
     <string name="story_chapter_of">%1$d of %2$d · %3$s</string>
-    <string name="story_previous">Previous chapter</string>
-    <string name="story_next">Next chapter</string>
-    <string name="story_play">Play the story</string>
-    <string name="story_pause">Pause the story</string>
     <string name="story_go_to">Chapter %1$d</string>
     <string name="place_mode_3d">3D</string>
     <string name="place_mode_panorama">Panorama</string>
     <string name="arrival_label">You made it</string>
     <string name="arrival_summary">%1$s · ↑ %2$s · %3$s walking</string>
-    <string name="arrival_stand_here">Stand here (%1$d)</string>
-    <string name="arrival_stay">Stay on map</string>
     <string name="passport_title">Summit passport</string>
     <string name="passport_tally">%1$d of %2$d summits</string>
     <string name="passport_hint">Walk a hike to its finish, or follow its story to the end, to stamp its summit.</string>
@@ -110,10 +101,6 @@
     <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
     <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
     <string name="carousel_story">" · Story: %1$s"</string>
-    <string name="timeline_exit">Back to the trail</string>
-    <string name="timeline_previous">Earlier</string>
-    <string name="timeline_next">Later</string>
-    <string name="timeline_play">Play through the years</string>
     <string name="timeline_see_today">See it today</string>
     <string name="pin_has_scene">%1$s, a place you can stand in</string>
     <string name="timeline_walk_it">Walk the trail</string>
