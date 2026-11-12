@@ -1,14 +1,17 @@
 # Olymp for PICO: V3 Update Notes
 
 **Platform:** PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6.<br>
-**Package:** `olymp-pico-v3.apk` (release build, 133 MB), `olymp-pico-v3-demo.mp4` (54 s), these notes.<br>
+**Package:** `olymp-pico-v3.apk` (release build, 133 MB), `olymp-pico-v3-demo.mp4` (40 s), these notes.<br>
 **Code:** https://github.com/xrdevrob/olymp-pico
 
 V3 follows PICO's review of V2: Yağız's screen recording from the device, and his suggestion to show
 weather over the terrain, tied to the trail information. My own aim for this round was calmer: less on
 screen, and the map showing what is really there right now.
 
-![The carousel bar now holds only the country and the front mountain](img/01-carousel.jpg)
+Since first sending V3, I have refreshed the APK and the demo video: turning and zooming the terrain
+are smoother, the carousel bar is tidier, and terrain or satellite can now be chosen everywhere.
+
+![The carousel bar: the country, then the front mountain and its hike](img/01-carousel.jpg)
 
 ## What's new
 
@@ -38,8 +41,11 @@ the light, the shadows and the forecast weather together.
 ![Late afternoon on the daylight curve: golden light and long shadows](img/04-weather.jpg)
 
 **One feature at a time.** A small vertical tab rail beside the terrain switches the bar below between
-**Trail** (stats, compass, elevation profile, terrain or satellite), **Weather** and **History** (the
-timeline). Each bar is short, and the map stays the view.
+**Trail** (stats, compass, elevation profile), **Weather** and **History** (the timeline). Each bar is
+short, and the map stays the view.
+
+**Terrain or satellite, everywhere.** The map style has its own small rail on the right of the volume,
+in the carousel and in every hike tab, and the choice holds for every mountain.
 
 **Less chrome.** I removed the playback controls, the zoom buttons, the plan sheet, the Explore button,
 the page dots and the passport sheet:
@@ -63,8 +69,8 @@ again.
 | Feedback | In V3 |
 | --- | --- |
 | Weather animations over the terrain, tied to the trail information | Done, with live data: cloud, rain, snow and wind over the terrain, plus the daylight, sun, moon and shadows for any hour of the next two days. Each condition also says what it means on that trail. |
-| Zooming in looks laggy as the terrain moves | Not solved yet. The zoom is now pinch-only, and its smoothness on a headset is the first thing I want to fix in V4. |
-| Pinch to rotate the terrain is sometimes hard | Not changed yet. The compass in the Trail bar still turns the map. Rotation will get a larger grab area in V4. |
+| Zooming in looks laggy as the terrain moves | Reworked since the first V3 build: the terrain now moves on every frame as the zoom changes, and its rebuilds no longer stall the app. Checked in the emulator only; how the pinch feels on a headset is still to be tested. |
+| Pinch to rotate the terrain is sometimes hard | Improved: the map now follows the hand directly, and a flick glides and slows. The compass in the Trail bar still turns the map. The grab area is unchanged and will be larger in V4; this is not yet tested on a headset. |
 | A narrator for the hike and the place | Not in V3. I removed sound in this round because it distracted from the map. A narrated tour that the user starts is a candidate for V4. |
 
 ## How it is built
@@ -82,7 +88,7 @@ again.
 ## Status
 
 - Unit tests pass, and every weather, time of day and tab was checked in the PICO Emulator (OS 6.1).
-- **Not yet tested on a headset:** pinch zoom (the emulator cannot pinch), the frame rate with rain and
+- **Not yet tested on a headset:** pinch zoom and turning by hand (the emulator takes no hand input), the frame rate with rain and
   cloud, and how the cloud reads at arm's length.
 - **Before release:** Open-Meteo's free API is for non-commercial use, so a store release needs its paid
   plan or another provider.

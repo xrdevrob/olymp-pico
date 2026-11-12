@@ -24,15 +24,17 @@ import com.pico.spatial.ui.platform.ViewPoint
 internal class SideTab(val icon: Int, val label: Int, val selected: Boolean, val onClick: () -> Unit)
 
 /**
- * A vertical tab rail at the volume's lower left, beside the terrain: each tab switches what the
- * ornament below shows, one feature at a time. The selected tab is filled; the others are glass.
+ * A vertical tab rail beside the terrain, at the volume's lower left or, with [right], its lower
+ * right. On the left, the hike's tabs switch what the ornament below shows, one feature at a time;
+ * on the right, the map style (terrain or satellite) holds for every view. The selected tab is
+ * filled; the others are glass.
  */
 @Composable
-internal fun SideTabs(tabs: List<SideTab>) {
+internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false) {
     Augment(
-        anchor = NormalizedPoint3D.BottomLeftFront,
-        alignment = AugmentContentAlignment.BottomRight,
-        offset = DpOffset3D((-20).dp, (-24).dp, 0.dp),
+        anchor = if (right) NormalizedPoint3D.BottomRightFront else NormalizedPoint3D.BottomLeftFront,
+        alignment = if (right) AugmentContentAlignment.BottomLeft else AugmentContentAlignment.BottomRight,
+        offset = DpOffset3D(if (right) 20.dp else (-20).dp, (-24).dp, 0.dp),
         followViewpoints = ViewPoint.All,
         cornerRadius = 36.dp,
         enableMaterialBackground = true,

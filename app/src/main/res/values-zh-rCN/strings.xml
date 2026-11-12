@@ -11,7 +11,7 @@
     <string name="country_japan">日本</string>
     <string name="carousel_accessibility">山峰轮播。滑动或点按山峰，将其移到最前。</string>
     <string name="carousel_mountain_meta">%1$s · 海拔 %2$s</string>
-    <string name="carousel_terrain_pending">地形制作中——该地形将在后续更新中推出。</string>
+    <string name="carousel_hike_meta">%1$s · %2$s · 海拔 %3$s</string>
     <string name="carousel_placeholder_puck">地形制作中</string>
     <string name="carousel_load_failed">无法加载山峰。</string>
     <string name="carousel_retry">重试</string>
@@ -89,7 +89,6 @@
     <string name="passport_stamped">已登顶</string>
     <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
     <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
-    <string name="carousel_story">" · 故事：%1$s"</string>
     <string name="timeline_see_today">看看今天</string>
     <string name="pin_has_scene">%1$s，可身临其境</string>
     <string name="timeline_walk_it">走这条步道</string>

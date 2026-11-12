@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MapStyle
-import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
@@ -24,14 +23,11 @@ import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
-import com.pico.spatial.ui.design.SegmentControl
-import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 
 /**
  * `control-strip` content: back, hike title, stats, and the elevation profile (the progress control).
- * Hosted in the volume's bar by the screen. The Terrain | Satellite toggle only
- * appears for hikes that have both styles (design-spec `style-toggle.bindings.hidden`).
+ * Hosted in the volume's bar by the screen.
  */
 @Composable
 internal fun ControlStrip(
@@ -42,7 +38,6 @@ internal fun ControlStrip(
     compact: Boolean,
     onBack: () -> Unit,
     onProgress: (Float) -> Unit,
-    onSelectStyle: (MapStyleId) -> Unit,
     mapRotationDeg: Float,
     onRotateMap: (Float) -> Unit,
     onResetNorth: () -> Unit,
@@ -90,40 +85,23 @@ internal fun ControlStrip(
                 color = PicoTheme.colorScheme.labelSecondary,
                 maxLines = 1,
             )
-            if (hike.styles.size > 1) {
-                StyleToggle(selected = style.id, available = hike.styles.map { it.id }, onSelect = onSelectStyle)
-            }
         }
     }
 }
 
-/** `style-toggle`: Terrain | Satellite, in the design's order. */
+/** A value over its caption, in the hike strip and the carousel bar; [icon] may be left out (difficulty). */
 @Composable
-private fun StyleToggle(selected: MapStyleId, available: List<MapStyleId>, onSelect: (MapStyleId) -> Unit) {
-    // A fixed width keeps the toggle compact so the elevation profile keeps the rest of the row.
-    SegmentControl(modifier = Modifier.width(200.dp)) {
-        listOf(MapStyleId.Terrain to R.string.style_terrain, MapStyleId.Aerial to R.string.style_aerial)
-            .filter { it.first in available }
-            .forEach { (id, label) ->
-                SegmentItem(
-                    selected = selected == id,
-                    onClick = { onSelect(id) },
-                    title = { Text(stringResource(label)) },
-                )
-            }
-    }
-}
-
-@Composable
-private fun StripStat(icon: Int, value: String, caption: Int, compact: Boolean) {
+internal fun StripStat(icon: Int?, value: String, caption: Int, compact: Boolean) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = if (compact) stringResource(caption) else null,
-                modifier = Modifier.size(STAT_ICON_DP.dp),
-                tint = PicoTheme.colorScheme.labelSecondary,
-            )
+            if (icon != null) {
+                Icon(
+                    painter = painterResource(icon),
+                    contentDescription = if (compact) stringResource(caption) else null,
+                    modifier = Modifier.size(STAT_ICON_DP.dp),
+                    tint = PicoTheme.colorScheme.labelSecondary,
+                )
+            }
             Text(value, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
         }
         if (!compact) {

@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.style
 import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
@@ -185,6 +186,7 @@ internal fun ExploreContent(
                 // system window that takes a moment to appear, so swapping content in the open bar
                 // makes Back and Explore change it in the same frame as the mode.
                 (state.mode as? ExploreMode.Hike)?.let { mode -> HikeTabs(state, mode, onEvent) }
+                if (state.mode !is ExploreMode.Unavailable) MapStyleTabs(state, onEvent)
                 if (state.mode !is ExploreMode.Unavailable) {
                     VolumeBar {
                         when (val mode = state.mode) {
@@ -241,7 +243,6 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         compact = compact,
         onBack = { onEvent(ExploreEvent.BackToCarousel) },
         onProgress = { onEvent(ExploreEvent.SetProgress(it)) },
-        onSelectStyle = { onEvent(ExploreEvent.SelectMapStyle(it)) },
         mapRotationDeg = state.mapRotationDeg,
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
         onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
@@ -261,6 +262,25 @@ private fun HikeTabs(state: ExploreUiState, mode: ExploreMode.Hike, onEvent: (Ex
         tabs.map { (tab, icon, label) ->
             SideTab(icon = icon, label = label, selected = state.shownTab == tab, onClick = { onEvent(ExploreEvent.SelectTab(tab)) })
         },
+    )
+}
+
+/**
+ * Terrain or satellite, on the volume's right in every view: the choice holds for the carousel's
+ * mountains and every hike (one without satellite imagery shows its terrain).
+ */
+@Composable
+private fun MapStyleTabs(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit) {
+    if (state.catalogues.none { c -> c.mountains.any { (it.hike?.styles?.size ?: 0) > 1 } }) return
+    val selected = state.mapStyle ?: MapStyleId.Terrain
+    SideTabs(
+        listOf(
+            Triple(MapStyleId.Terrain, R.drawable.ic_map_terrain, R.string.style_terrain),
+            Triple(MapStyleId.Aerial, R.drawable.ic_map_satellite, R.string.style_aerial),
+        ).map { (id, icon, label) ->
+            SideTab(icon = icon, label = label, selected = selected == id, onClick = { onEvent(ExploreEvent.SelectMapStyle(id)) })
+        },
+        right = true,
     )
 }
 

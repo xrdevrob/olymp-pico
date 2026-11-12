@@ -7,12 +7,14 @@ figure { margin: 8pt 0; break-inside: avoid; } figcaption { font-size: 8.5pt; co
 code { font-size: 9pt; background: #f2f2f4; padding: 0 2pt; border-radius: 2pt; } li { margin: 2pt 0; }
 </style><h1>Olymp for PICO: V3 Update Notes</h1>
 <p><strong>Platform:</strong> PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6.<br>
-<strong>Package:</strong> <code>olymp-pico-v3.apk</code> (release build, 133 MB), <code>olymp-pico-v3-demo.mp4</code> (54 s), these notes.<br>
+<strong>Package:</strong> <code>olymp-pico-v3.apk</code> (release build, 133 MB), <code>olymp-pico-v3-demo.mp4</code> (40 s), these notes.<br>
 <strong>Code:</strong> https://github.com/xrdevrob/olymp-pico</p>
 <p>V3 follows PICO's review of V2: Yağız's screen recording from the device, and his suggestion to show
 weather over the terrain, tied to the trail information. My own aim for this round was calmer: less on
 screen, and the map showing what is really there right now.</p>
-<figure><img src="img/01-carousel.jpg" alt="The carousel bar now holds only the country and the front mountain"><figcaption>The carousel bar now holds only the country and the front mountain</figcaption></figure>
+<p>Since first sending V3, I have refreshed the APK and the demo video: turning and zooming the terrain
+are smoother, the carousel bar is tidier, and terrain or satellite can now be chosen everywhere.</p>
+<figure><img src="img/01-carousel.jpg" alt="The carousel bar: the country, then the front mountain and its hike"><figcaption>The carousel bar: the country, then the front mountain and its hike</figcaption></figure>
 <h2>What's new</h2>
 <p><strong>Real conditions on the mountain.</strong> The map shows the weather and the daylight at the hike's
 trailhead. Nothing is made up. The weather comes live from Open-Meteo: clear, cloud, rain, snow or
@@ -34,8 +36,10 @@ and sunset marked, after the sunrise module of Apple's Weather app. Dragging alo
 the light, the shadows and the forecast weather together.</p>
 <figure><img src="img/04-weather.jpg" alt="Late afternoon on the daylight curve: golden light and long shadows"><figcaption>Late afternoon on the daylight curve: golden light and long shadows</figcaption></figure>
 <p><strong>One feature at a time.</strong> A small vertical tab rail beside the terrain switches the bar below between
-<strong>Trail</strong> (stats, compass, elevation profile, terrain or satellite), <strong>Weather</strong> and <strong>History</strong> (the
-timeline). Each bar is short, and the map stays the view.</p>
+<strong>Trail</strong> (stats, compass, elevation profile), <strong>Weather</strong> and <strong>History</strong> (the timeline). Each bar is
+short, and the map stays the view.</p>
+<p><strong>Terrain or satellite, everywhere.</strong> The map style has its own small rail on the right of the volume,
+in the carousel and in every hike tab, and the choice holds for every mountain.</p>
 <p><strong>Less chrome.</strong> I removed the playback controls, the zoom buttons, the plan sheet, the Explore button,
 the page dots and the passport sheet:</p>
 <ul>
@@ -64,11 +68,11 @@ again.</p>
 </tr>
 <tr>
 <td>Zooming in looks laggy as the terrain moves</td>
-<td>Not solved yet. The zoom is now pinch-only, and its smoothness on a headset is the first thing I want to fix in V4.</td>
+<td>Reworked since the first V3 build: the terrain now moves on every frame as the zoom changes, and its rebuilds no longer stall the app. Checked in the emulator only; how the pinch feels on a headset is still to be tested.</td>
 </tr>
 <tr>
 <td>Pinch to rotate the terrain is sometimes hard</td>
-<td>Not changed yet. The compass in the Trail bar still turns the map. Rotation will get a larger grab area in V4.</td>
+<td>Improved: the map now follows the hand directly, and a flick glides and slows. The compass in the Trail bar still turns the map. The grab area is unchanged and will be larger in V4; this is not yet tested on a headset.</td>
 </tr>
 <tr>
 <td>A narrator for the hike and the place</td>
@@ -91,7 +95,7 @@ again.</p>
 <h2>Status</h2>
 <ul>
 <li>Unit tests pass, and every weather, time of day and tab was checked in the PICO Emulator (OS 6.1).</li>
-<li><strong>Not yet tested on a headset:</strong> pinch zoom (the emulator cannot pinch), the frame rate with rain and
+<li><strong>Not yet tested on a headset:</strong> pinch zoom and turning by hand (the emulator takes no hand input), the frame rate with rain and
   cloud, and how the cloud reads at arm's length.</li>
 <li><strong>Before release:</strong> Open-Meteo's free API is for non-commercial use, so a store release needs its paid
   plan or another provider.</li>

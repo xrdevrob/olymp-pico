@@ -13,7 +13,7 @@
     <string name="country_japan">Japan</string>
     <string name="carousel_accessibility">Mountain carousel. Swipe or tap a mountain to bring it to the front.</string>
     <string name="carousel_mountain_meta">%1$s · Summit %2$s</string>
-    <string name="carousel_terrain_pending">Terrain in preparation — this landscape arrives in a later update.</string>
+    <string name="carousel_hike_meta">%1$s · %2$s · Summit %3$s</string>
     <string name="carousel_placeholder_puck">Terrain in preparation</string>
     <string name="carousel_load_failed">Couldn\'t load the mountains.</string>
     <string name="carousel_retry">Try again</string>
@@ -93,7 +93,6 @@
     <string name="passport_stamped">Summited</string>
     <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
     <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
-    <string name="carousel_story">" · Story: %1$s"</string>
     <string name="timeline_see_today">See it today</string>
     <string name="pin_has_scene">%1$s, a place you can stand in</string>
     <string name="timeline_walk_it">Walk the trail</string>

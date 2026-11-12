@@ -22,8 +22,10 @@ import java.nio.ByteOrder
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.hypot
+import kotlin.math.ln
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -46,6 +48,14 @@ private const val STRATA_HEIGHT_M = 0.30f
 private const val MAX_RELIEF_M = 0.3f
 // Finite-difference step for normals (model metres, in the zoomed disc).
 private const val NORMAL_STEP_M = 0.002f
+// How far, as a share of the plate, the rim may pass it while a layer is stretched to the view: the
+// plate fills 98% of the volume, and past the volume's face the system cuts the terrain away.
+internal const val MAX_RIM_SCALE = 1.018f
+// A moving layer is built for the zoom expected this many rebuild cycles ahead: it shows one cycle
+// after it was asked for and stays up for another, so this is the middle of its time on screen.
+private const val LEAD_CYCLES = 1.5f
+// Most a moving layer may lead the view by (natural log of the zoom ratio).
+private const val MAX_LEAD = 0.25f
 
 /**
  * A landscape's terrain height on a regular grid over its texture square (tools/build_models.py
@@ -139,7 +149,9 @@ internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val flo
  * Three things make it smooth:
  * - Every frame, the layer shown is moved and scaled as a whole from the view it was built for to the
  *   view shown now ([ZoomView.toward]), so the zoom moves on every frame; rebuilds only sharpen it and
- *   true its rim.
+ *   true its rim. While the zoom moves, rebuilds aim at where it is heading ([ZoomView.ahead]), so a
+ *   layer is about the right size while it is up; and its rim is never stretched past the plate
+ *   ([ZoomShift.keptInside]).
  * - A replaced mesh reaches the screen a frame or two after its transform does, so new meshes are
  *   uploaded into a hidden layer and shown [SWAP_FRAMES] frames later: two coarse one-piece layers take
  *   turns while the zoom moves, and a full layer of [SECTORS] sectors is used once it rests.
@@ -168,7 +180,7 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
 
         fun follow(to: ZoomView) {
             val built = view ?: return
-            val t = built.toward(to)
+            val t = built.toward(to).keptInside(radius)
             transform?.setScaleVector(Vector3(t.sx, t.sy, t.sx))
             transform?.setPosition(Vector3(t.tx, t.ty, t.tz))
         }
@@ -185,7 +197,14 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
     private var uploadedAt = 0
     private var frame = 0
     private var building = false
+    private var buildingCoarse = false
     private var generation = 0
+
+    /** The zoom's change per frame (smoothed natural log) and the frames a coarse rebuild takes to appear. */
+    private var lastK = 0f
+    private var zoomRate = 0f
+    private var cycleFrames = 8f
+    private var askedAt = 0
 
     /** Takes the map and strata materials from [model] (the landscape GLB: terrain, then side). */
     private var surfaceMaterial: Material? = null
@@ -246,6 +265,8 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
      */
     fun update(scope: CoroutineScope, view: ZoomView, settled: Boolean, sun: Vector3?, wantDisc: Boolean, perf: PerfMeter): Boolean {
         frame++
+        if (lastK > 0f) zoomRate = 0.7f * zoomRate + 0.3f * ln(view.k / lastK)
+        lastK = view.k
         if (!wantDisc) {
             if (shown != null || pending != null || building) {
                 layers.forEach { it.group.enabled = false; it.view = null }
@@ -256,6 +277,13 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
                 building = false
             }
             return false
+        }
+        // The zoom moved on: a full rebuild still under way would hold up the coarse layers it needs.
+        if (!settled && (pending?.coarse == false || (building && !buildingCoarse))) {
+            pending = null
+            queue.clear()
+            generation++
+            building = false
         }
         pending?.let { layer ->
             if (queue.isNotEmpty()) {
@@ -269,6 +297,7 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             } else if (frame - uploadedAt >= SWAP_FRAMES) {
                 layer.follow(view)
                 layer.group.enabled = true
+                if (layer.coarse) cycleFrames = 0.8f * cycleFrames + 0.2f * (frame - askedAt)
                 shown?.takeIf { it !== layer }?.group?.enabled = false
                 shown = layer
                 pending = null
@@ -281,16 +310,19 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             (settled && current.coarse) || !sameSun(current.sun, sun)
         if (!needs || !prepared || building || pending != null) return shown != null
         val layer = if (settled) full else coarse.first { it !== shown }
+        val target = if (settled) view else view.ahead(heights, radius, zoomRate * cycleFrames * LEAD_CYCLES)
         building = true
+        buildingCoarse = layer.coarse
+        askedAt = frame
         val gen = generation
         scope.launch {
             val models = withContext(Dispatchers.Default) {
                 perf.time(if (layer.coarse) "buildCoarse" else "build") {
-                    if (layer.coarse) build(layer, view, MOVING_RINGS, MOVING_SEGMENTS, sun) else build(layer, view, RINGS, SEGMENTS, sun)
+                    if (layer.coarse) build(layer, target, MOVING_RINGS, MOVING_SEGMENTS, sun) else build(layer, target, RINGS, SEGMENTS, sun)
                 }
             }
             if (gen != generation) return@launch
-            layer.view = view
+            layer.view = target
             layer.sun = sun
             queue.clear()
             queue.addAll(models)
@@ -410,6 +442,24 @@ internal fun ZoomView.toward(to: ZoomView): ZoomShift {
     val sx = to.k / k
     val sy = to.kh / kh
     return ZoomShift(sx, sy, (cx - to.cx) * to.k, to.base - sy * base + (floor - to.floor) * to.kh, (cz - to.cz) * to.k)
+}
+
+/**
+ * This shift, or as much of it as keeps geometry of disc [radius] within [limit] of the plate: a layer
+ * stretched further would leave the plate and be cut away at the volume's face, so it holds, whole
+ * and at its rim, until the next rebuild arrives.
+ */
+internal fun ZoomShift.keptInside(radius: Float, limit: Float = MAX_RIM_SCALE): ZoomShift {
+    val spread = radius * (sx - 1f) + hypot(tx, tz)
+    if (radius + spread <= radius * limit) return this
+    val a = radius * (limit - 1f) / spread
+    return ZoomShift(1f + a * (sx - 1f), 1f + a * (sy - 1f), a * tx, a * ty, a * tz)
+}
+
+/** The view at this centre with the zoom changed by [lead] (natural log of the ratio, within [MAX_LEAD]). */
+internal fun ZoomView.ahead(heights: TerrainHeights, radius: Float, lead: Float): ZoomView {
+    if (abs(lead) < 0.001f) return this
+    return ZoomView.of(heights, k * exp(lead.coerceIn(-MAX_LEAD, MAX_LEAD)), cx, cz, radius, heights.lowest)
 }
 
 /** Whether two views differ enough to rebuild the zoomed landscape. */
