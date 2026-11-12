@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -92,7 +91,7 @@ private fun gradeName(grade: String): Int = when (grade) {
 /** "Jul – Sep" (zh "7月至9月"), or a list when the season wraps or has gaps. */
 @Composable
 internal fun months(months: Set<Int>): String {
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = uiLocale()
     val sorted = months.sorted()
     fun name(m: Int) = Month.of(m).getDisplayName(TextStyle.SHORT, locale)
     return if (sorted.isNotEmpty() && sorted.last() - sorted.first() == sorted.size - 1) {

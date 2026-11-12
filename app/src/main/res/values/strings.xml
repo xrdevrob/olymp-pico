@@ -145,4 +145,32 @@
     <string name="weather_wind_line">Wind %1$s from the %2$s</string>
     <string name="weather_moon">Moon %1$d%% lit</string>
     <string name="weather_source">Open-Meteo.com · CC BY 4.0</string>
+    <string name="settings_open">Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_body">Olymp follows the headset\'s language unless you pick one here.</string>
+    <string name="settings_language_system">System</string>
+    <string name="settings_language_english" translatable="false">English</string>
+    <string name="settings_language_chinese" translatable="false">中文</string>
+    <string name="settings_tour">Tour</string>
+    <string name="settings_tour_body">A short walk through the mountains, the gestures and the tabs.</string>
+    <string name="settings_tour_replay">Replay tour</string>
+    <string name="settings_credits_body">Where the terrain, trails, weather, photos and scenes come from.</string>
+    <string name="tour_progress">%1$d of %2$d</string>
+    <string name="tour_next">Next</string>
+    <string name="tour_back">Back</string>
+    <string name="tour_skip">Skip tour</string>
+    <string name="tour_done">Start exploring</string>
+    <string name="tour_welcome_title">Welcome to Olymp</string>
+    <string name="tour_welcome_body">Famous mountain hikes in miniature, each with its trail, the weather on the mountain and its history.</string>
+    <string name="tour_countries_title">Pick a country</string>
+    <string name="tour_countries_body">Switch between Switzerland, China and Japan in the bar below the mountains.</string>
+    <string name="tour_carousel_title">Choose a mountain</string>
+    <string name="tour_carousel_body">Pinch and drag the ring to spin it. Pinch a mountain to bring it to the front, then pinch it again to explore its hike.</string>
+    <string name="tour_terrain_title">Turn and zoom</string>
+    <string name="tour_terrain_body">On a hike, pinch the terrain with one hand and drag to turn it. Pinch with both hands and pull them apart to zoom in.</string>
+    <string name="tour_tabs_title">Trail, weather and history</string>
+    <string name="tour_tabs_body">The tabs on the left switch the bar between the trail, the weather on the mountain and its history. On the right, choose terrain or satellite.</string>
+    <string name="tour_settings_title">Language and this tour</string>
+    <string name="tour_settings_body">The settings button in the bar below the mountains changes the language and replays this tour.</string>
 </resources>

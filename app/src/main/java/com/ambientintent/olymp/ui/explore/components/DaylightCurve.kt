@@ -16,7 +16,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
@@ -55,7 +54,7 @@ internal fun DaylightCurve(hike: Hike, nowMs: Long, hoursAhead: Int, label: Stri
             sun(hike.startLat, hike.startLon, Instant.ofEpochMilli(start + i * SAMPLE_MIN * 60_000L)).elevationDeg.toFloat()
         }
     }
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = uiLocale()
     val measurer = rememberTextMeasurer()
     val strong = PicoTheme.colorScheme.labelPrimary
     val faint = PicoTheme.colorScheme.labelTertiary

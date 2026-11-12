@@ -29,7 +29,6 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.Instant
 import kotlin.math.roundToInt
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -166,7 +165,7 @@ internal fun WeatherStrip(
 /** "Now", or the hour shown in the trailhead's time ("Sun 07:00"). */
 @Composable
 private fun whenLabel(time: Instant, zone: ZoneId, now: Boolean): String {
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = uiLocale()
     return if (now) stringResource(R.string.time_now) else ZonedDateTime.ofInstant(time, zone).format(DateTimeFormatter.ofPattern("EEE HH:mm", locale))
 }
 

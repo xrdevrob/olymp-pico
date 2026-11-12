@@ -78,6 +78,9 @@ import com.ambientintent.olymp.ui.theme.OlympButtons
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.ambientintent.olymp.ui.explore.components.SINK_MS
+import com.ambientintent.olymp.ui.settings.SettingsEvent
+import com.ambientintent.olymp.ui.settings.SettingsLayer
+import com.ambientintent.olymp.ui.settings.settingsViewModel
 
 // design-spec.json responsiveRules `compact-volume`.
 private const val COMPACT_MAX_WIDTH_DP = 880
@@ -101,7 +104,16 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
         vm.state.map { it.revealedPlace }.distinctUntilChanged().collect { if (it == null) PlaceStageSession.requestClose() }
     }
     // The 3D views read the latest state on their own ticks, not only when the UI recomposes.
-    ExploreContent(state = state, onEvent = vm::onEvent, modifier = modifier, live = { vm.state.value })
+    val settingsVm = settingsViewModel()
+    val settings by settingsVm.state.collectAsStateWithLifecycle()
+    ExploreContent(
+        state = state,
+        onEvent = vm::onEvent,
+        modifier = modifier,
+        live = { vm.state.value },
+        onOpenSettings = { settingsVm.onEvent(SettingsEvent.OpenSettings) },
+        overlay = { openCredits -> SettingsLayer(settings, settingsVm::onEvent, onOpenCredits = openCredits) },
+    )
 }
 
 @Composable
@@ -110,6 +122,9 @@ internal fun ExploreContent(
     onEvent: (ExploreEvent) -> Unit,
     modifier: Modifier = Modifier,
     live: () -> ExploreUiState = { state },
+    onOpenSettings: () -> Unit = {},
+    /** Settings and the tour, over the volume; given a way to open the credits. */
+    overlay: @Composable (openCredits: () -> Unit) -> Unit = {},
 ) {
     val preloader = rememberLandscapePreloader()
     var creditsOpen by remember { mutableStateOf(false) }
@@ -173,7 +188,7 @@ internal fun ExploreContent(
                 if (state.mode !is ExploreMode.Unavailable) {
                     VolumeBar {
                         when (val mode = state.mode) {
-                            ExploreMode.Carousel -> CarouselBarContent(state, onEvent, onOpenCredits = { creditsOpen = true })
+                            ExploreMode.Carousel -> CarouselBarContent(state, onEvent, onOpenSettings)
                             // One feature at a time, picked in the side tab bar.
                             is ExploreMode.Hike -> when (state.shownTab) {
                                 HikeTab.Trail -> HikeStrip(state, mode, compact, onEvent)
@@ -187,6 +202,7 @@ internal fun ExploreContent(
             }
         }
     }
+    overlay { creditsOpen = true }
     if (creditsOpen) {
         CreditsSheet(
             versionName = BuildConfig.VERSION_NAME,
@@ -199,7 +215,7 @@ internal fun ExploreContent(
 }
 
 @Composable
-private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit, onOpenCredits: () -> Unit) {
+private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit, onOpenSettings: () -> Unit) {
     val mountains = state.mountains
     if (mountains.isEmpty()) return
     val index = Math.floorMod(state.rotation, mountains.size)
@@ -207,7 +223,7 @@ private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) ->
         country = state.country,
         onSelectCountry = { onEvent(ExploreEvent.SelectCountry(it)) },
         mountain = mountains[index],
-        onOpenCredits = onOpenCredits,
+        onOpenSettings = onOpenSettings,
         summited = mountains[index].id in state.summited,
     )
 }
