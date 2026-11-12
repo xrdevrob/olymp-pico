@@ -1,0 +1,328 @@
+2164170 mark view model +1880ms
+2164226 mark explore screen composed +1936ms
+2164362 mark catalogue loaded in 188ms +2072ms
+2165214 stall 214ms after 'catalogue loaded in 188ms' +2924ms
+2165218 mark carousel matterhorn building +2928ms
+2166232 main late 16% worst 214ms stalls=1 recomposed: screen=2 carousel=1
+2167048 mark carousel matterhorn ring +4758ms
+2167063 mark carousel matterhorn pedestals +4773ms
+2168015 mark carousel matterhorn ready +5725ms
+2168232 main late 7% worst 37ms stalls=0 recomposed: 
+2169073 stall 75ms after 'carousel matterhorn ready' +6783ms
+2169075 mark carousel matterhorn first frame shown +6785ms
+2169076 mark carousel huangshan building +6786ms
+2169078 mark carousel huangshan ring +6788ms
+2169090 mark carousel huangshan pedestals +6800ms
+2169090 mark carousel fuji building +6800ms
+2169092 mark carousel fuji ring +6802ms
+2169105 mark carousel fuji pedestals +6815ms
+2169426 mark stage matterhorn +7136ms
+2170071 stall 73ms after 'stage matterhorn' +7781ms
+2170072 mark landscape matterhorn-hoernliweg building +7782ms
+2170235 main late 13% worst 75ms stalls=2 recomposed: carousel=3 map=1
+2171091 stall 89ms after 'landscape matterhorn-hoernliweg building' +8801ms
+2171092 carousel fps=25.8 tick mean 0.08ms worst 0.50ms 
+2171104 mark carousel huangshan ready +8814ms
+2171363 mark script RotateBy(steps=1) +9073ms
+2172065 stall 68ms after 'script RotateBy(steps=1)' +9775ms
+2172236 main late 12% worst 89ms stalls=2 recomposed: screen=1 carousel=3
+2172422 mark stage eiger +10132ms
+2173103 stall 104ms after 'stage eiger' +10813ms
+2173104 carousel fps=26.3 tick mean 0.28ms worst 2.42ms 
+2173105 mark landscape eiger-trail building +10815ms
+2173109 mark carousel fuji ready +10819ms
+2173109 mark landscape eiger-trail model +10819ms
+2173139 mark landscape eiger-trail heights +10849ms
+2173149 mark landscape eiger-trail pins +10859ms
+2173864 mark script RotateBy(steps=1) +11574ms
+2174090 stall 92ms after 'script RotateBy(steps=1)' +11800ms
+2174093 carousel fps=26.2 tick mean 0.05ms worst 0.92ms 
+2174098 mark landscape eiger-trail ready +11808ms
+2174237 main late 16% worst 104ms stalls=2 recomposed: map=1 screen=1 carousel=3
+2174442 mark stage pilatus +12152ms
+2175139 stall 142ms after 'stage pilatus' +12849ms
+2175140 carousel fps=25.5 tick mean 0.22ms worst 0.70ms 
+2175141 mark landscape pilatus-tomlishorn building +12851ms
+2175141 mark landscape pilatus-tomlishorn model +12851ms
+2175152 mark landscape pilatus-tomlishorn heights +12862ms
+2175155 mark landscape pilatus-tomlishorn pins +12865ms
+2175157 mark landscape pilatus-tomlishorn ready +12867ms
+2176056 stall 55ms after 'landscape pilatus-tomlishorn ready' +13766ms
+2176071 mark sink start +13781ms
+2176072 mark sink end +13782ms
+2176094 carousel fps=26.0 tick mean 0.03ms worst 0.06ms 
+2176095 carousel fps=26.5 tick mean 0.05ms worst 0.34ms 
+2176237 main late 14% worst 142ms stalls=2 recomposed: map=2
+2176365 mark script RotateBy(steps=1) +14075ms
+2177060 prepared 23 meshes in 1001ms
+2177117 stall 118ms after 'script RotateBy(steps=1)' +14827ms
+2177156 mark landscape pilatus-tomlishorn 32 story dots +14866ms
+2177157 carousel fps=26.3 tick mean 0.07ms worst 0.36ms 
+2177469 mark stage rigi +15179ms
+2178150 stall 150ms after 'stage rigi' +15860ms
+2178153 carousel fps=23.8 tick mean 0.03ms worst 0.07ms 
+2178153 carousel fps=23.8 tick mean 0.02ms worst 0.13ms 
+2178153 mark landscape rigi-kulm-kaltbad building +15863ms
+2178155 mark landscape rigi-kulm-kaltbad model +15865ms
+2178165 mark landscape rigi-kulm-kaltbad heights +15875ms
+2178168 mark landscape rigi-kulm-kaltbad pins +15878ms
+2178171 mark landscape rigi-kulm-kaltbad ready +15881ms
+2178241 main late 20% worst 150ms stalls=2 recomposed: screen=1 carousel=3 map=1
+2178865 mark script SelectCountry(country=China) +16575ms
+2179160 sample +159ms: AtomicInteger.<init>:84 < AtomicInt.<init>:23 < StateObjectImpl.<init>:29 < SnapshotMutableFloatStateImpl.<init>:126 < ParcelableSnapshotMutableFloatState.<init>:26 < SnapshotFloatState_androidKt.createSnapshotMutableFloatState:24 < PrimitiveSnapshotStateKt__SnapshotFloatStateKt.mutableFloatStateOf:58 < PrimitiveSnapshotStateKt.mutableFloatStateOf:1 < WindowWindowInsetsAnimationValues.<init>:64 < InsetsListener.<init>:213 < AndroidComposeView.<init>:580 < Wrapper_androidKt.setContent:70 < AbstractComposeView.ensureCompositionCreated:265 < AbstractComposeView.onAttachedToWindow:295 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewRootImpl.performTraversals:3729 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2179220 stall 220ms after 'script SelectCountry(country=China)' +16930ms
+2179221 mark country China +16931ms
+2179222 carousel fps=22.8 tick mean 0.17ms worst 0.60ms 
+2179571 mark stage huangshan +17281ms
+2179744 mark country China shown +17454ms
+2180094 stall 97ms after 'country China shown' +17804ms
+2180097 mark carousel huangshan first frame shown +17807ms
+2180097 mark landscape huangshan-front-mountain building +17807ms
+2180158 carousel fps=26.4 tick mean 0.04ms worst 0.59ms 
+2180158 carousel fps=26.4 tick mean 0.02ms worst 0.05ms 
+2180241 main late 20% worst 220ms stalls=2 recomposed: screen=1 carousel=3 map=1
+2181050 stall 50ms after 'landscape huangshan-front-mountain building' +18760ms
+2181052 mark landscape huangshan-front-mountain model +18762ms
+2181063 mark landscape huangshan-front-mountain heights +18773ms
+2181067 mark landscape huangshan-front-mountain pins +18777ms
+2181069 mark landscape huangshan-front-mountain ready +18779ms
+2181251 carousel fps=29.1 tick mean 0.11ms worst 0.61ms 
+2182045 mark landscape huangshan-front-mountain 13 story dots +19755ms
+2182050 mark sink start +19760ms
+2182050 mark sink end +19760ms
+2182192 carousel fps=27.5 tick mean 0.03ms worst 0.06ms 
+2182193 carousel fps=27.5 tick mean 0.02ms worst 0.05ms 
+2182245 main late 9% worst 50ms stalls=1 recomposed: map=1
+2182866 mark script SelectCountry(country=Japan) +20576ms
+2183070 prepared 23 meshes in 1024ms
+2183167 sample +168ms: HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:515 < ThreadedRenderer.draw:845 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2183172 stall 174ms after 'script SelectCountry(country=Japan)' +20881ms
+2183173 mark country Japan +20883ms
+2183254 carousel fps=25.0 tick mean 0.03ms worst 0.08ms 
+2183512 stall 72ms after 'country Japan' +21222ms
+2183563 mark stage fuji +21273ms
+2183696 mark country Japan shown +21406ms
+2184194 carousel fps=19.0 tick mean 0.88ms worst 16.48ms 
+2184196 carousel fps=19.0 tick mean 0.04ms worst 0.18ms 
+2184232 sample +207ms: ResourcesImpl$ThemeImpl.obtainStyledAttributes:1550 < Resources$Theme.obtainStyledAttributes:1712 < Context.obtainStyledAttributes:1146 < View.<init>:6007 < ViewGroup.<init>:719 < FrameLayout.<init>:99 < SpatialView.<init>:5 < SpatialView.<init>:4 < SpatialViewKt.SpatialView$lambda$16:126 < SpatialViewKt.$r8$lambda$RMkO6kKd_cDedUi-iE1UpcxnG9I:0 < SpatialViewKt$$ExternalSyntheticLambda7.invoke:0 < ViewFactoryHolder.<init>:329 < AndroidView_androidKt$createAndroidViewNodeFactory$1$1.invoke:261 < AndroidView_androidKt$createAndroidViewNodeFactory$1$1.invoke:260 < Operation$InsertNodeFixup.execute:732 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < FixupList.executeAndFlushAllPendingFixups:54 < Operation$InsertSlotsWithFixups.execute:683 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90 < CompositionImpl.applyChangesInLocked:1120 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384
+2184242 stall 242ms after 'country Japan shown' +21952ms
+2184244 mark carousel fuji first frame shown +21954ms
+2184244 mark landscape fuji-yoshida-trail building +21954ms
+2184247 main late 36% worst 242ms stalls=3 recomposed: screen=1 carousel=2 map=1
+2185163 stall 164ms after 'landscape fuji-yoshida-trail building' +22873ms
+2185169 mark landscape fuji-yoshida-trail model +22879ms
+2185184 mark landscape fuji-yoshida-trail heights +22894ms
+2185191 mark landscape fuji-yoshida-trail pins +22901ms
+2185197 mark landscape fuji-yoshida-trail ready +22907ms
+2185256 carousel fps=23.0 tick mean 0.06ms worst 0.22ms 
+2186072 stall 74ms after 'landscape fuji-yoshida-trail ready' +23782ms
+2186095 mark landscape fuji-yoshida-trail 31 story dots +23805ms
+2186101 mark sink start +23811ms
+2186101 mark sink end +23811ms
+2186223 carousel fps=27.6 tick mean 0.04ms worst 0.76ms 
+2186223 carousel fps=27.6 tick mean 0.07ms worst 0.72ms 
+2186249 main late 19% worst 164ms stalls=2 recomposed: map=1
+2186867 mark script SelectCountry(country=Switzerland) +24577ms
+2187156 prepared 23 meshes in 1060ms
+2187242 sample +243ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2187284 stall 285ms after 'script SelectCountry(country=Switzerland)' +24994ms
+2187285 carousel fps=20.2 tick mean 0.06ms worst 0.53ms 
+2187286 mark country Switzerland +24996ms
+2187636 mark stage matterhorn +25346ms
+2187798 mark country Switzerland shown +25508ms
+2188066 stall 66ms after 'country Switzerland shown' +25776ms
+2188069 mark landscape matterhorn-hoernliweg building +25779ms
+2188223 carousel fps=25.5 tick mean 0.02ms worst 0.10ms 
+2188223 carousel fps=25.5 tick mean 0.11ms worst 0.51ms 
+2188249 main late 22% worst 285ms stalls=2 recomposed: screen=1 carousel=2 map=1
+2189061 stall 62ms after 'landscape matterhorn-hoernliweg building' +26771ms
+2189318 carousel fps=31.0 tick mean 0.06ms worst 0.64ms 
+2190162 stall 162ms after 'landscape matterhorn-hoernliweg building' +27872ms
+2190168 mark landscape matterhorn-hoernliweg model +27878ms
+2190192 mark landscape matterhorn-hoernliweg heights +27902ms
+2190196 mark landscape matterhorn-hoernliweg pins +27906ms
+2190200 mark landscape matterhorn-hoernliweg ready +27910ms
+2190224 carousel fps=24.0 tick mean 0.02ms worst 0.05ms 
+2190224 carousel fps=24.0 tick mean 0.02ms worst 0.08ms 
+2190251 main late 15% worst 162ms stalls=2 recomposed: 
+2191075 mark sink start +28785ms
+2191075 mark sink end +28785ms
+2191084 mark landscape matterhorn-hoernliweg weather +28794ms
+2191335 carousel fps=21.8 tick mean 0.05ms worst 0.18ms 
+2191457 mark landscape matterhorn-hoernliweg 206 story dots +29167ms
+2192063 prepared 23 meshes in 991ms
+2192086 stall 89ms after 'landscape matterhorn-hoernliweg 206 story dots' +29796ms
+2192230 carousel fps=23.9 tick mean 0.02ms worst 0.06ms 
+2192230 carousel fps=23.9 tick mean 0.01ms worst 0.02ms 
+2192255 main late 19% worst 89ms stalls=1 recomposed: map=1
+2193107 map-matterhorn-hoernliweg fps=21.4 tick mean 0.54ms worst 3.65ms 
+2193129 stall 103ms after 'landscape matterhorn-hoernliweg 206 story dots' +30839ms
+2193380 carousel fps=24.9 tick mean 0.05ms worst 0.37ms 
+2194238 carousel fps=25.9 tick mean 0.02ms worst 0.03ms 
+2194238 carousel fps=25.9 tick mean 0.02ms worst 0.04ms 
+2194259 main late 13% worst 103ms stalls=1 recomposed: 
+2195049 stall 50ms after 'landscape matterhorn-hoernliweg 206 story dots' +32759ms
+2195076 mark landscape matterhorn-hoernliweg sky +32786ms
+2195112 map-matterhorn-hoernliweg fps=28.4 tick mean 0.25ms worst 0.71ms 
+2195410 carousel fps=26.6 tick mean 0.05ms worst 0.11ms 
+2196073 stall 74ms after 'landscape matterhorn-hoernliweg sky' +33783ms
+2196258 main late 11% worst 74ms stalls=2 recomposed: 
+2196267 carousel fps=26.1 tick mean 0.02ms worst 0.04ms 
+2196268 carousel fps=26.1 tick mean 0.02ms worst 0.09ms 
+2197118 map-matterhorn-hoernliweg fps=27.4 tick mean 0.29ms worst 0.71ms 
+2197445 carousel fps=26.5 tick mean 0.05ms worst 0.09ms 
+2198260 main late 8% worst 38ms stalls=0 recomposed: 
+2198290 carousel fps=27.2 tick mean 0.02ms worst 0.06ms 
+2198291 carousel fps=27.2 tick mean 0.02ms worst 0.06ms 
+2199092 stall 94ms after 'landscape matterhorn-hoernliweg sky' +36802ms
+2199128 map-matterhorn-hoernliweg fps=24.9 tick mean 0.29ms worst 0.88ms 
+2199449 carousel fps=26.4 tick mean 0.04ms worst 0.11ms 
+2200263 main late 11% worst 94ms stalls=1 recomposed: 
+2200339 carousel fps=26.4 tick mean 0.02ms worst 0.04ms 
+2200339 carousel fps=26.4 tick mean 0.01ms worst 0.04ms 
+2201170 map-matterhorn-hoernliweg fps=28.9 tick mean 0.28ms worst 1.42ms 
+2201476 carousel fps=26.6 tick mean 0.04ms worst 0.17ms 
+2202265 main late 6% worst 21ms stalls=0 recomposed: 
+2202355 carousel fps=26.8 tick mean 0.02ms worst 0.03ms 
+2202355 carousel fps=26.8 tick mean 0.01ms worst 0.02ms 
+2203211 map-matterhorn-hoernliweg fps=26.9 tick mean 0.29ms worst 0.76ms 
+2203514 carousel fps=27.0 tick mean 0.05ms worst 0.23ms 
+2204267 main late 5% worst 2ms stalls=0 recomposed: 
+2204357 carousel fps=27.0 tick mean 0.02ms worst 0.14ms 
+2204357 carousel fps=27.0 tick mean 0.02ms worst 0.09ms 
+2205255 map-matterhorn-hoernliweg fps=26.9 tick mean 0.27ms worst 0.76ms 
+2205556 carousel fps=26.9 tick mean 0.05ms worst 0.12ms 
+2206270 main late 4% worst 1ms stalls=0 recomposed: 
+2206360 carousel fps=27.0 tick mean 0.02ms worst 0.07ms 
+2206361 carousel fps=27.0 tick mean 0.02ms worst 0.06ms 
+2207264 map-matterhorn-hoernliweg fps=25.9 tick mean 0.36ms worst 1.56ms 
+2207563 carousel fps=25.9 tick mean 0.06ms worst 0.31ms 
+2208272 main late 5% worst 9ms stalls=0 recomposed: 
+2208409 carousel fps=25.9 tick mean 0.02ms worst 0.17ms 
+2208409 carousel fps=25.9 tick mean 0.02ms worst 0.05ms 
+2209309 map-matterhorn-hoernliweg fps=26.9 tick mean 0.29ms worst 0.73ms 
+2209612 carousel fps=26.8 tick mean 0.05ms worst 0.13ms 
+2210275 main late 5% worst 5ms stalls=0 recomposed: 
+2210453 carousel fps=25.0 tick mean 0.03ms worst 0.12ms 
+2210456 carousel fps=24.9 tick mean 0.08ms worst 2.58ms 
+2211358 map-matterhorn-hoernliweg fps=24.4 tick mean 0.37ms worst 1.77ms 
+2211661 carousel fps=24.9 tick mean 0.07ms worst 0.70ms 
+2212280 main late 4% worst 2ms stalls=0 recomposed: 
+2212457 carousel fps=26.9 tick mean 0.02ms worst 0.05ms 
+2212457 carousel fps=27.0 tick mean 0.02ms worst 0.04ms 
+2213408 map-matterhorn-hoernliweg fps=26.3 tick mean 0.29ms worst 0.61ms 
+2213664 carousel fps=27.0 tick mean 0.06ms worst 0.75ms 
+2214284 main late 5% worst 6ms stalls=0 recomposed: 
+2214507 carousel fps=25.8 tick mean 0.04ms worst 0.15ms 
+2214508 carousel fps=25.8 tick mean 0.02ms worst 0.07ms 
+2215431 map-matterhorn-hoernliweg fps=25.7 tick mean 0.55ms worst 2.29ms 
+2215714 carousel fps=25.4 tick mean 0.08ms worst 0.29ms 
+2216288 main late 6% worst 15ms stalls=0 recomposed: 
+2216556 carousel fps=25.9 tick mean 0.02ms worst 0.07ms 
+2216557 carousel fps=26.4 tick mean 0.03ms worst 0.13ms 
+2217454 map-matterhorn-hoernliweg fps=27.2 tick mean 0.30ms worst 0.90ms 
+2217718 carousel fps=35.9 tick mean 0.06ms worst 0.41ms 
+2218291 main late 11% worst 44ms stalls=0 recomposed: 
+2218559 carousel fps=64.4 tick mean 0.02ms worst 0.08ms 
+2218559 carousel fps=65.4 tick mean 0.02ms worst 0.14ms 
+2219465 map-matterhorn-hoernliweg fps=90.5 tick mean 0.25ms worst 1.35ms 
+2219734 carousel fps=88.8 tick mean 0.06ms worst 1.93ms 
+2220294 main late 12% worst 19ms stalls=0 recomposed: 
+2220564 carousel fps=69.8 tick mean 0.02ms worst 0.07ms 
+2220564 carousel fps=69.8 tick mean 0.02ms worst 0.17ms 
+2221465 map-matterhorn-hoernliweg fps=63.5 tick mean 0.27ms worst 1.63ms 
+2221747 carousel fps=64.6 tick mean 0.04ms worst 0.18ms 
+2222296 main late 6% worst 16ms stalls=0 recomposed: 
+2222402 stall 51ms after 'landscape matterhorn-hoernliweg sky' +60112ms
+2222569 carousel fps=60.3 tick mean 0.02ms worst 0.14ms 
+2222570 carousel fps=60.3 tick mean 0.01ms worst 0.09ms 
+2223481 map-matterhorn-hoernliweg fps=61.0 tick mean 0.33ms worst 13.42ms 
+2223748 carousel fps=63.4 tick mean 0.11ms worst 4.92ms 
+2224296 main late 13% worst 51ms stalls=1 recomposed: 
+2224582 carousel fps=61.1 tick mean 0.02ms worst 0.23ms 
+2224583 carousel fps=61.1 tick mean 0.01ms worst 0.07ms 
+2225121 mark stage pilatus +62831ms
+2225291 stall 159ms after 'stage pilatus' +63001ms
+2225292 mark landscape pilatus-tomlishorn building +63002ms
+2225371 mark landscape pilatus-tomlishorn model +63081ms
+2225385 mark landscape pilatus-tomlishorn heights +63095ms
+2225390 mark landscape pilatus-tomlishorn pins +63100ms
+2225393 mark landscape pilatus-tomlishorn ready +63103ms
+2225455 mark landscape pilatus-tomlishorn weather +63165ms
+2225471 mark landscape pilatus-tomlishorn sky +63181ms
+2225495 mark landscape pilatus-tomlishorn 32 story dots +63205ms
+2225499 mark sink start +63209ms
+2225499 mark sink end +63209ms
+2225523 stall 88ms after 'sink end' +63233ms
+2225541 prepared 23 meshes in 44ms
+2225616 mark explore requested pilatus +63326ms
+2225753 carousel fps=61.8 tick mean 0.20ms worst 0.98ms 
+2226301 main late 30% worst 159ms stalls=2 recomposed: screen=2 carousel=3 map=2
+2226598 carousel fps=65.5 tick mean 0.01ms worst 0.05ms 
+2226598 carousel fps=67.0 tick mean 0.01ms worst 0.05ms 
+2226827 mark explore front pilatus +64537ms
+2226829 mark rise start +64539ms
+2226940 stall 109ms after 'rise start' +64650ms
+2227550 map-pilatus-tomlishorn fps=95.4 tick mean 0.34ms worst 1.53ms 
+2227764 carousel fps=74.1 tick mean 0.12ms worst 0.75ms 
+2228305 main late 29% worst 109ms stalls=1 recomposed: screen=1 carousel=1 map=1
+2228444 mark rise end +66154ms
+2228614 carousel fps=69.5 tick mean 0.01ms worst 0.04ms 
+2228614 carousel fps=69.0 tick mean 0.01ms worst 0.03ms 
+2229566 map-pilatus-tomlishorn fps=67.0 tick mean 0.46ms worst 3.27ms 
+2229769 carousel fps=67.8 tick mean 0.04ms worst 0.49ms 
+2230306 main late 18% worst 44ms stalls=0 recomposed: 
+2230615 carousel fps=64.0 tick mean 0.01ms worst 0.08ms 
+2230615 carousel fps=64.0 tick mean 0.01ms worst 0.11ms 
+2231580 map-pilatus-tomlishorn fps=60.6 tick mean 0.25ms worst 1.66ms 
+2231781 carousel fps=60.2 tick mean 0.04ms worst 0.19ms 
+2232306 main late 5% worst 7ms stalls=0 recomposed: 
+2232630 carousel fps=60.0 tick mean 0.02ms worst 0.13ms 
+2232631 carousel fps=60.0 tick mean 0.01ms worst 0.08ms 
+2233597 map-pilatus-tomlishorn fps=60.0 tick mean 0.21ms worst 0.76ms 
+2233780 carousel fps=60.0 tick mean 0.03ms worst 0.14ms 
+2234310 main late 4% worst 1ms stalls=0 recomposed: 
+2234631 carousel fps=60.0 tick mean 0.01ms worst 0.06ms 
+2234631 carousel fps=60.0 tick mean 0.01ms worst 0.08ms 
+2235614 map-pilatus-tomlishorn fps=60.0 tick mean 0.17ms worst 0.66ms 
+2235796 carousel fps=60.0 tick mean 0.03ms worst 0.11ms 
+2236315 main late 4% worst 2ms stalls=0 recomposed: 
+2236647 carousel fps=60.0 tick mean 0.01ms worst 0.14ms 
+2236647 carousel fps=60.0 tick mean 0.01ms worst 0.23ms 
+2237630 map-pilatus-tomlishorn fps=60.0 tick mean 0.22ms worst 1.39ms 
+2237797 carousel fps=60.0 tick mean 0.04ms worst 0.39ms 
+2238314 main late 4% worst 3ms stalls=0 recomposed: 
+2238654 carousel fps=59.3 tick mean 0.01ms worst 0.03ms 
+2238654 carousel fps=59.3 tick mean 0.01ms worst 0.13ms 
+2239638 map-pilatus-tomlishorn fps=59.8 tick mean 0.24ms worst 0.89ms 
+2239731 stall 83ms after 'rise end' +77441ms
+2239808 stall 71ms after 'rise end' +77517ms
+2239808 carousel fps=59.2 tick mean 0.05ms worst 0.23ms 
+2240315 main late 21% worst 83ms stalls=2 recomposed: screen=1
+2240664 carousel fps=67.6 tick mean 0.01ms worst 0.11ms 
+2240664 carousel fps=67.7 tick mean 0.01ms worst 0.05ms 
+2241648 map-pilatus-tomlishorn fps=67.2 tick mean 2.49ms worst 44.97ms build=1x mean 285.9ms worst 285.9ms upload=19x mean 11.6ms worst 17.9ms buildCoarse=1x mean 107.2ms worst 107.2ms uploadCoarse=2x mean 22.1ms worst 40.5ms
+2241814 carousel fps=71.3 tick mean 0.04ms worst 0.70ms 
+2242317 main late 12% worst 20ms stalls=0 recomposed: 
+2242680 carousel fps=60.0 tick mean 0.01ms worst 0.07ms 
+2242680 carousel fps=60.0 tick mean 0.01ms worst 0.04ms 
+2243664 map-pilatus-tomlishorn fps=60.0 tick mean 0.42ms worst 1.03ms 
+2243867 carousel fps=57.5 tick mean 0.04ms worst 0.15ms 
+2243880 stall 98ms after 'rise end' +81590ms
+2244337 main late 11% worst 98ms stalls=1 recomposed: screen=1
+2244680 carousel fps=72.0 tick mean 0.02ms worst 0.32ms 
+2244681 carousel fps=71.5 tick mean 0.01ms worst 0.06ms 
+2244890 stall 70ms after 'rise end' +82600ms
+2245666 map-pilatus-tomlishorn fps=77.4 tick mean 0.44ms worst 8.56ms 
+2245867 carousel fps=80.0 tick mean 0.03ms worst 0.14ms 
+2246342 main late 16% worst 70ms stalls=1 recomposed: screen=2
+2246681 carousel fps=65.5 tick mean 0.01ms worst 0.09ms 
+2246682 carousel fps=66.0 tick mean 0.01ms worst 0.10ms 
+2247681 map-pilatus-tomlishorn fps=62.0 tick mean 3.53ms worst 15.41ms build=2x mean 251.4ms worst 251.4ms upload=38x mean 10.4ms worst 15.0ms
+2247877 carousel fps=61.2 tick mean 0.04ms worst 0.70ms 
+2248344 main late 24% worst 21ms stalls=0 recomposed: screen=2
+2248697 carousel fps=60.5 tick mean 0.01ms worst 0.10ms 
+2248697 carousel fps=60.5 tick mean 0.01ms worst 0.06ms 
+2249681 map-pilatus-tomlishorn fps=61.0 tick mean 2.10ms worst 18.98ms build=1x mean 289.5ms worst 289.5ms upload=19x mean 10.4ms worst 18.7ms
+2249881 carousel fps=60.9 tick mean 0.04ms worst 0.20ms 
+2250344 main late 11% worst 18ms stalls=0 recomposed: screen=1 carousel=3 map=1

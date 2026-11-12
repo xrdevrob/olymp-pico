@@ -1,0 +1,34 @@
+--------- beginning of main
+11-12 14:37:30.224 I/OlympPerf(29158): carousel fps=28.5 tick mean 0.38ms worst 2.05ms 
+11-12 14:37:31.225 I/OlympPerf(29158): carousel fps=29.0 tick mean 0.27ms worst 0.75ms 
+11-12 14:37:31.234 I/OlympPerf(29158): carousel fps=29.3 tick mean 0.41ms worst 1.85ms 
+11-12 14:37:32.235 I/OlympPerf(29158): carousel fps=27.3 tick mean 0.27ms worst 0.78ms 
+11-12 14:37:33.228 I/OlympPerf(29158): carousel fps=27.0 tick mean 0.21ms worst 0.59ms 
+11-12 14:37:33.238 I/OlympPerf(29158): carousel fps=26.9 tick mean 0.41ms worst 1.96ms 
+11-12 14:37:34.240 I/OlympPerf(29158): carousel fps=25.4 tick mean 0.33ms worst 1.48ms 
+11-12 14:37:35.236 I/OlympPerf(29158): carousel fps=24.4 tick mean 0.68ms worst 6.98ms 
+11-12 14:37:35.246 I/OlympPerf(29158): carousel fps=24.4 tick mean 0.42ms worst 1.39ms 
+11-12 14:37:36.248 I/OlympPerf(29158): carousel fps=23.9 tick mean 0.36ms worst 1.47ms 
+11-12 14:37:37.291 I/OlympPerf(29158): carousel fps=21.4 tick mean 0.26ms worst 0.68ms 
+11-12 14:37:37.293 I/OlympPerf(29158): carousel fps=21.5 tick mean 0.22ms worst 0.89ms 
+11-12 14:37:38.255 I/OlympPerf(29158): carousel fps=24.9 tick mean 0.19ms worst 0.61ms 
+11-12 14:37:39.331 I/OlympPerf(29158): carousel fps=29.9 tick mean 0.26ms worst 1.02ms 
+11-12 14:37:39.332 I/OlympPerf(29158): carousel fps=29.9 tick mean 0.22ms worst 0.57ms 
+11-12 14:37:40.324 I/OlympPerf(29158): carousel fps=23.2 tick mean 0.19ms worst 0.74ms 
+11-12 14:37:41.276 I/OlympPerf(29158): prepared 23 meshes in 975ms
+11-12 14:37:41.332 I/OlympPerf(29158): carousel fps=22.0 tick mean 0.31ms worst 0.62ms 
+11-12 14:37:41.332 I/OlympPerf(29158): carousel fps=22.0 tick mean 0.16ms worst 0.37ms 
+11-12 14:37:42.301 I/OlympPerf(29158): map-matterhorn-hoernliweg fps=25.0 tick mean 1.04ms worst 4.57ms 
+11-12 14:37:42.327 I/OlympPerf(29158): carousel fps=26.5 tick mean 0.16ms worst 0.35ms 
+11-12 14:37:43.404 I/OlympPerf(29158): carousel fps=23.2 tick mean 0.19ms worst 0.59ms 
+11-12 14:37:43.404 I/OlympPerf(29158): carousel fps=23.2 tick mean 0.14ms worst 0.76ms 
+11-12 14:37:44.308 I/OlympPerf(29158): map-matterhorn-hoernliweg fps=22.9 tick mean 1.32ms worst 2.36ms 
+11-12 14:37:44.374 I/OlympPerf(29158): carousel fps=22.5 tick mean 0.13ms worst 0.41ms 
+11-12 14:37:45.415 I/OlympPerf(29158): carousel fps=24.9 tick mean 0.15ms worst 0.31ms 
+11-12 14:37:45.416 I/OlympPerf(29158): carousel fps=24.9 tick mean 0.12ms worst 0.49ms 
+11-12 14:37:46.357 I/OlympPerf(29158): map-matterhorn-hoernliweg fps=23.9 tick mean 1.96ms worst 4.07ms 
+11-12 14:37:46.410 I/OlympPerf(29158): carousel fps=24.6 tick mean 0.15ms worst 0.68ms 
+11-12 14:37:48.211 I/OlympPerf(29158): carousel fps=12.5 tick mean 0.20ms worst 0.59ms 
+11-12 14:37:48.212 I/OlympPerf(29158): carousel fps=12.5 tick mean 0.16ms worst 0.57ms 
+11-12 14:37:48.378 I/OlympPerf(29158): map-matterhorn-hoernliweg fps=9.4 tick mean 3.81ms worst 18.95ms 
+11-12 14:37:48.432 I/OlympPerf(29158): carousel fps=9.9 tick mean 0.20ms worst 1.14ms 

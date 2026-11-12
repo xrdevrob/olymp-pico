@@ -160,6 +160,19 @@ private fun timelinePlaceId(index: Int) = "timeline-place-$index"
 private const val STORY_DOT_EVERY = 2
 private const val STORY_DOT_DIAMETER_M = 0.0045f
 private const val STORY_DOT_LIFT_M = 0.002f
+private const val DOTS_PER_FRAME = 24
+
+/** Everything [applyTransform] places the map's root, markers and dots from. */
+private data class MapPose(
+    val appear: Float,
+    val fit: Float,
+    val yawDeg: Float,
+    val entering: Boolean,
+    val storyAt: Pair<Int, Float>?,
+    val outsideVersion: Int,
+    val markers: Int,
+    val dots: Int,
+)
 
 /** A dot of the story's path: shown once the party has passed [at], or from [fromChapter] on. */
 private class StoryDot(val entity: Entity, val at: Float?, val fromChapter: Int)
@@ -228,8 +241,13 @@ private class LandscapeScene {
     var modelView: ZoomView? = null
     var modelShown: Entity? = null
     val points = HashMap<Entity, ModelPoint>()
-    /** Markers whose place is outside the zoomed disc. */
+    /** Markers whose place is outside the zoomed disc, and a count of its changes. */
     val outside = HashSet<Entity>()
+    var outsideVersion = 0
+    /** What [applyTransform] last placed, so a frame that changes nothing writes nothing. */
+    val poseGate = ChangeGate<MapPose>()
+    /** Some story dots show once the party has passed them (not only from a chapter on). */
+    var dotsByFraction = false
 
     val isZoomed get() = view.k > 1f
 
@@ -255,6 +273,9 @@ private class LandscapeScene {
 
     /** The miniature sun and moon, where they are in the trailhead's sky at the time shown. */
     var sky: SkyLayer? = null
+
+    /** Height of the volume's ceiling above the plate, in the map's frame (the weather and sky reach it). */
+    var ceiling = 1f
 
     /** Weather over the terrain, and the highest point of the terrain as shown (for [peakView]). */
     var weather: WeatherLayer? = null
@@ -304,7 +325,7 @@ private class LandscapeScene {
         val m = modelPosition(p, size)
         val h = heights
         val inDisc = h == null || !isZoomed || view.inside(m.x, m.z, size.x / 2f)
-        if (inDisc) outside -= entity else outside += entity
+        if (if (inDisc) outside.remove(entity) else outside.add(entity)) outsideVersion++
         entity.components[TransformComponent::class.java]?.setPosition(
             if (h != null && isZoomed) view.position(h, m.x, m.z) else m,
         )
@@ -367,6 +388,7 @@ internal fun TrailLandscape(
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
     val context = LocalContext.current
     val scene = remember(hike.id) { LandscapeScene().also { it.perf = PerfMeter("map-${hike.id}") } }
+    androidx.compose.runtime.SideEffect { PerfMarks.recomposed("map") }
     // The side the viewer looks from, so a sideways hand turns the map whichever side they stand at.
     val viewpoint by LocalVolumeViewPointManager.current.viewpoint
     scene.viewSide = viewpoint.value
@@ -435,10 +457,12 @@ internal fun TrailLandscape(
         SpatialView(
             modifier = Modifier.fillMaxSize(),
             initial = { content, attachments ->
+                PerfMarks.mark("landscape ${hike.id} building")
                 val model = runCatching { preloader.take(landscapeAsset) }.getOrElse {
                     onLoadFailed()
                     return@SpatialView
                 }
+                PerfMarks.mark("landscape ${hike.id} model")
                 // The view's local spatial origin is its centre, so its top-left-back corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
                 val fit = PLATE_FILL * min(2f * abs(corner.x) / size.x, 2f * abs(corner.z) / size.z)
@@ -469,23 +493,14 @@ internal fun TrailLandscape(
                     root.addChild(zoomed.entity)
                     scene.zoomed = zoomed
                 }
+                PerfMarks.mark("landscape ${hike.id} heights")
                 // Daylight: the light at the trailhead now, on the terrain and (below) the weather.
                 val daylight = DaylightTint(hike).also { it.update(AnimClock.now(), time(), force = true) }
                 daylight.track(model)
                 scene.daylight = daylight
-                // Weather over the terrain, in the map's frame up to the volume's ceiling; the wind blows
-                // from the west, as it mostly does over all three countries' mountains.
-                WeatherTemplates.load()?.let { templates ->
-                    templates.all.forEach { daylight.track(it, DaylightTint.WEATHER_LIFT) }
-                    val layer = WeatherLayer(templates, size.x / 2f, 2f * abs(corner.y) / fit, -hike.northZ, hike.northX, onCreated = { daylight.track(it, DaylightTint.WEATHER_LIFT) }, onDestroying = daylight::forget)
-                    root.addChild(layer.entity)
-                    scene.weather = layer
-                }
-                SkyTemplates.load()?.let { templates ->
-                    val sky = SkyLayer(templates, hike, size.x / 2f, 2f * abs(corner.y) / fit)
-                    root.addChild(sky.entity)
-                    scene.sky = sky
-                }
+                // The weather and the sky show once the terrain has risen, so they are added after it is
+                // ready (see below), up to the volume's ceiling in the map's frame.
+                scene.ceiling = 2f * abs(corner.y) / fit
                 hike.milestones.forEachIndexed { index, milestone ->
                     attachments.entity(waypointId(index))?.let {
                         root.addChild(scene.pin(it, milestone.model))
@@ -504,6 +519,7 @@ internal fun TrailLandscape(
                         scene.markers += it
                     }
                 }
+                PerfMarks.mark("landscape ${hike.id} pins")
                 // The hiker: a glossy blue ball hovering over the trail, pulsing, with a soft shadow below.
                 val hiker = Entity()
                 root.addChild(scene.pin(hiker, position() ?: hike.route.first()))
@@ -521,6 +537,7 @@ internal fun TrailLandscape(
                 applyTransform(scene)
                 readyAt = AnimClock.now()
                 ready = true
+                PerfMarks.mark("landscape ${hike.id} ready")
             },
             attachments = {
                 var waypointNumber = 0
@@ -599,12 +616,35 @@ internal fun TrailLandscape(
         )
     }
 
+    // Weather over the terrain and the sun and moon over it, added once the map is up: they show only
+    // once it has risen, and their models (shared by every hike, see SharedModels) need not hold up
+    // the rise. The wind blows from the west, as it mostly does over all three countries' mountains.
+    LaunchedEffect(ready) {
+        val root = scene.root
+        val daylight = scene.daylight
+        if (!ready || root == null || daylight == null) return@LaunchedEffect
+        SharedModels.weather()?.let { templates ->
+            templates.all.forEach { daylight.track(it, DaylightTint.WEATHER_LIFT) }
+            val layer = WeatherLayer(templates, scene.size.x / 2f, scene.ceiling, -hike.northZ, hike.northX, onCreated = { daylight.track(it, DaylightTint.WEATHER_LIFT) }, onDestroying = daylight::forget)
+            root.addChild(layer.entity)
+            scene.weather = layer
+        }
+        PerfMarks.mark("landscape ${hike.id} weather")
+        SharedModels.sky()?.let { templates ->
+            val sky = SkyLayer(templates, hike, scene.size.x / 2f, scene.ceiling)
+            root.addChild(sky.entity)
+            scene.sky = sky
+        }
+        PerfMarks.mark("landscape ${hike.id} sky")
+    }
+
     // Story mode's path dots, made once the map is up (only hikes with a story have them).
     LaunchedEffect(ready) {
         val story = hike.story
         val root = scene.root
         if (!ready || story == null || root == null) return@LaunchedEffect
-        suspend fun template(name: String) = runCatching { Entity.loadSuspend(uriString = "asset://models/$name.glb") }.getOrNull()
+        suspend fun template(name: String) = SharedModels.template("models/$name.glb").await()
+        SharedModels.warm("models/story-dot.glb", "models/story-dot-loss.glb", "models/story-dot-route.glb")
         val path = template("story-dot") ?: return@LaunchedEffect
         val loss = template("story-dot-loss") ?: path
         val climb = template("story-dot-route") ?: path
@@ -621,14 +661,32 @@ internal fun TrailLandscape(
             root.addChild(scene.pin(holder, p))
             scene.storyDots += StoryDot(holder, at, fromChapter)
         }
+        // A timeline has up to 200 dots: made a few a frame (all at once stalled the main thread for
+        // up to 650 ms in the emulator, as the map rose).
+        var made = 0
+        suspend fun paced() {
+            if (++made % DOTS_PER_FRAME == 0) scene.frames.next()
+        }
         // A timeline's party only moves the view from place to place: no path behind it, only its routes.
         val last = story.route.lastIndex.coerceAtLeast(1)
-        if (!story.timeline) story.route.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(path, p, i / last.toFloat(), 0) }
+        if (!story.timeline) story.route.forEachIndexed { i, p ->
+            if (i % STORY_DOT_EVERY == 0) {
+                dot(path, p, i / last.toFloat(), 0)
+                paced()
+            }
+        }
         story.lines.forEach { line ->
             val template = if (line.loss) loss else climb
-            line.model.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(template, p, null, line.fromChapter) }
+            line.model.forEachIndexed { i, p ->
+                if (i % STORY_DOT_EVERY == 0) {
+                    dot(template, p, null, line.fromChapter)
+                    paced()
+                }
+            }
         }
+        scene.dotsByFraction = scene.storyDots.any { it.at != null }
         applyTransform(scene)
+        PerfMarks.mark("landscape ${hike.id} ${scene.storyDots.size} story dots")
     }
 
     // Rise while [visible], sink when it turns false. It is polled on a timer, not taken from
@@ -763,6 +821,7 @@ internal fun TrailLandscape(
         onDispose {
             scene.frames.close()
             scene.root?.destroy(true)
+            scene.zoomed?.close()
         }
     }
 }
@@ -779,11 +838,13 @@ private suspend fun riseOrSink(visible: Boolean, scene: LandscapeScene, appear: 
         scene.appear = FLAT
         animDelay((readyAt + HANDOVER_HOLD_MS - AnimClock.now()).coerceAtLeast(0L))
     }
+    PerfMarks.mark(if (visible) "rise start" else "sink start")
     appear.tweenOnTimer(
         target = if (visible) 1f else 0f,
         durationMs = if (visible) RISE_MS else SINK_MS,
         easing = if (visible) EaseInOutCubic else EaseInCubic,
     ) { scene.appear = it }
+    PerfMarks.mark(if (visible) "rise end" else "sink end")
 }
 
 /**
@@ -795,6 +856,12 @@ private fun applyTransform(scene: LandscapeScene) {
     val root = scene.root ?: return
     val a = scene.appear
     val s = scene.fit
+    // Every write is a call into the scene (a timeline's map has up to 200 dots): skip the frame when
+    // nothing it places has changed, as most frames at rest.
+    val story = scene.storyAt
+    // A timeline's dots show by chapter: the party moving along within one changes nothing here.
+    val storyKey = if (scene.dotsByFraction) story else story?.let { it.first to 0f }
+    if (!scene.poseGate.changed(MapPose(a, s, scene.yawDeg, scene.entering, storyKey, scene.outsideVersion, scene.markers.size, scene.storyDots.size))) return
     val sy = s * a.coerceAtLeast(MIN_MARKER_SCALE)
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, sy, s))
@@ -819,7 +886,6 @@ private fun applyTransform(scene: LandscapeScene) {
         }
     }
     // Story dots: the path behind the party, and lines from their chapter on; none in the trail view.
-    val story = scene.storyAt
     scene.storyDots.forEach { dot ->
         val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f } ?: (story.first >= dot.fromChapter))
         dot.entity.enabled = markersOn && passed && dot.entity !in scene.outside
@@ -839,7 +905,8 @@ private fun northUpYawDeg(hike: Hike): Float =
  * The parts are 1-unit spheres (tools/build_stage.py) sized here.
  */
 private suspend fun buildHiker(hiker: Entity, scene: LandscapeScene) {
-    suspend fun part(name: String): Entity? = runCatching { Entity.loadSuspend(uriString = "asset://models/$name.glb") }.getOrNull()
+    suspend fun part(name: String): Entity? = SharedModels.copy("models/$name.glb")
+    SharedModels.warm("models/hiker-shadow.glb", "models/hiker-halo.glb", "models/hiker-core.glb")
     val d = HIKER_DIAMETER_M
     part("hiker-shadow")?.let { shadow ->
         shadow.components[TransformComponent::class.java]?.apply {

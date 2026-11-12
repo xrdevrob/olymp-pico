@@ -14,6 +14,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.async
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -104,6 +106,13 @@ private class RingMotion(var position: Float) {
     }
 }
 
+/** What a carousel frame places its entities from; [Hidden] for any switched-off frame. */
+private data class CarouselPose(val visual: Float, val fade: Float, val explore: Float, val items: Int) {
+    companion object {
+        val Hidden = CarouselPose(0f, 0f, 1f, -1)
+    }
+}
+
 /** One mountain on the ring: the item carries position and opacity, its children the pedestal and puck. */
 private class Item(val item: Entity, val pedestal: Entity, val puckHolder: Entity) {
     /** The pedestal's two looks; one is switched on (see [MountainCarousel]'s summited). */
@@ -152,6 +161,8 @@ internal fun MountainCarousel(
     onRotateBy: (Int) -> Unit,
     /** Ids of summited mountains (the summit passport): their pedestals are gold. */
     summited: Set<String> = emptySet(),
+    /** Called once its models are loaded and placed. */
+    onReady: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -159,7 +170,9 @@ internal fun MountainCarousel(
     val scene = remember { CarouselScene() }
     val motion = remember { RingMotion(rotation.toFloat()) }
     val perf = remember { PerfMeter("carousel") }
+    androidx.compose.runtime.SideEffect { PerfMarks.recomposed("carousel") }
     val frames = remember { ViewFrames() }
+    val loads = rememberCoroutineScope()
     DisposableEffect(frames) { onDispose { frames.close() } }
     var ready by remember { mutableStateOf(false) }
     val description = stringResource(R.string.carousel_accessibility)
@@ -174,13 +187,25 @@ internal fun MountainCarousel(
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
+        var firstShown = false
+        val posed = ChangeGate<CarouselPose>()
         while (true) {
             frames.next()
             perf.frame {
                 val now = AnimClock.now()
                 motion.step(currentRotation.toFloat(), ((now - last) / 1000f).coerceAtMost(0.05f))
                 last = now
-                apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
+                // Three carousels (one per country) stay composed and step every frame, under the hike
+                // view too; one at rest, or hidden, writes nothing.
+                val fade = fadeNow()
+                val explore = exploreNow()
+                val hidden = fade <= HIDDEN_BELOW || explore >= 1f
+                val pose = if (hidden) CarouselPose.Hidden else CarouselPose(motion.position, fade, explore, scene.items.size)
+                if (posed.changed(pose)) apply(scene, layout, motion.position, currentRotation, fade, explore)
+                if (!firstShown && fadeNow() > 0.01f) {
+                    firstShown = true
+                    PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} first frame shown")
+                }
             }
         }
     }
@@ -250,7 +275,14 @@ internal fun MountainCarousel(
         SpatialView(
             modifier = Modifier.fillMaxSize(),
             initial = { content, _ ->
+                PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} building")
                 frames.attach(content)
+                // Every model starts loading at once: one after another, the five pucks alone took
+                // about five seconds in the emulator before the first carousel showed.
+                SharedModels.warm(RING_ASSET, PEDESTAL_ASSET, PEDESTAL_SUMMITED_ASSET)
+                val puckLoads = mountains.map { m ->
+                    m.hike?.style(mapStyle)?.puckAsset?.let { asset -> loads.async { asset to loadModel(asset) } }
+                }
                 // The view's local origin is its centre; its corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
                 scene.plate = PLATE_FILL * 2f * min(abs(corner.x), abs(corner.z))
@@ -264,7 +296,7 @@ internal fun MountainCarousel(
 
                 val group = Entity().apply { components.set(OpacityControllerComponent(0f)) }
                 content.addEntity(group)
-                val ring = Entity.loadSuspend("asset://$RING_ASSET").apply {
+                val ring = (SharedModels.copy(RING_ASSET) ?: return@SpatialView).apply {
                     components.set(OpacityControllerComponent(1f))
                     components[TransformComponent::class.java]?.apply {
                         setScaleVector(Vector3(2 * ringOuter, 2 * ringOuter, 2 * ringOuter))
@@ -272,6 +304,7 @@ internal fun MountainCarousel(
                     }
                 }
                 group.addChild(ring)
+                PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} ring")
                 // Flat, at the floor, so the items' own boxes above it still take taps first.
                 val pad = Entity().apply {
                     components.set(InteractableComponent())
@@ -282,8 +315,9 @@ internal fun MountainCarousel(
                 }
                 group.addChild(pad)
                 scene.pad = pad
-                val pedestalModel = Entity.loadSuspend("asset://$PEDESTAL_ASSET")
-                val goldModel = Entity.loadSuspend("asset://$PEDESTAL_SUMMITED_ASSET")
+                // Shared templates (every country's carousel clones the same two).
+                val pedestalModel = SharedModels.template(PEDESTAL_ASSET).await()
+                val goldModel = SharedModels.template(PEDESTAL_SUMMITED_ASSET).await()
                 scene.items = mountains.map {
                     val item = Entity().apply {
                         components.set(OpacityControllerComponent(1f))
@@ -300,10 +334,11 @@ internal fun MountainCarousel(
                     group.addChild(item)
                     Item(item, pedestal, holder).also { it.glass = glass; it.gold = gold }
                 }
+                PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} pedestals")
                 scene.items.forEachIndexed { i, item ->
                     mountains[i].hike?.let { hike ->
                         item.puckDiameterM = hike.puckSizeM[0]
-                        setPuck(item, hike.style(mapStyle).puckAsset)
+                        puckLoads[i]?.await()?.let { (asset, model) -> model?.let { setPuck(item, asset, it) } }
                         // Tap and drag target: a box around pedestal and puck, in item units (metres).
                         val h = scene.pedestal * PEDESTAL_HEIGHT_RATIO + scene.puck * hike.puckSizeM[1] / hike.puckSizeM[0]
                         item.item.components.set(
@@ -315,6 +350,8 @@ internal fun MountainCarousel(
                 scene.ring = ring
                 apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
                 ready = true
+                onReady()
+                PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} ready")
             },
         )
 
@@ -335,8 +372,13 @@ internal fun MountainCarousel(
     }
 }
 
+private suspend fun loadModel(asset: String): Entity? = runCatching { Entity.loadSuspend("asset://$asset") }.getOrNull()
+
 private suspend fun setPuck(item: Item, asset: String) {
-    val model: Entity = runCatching { Entity.loadSuspend("asset://$asset") }.getOrNull() ?: return
+    setPuck(item, asset, loadModel(asset) ?: return)
+}
+
+private fun setPuck(item: Item, asset: String, model: Entity) {
     item.puck?.let { item.puckHolder.removeChild(it); it.destroy(true) }
     item.puckHolder.addChild(model)
     item.puck = model

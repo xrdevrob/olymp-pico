@@ -1,0 +1,282 @@
+1183094 mark view model +605ms
+1183123 mark explore screen composed +634ms
+1183261 mark catalogue loaded in 164ms +772ms
+1184161 stall 160ms after 'catalogue loaded in 164ms' +1672ms
+1184166 mark carousel matterhorn building +1676ms
+1185082 stall 82ms after 'carousel matterhorn building' +2593ms
+1185127 main late 16% worst 160ms stalls=2 recomposed: screen=2 carousel=1
+1186046 mark carousel matterhorn ring +3557ms
+1186062 mark carousel matterhorn pedestals +3573ms
+1187017 mark carousel matterhorn ready +4528ms
+1187132 main late 7% worst 34ms stalls=0 recomposed: 
+1188028 mark carousel matterhorn first frame shown +5539ms
+1188030 mark carousel huangshan building +5541ms
+1188032 mark carousel huangshan ring +5543ms
+1188045 mark carousel huangshan pedestals +5556ms
+1188045 mark carousel fuji building +5556ms
+1188047 mark carousel fuji ring +5558ms
+1188055 mark carousel fuji pedestals +5566ms
+1188379 mark stage matterhorn +5890ms
+1189048 mark landscape matterhorn-hoernliweg building +6559ms
+1189136 main late 10% worst 49ms stalls=0 recomposed: carousel=3 map=1
+1190072 stall 73ms after 'landscape matterhorn-hoernliweg building' +7583ms
+1190072 carousel fps=24.5 tick mean 0.09ms worst 0.84ms 
+1190078 mark carousel huangshan ready +7589ms
+1190263 mark script ExploreFront +7774ms
+1191166 sample +165ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1191173 stall 174ms after 'script ExploreFront' +8684ms
+1191174 main late 17% worst 174ms stalls=2 recomposed: screen=1 carousel=2 map=1
+1191184 mark carousel fuji ready +8695ms
+1191185 mark landscape matterhorn-hoernliweg model +8696ms
+1191211 mark landscape matterhorn-hoernliweg heights +8722ms
+1191222 mark landscape matterhorn-hoernliweg pins +8733ms
+1192111 stall 114ms after 'landscape matterhorn-hoernliweg pins' +9622ms
+1192114 carousel fps=23.0 tick mean 0.14ms worst 0.75ms 
+1192120 mark landscape matterhorn-hoernliweg ready +9631ms
+1193086 stall 85ms after 'landscape matterhorn-hoernliweg ready' +10597ms
+1193177 main late 15% worst 114ms stalls=2 recomposed: carousel=1 map=1
+1193179 carousel fps=28.5 tick mean 0.03ms worst 0.35ms 
+1193321 mark rise start +10832ms
+1194096 prepared 23 meshes in 1005ms
+1194124 stall 124ms after 'rise start' +11635ms
+1194127 carousel fps=26.3 tick mean 0.03ms worst 0.07ms 
+1194127 carousel fps=26.3 tick mean 0.04ms worst 0.38ms 
+1194547 mark landscape matterhorn-hoernliweg 206 story dots +12058ms
+1194928 mark rise end +12439ms
+1195076 stall 79ms after 'rise end' +12587ms
+1195090 map-matterhorn-hoernliweg fps=23.0 tick mean 1.08ms worst 2.69ms 
+1195179 main late 20% worst 124ms stalls=2 recomposed: 
+1195221 carousel fps=22.5 tick mean 0.02ms worst 0.03ms 
+1196073 stall 76ms after 'rise end' +13584ms
+1196134 carousel fps=24.9 tick mean 0.05ms worst 0.13ms 
+1196134 carousel fps=24.9 tick mean 0.02ms worst 0.05ms 
+1197109 stall 110ms after 'rise end' +14620ms
+1197111 map-matterhorn-hoernliweg fps=25.7 tick mean 0.22ms worst 0.48ms 
+1197181 main late 14% worst 110ms stalls=2 recomposed: 
+1197230 carousel fps=25.4 tick mean 0.02ms worst 0.05ms 
+1198140 carousel fps=26.9 tick mean 0.05ms worst 0.10ms 
+1198140 carousel fps=26.9 tick mean 0.02ms worst 0.10ms 
+1199120 map-matterhorn-hoernliweg fps=28.9 tick mean 0.47ms worst 14.35ms 
+1199181 main late 7% worst 44ms stalls=0 recomposed: 
+1199233 carousel fps=27.5 tick mean 0.02ms worst 0.06ms 
+1200058 stall 58ms after 'rise end' +17569ms
+1200140 carousel fps=27.0 tick mean 0.04ms worst 0.11ms 
+1200142 carousel fps=27.0 tick mean 0.02ms worst 0.05ms 
+1201130 map-matterhorn-hoernliweg fps=26.9 tick mean 0.25ms worst 0.65ms 
+1201184 main late 9% worst 58ms stalls=1 recomposed: 
+1201253 carousel fps=27.2 tick mean 0.02ms worst 0.05ms 
+1202187 carousel fps=27.8 tick mean 0.05ms worst 0.16ms 
+1202188 carousel fps=27.9 tick mean 0.02ms worst 0.03ms 
+1203157 map-matterhorn-hoernliweg fps=27.6 tick mean 0.22ms worst 0.44ms 
+1203186 main late 5% worst 33ms stalls=0 recomposed: 
+1203257 carousel fps=27.5 tick mean 0.02ms worst 0.11ms 
+1204203 carousel fps=26.8 tick mean 0.08ms worst 0.79ms 
+1204204 carousel fps=26.8 tick mean 0.02ms worst 0.06ms 
+1205188 main late 5% worst 4ms stalls=0 recomposed: 
+1205208 map-matterhorn-hoernliweg fps=26.3 tick mean 0.32ms worst 1.21ms 
+1205258 carousel fps=26.5 tick mean 0.03ms worst 0.14ms 
+1206204 carousel fps=27.0 tick mean 0.06ms worst 0.15ms 
+1206205 carousel fps=27.0 tick mean 0.02ms worst 0.06ms 
+1207191 main late 4% worst 2ms stalls=0 recomposed: 
+1207256 map-matterhorn-hoernliweg fps=26.9 tick mean 0.25ms worst 0.42ms 
+1207305 carousel fps=26.9 tick mean 0.02ms worst 0.05ms 
+1208254 carousel fps=26.8 tick mean 0.05ms worst 0.24ms 
+1208255 carousel fps=26.8 tick mean 0.02ms worst 0.03ms 
+1209050 mark landscape matterhorn-hoernliweg weather +26561ms
+1209195 main late 5% worst 11ms stalls=0 recomposed: 
+1209262 map-matterhorn-hoernliweg fps=26.4 tick mean 0.29ms worst 1.13ms 
+1209311 carousel fps=26.4 tick mean 0.02ms worst 0.06ms 
+1210306 carousel fps=26.3 tick mean 0.07ms worst 0.31ms 
+1210306 carousel fps=26.3 tick mean 0.02ms worst 0.05ms 
+1211058 mark landscape matterhorn-hoernliweg sky +28569ms
+1211195 main late 7% worst 20ms stalls=0 recomposed: 
+1211311 map-matterhorn-hoernliweg fps=25.9 tick mean 0.35ms worst 0.89ms 
+1211362 carousel fps=26.3 tick mean 0.02ms worst 0.09ms 
+1212309 carousel fps=26.5 tick mean 0.04ms worst 0.08ms 
+1212310 carousel fps=26.5 tick mean 0.02ms worst 0.06ms 
+1213198 main late 4% worst 3ms stalls=0 recomposed: 
+1213359 map-matterhorn-hoernliweg fps=26.8 tick mean 0.34ms worst 1.08ms 
+1213407 carousel fps=26.9 tick mean 0.02ms worst 0.06ms 
+1214265 mark script StoryGoTo(chapter=3) +31776ms
+1214358 carousel fps=26.8 tick mean 0.06ms worst 0.37ms 
+1214359 carousel fps=26.8 tick mean 0.02ms worst 0.04ms 
+1215124 stall 123ms after 'script StoryGoTo(chapter=3)' +32635ms
+1215199 main late 11% worst 123ms stalls=1 recomposed: screen=1
+1215382 map-matterhorn-hoernliweg fps=26.2 tick mean 0.39ms worst 4.09ms 
+1215430 carousel fps=26.2 tick mean 0.02ms worst 0.04ms 
+1216064 stall 64ms after 'script StoryGoTo(chapter=3)' +33575ms
+1216373 carousel fps=26.3 tick mean 0.04ms worst 0.10ms 
+1216374 carousel fps=26.3 tick mean 0.01ms worst 0.03ms 
+1217199 main late 10% worst 64ms stalls=1 recomposed: 
+1217422 map-matterhorn-hoernliweg fps=26.5 tick mean 0.32ms worst 0.89ms 
+1217472 carousel fps=26.4 tick mean 0.02ms worst 0.04ms 
+1218408 carousel fps=26.5 tick mean 0.04ms worst 0.09ms 
+1218409 carousel fps=26.5 tick mean 0.02ms worst 0.05ms 
+1219202 main late 5% worst 6ms stalls=0 recomposed: 
+1219460 map-matterhorn-hoernliweg fps=27.0 tick mean 0.32ms worst 0.67ms 
+1219509 carousel fps=27.0 tick mean 0.02ms worst 0.07ms 
+1220266 mark script StoryGoTo(chapter=8) +37777ms
+1220455 carousel fps=26.9 tick mean 0.04ms worst 0.10ms 
+1220456 carousel fps=26.9 tick mean 0.02ms worst 0.10ms 
+1221126 stall 129ms after 'script StoryGoTo(chapter=8)' +38637ms
+1221205 main late 11% worst 129ms stalls=1 recomposed: screen=1
+1221490 map-matterhorn-hoernliweg fps=26.1 tick mean 0.41ms worst 4.90ms 
+1221540 carousel fps=26.1 tick mean 0.02ms worst 0.06ms 
+1222058 stall 60ms after 'script StoryGoTo(chapter=8)' +39569ms
+1222466 carousel fps=26.4 tick mean 0.05ms worst 0.10ms 
+1222466 carousel fps=26.4 tick mean 0.01ms worst 0.04ms 
+1223206 main late 9% worst 60ms stalls=1 recomposed: 
+1223505 map-matterhorn-hoernliweg fps=26.8 tick mean 0.33ms worst 0.71ms 
+1223555 carousel fps=27.3 tick mean 0.02ms worst 0.03ms 
+1224511 carousel fps=26.9 tick mean 0.05ms worst 0.10ms 
+1224512 carousel fps=26.9 tick mean 0.02ms worst 0.08ms 
+1225207 main late 6% worst 9ms stalls=0 recomposed: 
+1225531 map-matterhorn-hoernliweg fps=25.7 tick mean 0.52ms worst 2.60ms 
+1225576 carousel fps=26.2 tick mean 0.04ms worst 0.59ms 
+1226267 mark script StoryGoTo(chapter=12) +43778ms
+1226559 carousel fps=25.9 tick mean 0.08ms worst 0.27ms 
+1226560 carousel fps=25.9 tick mean 0.03ms worst 0.14ms 
+1227172 stall 173ms after 'script StoryGoTo(chapter=12)' +44683ms
+1227208 main late 15% worst 173ms stalls=1 recomposed: screen=1
+1227530 map-matterhorn-hoernliweg fps=25.5 tick mean 0.51ms worst 4.45ms 
+1227580 carousel fps=25.4 tick mean 0.03ms worst 0.16ms 
+1228077 stall 77ms after 'script StoryGoTo(chapter=12)' +45588ms
+1228592 carousel fps=25.6 tick mean 0.04ms worst 0.11ms 
+1228592 carousel fps=25.6 tick mean 0.02ms worst 0.07ms 
+1229209 main late 10% worst 77ms stalls=1 recomposed: 
+1229538 map-matterhorn-hoernliweg fps=26.4 tick mean 0.32ms worst 1.81ms 
+1229587 carousel fps=26.4 tick mean 0.02ms worst 0.06ms 
+1230615 carousel fps=26.7 tick mean 0.05ms worst 0.16ms 
+1230615 carousel fps=26.7 tick mean 0.02ms worst 0.06ms 
+1231211 main late 5% worst 3ms stalls=0 recomposed: 
+1231563 map-matterhorn-hoernliweg fps=27.2 tick mean 0.35ms worst 0.70ms 
+1231613 carousel fps=27.2 tick mean 0.02ms worst 0.05ms 
+1232269 mark script ExitStory +49780ms
+1232663 carousel fps=26.9 tick mean 0.04ms worst 0.09ms 
+1232663 carousel fps=26.9 tick mean 0.01ms worst 0.04ms 
+1233150 sample +152ms: ArrayList$Itr.next:1064 < ElevationProfileKt.ElevationProfile$lambda$16$lambda$15$y$11:157 < ElevationProfileKt.ElevationProfile$lambda$16$lambda$15:84 < ElevationProfileKt.$r8$lambda$W7_MNPopgmTFCueW75KKqLvxBK4:0 < ElevationProfileKt$$ExternalSyntheticLambda1.invoke:0 < DrawBackgroundModifier.draw:126 < LayoutNodeDrawScope.drawDirect-eZhPAX0$ui:132 < LayoutNodeDrawScope.draw-eZhPAX0$ui:119 < NodeCoordinator.drawContainedDrawModifiers:610 < NodeCoordinator.draw:599 < LayoutModifierNodeCoordinator.performDraw:314 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutModifierNodeCoordinator.performDraw:314 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutNode.draw$ui:1079 < InnerNodeCoordinator.performDraw:221 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutNode.draw$ui:1079 < InnerNodeCoordinator.performDraw:221 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutModifierNodeCoordinator.performDraw:314 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutModifierNodeCoordinator.performDraw:314 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutNode.draw$ui:1079 < InnerNodeCoordinator.performDraw:221 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.access$drawContainedDrawModifiers:75 < NodeCoordinator$drawBlock$drawBlockCallToDrawModifiers$1.invoke:633 < NodeCoordinator$drawBlock$drawBlockCallToDrawModifiers$1.invoke:632 < SnapshotStateObserver.observeReads:728 < NodeCoordinator$drawBlock$1.invoke:1843 < NodeCoordinator$drawBlock$1.invoke:635 < GraphicsLayerOwnerLayer$recordLambda$1.invoke:316
+1233156 stall 159ms after 'script ExitStory' +50667ms
+1233215 main late 14% worst 159ms stalls=1 recomposed: screen=1
+1233606 map-matterhorn-hoernliweg fps=25.0 tick mean 1.82ms worst 25.08ms build=1x mean 292.0ms worst 292.0ms upload=3x mean 12.3ms worst 13.8ms buildCoarse=1x mean 77.0ms worst 77.0ms uploadCoarse=2x mean 12.3ms worst 22.4ms
+1233669 carousel fps=25.3 tick mean 0.01ms worst 0.03ms 
+1234693 carousel fps=22.2 tick mean 0.03ms worst 0.11ms 
+1234693 carousel fps=22.2 tick mean 0.01ms worst 0.03ms 
+1235217 main late 13% worst 28ms stalls=0 recomposed: 
+1235612 map-matterhorn-hoernliweg fps=22.4 tick mean 4.47ms worst 15.63ms upload=16x mean 10.8ms worst 15.0ms
+1235715 carousel fps=23.5 tick mean 0.01ms worst 0.05ms 
+1236711 carousel fps=26.8 tick mean 0.04ms worst 0.13ms 
+1236712 carousel fps=26.8 tick mean 0.01ms worst 0.05ms 
+1237219 main late 4% worst 2ms stalls=0 recomposed: 
+1237615 map-matterhorn-hoernliweg fps=27.0 tick mean 0.56ms worst 1.13ms 
+1237760 carousel fps=26.9 tick mean 0.02ms worst 0.15ms 
+1238712 carousel fps=27.0 tick mean 0.05ms worst 0.12ms 
+1238713 carousel fps=27.0 tick mean 0.01ms worst 0.07ms 
+1239220 main late 4% worst 2ms stalls=0 recomposed: 
+1239666 map-matterhorn-hoernliweg fps=26.8 tick mean 0.52ms worst 0.76ms 
+1239760 carousel fps=27.0 tick mean 0.01ms worst 0.11ms 
+1240762 carousel fps=26.8 tick mean 0.05ms worst 0.12ms 
+1240763 carousel fps=26.8 tick mean 0.01ms worst 0.05ms 
+1241224 main late 4% worst 3ms stalls=0 recomposed: 
+1241714 map-matterhorn-hoernliweg fps=26.9 tick mean 0.53ms worst 1.49ms 
+1241761 carousel fps=27.0 tick mean 0.02ms worst 0.09ms 
+1242811 carousel fps=26.8 tick mean 0.05ms worst 0.14ms 
+1242812 carousel fps=26.8 tick mean 0.01ms worst 0.02ms 
+1243224 main late 5% worst 2ms stalls=0 recomposed: 
+1243726 map-matterhorn-hoernliweg fps=26.3 tick mean 0.58ms worst 1.34ms 
+1243777 carousel fps=26.8 tick mean 0.01ms worst 0.03ms 
+1244861 carousel fps=26.8 tick mean 0.04ms worst 0.08ms 
+1244861 carousel fps=26.8 tick mean 0.01ms worst 0.06ms 
+1245228 main late 5% worst 11ms stalls=0 recomposed: 
+1245769 map-matterhorn-hoernliweg fps=26.4 tick mean 0.62ms worst 1.79ms 
+1245806 carousel fps=26.6 tick mean 0.02ms worst 0.10ms 
+1246918 carousel fps=26.7 tick mean 0.05ms worst 0.12ms 
+1246919 carousel fps=26.2 tick mean 0.01ms worst 0.06ms 
+1247231 main late 7% worst 8ms stalls=0 recomposed: 
+1247771 map-matterhorn-hoernliweg fps=27.0 tick mean 0.66ms worst 5.13ms 
+1247810 carousel fps=27.0 tick mean 0.02ms worst 0.04ms 
+1248962 carousel fps=26.9 tick mean 0.05ms worst 0.14ms 
+1248962 carousel fps=26.9 tick mean 0.01ms worst 0.03ms 
+1249234 main late 4% worst 2ms stalls=0 recomposed: 
+1249773 map-matterhorn-hoernliweg fps=27.0 tick mean 0.54ms worst 1.71ms 
+1249813 carousel fps=27.0 tick mean 0.02ms worst 0.14ms 
+1250962 carousel fps=27.0 tick mean 0.05ms worst 0.10ms 
+1250963 carousel fps=27.0 tick mean 0.01ms worst 0.03ms 
+1251235 main late 4% worst 2ms stalls=0 recomposed: 
+1251813 carousel fps=27.0 tick mean 0.02ms worst 0.10ms 
+1251821 map-matterhorn-hoernliweg fps=26.9 tick mean 0.55ms worst 1.30ms 
+1252963 carousel fps=27.0 tick mean 0.05ms worst 0.16ms 
+1252963 carousel fps=27.0 tick mean 0.01ms worst 0.04ms 
+1253235 main late 5% worst 2ms stalls=0 recomposed: 
+1253860 carousel fps=26.9 tick mean 0.01ms worst 0.05ms 
+1253870 map-matterhorn-hoernliweg fps=26.8 tick mean 0.55ms worst 0.90ms 
+1254970 carousel fps=26.9 tick mean 0.05ms worst 0.18ms 
+1254970 carousel fps=26.9 tick mean 0.01ms worst 0.04ms 
+1255237 main late 4% worst 2ms stalls=0 recomposed: 
+1255862 carousel fps=27.0 tick mean 0.02ms worst 0.09ms 
+1255875 map-matterhorn-hoernliweg fps=26.9 tick mean 0.56ms worst 1.07ms 
+1256998 carousel fps=27.1 tick mean 0.05ms worst 0.11ms 
+1256999 carousel fps=27.1 tick mean 0.01ms worst 0.03ms 
+1257237 main late 6% worst 2ms stalls=0 recomposed: 
+1257875 map-matterhorn-hoernliweg fps=27.0 tick mean 0.53ms worst 1.47ms 
+1257911 carousel fps=26.8 tick mean 0.02ms worst 0.05ms 
+1258999 carousel fps=27.0 tick mean 0.05ms worst 0.15ms 
+1258999 carousel fps=27.0 tick mean 0.01ms worst 0.06ms 
+1259240 main late 6% worst 13ms stalls=0 recomposed: 
+1259917 carousel fps=26.9 tick mean 0.02ms worst 0.04ms 
+1259924 map-matterhorn-hoernliweg fps=26.8 tick mean 0.52ms worst 1.30ms 
+1261001 carousel fps=27.0 tick mean 0.05ms worst 0.12ms 
+1261001 carousel fps=27.0 tick mean 0.01ms worst 0.05ms 
+1261240 main late 6% worst 2ms stalls=0 recomposed: 
+1261924 map-matterhorn-hoernliweg fps=26.5 tick mean 0.59ms worst 1.66ms 
+1261966 carousel fps=26.8 tick mean 0.02ms worst 0.04ms 
+1263012 carousel fps=27.3 tick mean 0.04ms worst 0.13ms 
+1263013 carousel fps=27.3 tick mean 0.01ms worst 0.06ms 
+1263240 main late 5% worst 2ms stalls=0 recomposed: 
+1263925 map-matterhorn-hoernliweg fps=26.5 tick mean 0.54ms worst 1.23ms 
+1263998 carousel fps=27.1 tick mean 0.01ms worst 0.03ms 
+1265016 carousel fps=27.0 tick mean 0.06ms worst 0.20ms 
+1265017 carousel fps=26.9 tick mean 0.01ms worst 0.07ms 
+1265245 main late 5% worst 4ms stalls=0 recomposed: 
+1265976 map-matterhorn-hoernliweg fps=26.3 tick mean 0.61ms worst 1.49ms 
+1266000 carousel fps=27.0 tick mean 0.02ms worst 0.20ms 
+1267018 carousel fps=27.0 tick mean 0.04ms worst 0.21ms 
+1267019 carousel fps=27.0 tick mean 0.02ms worst 0.10ms 
+1267246 main late 5% worst 3ms stalls=0 recomposed: 
+1267994 map-matterhorn-hoernliweg fps=25.8 tick mean 0.86ms worst 2.51ms 
+1268012 carousel fps=26.3 tick mean 0.02ms worst 0.30ms 
+1269024 carousel fps=26.4 tick mean 0.06ms worst 0.25ms 
+1269025 carousel fps=26.4 tick mean 0.02ms worst 0.20ms 
+1269249 main late 6% worst 11ms stalls=0 recomposed: 
+1270000 map-matterhorn-hoernliweg fps=25.9 tick mean 0.72ms worst 3.29ms 
+1270023 carousel fps=27.4 tick mean 0.02ms worst 0.06ms 
+1271029 carousel fps=26.5 tick mean 0.05ms worst 0.26ms 
+1271031 carousel fps=26.4 tick mean 0.01ms worst 0.03ms 
+1271254 main late 7% worst 16ms stalls=0 recomposed: 
+1272040 carousel fps=25.3 tick mean 0.02ms worst 0.14ms 
+1272044 map-matterhorn-hoernliweg fps=25.5 tick mean 1.08ms worst 11.86ms 
+1273037 carousel fps=25.9 tick mean 0.07ms worst 0.39ms 
+1273043 carousel fps=26.4 tick mean 0.02ms worst 0.33ms 
+1273256 main late 7% worst 35ms stalls=0 recomposed: 
+1274048 carousel fps=27.4 tick mean 0.04ms worst 0.50ms 
+1274050 map-matterhorn-hoernliweg fps=26.9 tick mean 0.62ms worst 1.53ms 
+1275045 carousel fps=27.4 tick mean 0.04ms worst 0.08ms 
+1275045 carousel fps=27.0 tick mean 0.02ms worst 0.06ms 
+1275259 main late 5% worst 16ms stalls=0 recomposed: 
+1276053 map-matterhorn-hoernliweg fps=26.0 tick mean 0.67ms worst 6.37ms 
+1276056 carousel fps=26.4 tick mean 0.02ms worst 0.07ms 
+1277066 stall 61ms after 'script ExitStory' +94576ms
+1277071 carousel fps=23.2 tick mean 0.10ms worst 1.59ms 
+1277074 carousel fps=23.2 tick mean 0.03ms worst 0.38ms 
+1277260 main late 12% worst 61ms stalls=1 recomposed: 
+1278058 map-matterhorn-hoernliweg fps=23.9 tick mean 1.52ms worst 29.14ms 
+1278063 carousel fps=24.4 tick mean 0.03ms worst 0.23ms 
+1279073 carousel fps=28.0 tick mean 0.08ms worst 0.36ms 
+1279085 carousel fps=28.3 tick mean 0.02ms worst 0.14ms 
+1279259 main late 5% worst 3ms stalls=0 recomposed: 
+1280074 map-matterhorn-hoernliweg fps=24.8 tick mean 0.92ms worst 4.58ms 
+1280076 carousel fps=25.3 tick mean 0.04ms worst 1.09ms 
+1281076 carousel fps=24.5 tick mean 0.09ms worst 0.48ms 
+1281089 carousel fps=24.5 tick mean 0.02ms worst 0.06ms 
+1281261 main late 11% worst 27ms stalls=0 recomposed: 
+1282076 map-matterhorn-hoernliweg fps=26.0 tick mean 0.79ms worst 4.19ms 
+1282083 carousel fps=26.4 tick mean 0.03ms worst 0.34ms 

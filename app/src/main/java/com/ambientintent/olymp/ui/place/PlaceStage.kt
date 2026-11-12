@@ -260,6 +260,7 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
             }
             loadMs = SystemClock.uptimeMillis() - loadStart
             Log.i(TAG, "place scene loaded in $loadMs ms")
+            com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("place scene loaded in $loadMs ms")
             ready = true
         },
         attachments = {

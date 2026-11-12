@@ -223,6 +223,24 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         part.entity.components.set(ModelComponent(mesh, material))
     }
 
+    private var closed = false
+
+    /**
+     * Releases every mesh (call once the entities using them are destroyed): a MeshResource holds its
+     * vertex buffers until it is closed, and each hike's disc has 23 of them.
+     */
+    fun close() {
+        closed = true
+        queue.clear()
+        generation++
+        layers.forEach { layer ->
+            layer.parts.forEach { part ->
+                runCatching { part.mesh?.close() }
+                part.mesh = null
+            }
+        }
+    }
+
     /** Every mesh exists (see [prepare]); until then nothing is built. */
     val prepared get() = layers.all { layer -> layer.parts.all { it.mesh != null } }
 
@@ -235,6 +253,7 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
      * second each, so they are created all at once on background threads and attached on the main one.
      */
     suspend fun prepare() {
+        if (closed) return
         val placeholder = MeshModel(
             listOf(Vector3(0f, 0f, 0f), Vector3(0.0001f, 0f, 0f), Vector3(0f, 0f, 0.0001f)),
             listOf(0, 1, 2),
@@ -251,10 +270,15 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         }
         created.forEachIndexed { i, mesh ->
             val (layer, part) = all[i]
+            // Closed while they were being created (the hike was left): release them at once.
+            if (closed) {
+                mesh?.close()
+                return@forEachIndexed
+            }
             part.mesh = mesh ?: return@forEachIndexed
             attach(layer, part)
         }
-        if (PerfMeter.enabled) android.util.Log.i("OlympPerf", "prepared ${created.count { it != null }} meshes in ${(System.nanoTime() - t0) / 1_000_000}ms")
+        if (PerfMeter.enabled) perfLog("prepared ${created.count { it != null }} meshes in ${(System.nanoTime() - t0) / 1_000_000}ms")
     }
 
     /**

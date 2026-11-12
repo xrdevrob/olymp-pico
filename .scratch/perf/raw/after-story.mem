@@ -1,0 +1,84 @@
+=== meminfo t+17s
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14980                          38000
+         Native Heap:    58000                          61976
+                Code:    38660                         257624
+               Stack:     2300                           2312
+            Graphics:        0                              0
+       Private Other:    44496
+              System:    41237
+             Unknown:                                   73176
+ 
+           TOTAL PSS:   199673            TOTAL RSS:   433088      TOTAL SWAP (KB):        0
+=== meminfo t+32s
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    18920                          41924
+         Native Heap:    58932                          62908
+                Code:    38660                         258516
+               Stack:     2300                           2312
+            Graphics:        0                              0
+       Private Other:    44888
+              System:    41938
+             Unknown:                                   74516
+ 
+           TOTAL PSS:   205638            TOTAL RSS:   440176      TOTAL SWAP (KB):        0
+=== meminfo t+47s
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    22208                          45208
+         Native Heap:    63696                          67672
+                Code:    38668                         258944
+               Stack:     2316                           2328
+            Graphics:        0                              0
+       Private Other:    78200
+              System:    42661
+             Unknown:                                  108856
+ 
+           TOTAL PSS:   247749            TOTAL RSS:   483008      TOTAL SWAP (KB):        0
+=== meminfo t+62s
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    21736                          44736
+         Native Heap:    61304                          65272
+                Code:    38724                         259260
+               Stack:     2328                           2340
+            Graphics:        0                              0
+       Private Other:    53852
+              System:    43050
+             Unknown:                                   85028
+ 
+           TOTAL PSS:   220994            TOTAL RSS:   456636      TOTAL SWAP (KB):        0
+=== meminfo t+77s
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    19564                          42564
+         Native Heap:    61260                          65228
+                Code:    38724                         259316
+               Stack:     1676                           1688
+            Graphics:        0                              0
+       Private Other:    52224
+              System:    43087
+             Unknown:                                   83416
+ 
+           TOTAL PSS:   216535            TOTAL RSS:   452212      TOTAL SWAP (KB):        0
+=== meminfo t+92s
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    15528                          38528
+         Native Heap:    60792                          64760
+                Code:    38712                         259336
+               Stack:     1676                           1688
+            Graphics:        0                              0
+       Private Other:    52328
+              System:    43113
+             Unknown:                                   83540
+ 
+           TOTAL PSS:   212149            TOTAL RSS:   447852      TOTAL SWAP (KB):        0

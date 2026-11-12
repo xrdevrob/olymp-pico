@@ -284,7 +284,13 @@ class ExploreViewModel(
     private fun replay(events: List<ExploreEvent>) {
         if (events.isEmpty()) return
         viewModelScope.launch {
-            events.forEach { if (it is ExploreEvent.Wait) delay((it.millis * AnimClock.scale).toLong()) else onEvent(it) }
+            events.forEach {
+                if (it is ExploreEvent.Wait) delay((it.millis * AnimClock.scale).toLong())
+                else {
+                    com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("script $it")
+                    onEvent(it)
+                }
+            }
         }
     }
 

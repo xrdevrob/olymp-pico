@@ -1,0 +1,393 @@
+373181 mark view model +4501ms
+373502 mark catalogue parsed in 313ms on main +4822ms
+373743 mark explore screen composed +5063ms
+373751 mark carousel matterhorn building +5071ms
+373760 mark carousel huangshan building +5080ms
+373761 mark carousel fuji building +5081ms
+374045 sample +189ms: Paint.nGetRunCharacterAdvance:-2 < Paint.getRunCharacterAdvance:3687 < Paint.getRunCharacterAdvance:3770 < TextLine.getRunAdvance:1275 < TextLine.handleText:1362 < TextLine.handleRun:1641 < TextLine.measureRun:883 < TextLine.measure:605 < TextLine.metrics:495 < Layout.measurePara:3317 < Layout.getDesiredWidthWithLimit:287 < Layout.getDesiredWidth:265 < Layout.getDesiredWidth:254 < LayoutIntrinsics.getDesiredWidth:175 < LayoutIntrinsics.getDesiredWidth$default:172 < LayoutIntrinsics.computeMaxIntrinsicWidth:161 < LayoutIntrinsics.getMaxIntrinsicWidth:149 < AndroidParagraphIntrinsics.getMaxIntrinsicWidth:61 < ParagraphLayoutCache.layoutText-K40F9xA$foundation:306 < ParagraphLayoutCache.intrinsicHeight:230 < TextStringSimpleNode.maxIntrinsicHeight:412 < LayoutModifierNodeCoordinator.maxIntrinsicHeight:263 < MeasurePassDelegate.maxIntrinsicHeight:793 < IntrinsicMeasureBlocks.VerticalMaxHeight:364 < ColumnMeasurePolicy.maxIntrinsicHeight:259 < IntrinsicsPolicy.maxIntrinsicHeight:53 < LayoutNode.maxIntrinsicHeight:761 < InnerNodeCoordinator.maxIntrinsicHeight:184 < MeasurePassDelegate.maxIntrinsicHeight:793 < DefaultIntrinsicMeasurable.measure-BRTryo0:323 < BoxMeasurePolicy.measure-3p2s80s:145 < MeasurePolicy.maxIntrinsicHeight:179 < IntrinsicsPolicy.maxIntrinsicHeight:53 < LayoutNode.maxIntrinsicHeight:761 < InnerNodeCoordinator.maxIntrinsicHeight:184 < NodeMeasuringIntrinsics$DefaultIntrinsicMeasurable.measure-BRTryo0:363 < PaddingValuesModifier.measure-3p2s80s:470 < LayoutModifierNode$maxIntrinsicHeight$1.measure-3p2s80s:113 < NodeMeasuringIntrinsics.maxHeight$ui:336 < LayoutModifierNode.maxIntrinsicHeight:112
+374110 stall 255ms after 'carousel fuji building' +5430ms
+374114 mark stage matterhorn +5434ms
+374127 mark carousel fuji ring +5447ms
+374149 mark carousel matterhorn ring +5469ms
+375038 stall 183ms after 'carousel matterhorn ring' +6358ms
+375039 mark landscape matterhorn-hoernliweg building +6359ms
+375040 mark carousel huangshan ring +6360ms
+375765 main late 29% worst 255ms stalls=2 recomposed: screen=1 carousel=3 map=1
+376099 sample +220ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < ISpatialContainerManager$Stub$Proxy.getSpatialContainerInfoByWindowToken:764 < SpatialContainerManager.getSpatialContainerInfoByWindowToken:434 < SpaceViewRootImplImpl.updateWindowContainerIdFromSpatialInfo:1364 < SpaceViewRootImplImpl.onSetView:240 < ViewRootImpl.setView:1852 < WindowManagerGlobal.addView:552 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+376219 sample +364ms: Arrays.sort:1341 < ArraysKt___ArraysJvmKt.sortWith:2204 < MutableVector.sortWith:780 < LayoutNode.getZSortedChildren:653 < SemanticsNode.fillOneLayerOfSemanticsWrappers:299 < SemanticsNode.unmergedChildren$ui:284 < SemanticsNode.getChildren$ui:364 < SemanticsNode.getChildren$ui$default:346 < SemanticsNode.getReplacedChildren$ui:332 < SemanticsNodeCopy.<init>:43 < AndroidComposeViewAccessibilityDelegateCompat.<init>:382 < AndroidComposeView.<init>:616 < Wrapper_androidKt.setContent:70 < AbstractComposeView.ensureCompositionCreated:265 < AbstractComposeView.onAttachedToWindow:295 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewRootImpl.performTraversals:3729 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+376303 stall 450ms after 'carousel huangshan ring' +7623ms
+376353 mark carousel matterhorn pedestals +7673ms
+376371 mark carousel fuji pedestals +7691ms
+376373 stall 57ms after 'carousel fuji pedestals' +7693ms
+376374 mark landscape matterhorn-hoernliweg model +7694ms
+376445 mark landscape matterhorn-hoernliweg heights +7765ms
+376965 stall 113ms after 'landscape matterhorn-hoernliweg heights' +8285ms
+376979 mark carousel huangshan pedestals +8299ms
+377766 main late 37% worst 450ms stalls=3 recomposed: 
+377961 stall 105ms after 'carousel huangshan pedestals' +9280ms
+378964 stall 110ms after 'carousel huangshan pedestals' +10284ms
+379768 main late 18% worst 110ms stalls=2 recomposed: 
+379994 stall 141ms after 'carousel huangshan pedestals' +11314ms
+380509 mark script RotateBy(steps=1) +11829ms
+380948 stall 97ms after 'script RotateBy(steps=1)' +12268ms
+380954 mark carousel matterhorn ready +12274ms
+380956 mark carousel fuji ready +12276ms
+381301 mark stage eiger +12621ms
+381768 main late 16% worst 141ms stalls=2 recomposed: screen=1 carousel=3
+381972 stall 118ms after 'stage eiger' +13292ms
+381989 mark carousel matterhorn first frame shown +13309ms
+381991 mark landscape eiger-trail building +13311ms
+381991 mark landscape matterhorn-hoernliweg weather +13311ms
+381991 mark landscape matterhorn-hoernliweg sky +13311ms
+381992 mark landscape matterhorn-hoernliweg pins +13312ms
+381994 mark landscape matterhorn-hoernliweg ready +13314ms
+381996 mark carousel huangshan ready +13316ms
+381997 mark landscape eiger-trail model +13317ms
+382007 mark landscape eiger-trail heights +13327ms
+382971 stall 116ms after 'landscape eiger-trail heights' +14291ms
+383010 mark script RotateBy(steps=1) +14330ms
+383711 stall 76ms after 'script RotateBy(steps=1)' +15030ms
+383770 main late 21% worst 118ms stalls=3 recomposed: carousel=3 map=1
+383927 stall 72ms after 'script RotateBy(steps=1)' +15247ms
+383990 carousel fps=26.5 tick mean 0.40ms worst 1.70ms 
+383991 carousel fps=26.5 tick mean 0.29ms worst 1.19ms 
+384279 mark stage pilatus +15599ms
+385040 carousel fps=23.7 tick mean 0.35ms worst 1.53ms 
+385073 sample +216ms: ContentCaptureManager$Companion.isEnabled:30 < AndroidContentCaptureManager.isEnabled$ui:167 < AndroidContentCaptureManager.onSemanticsChange$ui:206 < AndroidComposeView.onSemanticsChange:2072 < LayoutNode.detach$ui:633 < LayoutNode.detach$ui:609 < LayoutNode.onChildRemoved:373 < LayoutNode.removeAt$ui:348 < UiApplier.remove:33 < Operation$RemoveNode.execute:589 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90 < CompositionImpl.applyChangesInLocked:1120 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+385090 stall 234ms after 'stage pilatus' +16410ms
+385092 mark landscape pilatus-tomlishorn building +16412ms
+385093 mark landscape eiger-trail weather +16413ms
+385093 mark landscape eiger-trail sky +16413ms
+385093 mark landscape eiger-trail pins +16413ms
+385094 mark landscape eiger-trail ready +16414ms
+385510 mark script RotateBy(steps=1) +16830ms
+385774 main late 20% worst 234ms stalls=2 recomposed: screen=1 carousel=3 map=1
+386073 stall 218ms after 'script RotateBy(steps=1)' +17393ms
+386079 carousel fps=21.1 tick mean 0.52ms worst 8.44ms 
+386082 carousel fps=21.0 tick mean 0.31ms worst 0.96ms 
+386084 mark landscape pilatus-tomlishorn model +17404ms
+386112 mark landscape pilatus-tomlishorn heights +17432ms
+386429 mark stage rigi +17749ms
+387046 stall 191ms after 'stage rigi' +18366ms
+387049 carousel fps=23.4 tick mean 0.29ms worst 0.94ms 
+387049 mark landscape rigi-kulm-kaltbad building +18369ms
+387050 mark landscape pilatus-tomlishorn weather +18370ms
+387050 mark landscape pilatus-tomlishorn sky +18370ms
+387050 mark landscape pilatus-tomlishorn pins +18370ms
+387051 mark landscape pilatus-tomlishorn ready +18371ms
+387052 mark landscape rigi-kulm-kaltbad model +18372ms
+387064 mark landscape rigi-kulm-kaltbad heights +18384ms
+387774 main late 26% worst 218ms stalls=2 recomposed: screen=1 carousel=3 map=1
+387926 stall 74ms after 'landscape rigi-kulm-kaltbad heights' +19246ms
+388011 mark script SelectCountry(country=China) +19331ms
+388129 carousel fps=27.8 tick mean 0.42ms worst 1.11ms 
+388131 carousel fps=27.8 tick mean 0.23ms worst 1.10ms 
+389028 stall 175ms after 'script SelectCountry(country=China)' +20348ms
+389029 mark country China +20349ms
+389031 mark landscape rigi-kulm-kaltbad weather +20351ms
+389031 mark landscape rigi-kulm-kaltbad sky +20351ms
+389032 mark landscape rigi-kulm-kaltbad pins +20352ms
+389033 mark landscape rigi-kulm-kaltbad ready +20353ms
+389054 carousel fps=26.4 tick mean 0.22ms worst 0.67ms 
+389380 mark stage huangshan +20700ms
+389537 mark country China shown +20857ms
+389775 main late 16% worst 175ms stalls=2 recomposed: screen=1
+389922 stall 68ms after 'country China shown' +21242ms
+389925 mark carousel huangshan first frame shown +21245ms
+389925 mark landscape huangshan-front-mountain building +21245ms
+390131 carousel fps=25.0 tick mean 0.35ms worst 0.77ms 
+390132 carousel fps=25.0 tick mean 0.20ms worst 0.46ms 
+390918 stall 65ms after 'landscape huangshan-front-mountain building' +22238ms
+391075 carousel fps=28.2 tick mean 0.24ms worst 0.88ms 
+391775 main late 11% worst 68ms stalls=2 recomposed: carousel=3 map=1
+392087 sample +233ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+392095 stall 242ms after 'landscape huangshan-front-mountain building' +23415ms
+392104 mark script SelectCountry(country=Japan) +23424ms
+392104 mark landscape huangshan-front-mountain model +23424ms
+392118 mark landscape huangshan-front-mountain heights +23438ms
+392134 carousel fps=22.5 tick mean 0.22ms worst 0.65ms 
+392134 carousel fps=23.0 tick mean 0.33ms worst 0.67ms 
+392994 stall 140ms after 'landscape huangshan-front-mountain heights' +24314ms
+392995 mark country Japan +24315ms
+393000 mark landscape huangshan-front-mountain weather +24319ms
+393000 mark landscape huangshan-front-mountain sky +24320ms
+393001 mark landscape huangshan-front-mountain pins +24321ms
+393003 mark landscape huangshan-front-mountain ready +24323ms
+393122 carousel fps=23.0 tick mean 0.25ms worst 1.22ms 
+393347 mark stage fuji +24666ms
+393511 mark country Japan shown +24831ms
+393778 main late 25% worst 242ms stalls=2 recomposed: screen=1
+394101 sample +238ms: VMClassLoader.findLoadedClass:-2 < ClassLoader.findLoadedClass:1276 < BootClassLoader.loadClass:2755 < ClassLoader.loadClass:573 < ImplFactory.getImplClass:60 < ImplFactory.getClass:24 < ImplFactory.getImpl:89 < View.<init>:34636 < View.<init>:6003 < ViewGroup.<init>:719 < LinearLayout.<init>:254 < LinearLayout.<init>:250 < LinearLayout.<init>:246 < Constructor.newInstance0:-2 < Constructor.newInstance:343 < LayoutInflater.createView:743 < LayoutInflater.createView:665 < PhoneLayoutInflater.onCreateView:58 < LayoutInflater.onCreateView:819 < LayoutInflater.onCreateView:839 < LayoutInflater.createViewFromTag:893 < LayoutInflater.createViewFromTag:850 < LayoutInflater.inflate:544 < LayoutInflater.inflate:462 < LayoutInflater.inflate:413 < DecorView.onResourcesLoaded:2176 < PhoneWindow.generateLayout:2868 < PhoneWindow.installDecor:2931 < PhoneWindow.setContentView:603 < PhoneWindow.setContentView:594 < ViewAttachment.setContentView:156 < AttachmentDisplayOwner.setContent:1 < AttachmentPanelLegacyDelegate.setContent:1 < AttachmentPanelLegacyDelegate.create:65 < AttachmentPanel.create:1 < ViewAttachments.a:88 < ViewAttachments.setAttachments$spatialsdk_core_core:354 < SpatialView.setAttachments:7 < SpatialViewKt.SpatialView$lambda$22:135 < SpatialViewKt.$r8$lambda$YyhtvM4QRVn1z_cNjYAIAVxyEdk:0
+394112 stall 255ms after 'country Japan shown' +25432ms
+394115 mark carousel fuji first frame shown +25435ms
+394115 mark landscape fuji-yoshida-trail building +25435ms
+394137 carousel fps=22.5 tick mean 0.35ms worst 1.61ms 
+394138 carousel fps=22.9 tick mean 0.25ms worst 1.12ms 
+394916 stall 60ms after 'landscape fuji-yoshida-trail building' +26235ms
+394918 mark landscape fuji-yoshida-trail model +26238ms
+394928 mark landscape fuji-yoshida-trail heights +26248ms
+395125 carousel fps=24.5 tick mean 0.23ms worst 0.91ms 
+395781 main late 22% worst 255ms stalls=2 recomposed: carousel=2 map=1
+395984 stall 132ms after 'landscape fuji-yoshida-trail heights' +27304ms
+396105 mark script SelectCountry(country=Switzerland) +27424ms
+396143 carousel fps=27.9 tick mean 0.46ms worst 2.14ms 
+396145 carousel fps=27.9 tick mean 0.31ms worst 1.85ms 
+397010 sample +158ms: Logger.isEnable:33 < Logger.e:73 < Logger.e$default:72 < AndroidComposeView.onMeasure:1876 < View.measure:28485 < AbstractComposeView.internalOnMeasure$ui:314 < AbstractComposeView.onMeasure:301 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < LinearLayout.measureChildBeforeLayout:1608 < LinearLayout.measureVertical:878 < LinearLayout.onMeasure:721 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < DecorView.onMeasure:738 < View.measure:28485 < ViewRootImpl.performMeasure:5142 < ViewRootImpl.measureHierarchy:3503 < ViewRootImpl.performTraversals:3811 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+397086 stall 235ms after 'script SelectCountry(country=Switzerland)' +28406ms
+397088 mark country Switzerland +28408ms
+397088 mark landscape fuji-yoshida-trail weather +28408ms
+397089 mark landscape fuji-yoshida-trail sky +28409ms
+397089 mark landscape fuji-yoshida-trail pins +28409ms
+397090 mark landscape fuji-yoshida-trail ready +28410ms
+397135 carousel fps=22.4 tick mean 0.27ms worst 0.65ms 
+397438 mark stage matterhorn +28758ms
+397605 mark country Switzerland shown +28925ms
+397784 main late 24% worst 235ms stalls=2 recomposed: screen=1
+398015 sample +161ms: SurfaceControl.nativeGenerateEntityId:-2 < SurfaceControl.generateEntityId:5621 < ViewAttachment.attach:170 < AttachmentDisplayOwner.attach:1 < AttachmentPanelLegacyDelegate.create:80 < AttachmentPanel.create:1 < ViewAttachments.a:88 < ViewAttachments.setAttachments$spatialsdk_core_core:354 < SpatialView.setAttachments:7 < SpatialViewKt.SpatialView$lambda$22:135 < SpatialViewKt.$r8$lambda$YyhtvM4QRVn1z_cNjYAIAVxyEdk:0 < SpatialViewKt$$ExternalSyntheticLambda10.invoke:0 < ViewFactoryHolder$updateBlock$1.invoke:361 < ViewFactoryHolder$updateBlock$1.invoke:361 < SnapshotStateObserver.observeReads:699 < AndroidViewHolder$runUpdate$1.invoke:884 < AndroidViewHolder$runUpdate$1.invoke:219 < AndroidViewHolder.onAttachedToWindow:314 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.addViewInner:5579 < ViewGroup.addView:5345 < ViewGroup.addView:5285 < ViewGroup.addView:5257 < AndroidComposeView.addAndroidView:1633 < AndroidViewHolder$layoutNode$1$3.invoke:455 < AndroidViewHolder$layoutNode$1$3.invoke:454 < LayoutNode.attach$ui:569 < LayoutNode.attach$ui:561 < LayoutNode.insertAt$ui:316 < UiApplier.insertBottomUp:29 < UiApplier.insertBottomUp:21 < Operation$PostInsertNodeFixup.execute:777 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < FixupList.executeAndFlushAllPendingFixups:54 < Operation$InsertSlotsWithFixups.execute:683 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90
+398055 stall 202ms after 'country Switzerland shown' +29375ms
+398062 mark landscape matterhorn-hoernliweg building +29382ms
+398146 carousel fps=22.5 tick mean 0.48ms worst 1.12ms 
+398148 carousel fps=22.5 tick mean 0.37ms worst 2.49ms 
+399022 sample +151ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.addToDisplayAsUser:1357 < ViewRootImpl.setView:1683 < WindowManagerGlobal.addView:552 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+399128 sample +258ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+399131 stall 263ms after 'landscape matterhorn-hoernliweg building' +30451ms
+399142 carousel fps=19.9 tick mean 0.38ms worst 4.00ms 
+399786 main late 31% worst 263ms stalls=2 recomposed: carousel=2 map=1
+399996 stall 141ms after 'landscape matterhorn-hoernliweg building' +31316ms
+400001 mark landscape matterhorn-hoernliweg model +31321ms
+400016 mark landscape matterhorn-hoernliweg heights +31336ms
+400156 carousel fps=22.4 tick mean 0.32ms worst 1.30ms 
+400157 carousel fps=23.4 tick mean 0.42ms worst 2.77ms 
+400930 stall 72ms after 'landscape matterhorn-hoernliweg heights' +32250ms
+401189 carousel fps=27.4 tick mean 0.41ms worst 1.66ms 
+401790 main late 18% worst 141ms stalls=2 recomposed: 
+401958 stall 106ms after 'landscape matterhorn-hoernliweg heights' +33278ms
+402164 carousel fps=24.4 tick mean 0.34ms worst 1.33ms 
+402165 carousel fps=24.4 tick mean 0.40ms worst 1.58ms 
+403056 sample +199ms: SpatialViewEntityCollection.getRootEntity$spatialsdk_core_core:1 < q0.containsEventSource:3 < EventManager.trigger$spatialsdk_core_core:910 < System$Companion.dispatchContainerUpdate$spatialsdk_core_core:2 < z.update:13 < SpatialContainerImpl$Refresh3DRunnable.run:74 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1371 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+403062 stall 207ms after 'landscape matterhorn-hoernliweg heights' +34382ms
+403213 carousel fps=23.7 tick mean 0.55ms worst 1.82ms 
+403793 main late 21% worst 207ms stalls=2 recomposed: 
+403919 stall 68ms after 'landscape matterhorn-hoernliweg heights' +35239ms
+404179 carousel fps=24.8 tick mean 0.26ms worst 0.88ms 
+404179 carousel fps=24.8 tick mean 0.20ms worst 1.30ms 
+405247 carousel fps=26.6 tick mean 0.18ms worst 0.72ms 
+405792 main late 11% worst 68ms stalls=1 recomposed: 
+405955 stall 102ms after 'landscape matterhorn-hoernliweg heights' +37275ms
+406216 carousel fps=26.0 tick mean 0.27ms worst 0.72ms 
+406217 carousel fps=26.0 tick mean 0.14ms worst 0.45ms 
+406910 stall 59ms after 'landscape matterhorn-hoernliweg heights' +38230ms
+407271 carousel fps=26.2 tick mean 0.13ms worst 0.23ms 
+407796 main late 13% worst 102ms stalls=2 recomposed: 
+407915 stall 61ms after 'landscape matterhorn-hoernliweg heights' +39235ms
+408230 carousel fps=26.8 tick mean 0.31ms worst 1.58ms 
+408231 carousel fps=26.8 tick mean 0.13ms worst 0.52ms 
+409052 stall 195ms after 'landscape matterhorn-hoernliweg heights' +40372ms
+409309 carousel fps=24.5 tick mean 0.19ms worst 1.00ms 
+409798 main late 18% worst 195ms stalls=2 recomposed: 
+409915 stall 60ms after 'landscape matterhorn-hoernliweg heights' +41235ms
+410278 carousel fps=24.4 tick mean 0.32ms worst 1.01ms 
+410278 carousel fps=24.4 tick mean 0.31ms worst 6.45ms 
+411312 carousel fps=27.0 tick mean 0.13ms worst 0.33ms 
+411803 main late 9% worst 60ms stalls=1 recomposed: 
+412316 carousel fps=27.0 tick mean 0.26ms worst 0.80ms 
+412317 carousel fps=27.0 tick mean 0.12ms worst 0.52ms 
+413322 carousel fps=26.9 tick mean 0.15ms worst 0.69ms 
+413805 main late 5% worst 5ms stalls=0 recomposed: 
+414333 carousel fps=26.3 tick mean 0.34ms worst 8.12ms 
+414360 carousel fps=26.4 tick mean 0.31ms worst 1.31ms 
+414914 mark landscape matterhorn-hoernliweg weather +46234ms
+415326 carousel fps=26.0 tick mean 0.21ms worst 1.79ms 
+415810 main late 7% worst 19ms stalls=0 recomposed: 
+416366 carousel fps=25.9 tick mean 0.34ms worst 0.85ms 
+416366 carousel fps=26.1 tick mean 0.20ms worst 1.53ms 
+416925 mark landscape matterhorn-hoernliweg sky +48245ms
+416933 mark landscape matterhorn-hoernliweg pins +48253ms
+417365 carousel fps=25.0 tick mean 0.22ms worst 1.14ms 
+417814 main late 7% worst 35ms stalls=0 recomposed: 
+417928 stall 76ms after 'landscape matterhorn-hoernliweg pins' +49248ms
+418391 carousel fps=25.2 tick mean 0.25ms worst 0.66ms 
+418392 carousel fps=25.2 tick mean 0.12ms worst 0.54ms 
+419412 carousel fps=26.4 tick mean 0.13ms worst 0.63ms 
+419814 main late 11% worst 76ms stalls=1 recomposed: 
+419873 mark landscape matterhorn-hoernliweg ready +51193ms
+420423 carousel fps=26.1 tick mean 0.28ms worst 0.76ms 
+420423 carousel fps=26.1 tick mean 0.13ms worst 0.55ms 
+420975 stall 120ms after 'landscape matterhorn-hoernliweg ready' +52295ms
+420991 mark sink start +52311ms
+420992 mark sink end +52312ms
+421428 carousel fps=24.8 tick mean 0.12ms worst 0.28ms 
+421815 main late 12% worst 120ms stalls=1 recomposed: map=1
+421926 prepared 23 meshes in 945ms
+421959 stall 107ms after 'sink end' +53279ms
+422453 carousel fps=24.1 tick mean 0.28ms worst 0.89ms 
+422465 carousel fps=24.5 tick mean 0.13ms worst 0.58ms 
+422985 map-matterhorn-hoernliweg fps=29.4 tick mean 0.72ms worst 2.61ms 
+423451 carousel fps=25.7 tick mean 0.14ms worst 0.54ms 
+423819 main late 11% worst 107ms stalls=1 recomposed: 
+424017 mark landscape matterhorn-hoernliweg 206 story dots +55337ms
+424019 stall 147ms after 'landscape matterhorn-hoernliweg 206 story dots' +55339ms
+424474 carousel fps=22.3 tick mean 0.22ms worst 0.46ms 
+424475 carousel fps=22.9 tick mean 0.09ms worst 0.20ms 
+425034 map-matterhorn-hoernliweg fps=22.5 tick mean 1.08ms worst 3.89ms 
+425480 carousel fps=22.2 tick mean 0.11ms worst 0.18ms 
+425819 main late 13% worst 147ms stalls=1 recomposed: 
+426482 carousel fps=25.9 tick mean 0.20ms worst 0.73ms 
+426482 carousel fps=25.9 tick mean 0.10ms worst 0.22ms 
+427071 map-matterhorn-hoernliweg fps=23.1 tick mean 2.70ms worst 28.62ms 
+427491 carousel fps=24.4 tick mean 0.17ms worst 0.79ms 
+427819 main late 11% worst 31ms stalls=0 recomposed: 
+428513 carousel fps=23.6 tick mean 0.23ms worst 0.93ms 
+428514 carousel fps=23.6 tick mean 0.17ms worst 0.93ms 
+429118 map-matterhorn-hoernliweg fps=25.4 tick mean 1.82ms worst 18.49ms 
+429534 carousel fps=25.5 tick mean 0.09ms worst 0.17ms 
+429820 main late 6% worst 16ms stalls=0 recomposed: 
+430526 carousel fps=26.8 tick mean 0.15ms worst 0.41ms 
+430527 carousel fps=26.8 tick mean 0.09ms worst 0.38ms 
+431170 map-matterhorn-hoernliweg fps=25.8 tick mean 1.35ms worst 5.30ms 
+431583 carousel fps=26.8 tick mean 0.10ms worst 0.45ms 
+431822 main late 6% worst 4ms stalls=0 recomposed: 
+432577 carousel fps=26.8 tick mean 0.14ms worst 0.48ms 
+432577 carousel fps=26.8 tick mean 0.09ms worst 0.18ms 
+433221 map-matterhorn-hoernliweg fps=25.8 tick mean 1.33ms worst 2.78ms 
+433586 carousel fps=27.0 tick mean 0.11ms worst 0.37ms 
+433824 main late 5% worst 2ms stalls=0 recomposed: 
+434582 carousel fps=26.9 tick mean 0.16ms worst 0.53ms 
+434583 carousel fps=26.9 tick mean 0.12ms worst 0.39ms 
+435272 map-matterhorn-hoernliweg fps=25.4 tick mean 1.55ms worst 5.11ms 
+435587 carousel fps=26.5 tick mean 0.11ms worst 0.40ms 
+435827 main late 5% worst 5ms stalls=0 recomposed: 
+436606 carousel fps=25.2 tick mean 0.22ms worst 1.11ms 
+436607 carousel fps=25.2 tick mean 0.17ms worst 1.39ms 
+437286 map-matterhorn-hoernliweg fps=23.3 tick mean 2.81ms worst 11.29ms 
+437604 carousel fps=23.8 tick mean 0.17ms worst 1.00ms 
+437831 main late 10% worst 14ms stalls=0 recomposed: 
+438105 stall 53ms after 'landscape matterhorn-hoernliweg 206 story dots' +69422ms
+438279 stall 57ms after 'landscape matterhorn-hoernliweg 206 story dots' +69599ms
+438642 carousel fps=19.6 tick mean 1.16ms worst 34.57ms 
+438643 carousel fps=19.2 tick mean 0.30ms worst 3.42ms 
+439311 map-matterhorn-hoernliweg fps=17.8 tick mean 5.36ms worst 34.59ms 
+439632 carousel fps=17.3 tick mean 0.35ms worst 2.45ms 
+439847 main late 29% worst 57ms stalls=2 recomposed: 
+440661 carousel fps=19.8 tick mean 0.36ms worst 3.22ms 
+440661 carousel fps=19.8 tick mean 0.17ms worst 1.07ms 
+441324 map-matterhorn-hoernliweg fps=21.9 tick mean 3.57ms worst 25.03ms 
+441667 carousel fps=23.1 tick mean 0.42ms worst 12.14ms 
+441848 main late 10% worst 47ms stalls=0 recomposed: 
+442695 carousel fps=25.6 tick mean 0.26ms worst 0.64ms 
+442696 carousel fps=25.6 tick mean 0.12ms worst 0.24ms 
+443373 map-matterhorn-hoernliweg fps=24.9 tick mean 1.81ms worst 7.85ms 
+443685 carousel fps=25.8 tick mean 0.11ms worst 0.31ms 
+443848 main late 6% worst 8ms stalls=0 recomposed: 
+444721 carousel fps=26.2 tick mean 0.16ms worst 0.42ms 
+444722 carousel fps=26.2 tick mean 0.13ms worst 0.57ms 
+445388 map-matterhorn-hoernliweg fps=23.8 tick mean 2.39ms worst 12.97ms 
+445700 carousel fps=24.8 tick mean 0.15ms worst 0.65ms 
+445862 main late 10% worst 17ms stalls=0 recomposed: 
+446635 stall 61ms after 'landscape matterhorn-hoernliweg 206 story dots' +77955ms
+446770 carousel fps=22.9 tick mean 0.43ms worst 3.90ms 
+446773 carousel fps=22.9 tick mean 0.20ms worst 1.45ms 
+447419 map-matterhorn-hoernliweg fps=23.1 tick mean 3.61ms worst 28.64ms 
+447753 carousel fps=23.4 tick mean 0.25ms worst 1.27ms 
+447863 main late 20% worst 61ms stalls=1 recomposed: 
+448656 stall 220ms after 'landscape matterhorn-hoernliweg 206 story dots' +79975ms
+448818 carousel fps=22.0 tick mean 0.30ms worst 0.98ms 
+448819 carousel fps=22.0 tick mean 0.34ms worst 4.23ms 
+449063 stall 180ms after 'landscape matterhorn-hoernliweg 206 story dots' +80383ms
+449537 map-matterhorn-hoernliweg fps=17.2 tick mean 3.56ms worst 25.38ms 
+449578 stall 99ms after 'landscape matterhorn-hoernliweg 206 story dots' +80898ms
+449805 carousel fps=17.5 tick mean 0.46ms worst 5.24ms 
+449887 main late 45% worst 220ms stalls=3 recomposed: 
+450041 stall 135ms after 'landscape matterhorn-hoernliweg 206 story dots' +81361ms
+450843 carousel fps=15.8 tick mean 0.43ms worst 4.37ms 
+450847 carousel fps=15.8 tick mean 0.52ms worst 2.58ms 
+451062 stall 89ms after 'landscape matterhorn-hoernliweg 206 story dots' +82382ms
+451517 map-matterhorn-hoernliweg fps=17.4 tick mean 7.93ms worst 119.17ms 
+451813 carousel fps=18.9 tick mean 0.65ms worst 8.19ms 
+451890 main late 37% worst 135ms stalls=2 recomposed: 
+452843 carousel fps=22.0 tick mean 0.24ms worst 1.61ms 
+452857 carousel fps=22.4 tick mean 0.56ms worst 4.58ms 
+453544 map-matterhorn-hoernliweg fps=22.2 tick mean 3.64ms worst 25.90ms 
+453830 carousel fps=22.8 tick mean 0.36ms worst 3.73ms 
+453903 main late 22% worst 27ms stalls=0 recomposed: 
+454865 carousel fps=22.4 tick mean 0.56ms worst 9.39ms 
+454866 carousel fps=22.7 tick mean 0.30ms worst 3.70ms 
+455568 map-matterhorn-hoernliweg fps=21.7 tick mean 3.29ms worst 8.00ms 
+455846 carousel fps=22.8 tick mean 0.27ms worst 3.45ms 
+455952 stall 76ms after 'landscape matterhorn-hoernliweg 206 story dots' +87269ms
+455952 main late 15% worst 76ms stalls=1 recomposed: 
+456044 stall 56ms after 'landscape matterhorn-hoernliweg 206 story dots' +87364ms
+456875 carousel fps=21.4 tick mean 0.37ms worst 1.36ms 
+456898 carousel fps=21.2 tick mean 1.17ms worst 21.42ms 
+457615 map-matterhorn-hoernliweg fps=18.6 tick mean 5.53ms worst 33.57ms 
+457882 carousel fps=19.6 tick mean 0.39ms worst 2.90ms 
+457953 main late 25% worst 56ms stalls=1 recomposed: 
+458882 carousel fps=19.0 tick mean 0.47ms worst 3.33ms 
+458900 carousel fps=19.0 tick mean 0.82ms worst 8.75ms 
+458902 stall 52ms after 'landscape matterhorn-hoernliweg 206 story dots' +90222ms
+459228 stall 50ms after 'landscape matterhorn-hoernliweg 206 story dots' +90547ms
+459676 map-matterhorn-hoernliweg fps=18.9 tick mean 6.92ms worst 48.93ms 
+459901 carousel fps=20.8 tick mean 0.85ms worst 6.88ms 
+459952 main late 31% worst 52ms stalls=2 recomposed: 
+460878 carousel fps=22.5 tick mean 0.40ms worst 2.67ms 
+460901 carousel fps=23.0 tick mean 0.25ms worst 1.84ms 
+461682 map-matterhorn-hoernliweg fps=21.4 tick mean 3.59ms worst 12.02ms 
+461904 carousel fps=22.0 tick mean 0.22ms worst 1.12ms 
+461954 main late 16% worst 15ms stalls=0 recomposed: 
+462881 carousel fps=23.0 tick mean 0.23ms worst 0.86ms 
+462911 carousel fps=22.9 tick mean 0.33ms worst 7.08ms 
+463725 map-matterhorn-hoernliweg fps=22.5 tick mean 2.54ms worst 7.69ms 
+463911 carousel fps=24.4 tick mean 0.22ms worst 1.01ms 
+463957 main late 13% worst 12ms stalls=0 recomposed: 
+464890 carousel fps=24.9 tick mean 0.41ms worst 3.31ms 
+464915 carousel fps=25.4 tick mean 0.18ms worst 1.04ms 
+465760 map-matterhorn-hoernliweg fps=24.6 tick mean 1.98ms worst 5.50ms 
+465918 carousel fps=25.9 tick mean 0.21ms worst 1.62ms 
+465959 main late 10% worst 9ms stalls=0 recomposed: 
+466898 carousel fps=24.4 tick mean 0.31ms worst 3.28ms 
+466927 carousel fps=24.4 tick mean 0.21ms worst 4.12ms 
+467766 map-matterhorn-hoernliweg fps=23.4 tick mean 2.55ms worst 11.98ms 
+467928 carousel fps=23.9 tick mean 0.25ms worst 3.65ms 
+467961 main late 15% worst 17ms stalls=0 recomposed: 
+468907 carousel fps=23.9 tick mean 0.40ms worst 1.41ms 
+468944 carousel fps=23.8 tick mean 0.34ms worst 3.83ms 
+469798 map-matterhorn-hoernliweg fps=22.6 tick mean 3.75ms worst 8.90ms 
+469928 carousel fps=24.0 tick mean 0.25ms worst 1.61ms 
+469960 main late 15% worst 13ms stalls=0 recomposed: 
+470918 carousel fps=25.4 tick mean 0.32ms worst 1.21ms 
+470948 carousel fps=25.5 tick mean 0.20ms worst 0.84ms 
+471820 map-matterhorn-hoernliweg fps=24.7 tick mean 2.24ms worst 14.32ms 
+471928 carousel fps=25.5 tick mean 0.18ms worst 0.58ms 
+471961 main late 12% worst 14ms stalls=0 recomposed: 
+472871 stall 57ms after 'landscape matterhorn-hoernliweg 206 story dots' +104184ms
+472928 carousel fps=22.8 tick mean 0.78ms worst 23.23ms 
+472969 carousel fps=22.3 tick mean 0.26ms worst 2.82ms 
+472978 stall 108ms after 'landscape matterhorn-hoernliweg 206 story dots' +104297ms
+473851 map-matterhorn-hoernliweg fps=20.7 tick mean 5.26ms worst 45.54ms 
+473930 carousel fps=21.5 tick mean 0.25ms worst 1.82ms 
+473963 main late 26% worst 108ms stalls=2 recomposed: 
+474936 carousel fps=23.4 tick mean 0.25ms worst 1.16ms 
+475015 carousel fps=23.9 tick mean 0.18ms worst 1.51ms 
+475244 stall 53ms after 'landscape matterhorn-hoernliweg 206 story dots' +106564ms
+475300 stall 51ms after 'landscape matterhorn-hoernliweg 206 story dots' +106620ms
+475469 stall 82ms after 'landscape matterhorn-hoernliweg 206 story dots' +106789ms
+475867 map-matterhorn-hoernliweg fps=20.8 tick mean 4.57ms worst 59.29ms 
+475940 carousel fps=21.9 tick mean 0.15ms worst 0.57ms 
+475964 main late 20% worst 82ms stalls=3 recomposed: 
+476936 carousel fps=23.5 tick mean 0.21ms worst 1.63ms 
+477062 carousel fps=23.5 tick mean 0.15ms worst 1.01ms 
+477871 map-matterhorn-hoernliweg fps=25.4 tick mean 1.78ms worst 6.66ms 
+477949 carousel fps=26.9 tick mean 0.11ms worst 0.29ms 
+477964 main late 6% worst 5ms stalls=0 recomposed: 
+478940 carousel fps=26.9 tick mean 0.15ms worst 0.49ms 
+479107 carousel fps=26.4 tick mean 0.10ms worst 0.35ms 
+479888 map-matterhorn-hoernliweg fps=25.8 tick mean 1.64ms worst 6.52ms 
+479951 carousel fps=26.5 tick mean 0.12ms worst 0.66ms 
+479966 main late 5% worst 3ms stalls=0 recomposed: 
+480966 carousel fps=25.2 tick mean 0.19ms worst 1.10ms 
+481121 carousel fps=24.8 tick mean 0.13ms worst 0.66ms 
+481901 map-matterhorn-hoernliweg fps=24.4 tick mean 2.35ms worst 16.57ms 
+481955 carousel fps=25.0 tick mean 0.14ms worst 1.22ms 
+481968 main late 8% worst 18ms stalls=0 recomposed: 
+483011 carousel fps=25.9 tick mean 0.18ms worst 0.63ms 
+483168 carousel fps=25.9 tick mean 0.13ms worst 0.73ms 

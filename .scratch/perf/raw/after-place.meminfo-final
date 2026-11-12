@@ -1,0 +1,61 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1367350 Realtime: 1367350
+
+** MEMINFO in pid 7730 [com.ambientintent.olymp] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    63597    63492        0        0    67464    93208    71587    17969
+  Dalvik Heap     8320     8084        0        0    15876    17162     8581     8581
+ Dalvik Other    11116     5640        0        0    17252                           
+        Stack     1716     1716        0        0     1728                           
+       Ashmem    14139     8396        0        0    20504                           
+    Other dev       29        0       28        0      392                           
+     .so mmap     4455      520      652        0    55788                           
+    .jar mmap     4112        0      392        0    51080                           
+    .apk mmap    57748     5156    31908        0   139568                           
+    .ttf mmap       32        0        0        0      224                           
+    .dex mmap       31        0        0        0      828                           
+    .oat mmap       62        0        0        0     1980                           
+    .art mmap     7683     7200       12        0    22400                           
+   Other mmap     3042        4       32        0     7556                           
+      Unknown    31316    30824      224        0    40784                           
+        TOTAL   207398   131032    33248        0   443424   110370    80168    26550
+ 
+** GPUMEM mapped include Gfx dev, Pss/Rss Total = others items(exclude Gfx dev) + GPUMEM mapped **
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    15296                          38276
+         Native Heap:    63492                          67464
+                Code:    38776                         260532
+               Stack:     1716                           1728
+            Graphics:        0                              0
+       Private Other:    45000
+              System:    43118
+             Unknown:                                   75424
+ 
+           TOTAL PSS:   207398            TOTAL RSS:   443424      TOTAL SWAP (KB):        0
+ 
+** GPUMEM mapped include Gfx dev, Graphics = EGL mtrack + GL mtrack + GPUMEM mapped **
+ 
+ Objects
+               Views:      132         ViewRootImpl:       17
+         AppContexts:        5           Activities:        1
+              Assets:       53        AssetManagers:        0
+       Local Binders:       89        Proxy Binders:       87
+       Parcel memory:       23         Parcel count:      104
+    Death Recipients:        1             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      771                             72
+ Other (nonmalloced):      231                            134
+Bitmap (nonmalloced):        2                           4436
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 

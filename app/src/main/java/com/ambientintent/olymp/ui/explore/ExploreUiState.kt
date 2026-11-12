@@ -123,6 +123,18 @@ data class StoryUiState(
     val narrating: Boolean = false,
 )
 
+/**
+ * The state the screen is composed from: all of it but the story party's place along its route,
+ * which moves every frame while a chapter's travel runs (60 updates a second) and is read only by
+ * the 3D map, on its own frames. Without it, a chapter's travel would recompose the whole screen
+ * every frame for nothing.
+ */
+fun ExploreUiState.forComposition(): ExploreUiState {
+    val told = story ?: return this
+    if (told.fraction == 0f && told.position == null) return this
+    return copy(story = told.copy(fraction = 0f, position = null))
+}
+
 /** The summit moment: the hiker has reached the finish milestone ([finish] is its index). */
 data class Arrival(
     val finish: Int,
