@@ -18,3 +18,14 @@
 | native libs | 0.01 | 0.01 | +0.00 |
 | assets: other (dexopt/baseline.prof) | 0.01 | 0.01 | -0.00 |
 | **APK file** | **133.23** | **112.79** | **-20.44 (-15%)** |
+
+## 3x zoom recheck on the final build (12 Nov, 22:10)
+
+Recaptured `matterhorn-terrain-zoom3` and `rigi-aerial-zoom3` into `after-final/` (PNGs ignored)
+with `zoom_recheck.sh`, inside the shared emulator lock, after a cold emulator restart. Build:
+the staging APK of 5df9074 (the launch script needs a debuggable app; its 40 map GLBs match the
+committed files byte for byte), and the installed APK's md5 was checked after each shot.
+`zoom3-final-detail.jpg` shows the map area before (left) and after (right): terrain, relief shading,
+strata walls, aerial texture, route and pins are the same. The only visible difference is the glass
+UI's tint (panels and the selected rail button), which comes from the emulator's glass compositing and
+not from any asset changed here.
