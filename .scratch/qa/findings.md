@@ -143,17 +143,16 @@ by what it shows.
 
 | Fix | Before | After |
 | --- | --- | --- |
-| Carousel bar width and insets | `sheets/en-carbars.png`, `sheets/zh-carbars-all.png`, `sheets/zh-carbar.png` | `sheets/after-en-carbars.png` (build of 16:44, with a 270 dp country toggle that wrapped "Switzerland"; fixed to 300 dp in e8f0506 and not recaptured) |
-| Weather subtitle, curve inset, sun glow | `sheets/zh-weather.png`, `before/en-*weather*` | `sheets/after-en-strips.png` (row 2) |
-| Settings credits button and line | `sheets/after-en-settings.png` (right) | `sheets/after-en-settings.png` (left) |
-| Tour step count, card height | `sheets/en-tour.png`, `sheets/zh-tour.png` | `sheets/after-en-tour.png` (steps 1–3) |
-| Unavailable screen | `sheets/en-unavail.png` | not captured |
-| Profile dot at the finish | `sheets/zh-bars-1.png` (row 3) | not captured |
-| Compact carousel bar | `before/zh-compact-carousel.png` | not captured |
-| Chinese copy | `before/zh-*` | not captured |
+| Carousel bar width and insets | `sheets/en-carbars.png`, `sheets/zh-carbars-all.png`, `sheets/zh-carbar.png` | `sheets/after2-carbars-en.png`, `sheets/after2-carbars-zh.png` (every mountain; "Switzerland" on one line, difficulty inset from the edge) |
+| Weather subtitle, curve inset, sun glow | `sheets/zh-weather.png`, `before/en-*weather*` | `sheets/after-en-strips.png` (row 2), `sheets/after2-strips-zh.png` |
+| Settings credits button and line | `sheets/after-en-settings.png` (right) | `sheets/after-en-settings.png` (left), `after/zh-settings.png` |
+| Tour step count, card height | `sheets/en-tour.png`, `sheets/zh-tour.png` | `sheets/after2-tour.png` (all six steps, both languages) |
+| Unavailable screen | `sheets/en-unavail.png` | `sheets/after2-unavail.png` (both languages, on glass) |
+| Compact carousel bar | `before/zh-compact-carousel.png` | `after/{en,zh}-compact-*.png`, `sheets/after2-strips-zh.png` (row 6) |
+| Profile dot at the finish | `sheets/zh-bars-1.png` (row 3) | `after/{en,zh}-arrival*.png` (scripted taps drifted; the frames show the History or Trail bar) |
+| Chinese copy | `before/zh-*` | `after/zh-*` (104 captures, 21:00–21:28, `after.apk` = e8f0506) |
 
-Not captured after: the emulator was shut down by someone else at 16:52, and again at 17:19, two
-minutes after I restarted it, so I left it off. The missing "after" states are the English
-unavailable screen, compact volume, arrival, offline weather and tour steps 4–6, and every Chinese
-state. They need one run of the scripts in `.scratch/qa/` (`.scratch/qa/tools/run_extras.sh`, `run_lang.sh`; e.g. `.scratch/qa/tools/run_lang.sh .scratch/qa/after .scratch/qa/after.apk chinese zh`) on
-`after.apk`, about 20 minutes with the emulator to itself.
+Taken at 21:00–21:28 on the restarted emulator, with no shot discarded. As before, scripted taps
+drift on the loaded emulator, so several hike frames show a different tab from their name
+(`zh-offline-weather.png` shows live weather, not the offline line). The offline line and the profile
+dot at the summit remain checked from code, not from a capture.
