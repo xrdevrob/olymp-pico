@@ -51,3 +51,8 @@ mid-clip with the fade; a clip's end moves on through events 10, 11 and 12 and s
 switching to Chinese plays the Chinese clip; leaving for the trail tab, opening the place in 3D, and
 going back to the mountains each stop it mid-clip. No crashes. The ElevenLabs clips then replaced the placeholders
 file for file (same paths, same player), and the unit tests pass with them.
+
+Checked again in the emulator with the voiced clips: the Matterhorn's event 3 in English played
+through (16.1 s) and moved on by itself to event 4, which pause stopped at 11.5 s; in Chinese, event 6
+played, picking event 7 replaced it at once, and leaving for the trail tab stopped it at 8.4 s. The
+History bar shows the pause button while a clip plays. No crashes.
