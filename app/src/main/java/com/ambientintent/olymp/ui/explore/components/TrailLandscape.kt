@@ -755,6 +755,7 @@ internal fun TrailLandscape(
             fadeOut.opacity = 1f - value
         }
         root.removeChild(old)
+        scene.daylight?.forget(old) // its materials close with it
         old.destroy(true)
     }
 

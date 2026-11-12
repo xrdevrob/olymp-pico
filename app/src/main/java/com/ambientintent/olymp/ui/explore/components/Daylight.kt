@@ -29,9 +29,7 @@ internal fun Hike.sunAt(time: Instant = SunClock.now()): SunPositionUseCase.SunP
  * terrain, wherever they were attached and however strong.)
  */
 internal class DaylightTint(private val hike: Hike) {
-    private class Target(val material: PhysicallyBasedMaterial, val base: Color4, val emissive: Color4, val lift: Float)
-
-    private val targets = mutableListOf<Target>()
+    private val targets = TintTargets()
     private var lastUpdateMs: Long? = null
     private var lastTime: Instant? = null
     var tint: Color4 = DAY
@@ -43,17 +41,15 @@ internal class DaylightTint(private val hike: Hike) {
      * lighter than the ground they hang over.
      */
     fun track(entity: Entity, lift: Float = 0f) {
-        collect(entity).forEach { m ->
-            if (targets.none { it.material === m }) {
-                targets += Target(m, m.getBaseColor(), m.getEmissiveColor(), lift).also { apply(it) }
-            }
-        }
+        collect(entity).forEach { targets.add(MaterialPaint(it), lift, tint) }
     }
 
-    /** Stops tinting the materials under [entity]: call before destroying it, as that closes them. */
+    /**
+     * Stops tinting the materials under [entity]: call before destroying it, as that closes them. (A
+     * material closed without this is dropped at the next repaint instead of crashing it.)
+     */
     fun forget(entity: Entity) {
-        val gone = collect(entity).toSet()
-        targets.removeAll { it.material in gone }
+        targets.remove(collect(entity).map(::MaterialPaint))
     }
 
     /** Follows the sun at [time]: at once when the time is moved, else every few seconds as it rises and sets. */
@@ -68,27 +64,26 @@ internal class DaylightTint(private val hike: Hike) {
         applyAll()
     }
 
-    private fun applyAll() = targets.forEach(::apply)
-
-    private fun apply(t: Target) {
-        val c = if (t.lift <= 0f) tint else Color4(
-            tint.red + (1f - tint.red) * t.lift,
-            tint.green + (1f - tint.green) * t.lift,
-            tint.blue + (1f - tint.blue) * t.lift,
-            1f,
-        )
-        t.material.setBaseColor(t.base * c)
-        // Clouds and rain glow a little from within; at night that glow is dimmed with them.
-        t.material.setEmissiveColor(t.emissive * c)
-    }
-
-    private operator fun Color4.times(o: Color4) = Color4(red * o.red, green * o.green, blue * o.blue, alpha)
+    private fun applyAll() = targets.applyAll(tint)
 
     private fun collect(entity: Entity): List<PhysicallyBasedMaterial> {
         val own = entity.components[ModelComponent::class.java]?.materials?.let { array ->
             (0 until array.size).mapNotNull { array[it] as? PhysicallyBasedMaterial }
         }.orEmpty()
         return own + entity.getChildren().flatMap { collect(it) }
+    }
+
+    /** A material as the tint paints it (equal when the material is). */
+    private class MaterialPaint(val material: PhysicallyBasedMaterial) : TintPaint {
+        override val isValid get() = material.valid
+        override val base: Color4 get() = material.getBaseColor()
+        override val emissive: Color4 get() = material.getEmissiveColor()
+        override fun set(base: Color4, emissive: Color4) {
+            material.setBaseColor(base)
+            material.setEmissiveColor(emissive)
+        }
+        override fun equals(other: Any?) = other is MaterialPaint && other.material == material
+        override fun hashCode() = material.hashCode()
     }
 
     companion object {
@@ -120,4 +115,62 @@ internal class DaylightTint(private val hike: Hike) {
             return Color4(mix(c0.red, c1.red), mix(c0.green, c1.green), mix(c0.blue, c1.blue), 1f)
         }
     }
+}
+
+/** What the daylight paints: a material (a stand-in in tests). */
+internal interface TintPaint {
+    /** False once closed (destroyed with its entity): painting it then throws. */
+    val isValid: Boolean
+    val base: Color4
+    val emissive: Color4
+    fun set(base: Color4, emissive: Color4)
+}
+
+/**
+ * The materials the daylight tints, each with its own colours (which the tint multiplies) and its
+ * [lift] (the share of full daylight it keeps). A closed material is never painted: it is dropped,
+ * whether or not it was forgotten before its entity was destroyed. V3 crashed when a map style's old
+ * model was destroyed without being forgotten and the next repaint hit its closed materials.
+ */
+internal class TintTargets {
+    private class Target(val paint: TintPaint, val base: Color4, val emissive: Color4, val lift: Float)
+
+    private val targets = mutableListOf<Target>()
+
+    val size get() = targets.size
+
+    fun add(paint: TintPaint, lift: Float, tint: Color4) {
+        if (!paint.isValid || targets.any { it.paint == paint }) return
+        val t = Target(paint, paint.base, paint.emissive, lift)
+        if (apply(t, tint)) targets += t
+    }
+
+    fun remove(paints: Collection<TintPaint>) {
+        val gone = paints.toSet()
+        targets.removeAll { it.paint in gone }
+    }
+
+    fun applyAll(tint: Color4) {
+        targets.removeAll { !apply(it, tint) }
+    }
+
+    /** Paints [t] for [tint]; false (and nothing painted) if its material has been closed. */
+    private fun apply(t: Target, tint: Color4): Boolean {
+        if (!t.paint.isValid) return false
+        val c = if (t.lift <= 0f) tint else Color4(
+            tint.red + (1f - tint.red) * t.lift,
+            tint.green + (1f - tint.green) * t.lift,
+            tint.blue + (1f - tint.blue) * t.lift,
+            1f,
+        )
+        // Clouds and rain glow a little from within; at night that glow is dimmed with them.
+        return try {
+            t.paint.set(t.base * c, t.emissive * c)
+            true
+        } catch (e: IllegalStateException) {
+            false
+        }
+    }
+
+    private operator fun Color4.times(o: Color4) = Color4(red * o.red, green * o.green, blue * o.blue, alpha)
 }

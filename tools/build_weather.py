@@ -4,6 +4,11 @@ weather-puff(-dark)(-low)-N.glb  an upright quad carrying one billow of cumulus 
                            above with its own shadow below; the app turns each to the viewer and heaps
                            them into banks, so cloud has depth from every side; -low
                            is the shaded underside of a heap.
+weather-wind.glb           one segment of a wind ribbon: a flat and an upright strip crossed along +x, soft at
+                           both edges and fading at both ends, so segments laid end to end along a curved
+                           path read as one smooth, tapered streak from any side.
+weather-spray.glb          a plume of spindrift on the same crossed strips: blown snow dense at its head (-x)
+                           and fraying into strands downwind (+x); the app points it along the wind.
 
     uv run --project tools python tools/build_weather.py
 """
@@ -81,7 +86,68 @@ def puff_texture(seed: int, light: np.ndarray, shade: np.ndarray) -> bytes:
     return buf.getvalue()
 
 
-def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: bool = False) -> None:
+def png(rgb: np.ndarray, alpha: np.ndarray) -> bytes:
+    img = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
+    buf = io.BytesIO()
+    Image.fromarray((img * 255).astype(np.uint8), "RGBA").save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+RIBBON_LONG, RIBBON_WIDE = 128, 32
+# Share of a segment at each end that fades out: the app overlaps neighbouring segments by as much.
+RIBBON_END = 0.18
+
+
+def ribbon_texture() -> bytes:
+    """A streak of moving air along u: a bright thin core in a soft halo across v, fading at both ends of u."""
+    v, u = np.mgrid[0:RIBBON_WIDE, 0:RIBBON_LONG] + 0.5
+    u = u / RIBBON_LONG
+    v = v / RIBBON_WIDE * 2 - 1
+    across = 0.55 * np.exp(-(v / 0.5) ** 2) + 0.45 * np.exp(-(v / 0.16) ** 2)
+    across *= smoothstep(1.0, 0.8, np.abs(v))  # nothing at the strip's edge
+    along = smoothstep(0, RIBBON_END, u) * smoothstep(1, 1 - RIBBON_END, u)
+    alpha = across * along
+    # White in the core, a touch of sky blue in the halo.
+    core = np.exp(-(v / 0.22) ** 2)[..., None]
+    rgb = np.array([0.82, 0.9, 1.0]) * (1 - core) + np.array([1.0, 1.0, 1.0]) * core
+    return png(rgb, alpha)
+
+
+def spray_texture(seed: int = 3) -> bytes:
+    """Blown snow: a soft plume, dense at its head (left, where it leaves the crest), spreading and fraying
+    into strands downwind."""
+    w, h = 128, 64
+    py, px = np.mgrid[0:h, 0:w]
+    y = (py + 0.5) / h * 2 - 1
+    x = (px + 0.5) / w * 2 - 1
+    spread = 0.22 + 0.4 * (x + 1) / 2  # wider downwind (+x), as the plume spreads
+    density = np.exp(-(y / spread) ** 2) * smoothstep(-1.0, -0.6, x) * smoothstep(1.0, -0.1, x)
+    # Strands along the wind: noise whose features are eight times longer along x than across.
+    rng = np.random.default_rng(seed)
+    spectrum = np.fft.fft2(rng.standard_normal((h, w)))
+    f = np.hypot(np.fft.fftfreq(w)[None, :] * w * 8, np.fft.fftfreq(h)[:, None] * h)
+    f[0, 0] = 1
+    shaped = spectrum / f ** 1.3
+    shaped[f < 3] = 0
+    strands = np.real(np.fft.ifft2(shaped))
+    strands = (strands - strands.min()) / (strands.max() - strands.min())
+    density *= 0.55 + 0.9 * (strands - 0.5) * smoothstep(-0.7, 0.4, x) + 0.45 * smoothstep(0.4, -0.7, x)
+    alpha = smoothstep(0.04, 0.8, density) * 0.8
+    rgb = np.ones((h, w, 3)) * np.array([0.97, 0.98, 1.0])
+    return png(rgb, alpha)
+
+
+def ribbon_mesh() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """A flat strip (across z) and an upright one (across y), 1 long along x (-0.5..0.5) and 1 wide."""
+    p = np.array([[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, 0.5],
+                  [-0.5, -0.5, 0], [0.5, -0.5, 0], [0.5, 0.5, 0], [-0.5, 0.5, 0]], np.float32)
+    n = np.array([[0, 1, 0]] * 4 + [[0, 0, 1]] * 4, np.float32)
+    uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]] * 2, np.float32)
+    idx = np.array([0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7], np.uint32)
+    return p, n, uv, idx
+
+
+def quad_mesh(upright: bool) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     if upright:  # a quad standing in the XY plane, facing +Z (turned to the viewer by the app)
         p = np.array([[-0.5, 0.5, 0], [0.5, 0.5, 0], [0.5, -0.5, 0], [-0.5, -0.5, 0]], np.float32)
         n = np.tile([0, 0, 1], (4, 1)).astype(np.float32)
@@ -90,6 +156,12 @@ def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: b
         n = np.tile([0, 1, 0], (4, 1)).astype(np.float32)
     uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], np.float32)
     idx = np.array([0, 2, 1, 0, 3, 2] if not upright else [0, 3, 2, 0, 2, 1], np.uint32)
+    return p, n, uv, idx
+
+
+def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: bool = False, mesh=None,
+              clamp: bool = False) -> None:
+    p, n, uv, idx = mesh if mesh is not None else quad_mesh(upright)
     blobs = [p.tobytes(), n.tobytes(), uv.tobytes(), idx.tobytes(), texture]
     offsets, buf = [], b""
     for b in blobs:
@@ -105,7 +177,7 @@ def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: b
                        # Lit from within as well, so cloud stays white on the room's shaded side (the daylight tint dims it).
                        "emissiveTexture": {"index": 0}, "emissiveFactor": [emissive] * 3}],
         "textures": [{"sampler": 0, "source": 0}],
-        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}],
+        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071 if clamp else 10497, "wrapT": 33071 if clamp else 10497}],
         "images": [{"bufferView": 4, "mimeType": "image/png", "name": f"{name}-texture"}],
         "buffers": [{"byteLength": len(buf)}],
         "bufferViews": [
@@ -116,10 +188,10 @@ def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: b
             {"buffer": 0, "byteOffset": offsets[4], "byteLength": len(blobs[4])},
         ],
         "accessors": [
-            {"bufferView": 0, "componentType": 5126, "count": 4, "type": "VEC3", "min": p.min(0).tolist(), "max": p.max(0).tolist()},
-            {"bufferView": 1, "componentType": 5126, "count": 4, "type": "VEC3"},
-            {"bufferView": 2, "componentType": 5126, "count": 4, "type": "VEC2"},
-            {"bufferView": 3, "componentType": 5125, "count": 6, "type": "SCALAR"},
+            {"bufferView": 0, "componentType": 5126, "count": len(p), "type": "VEC3", "min": p.min(0).tolist(), "max": p.max(0).tolist()},
+            {"bufferView": 1, "componentType": 5126, "count": len(n), "type": "VEC3"},
+            {"bufferView": 2, "componentType": 5126, "count": len(uv), "type": "VEC2"},
+            {"bufferView": 3, "componentType": 5125, "count": len(idx), "type": "SCALAR"},
         ],
     }
     js = json.dumps(gltf, separators=(",", ":")).encode()
@@ -137,6 +209,9 @@ def main() -> None:
         write_glb(OUT / f"weather-puff-low-{i}.glb", f"weather-puff-low-{i}", puff_texture(seed + 20, WHITE_SHADE * 1.08, WHITE_SHADE * 0.72), 0.3, upright=True)
         write_glb(OUT / f"weather-puff-dark-{i}.glb", f"weather-puff-dark-{i}", puff_texture(seed + 40, GREY, GREY_SHADE), 0.25, upright=True)
         write_glb(OUT / f"weather-puff-dark-low-{i}.glb", f"weather-puff-dark-low-{i}", puff_texture(seed + 60, GREY_SHADE * 1.25, GREY_SHADE * 0.8), 0.15, upright=True)
+    # Wind: ribbon segments chained along the air's path over the terrain, and spindrift off the crests.
+    write_glb(OUT / "weather-wind.glb", "weather-wind", ribbon_texture(), 0.7, mesh=ribbon_mesh(), clamp=True)
+    write_glb(OUT / "weather-spray.glb", "weather-spray", spray_texture(), 0.6, mesh=ribbon_mesh(), clamp=True)
 
 
 if __name__ == "__main__":

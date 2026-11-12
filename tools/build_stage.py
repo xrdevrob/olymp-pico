@@ -177,29 +177,6 @@ def octahedron(radius: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]
     return p, n.astype(np.float32), np.arange(len(p), dtype=np.uint32)
 
 
-def wind_ribbon(width: float = 0.016, wave: float = 0.03, steps: int = 24) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """A gust: a thin ribbon along +x (0..1) with a gentle S-wave, flat and upright, seen from any side."""
-    x = np.linspace(0, 1, steps + 1)
-    z = wave * np.sin(2 * math.pi * x)
-    ps, ns, ts = [], [], []
-    for axis in (1, 2):  # a flat strip (spread across z) and an upright one (spread up y)
-        base = sum(len(q) for q in ps)
-        q = []
-        for xi, zi in zip(x, z):
-            for side in (-0.5, 0.5):
-                off = [0.0, 0.0, 0.0]
-                off[axis] = side * width
-                q.append([xi + off[0], off[1], zi + off[2]])
-        ps.append(np.array(q, np.float32))
-        ns.append(np.tile([0, 1, 0] if axis == 2 else [0, 0, 1], (len(q), 1)).astype(np.float32))
-        t = []
-        for i in range(steps):
-            a, b, c, d = base + 2 * i, base + 2 * i + 1, base + 2 * i + 2, base + 2 * i + 3
-            t += [a, c, b, b, c, d]
-        ts.append(np.array(t, np.uint32))
-    return two_sided(np.concatenate(ps), np.concatenate(ns), np.concatenate(ts))
-
-
 def write_glb(path: Path, name: str, mesh, alpha: float, roughness: float,
               color: list[float] = GLASS_LINEAR, emissive: list[float] | None = None, blend: bool = True) -> None:
     p, n, i = mesh
@@ -261,15 +238,13 @@ def main() -> None:
               emissive=[c * 0.45 for c in amber], blend=False)
 
     # Weather over the terrain (WeatherLayer.kt): templates cloned, sized and moved by the app, lit
-    # from within so they read over sunlit and shaded slopes alike. Clouds: tools/build_weather.py.
+    # from within so they read over sunlit and shaded slopes alike. Clouds and wind: tools/build_weather.py.
     rain = [0.72, 0.84, 1.0]
     write_glb(OUT / "weather-rain.glb", "weather-rain", crossed_quads(), alpha=0.55, roughness=0.4, color=rain,
               emissive=[c * 0.6 for c in rain])
     snow = [1.0, 1.0, 1.0]
     write_glb(OUT / "weather-snow.glb", "weather-snow", octahedron(), alpha=0.95, roughness=0.6, color=snow,
               emissive=[c * 0.55 for c in snow])
-    write_glb(OUT / "weather-wind.glb", "weather-wind", wind_ribbon(), alpha=0.38, roughness=0.8, color=snow,
-              emissive=[c * 0.8 for c in snow])
 
     # The sky over the diorama (SkyLayer.kt): a cartoon sun with a soft glow, a crescent moon that turns its
     # bulge to the sun, and the day's sun path as faint dots.
