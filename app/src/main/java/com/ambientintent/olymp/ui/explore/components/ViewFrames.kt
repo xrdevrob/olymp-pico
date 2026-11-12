@@ -57,6 +57,27 @@ internal class ViewFrames {
 }
 
 /**
+ * Remembers the last value a per-frame loop applied: [changed] is true (and remembers [value]) only
+ * when it differs from the last one, so a loop can skip writing transforms that would not change.
+ */
+internal class ChangeGate<T> {
+    private var last: Any? = Unset
+
+    fun changed(value: T): Boolean {
+        if (last == value) return false
+        last = value
+        return true
+    }
+
+    /** The next [changed] is true whatever its value. */
+    fun reset() {
+        last = Unset
+    }
+
+    private object Unset
+}
+
+/**
  * Debug measurement of a motion loop (launch script `perf-log`): every two seconds, logs to
  * `OlympPerf` how many frames it stepped and how long its main-thread work took (mean and worst),
  * and any named work timed with [time] (such as terrain rebuilds).
@@ -120,10 +141,18 @@ internal class PerfMeter(private val name: String) {
  * last mark before it. Nothing runs unless `perf-log` is set.
  */
 internal object PerfMarks {
-    private const val STALL_MS = 100L
+    private const val STALL_MS = 50L
     private const val WINDOW_NS = 2_000_000_000L
     @Volatile private var lastMark = "start"
     private var watching = false
+    /** Recompositions counted by [recomposed] in the current window (main thread only). */
+    private val recompositions = LinkedHashMap<String, Int>()
+
+    /** Counts a recomposition of [name] (call from a SideEffect); logged with the main-thread window. */
+    fun recomposed(name: String) {
+        if (!PerfMeter.enabled) return
+        recompositions[name] = (recompositions[name] ?: 0) + 1
+    }
 
     fun sinceStartMs() = android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()
 
@@ -136,34 +165,54 @@ internal object PerfMarks {
     fun watchMainThread() {
         if (!PerfMeter.enabled || watching) return
         watching = true
-        val choreographer = android.view.Choreographer.getInstance()
-        var last = 0L
+        // A heartbeat on the main looper (not Choreographer, which ticks about once a second in a
+        // volume): how late each beat runs is how long the main thread was busy before it.
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        val beatMs = 5L
+        var due = 0L
         var windowStart = 0L
-        var frames = 0
+        var beats = 0
         var worst = 0L
         var stalls = 0
-        choreographer.postFrameCallback(object : android.view.Choreographer.FrameCallback {
-            override fun doFrame(frameTimeNanos: Long) {
-                val now = System.nanoTime()
-                if (last != 0L) {
-                    val gap = now - last
-                    frames++
-                    worst = maxOf(worst, gap)
-                    if (gap >= STALL_MS * 1_000_000L) {
+        var busy = 0L
+        // While a beat is overdue, sample the main thread's stack every 100 ms (a poor man's profiler).
+        Thread({
+            val main = android.os.Looper.getMainLooper().thread
+            while (true) {
+                Thread.sleep(100)
+                val overdue = android.os.SystemClock.uptimeMillis() - due
+                if (due != 0L && overdue > 150) {
+                    val frames = main.stackTrace.take(40).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
+                    Log.i(PerfMeter.TAG, "sample +${overdue}ms: $frames")
+                }
+            }
+        }, "olymp-perf-sampler").apply { isDaemon = true }.start()
+        handler.post(object : Runnable {
+            override fun run() {
+                val now = android.os.SystemClock.uptimeMillis()
+                if (due != 0L) {
+                    val late = now - due
+                    beats++
+                    if (late > 0) busy += late
+                    worst = maxOf(worst, late)
+                    if (late >= STALL_MS) {
                         stalls++
-                        Log.i(PerfMeter.TAG, "stall ${gap / 1_000_000}ms after '$lastMark' +${sinceStartMs()}ms")
+                        Log.i(PerfMeter.TAG, "stall ${late}ms after '$lastMark' +${sinceStartMs()}ms")
                     }
                 }
                 if (windowStart == 0L) windowStart = now
-                if (now - windowStart >= WINDOW_NS) {
-                    Log.i(PerfMeter.TAG, "main fps=${"%.1f".format(frames / ((now - windowStart) / 1e9))} worst ${worst / 1_000_000}ms stalls=$stalls")
+                if (now - windowStart >= WINDOW_NS / 1_000_000) {
+                    val counted = recompositions.entries.joinToString(" ") { (k, v) -> "$k=$v" }
+                    recompositions.clear()
+                    Log.i(PerfMeter.TAG, "main late ${busy * 100 / (now - windowStart)}% worst ${worst}ms stalls=$stalls recomposed: $counted")
                     windowStart = now
-                    frames = 0
+                    beats = 0
                     worst = 0
                     stalls = 0
+                    busy = 0
                 }
-                last = now
-                choreographer.postFrameCallback(this)
+                due = now + beatMs
+                handler.postDelayed(this, beatMs)
             }
         })
     }

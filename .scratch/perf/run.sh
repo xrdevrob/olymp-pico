@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Perf scenario runner (debug build, PICO emulator only).
-#   .scratch/perf/run.sh <label> <scenario> [seconds]
+#   APK=<apk> .scratch/perf/run.sh <label> <scenario>:<seconds> [...]
 # Reinstalls this worktree's debug APK, writes the scenario's launch script (perf-log on), cold
 # starts the app, records OlympPerf/PlaceStage logcat for [seconds] and samples meminfo, into
 # .scratch/perf/raw/<label>-<scenario>.log.
@@ -10,7 +10,14 @@ DEVICE=emulator-5554
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="$ROOT/.scratch/perf/raw"
 mkdir -p "$OUT"
-label=$1; scenario=$2; secs=${3:-60}
+label=$1; shift
+APK=${APK:-$ROOT/app/build/outputs/apk/debug/app-debug.apk}
+LOCK="$HOME/Library/Application Support/Claude/side-session-notes/local_4ed0149a-c277-43d8-811b-2cf87d13ab98/emu-lock.sh"
+"$LOCK" acquire perf-pass
+trap '"$LOCK" release perf-pass' EXIT
+adb -s $DEVICE install -r -t "$APK" >/dev/null
+for arg in "$@"; do
+scenario=${arg%%:*}; secs=${arg##*:}
 common="perf-log
 tour-off
 weather-offline"
@@ -84,18 +91,20 @@ wait 3000"; done
   *) echo "unknown scenario"; exit 1 ;;
 esac
 log="$OUT/$label-$scenario.log"
-adb -s $DEVICE install -r -t "$ROOT/app/build/outputs/apk/debug/app-debug.apk" >/dev/null
 adb -s $DEVICE shell am force-stop $PKG
 printf '%s\n%s\n' "$common" "$body" | adb -s $DEVICE shell "run-as $PKG sh -c 'mkdir -p files && cat > files/debug_launch'"
 sleep 2
 adb -s $DEVICE logcat -c
+adb -s $DEVICE logcat -v time -s OlympPerf:I PlaceStage:I > "$log" &
+lp=$!
 start=$(date +%s)
-adb -s $DEVICE shell am start -W -n $PKG/.platform.LaunchActivity > "$OUT/$label-$scenario.amstart" 2>&1 || true
+pico-cli app launch "$PKG" --device "$DEVICE" > "$OUT/$label-$scenario.amstart" 2>&1 || true
 ( for t in $(seq 1 $((secs / 15))); do sleep 15; echo "=== meminfo t+$(( $(date +%s) - start ))s"; adb -s $DEVICE shell dumpsys meminfo $PKG | sed -n '/App Summary/,/TOTAL SWAP/p'; done ) > "$OUT/$label-$scenario.mem" &
 mp=$!
 sleep "$secs"
-adb -s $DEVICE logcat -d -v time -s OlympPerf:I PlaceStage:I ActivityTaskManager:I > "$log"
+kill $lp || true
 wait $mp || true
 adb -s $DEVICE shell dumpsys meminfo $PKG > "$OUT/$label-$scenario.meminfo-final"
 adb -s $DEVICE shell am force-stop $PKG
 echo "$log"
+done

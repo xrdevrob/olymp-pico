@@ -42,7 +42,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 val t0 = System.nanoTime()
                 return assetRepository.load().also {
                     com.ambientintent.olymp.ui.explore.components.PerfMarks.mark(
-                        "catalogue parsed in ${(System.nanoTime() - t0) / 1_000_000}ms on ${Thread.currentThread().name}",
+                        "catalogue loaded in ${(System.nanoTime() - t0) / 1_000_000}ms",
                     )
                 }
             }
