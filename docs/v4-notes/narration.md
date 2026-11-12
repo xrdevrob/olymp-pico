@@ -8,9 +8,11 @@ through the timeline, the map moving from event to event as the voice goes.
 | --- | --- |
 | Stories narrated | all 15 timelines, 182 events |
 | Clips | 364: one per event, in English and in Chinese |
-| Script length | 35–52 words in English, 70–110 characters in Chinese; about 10–25 s each |
+| Script length | 35–52 words in English, 70–110 characters in Chinese |
+| Voices | ElevenLabs multilingual v2: George (English), James Gao (Mandarin) |
+| Clip length | English 12–21 s (15.6 s on average), Chinese 18–29 s (21.6 s); 1 h 53 min in all |
 | Audio | mono Ogg Opus, 16 kbit/s, loudness-normalised; played by the platform `MediaPlayer` (no new library) |
-| Size in the APK | about 12–13 MB once voiced (about 2 KB a second, ~17 s a clip); 1.2 MB of placeholder clips today |
+| Size in the APK | 13.5 MB: 5.7 MB English, 7.8 MB Chinese |
 
 What changed:
 
@@ -20,8 +22,8 @@ What changed:
   Chinese is written for a Mandarin voice, not translated line by line. Each script is checked against
   the catalogue by the event's title, so a script can't drift onto the wrong event.
 - **Generated, then bundled.** `tools/narration.py` sends each script to ElevenLabs text-to-speech (the
-  multilingual v2 model, one voice per language, the neighbouring scripts passed along so the
-  intonation flows from one event to the next) and encodes the result as mono Opus at 16 kbit/s, with
+  multilingual v2 model; George for English and James Gao, a native Mandarin narrator, for Chinese;
+  the neighbouring scripts passed along so the intonation flows from one event to the next) and encodes the result as mono Opus at 16 kbit/s, with
   the leading silence cut and the loudness evened out. The clips ship in the APK
   (`assets/narration/<lang>/<story>/<event>.ogg`); nothing is streamed, so the app stays offline. A
   manifest of what each clip was made from means only changed scripts are sent again. The key is read
@@ -47,5 +49,5 @@ scripts for timing), with a debug launch script (`narrate`, `narrate-lang`, `nar
 `OlympNarration`): a clip starts on play; picking another event replaces it at once; pause stops it
 mid-clip with the fade; a clip's end moves on through events 10, 11 and 12 and stops after the last;
 switching to Chinese plays the Chinese clip; leaving for the trail tab, opening the place in 3D, and
-going back to the mountains each stop it mid-clip. No crashes. The ElevenLabs voices are still to be
-generated (`tools/narration.py`, once the key and voices are chosen).
+going back to the mountains each stop it mid-clip. No crashes. The ElevenLabs clips then replaced the placeholders
+file for file (same paths, same player), and the unit tests pass with them.
