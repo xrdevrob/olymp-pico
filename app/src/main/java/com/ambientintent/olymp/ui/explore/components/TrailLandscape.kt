@@ -435,6 +435,7 @@ internal fun TrailLandscape(
         SpatialView(
             modifier = Modifier.fillMaxSize(),
             initial = { content, attachments ->
+                PerfMarks.mark("landscape ${hike.id} building")
                 val model = runCatching { preloader.take(landscapeAsset) }.getOrElse {
                     onLoadFailed()
                     return@SpatialView
@@ -521,6 +522,7 @@ internal fun TrailLandscape(
                 applyTransform(scene)
                 readyAt = AnimClock.now()
                 ready = true
+                PerfMarks.mark("landscape ${hike.id} ready")
             },
             attachments = {
                 var waypointNumber = 0
@@ -778,11 +780,13 @@ private suspend fun riseOrSink(visible: Boolean, scene: LandscapeScene, appear: 
         scene.appear = FLAT
         animDelay((readyAt + HANDOVER_HOLD_MS - AnimClock.now()).coerceAtLeast(0L))
     }
+    PerfMarks.mark(if (visible) "rise start" else "sink start")
     appear.tweenOnTimer(
         target = if (visible) 1f else 0f,
         durationMs = if (visible) RISE_MS else SINK_MS,
         easing = if (visible) EaseInOutCubic else EaseInCubic,
     ) { scene.appear = it }
+    PerfMarks.mark(if (visible) "rise end" else "sink end")
 }
 
 /**

@@ -33,8 +33,19 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         val app = context.applicationContext
-        val repository = AssetCatalogueRepository {
+        val assetRepository = AssetCatalogueRepository {
             app.assets.open("catalogue.json").bufferedReader().use { it.readText() }
+        }
+        // `perf-log`: time the catalogue's load, and on which thread it ran.
+        val repository = object : com.ambientintent.olymp.data.repository.CatalogueRepository {
+            override suspend fun load(): List<com.ambientintent.olymp.domain.model.CountryCatalogue> {
+                val t0 = System.nanoTime()
+                return assetRepository.load().also {
+                    com.ambientintent.olymp.ui.explore.components.PerfMarks.mark(
+                        "catalogue parsed in ${(System.nanoTime() - t0) / 1_000_000}ms on ${Thread.currentThread().name}",
+                    )
+                }
+            }
         }
         val script = if (BuildConfig.LAUNCH_SCRIPTS) File(app.filesDir, DEBUG_SCRIPT) else null
         val lines = script?.takeIf { it.exists() }?.readLines().orEmpty()
@@ -48,6 +59,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         }
         // `perf-log`: log the 3D motion loops' frame rate and main-thread time (tag OlympPerf).
         com.ambientintent.olymp.ui.explore.components.PerfMeter.enabled = lines.any { it.trim() == "perf-log" }
+        com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("view model")
         AnimClock.scale = lines.firstNotNullOfOrNull { l ->
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()
         }?.coerceIn(1f, 50f) ?: 1f

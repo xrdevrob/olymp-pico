@@ -174,6 +174,7 @@ internal fun MountainCarousel(
     LaunchedEffect(ready) {
         if (!ready) return@LaunchedEffect
         var last = AnimClock.now()
+        var firstShown = false
         while (true) {
             frames.next()
             perf.frame {
@@ -181,6 +182,10 @@ internal fun MountainCarousel(
                 motion.step(currentRotation.toFloat(), ((now - last) / 1000f).coerceAtMost(0.05f))
                 last = now
                 apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
+                if (!firstShown && fadeNow() > 0.01f) {
+                    firstShown = true
+                    PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} first frame shown")
+                }
             }
         }
     }
@@ -250,6 +255,7 @@ internal fun MountainCarousel(
         SpatialView(
             modifier = Modifier.fillMaxSize(),
             initial = { content, _ ->
+                PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} building")
                 frames.attach(content)
                 // The view's local origin is its centre; its corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
@@ -315,6 +321,7 @@ internal fun MountainCarousel(
                 scene.ring = ring
                 apply(scene, layout, motion.position, currentRotation, fadeNow(), exploreNow())
                 ready = true
+                PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} ready")
             },
         )
 

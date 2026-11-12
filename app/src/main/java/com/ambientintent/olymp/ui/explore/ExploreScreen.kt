@@ -44,6 +44,7 @@ import com.ambientintent.olymp.ui.explore.components.CreditsSheet
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
+import com.ambientintent.olymp.ui.explore.components.PerfMarks
 import com.ambientintent.olymp.ui.explore.components.StoryBar
 import com.ambientintent.olymp.ui.explore.components.TimelineBar
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
@@ -99,6 +100,10 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     val app = LocalContext.current.applicationContext
     val vm: ExploreViewModel = viewModel(viewModelStoreOwner = ExploreViewModelFactory.Shared, factory = ExploreViewModelFactory(app))
     val state by vm.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("explore screen composed")
+        com.ambientintent.olymp.ui.explore.components.PerfMarks.watchMainThread()
+    }
     // While the place Stage is open this volume is minimised and stops recomposing, so follow the
     // place directly: when it is dismissed (e.g. leaving the hike), the Stage dissolves and closes.
     LaunchedEffect(vm) {
@@ -343,9 +348,11 @@ private fun CarouselState(
     val countryFade = remember { Animatable(1f) }
     LaunchedEffect(state.country) {
         if (state.country != displayedCountry) {
+            PerfMarks.mark("country ${state.country}")
             countryFade.tweenOnTimer(0f, COUNTRY_OUT_MS)
             displayedCountry = state.country
             countryFade.tweenOnTimer(1f, COUNTRY_IN_MS)
+            PerfMarks.mark("country ${state.country} shown")
         }
     }
     if (state.country == displayedCountry) displayedRotation = state.rotation
@@ -376,7 +383,9 @@ private fun CarouselState(
     // out of the same plate. Loading a landscape can stall drawing, so it waits until the sink is done.
     LaunchedEffect(state.exploreRequested) {
         if (active && state.exploreRequested && front.hike != null && explore.value == 0f) {
+            PerfMarks.mark("explore requested ${front.id}")
             explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)
+            PerfMarks.mark("explore front ${front.id}")
             onEvent(ExploreEvent.ExploreFront)
         }
     }
@@ -425,6 +434,7 @@ private fun LandscapeLayer(
         if (hikeMode != null) return@LaunchedEffect
         delay(PRELOAD_DELAY_MS)
         staged = front?.takeIf { it.hike != null }?.id
+        PerfMarks.mark("stage ${staged}")
     }
     val mountainId = hikeMode?.mountainId ?: staged
     val mountain = state.mountains.firstOrNull { it.id == mountainId } ?: return
@@ -498,7 +508,9 @@ private fun PlaceStageLauncher(place: Milestone?, onEvent: (ExploreEvent) -> Uni
     val name = (place?.splat?.name ?: place?.name)?.text()
     LaunchedEffect(place) {
         val args = place?.let { PlaceStageArgs.of(it, name.orEmpty()) } ?: return@LaunchedEffect
+        PerfMarks.mark("open place stage")
         val result = navigator.openStage(PLACE_STAGE_ID, StageStyle.Mixed, args.toBundle())
+        PerfMarks.mark("place stage opened")
         if (result !is OpenStageResult.Allowed) onEvent(ExploreEvent.HidePlace)
     }
     val stageOpen by PlaceStageSession.isOpen.collectAsState()

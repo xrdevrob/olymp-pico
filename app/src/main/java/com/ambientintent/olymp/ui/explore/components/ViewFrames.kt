@@ -107,8 +107,64 @@ internal class PerfMeter(private val name: String) {
     }
 
     companion object {
-        private const val TAG = "OlympPerf"
+        internal const val TAG = "OlympPerf"
         /** Set by the debug launch script `perf-log`. */
         @Volatile var enabled = false
+    }
+}
+
+/**
+ * Debug timing (launch script `perf-log`, tag `OlympPerf`): [mark] logs a named moment with the time
+ * since the process started, and [watchMainThread] logs, every two seconds, how often the main
+ * thread ran a frame callback and its longest gap, and each stall over [STALL_MS] at once, with the
+ * last mark before it. Nothing runs unless `perf-log` is set.
+ */
+internal object PerfMarks {
+    private const val STALL_MS = 100L
+    private const val WINDOW_NS = 2_000_000_000L
+    @Volatile private var lastMark = "start"
+    private var watching = false
+
+    fun sinceStartMs() = android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()
+
+    fun mark(label: String) {
+        if (!PerfMeter.enabled) return
+        lastMark = label
+        Log.i(PerfMeter.TAG, "mark $label +${sinceStartMs()}ms")
+    }
+
+    fun watchMainThread() {
+        if (!PerfMeter.enabled || watching) return
+        watching = true
+        val choreographer = android.view.Choreographer.getInstance()
+        var last = 0L
+        var windowStart = 0L
+        var frames = 0
+        var worst = 0L
+        var stalls = 0
+        choreographer.postFrameCallback(object : android.view.Choreographer.FrameCallback {
+            override fun doFrame(frameTimeNanos: Long) {
+                val now = System.nanoTime()
+                if (last != 0L) {
+                    val gap = now - last
+                    frames++
+                    worst = maxOf(worst, gap)
+                    if (gap >= STALL_MS * 1_000_000L) {
+                        stalls++
+                        Log.i(PerfMeter.TAG, "stall ${gap / 1_000_000}ms after '$lastMark' +${sinceStartMs()}ms")
+                    }
+                }
+                if (windowStart == 0L) windowStart = now
+                if (now - windowStart >= WINDOW_NS) {
+                    Log.i(PerfMeter.TAG, "main fps=${"%.1f".format(frames / ((now - windowStart) / 1e9))} worst ${worst / 1_000_000}ms stalls=$stalls")
+                    windowStart = now
+                    frames = 0
+                    worst = 0
+                    stalls = 0
+                }
+                last = now
+                choreographer.postFrameCallback(this)
+            }
+        })
     }
 }
