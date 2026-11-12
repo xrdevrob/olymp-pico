@@ -29,15 +29,17 @@ over the Matterhorn's faces and Fuji's cone alike, so nothing tied them to the m
   (`windFromDeg`), from the west when offline, as before.
 
 Before and after captures of the Matterhorn and Fuji in wind are in `.scratch/evidence/wind-*` (not
-committed).
+committed). The "after" captures are from an earlier build too: Fuji matches what was committed, but
+the Matterhorn capture predates the change that keeps ribbons off its faces.
 
 ## Performance
 
 Measured on the PICO emulator (about 23 fps, shared with other work), map loop tick per 2 s window,
-with `perf-log`. These are from the first cut, which made a whole ribbon per call; since then a call
-makes one segment, which should take the switch spikes down. That has not been re-measured.
+with `perf-log`. **Not re-measured on the committed build (bf9c392).** The "after" numbers are from an
+earlier cut that made a whole ribbon per call. The committed build makes one segment per call, which
+should lower the spikes when wind starts, but the emulator was off when it was finished.
 
-| Map loop tick | Before (V3 wind) | After (first cut) |
+| Map loop tick | Before (V3 wind) | After (earlier cut, not bf9c392) |
 |---|---|---|
 | Clear | 1.6-1.9 ms mean | 1.3-1.5 ms mean |
 | First seconds of wind | worst 59.8 ms | mean 10.8 ms, worst 73.6 ms; then 6-7 ms mean for about 10 s |
