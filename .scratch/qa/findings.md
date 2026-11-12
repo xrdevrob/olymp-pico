@@ -34,88 +34,88 @@ Status: **fixed** (on this branch), **owner** (left for the session that owns th
 6. **fixed** Unavailable screen capped its body at two lines; a long hike name would cut the
    explanation. (`LandscapeUnavailable.kt`)
 
-7a. **fixed** Unavailable screen: dark text and a glass-less button drawn straight onto the room in
+7. **fixed** Unavailable screen: dark text and a glass-less button drawn straight onto the room in
     the middle of the volume, the body all but invisible against a light wall. It now takes the bar's
     place, on the same system glass below the volume (the bar is hidden in that state). A view-level
     `backgroundMaterial` was tried first and is rejected by the design-style verifier (R4b, R10). (`LandscapeUnavailable.kt`; before
     `sheets/en-unavail.png`)
-7b. **fixed** Tour card: its "1 of 6" was small tertiary text, barely visible on glass (now
+8. **fixed** Tour card: its "1 of 6" was small tertiary text, barely visible on glass (now
     labelMedium, secondary), and the card changed height between one- and two-line steps, so its
     buttons jumped (the body now keeps two lines). (`TourCard.kt`; before `sheets/en-tour.png`)
-7c. **fixed** Paragraphs that wrap (tour body, Settings section text, credits, start and finish
+9. **fixed** Paragraphs that wrap (tour body, Settings section text, credits, start and finish
     facts, the unavailable body) used the single-line body styles; they now use SpatialUI's
     `bodyMediumMultiline` / `bodyLargeMultiline`, whose line spacing suits wrapped text, Chinese most.
-7d. **fixed** Settings credits line wrapped a lone "from." in English; shortened.
+10. **fixed** Settings credits line wrapped a lone "from." in English; shortened.
 
 ## Behaviour
 
-7. **fixed** Weather tab: the curve's drag handler kept the first callback it was given, which
+11. **fixed** Weather tab: the curve's drag handler kept the first callback it was given, which
    compared against the hour shown when the tab opened. After moving ahead, dragging back to that
    hour (usually "now") was dropped. Both scrub canvases now always call the latest callback.
-8. **fixed** Hover and haptics: the elevation profile and the daylight curve (the only custom
+12. **fixed** Hover and haptics: the elevation profile and the daylight curve (the only custom
    controls without a SpatialUI button underneath) had no hover highlight and no press feedback.
    They now share `Modifier.scrubSurface`: `spatialHoverEffect`, the theme's press indication and a
    controller pulse (`controllerHapticFeedback`) on the same interaction source.
 
 ## Accessibility
 
-9. **fixed** Side tabs (Trail, Weather, History; Terrain, Satellite) were read as plain buttons;
+13. **fixed** Side tabs (Trail, Weather, History; Terrain, Satellite) were read as plain buttons;
    now as tabs with their selected state.
-10. **fixed** The profile and the daylight curve said what they are but not where they stand; they
+14. **fixed** The profile and the daylight curve said what they are but not where they stand; they
     now also report the position ("1.2 km of 4.3 km") and the hour shown ("Sat 07:00").
-11. **fixed** `carousel_accessibility` said "Swipe or tap" (phone gestures); now "Drag to spin it,
+15. **fixed** `carousel_accessibility` said "Swipe or tap" (phone gestures); now "Drag to spin it,
     or select a mountain". Chinese to match.
 
 ## Copy, English
 
-12. **fixed** Weather tab subtitle said "At the trailhead now" even when the slider shows another
+16. **fixed** Weather tab subtitle said "At the trailhead now" even when the slider shows another
     hour; now "Weather at the trailhead" (the hour is on the right).
-13. **fixed** Condition names "Cloud" and "Wind" read as nouns next to "Clear", "Rain", "Snow" in
+17. **fixed** Condition names "Cloud" and "Wind" read as nouns next to "Clear", "Rain", "Snow" in
     the title spot; now "Cloudy" and "Windy".
-14. **fixed** Offline: "No weather (offline)" and "The weather now is not available (no
+18. **fixed** Offline: "No weather (offline)" and "The weather now is not available (no
     connection), so none is shown." are now "Offline" and "No connection, so no live weather".
-15. **fixed** "Est. walking" caption: now "Walking time".
-16. **fixed** Settings' credits section said "Credits" over a button "Credits and data sources";
+19. **fixed** "Est. walking" caption: now "Walking time".
+20. **fixed** Settings' credits section said "Credits" over a button "Credits and data sources";
     the button is now "Show credits".
-17. **fixed** Unavailable body: "Your place in the carousel is kept." is now "You'll be back at this
+21. **fixed** Unavailable body: "Your place in the carousel is kept." is now "You'll be back at this
     mountain in the ring." ("carousel" is our word, not the wearer's).
-18. **fixed** Asahidake's hike was named "from Sugatami" (lower case, a fragment), shown as
+22. **fixed** Asahidake's hike was named "from Sugatami" (lower case, a fragment), shown as
     "Asahidake · from Sugatami"; now "Sugatami Route" / 姿见路线. (`tools/build_catalogue.py`,
     catalogue regenerated)
 
 ## Tour against the real gestures
 
-19. **fixed** Terrain step named zooming in but not out; now "pull them apart to zoom in, or
+23. **fixed** Terrain step named zooming in but not out; now "pull them apart to zoom in, or
     together to zoom out".
-20. **fixed** Tabs step spoke of "the tabs on the left" while the tour runs over the carousel, where
+24. **fixed** Tabs step spoke of "the tabs on the left" while the tour runs over the carousel, where
     there are none; now "On a hike, the tabs on the left…", and "the rail on the right" for the map
     style.
-21. **fixed** Settings step said "the settings button in the bar below the mountains"; now "the
+25. **fixed** Settings step said "the settings button in the bar below the mountains"; now "the
     gear at the left of the bar".
 
 ## Chinese
 
-22. **fixed** One-character conditions 云 and 风 in the title spot read like fragments; now 多云 and
+26. **fixed** One-character conditions 云 and 风 in the title spot read like fragments; now 多云 and
     大风 (晴, 雨, 雪 stay).
-23. **fixed** Twilight was 暮光 (evening only) for morning and evening alike; now 晨昏.
-24. **fixed** Units: distances were km and m but wind 公里/小时; now km/h throughout.
-25. **fixed** Moon: 月亮 54% 被照亮 (passive, translated) is now 月亮亮面 54%.
-26. **fixed** Tabs step titled 路线、天气与历史 while the tab itself is 步道; now 步道、天气与历史.
-27. **fixed** Smoother wording (meaning unchanged): out-of-season warning (it also left a lone 况。
+27. **fixed** Twilight was 暮光 (evening only) for morning and evening alike; now 晨昏.
+28. **fixed** Units: distances were km and m but wind 公里/小时; now km/h throughout.
+29. **fixed** Moon: 月亮 54% 被照亮 (passive, translated) is now 月亮亮面 54%.
+30. **fixed** Tabs step titled 路线、天气与历史 while the tab itself is 步道; now 步道、天气与历史.
+31. **fixed** Smoother wording (meaning unchanged): out-of-season warning (it also left a lone 况。
     on its own line), settings language and tour bodies, welcome and carousel steps, the cloud, rain,
     snow, wind and clear-night notes, "You made it" (已到达 → 成功抵达, so it no longer repeats the
     finish pin's 已到达 sense), offline line, "Walking time" (预计步行 → 预计用时).
-28. **fixed** Rigi's facts spelled Staffel 施塔菲尔 while its waypoints say 施塔费尔; now 施塔费尔.
+32. **fixed** Rigi's facts spelled Staffel 施塔菲尔 while its waypoints say 施塔费尔; now 施塔费尔.
     The Swiss route types 点对点 (translationese, not shown in the UI) are now 单程.
     (`tools/hike_facts.py`, `tools/build_catalogue.py`)
 
 ## Leftovers
 
-29. **fixed** Six `planner_*` strings left from the V2 plan sheet were unused; removed from both
+33. **fixed** Six `planner_*` strings left from the V2 plan sheet were unused; removed from both
     languages. `credits_open` is now unused too and removed.
-30. **fixed** `DaylightCurve.kt` hard-coded the sun and moon colours; now app-owned tokens
+34. **fixed** `DaylightCurve.kt` hard-coded the sun and moon colours; now app-owned tokens
     `OlympColors.daylightSun` / `daylightMoon`, from new design-spec brand colours.
-31. **fixed** Validator: `.scratch/design_implementation_map.json` still mapped the V2 plan sheet,
+35. **fixed** Validator: `.scratch/design_implementation_map.json` still mapped the V2 plan sheet,
     zoom and play buttons, Explore button and pager. The spec is revised to the V4 UI
     (`tools/design_spec_v4.py`, revision 14) and the map regenerated for it (240/240 entities).
 
@@ -134,3 +134,26 @@ Status: **fixed** (on this branch), **owner** (left for the session that owns th
   the V4 build.
 - **owner (perf: emulator)** Entering a hike, the terrain takes 8–10 s to appear in the emulator
   while the bar is already up.
+
+## Evidence
+
+Captures are named `<lang>-<state>.png` under `before/` and `after/`; contact sheets in `sheets/`.
+Scripted events drift on the loaded emulator, so a file's name is the step it was taken at; judge each
+by what it shows.
+
+| Fix | Before | After |
+| --- | --- | --- |
+| Carousel bar width and insets | `sheets/en-carbars.png`, `sheets/zh-carbars-all.png`, `sheets/zh-carbar.png` | `sheets/after-en-carbars.png` (build of 16:44, with a 270 dp country toggle that wrapped "Switzerland"; fixed to 300 dp in e8f0506 and not recaptured) |
+| Weather subtitle, curve inset, sun glow | `sheets/zh-weather.png`, `before/en-*weather*` | `sheets/after-en-strips.png` (row 2) |
+| Settings credits button and line | `sheets/after-en-settings.png` (right) | `sheets/after-en-settings.png` (left) |
+| Tour step count, card height | `sheets/en-tour.png`, `sheets/zh-tour.png` | `sheets/after-en-tour.png` (steps 1–3) |
+| Unavailable screen | `sheets/en-unavail.png` | not captured |
+| Profile dot at the finish | `sheets/zh-bars-1.png` (row 3) | not captured |
+| Compact carousel bar | `before/zh-compact-carousel.png` | not captured |
+| Chinese copy | `before/zh-*` | not captured |
+
+Not captured after: the emulator was shut down by someone else at 16:52, and again at 17:19, two
+minutes after I restarted it, so I left it off. The missing "after" states are the English
+unavailable screen, compact volume, arrival, offline weather and tour steps 4–6, and every Chinese
+state. They need one run of the scripts in `.scratch/qa/` (`.scratch/qa/tools/run_extras.sh`, `run_lang.sh`; e.g. `.scratch/qa/tools/run_lang.sh .scratch/qa/after .scratch/qa/after.apk chinese zh`) on
+`after.apk`, about 20 minutes with the emulator to itself.
