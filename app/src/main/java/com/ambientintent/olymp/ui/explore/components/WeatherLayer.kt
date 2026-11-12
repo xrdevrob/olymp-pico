@@ -34,8 +34,8 @@ private const val SNOW_DRIFT = 0.008f
 // Wind (lengths as shares of the disc's radius): streams of air drawn as soft ribbons that follow the
 // terrain, parting round high ground and arcing over ridges, each a chain of short segments sliding
 // along a path traced once when it starts.
-private const val STREAM_COUNT = 16
-private const val STREAM_SEGMENTS = 5
+private const val STREAM_COUNT = 14
+private const val STREAM_SEGMENTS = 4
 private const val STREAM_PATH_POINTS = 30
 private const val STREAM_STEP = 0.05f
 private const val STREAM_LENGTH = 0.45f
@@ -56,7 +56,11 @@ private const val STREAM_RETRACE_PER_FRAME = 3
 private const val GUST_PERIOD_S = 4.5f
 private const val GUST_WAVELENGTH = 1.3f
 // Spindrift: plumes of blown snow streaming off the summit and the highest crests.
-private const val SPRAY_COUNT = 24
+private const val SPRAY_COUNT = 20
+/** A ribbon segment's turn and size are sent every this many frames (staggered); its position every frame. */
+private const val SHAPE_EVERY = 3
+/** Destroying the last condition's entities, spread over frames, takes at most this long a frame. */
+private const val RETIRE_BUDGET_NS = 1_500_000L
 private const val SPRAY_CRESTS = 5
 private const val SPRAY_LIFE_S = 1.8f
 private const val SPRAY_SPEED = 0.2f
@@ -80,6 +84,14 @@ private const val GROUND_EVERY = 4
  * Templates the weather is made from, loaded once per map: rain and snow (tools/build_stage.py), and
  * white and storm-grey billows of cloud, wind ribbons and spindrift (tools/build_weather.py).
  */
+/**
+ * A copy of this template that shares its materials. Nothing per copy is made, changed or tinted (the
+ * caller tints the templates' materials, and copies follow); each copy fades by its own
+ * OpacityControllerComponent. Copying with materials of their own cost a material change and a tint a
+ * copy, and stalled the switch to wind by up to a quarter of a second on the emulator.
+ */
+private fun Entity.shareClone(): Entity? = clone(Entity.CloneOptions(true, true))
+
 internal class WeatherTemplates(
     val rain: Entity,
     val snow: Entity,
@@ -168,8 +180,6 @@ private class CloudBank(
     private val parent: Entity,
     private val radius: Float,
     private val random: Random,
-    private val onCreated: (Entity) -> Unit,
-    private val onDestroying: (Entity) -> Unit,
 ) {
     private class Billow(val entity: Entity, val dx: Float, val dy: Float, val dz: Float, val size: Float, val phase: Float, val density: Float) {
         val transform: TransformComponent? = entity.components[TransformComponent::class.java]
@@ -178,9 +188,10 @@ private class CloudBank(
         /** The highest ground under the billow, sampled every few frames (it drifts a hair a frame). */
         var ground = Float.NaN
         var sentSize = -1f
+        var on = true
     }
 
-    private class Heap(var x: Float, var z: Float, val billows: List<Billow>)
+    private class Heap(var x: Float, var z: Float, val billows: MutableList<Billow>)
 
     private val disc = radius * DISC_FILL
     private val heaps = mutableListOf<Heap>()
@@ -190,33 +201,32 @@ private class CloudBank(
     private val crowns = crowns
     private val bases = bases
 
-    /** Every heap has been made (they are made one at a time, see [grow]). */
+    /** Every heap has been made (billow by billow, see [grow]). */
     val grown get() = heaps.size >= spec.clusters
 
-    /** Makes the next heap: cloning its billows takes a few milliseconds, so heaps are made a few a frame. */
+    private var building: Heap? = null
+
+    /** Makes the next billow of the heap being built (one copy a call, so the creation budget holds). */
     fun grow() {
         if (grown) return
-        run {
-            val (x, z) = inDisc(disc * 0.9f)
-            val spread = spec.spread * radius
-            val billows = (0 until spec.billows).mapNotNull {
-                // Bigger billows low in the middle, smaller ones on the crown and the flanks.
-                val out = sqrt(random.nextFloat())
-                val a = random.nextFloat() * 2f * PI.toFloat()
-                val up = random.nextFloat() * (1f - 0.6f * out)
-                val templates = if (up < 0.3f) bases else crowns
-                val e = templates[random.nextInt(templates.size)].clone(Entity.CloneOptions()) ?: return@mapNotNull null
-                e.components.set(LookAtComponent().apply { setViewerAsTarget(); alignLocalUpToWorldUp = true })
-                // Soft-edged quads blended over each other: none may write depth, or a billow's clear
-                // corners would hide the billows behind it in hard rectangles.
-                ZoomedLandscape.modelMaterials(e).forEach { (it as? PhysicallyBasedMaterial)?.setDepthWrite(false) }
-                parent.addChild(e)
-                onCreated(e)
-                val size = spec.size * radius * (1.15f - 0.45f * out - 0.3f * up) * (0.85f + 0.3f * random.nextFloat())
-                // Stretched along the wind a little: heaps are longer than they are wide.
-                Billow(e, out * spread * cos(a) * 1.3f, up, out * spread * sin(a), size, random.nextFloat() * 6.28f, 0.75f + 0.25f * random.nextFloat())
-            }
-            heaps += Heap(x, z, billows)
+        val heap = building ?: inDisc(disc * 0.9f).let { (x, z) -> Heap(x, z, ArrayList(spec.billows)) }.also { building = it }
+        val billows = heap.billows
+        // Bigger billows low in the middle, smaller ones on the crown and the flanks.
+        val spread = spec.spread * radius
+        val out = sqrt(random.nextFloat())
+        val a = random.nextFloat() * 2f * PI.toFloat()
+        val up = random.nextFloat() * (1f - 0.6f * out)
+        val templates = if (up < 0.3f) bases else crowns
+        templates[random.nextInt(templates.size)].shareClone()?.let { e ->
+            e.components.set(LookAtComponent().apply { setViewerAsTarget(); alignLocalUpToWorldUp = true })
+            parent.addChild(e)
+            val size = spec.size * radius * (1.15f - 0.45f * out - 0.3f * up) * (0.85f + 0.3f * random.nextFloat())
+            // Stretched along the wind a little: heaps are longer than they are wide.
+            billows += Billow(e, out * spread * cos(a) * 1.3f, up, out * spread * sin(a), size, random.nextFloat() * 6.28f, 0.75f + 0.25f * random.nextFloat())
+        }
+        if (billows.size >= spec.billows || templates.isEmpty()) {
+            heaps += heap
+            building = null
         }
     }
 
@@ -271,8 +281,12 @@ private class CloudBank(
                     b.opacity.opacity = o
                     b.shown = o
                 }
-                b.entity.enabled = o > 0.005f
-                if (b.entity.enabled) {
+                val on = o > 0.005f
+                if (on != b.on) {
+                    b.entity.enabled = on
+                    b.on = on
+                }
+                if (on) {
                     b.transform?.setPosition(Vector3(x, y, z))
                     // Breathing is slow: the scale is sent only when it has changed visibly.
                     if (abs(size - b.sentSize) > size * 0.004f) {
@@ -294,14 +308,8 @@ private class CloudBank(
         return if (hypot(x, z) < disc * 0.92f) Pair(x, z) else null
     }
 
-    fun forgetAll() = heaps.forEach { h -> h.billows.forEach { onDestroying(it.entity) } }
-
-    fun destroy() = heaps.forEach { h ->
-        h.billows.forEach {
-            onDestroying(it.entity)
-            it.entity.destroy(true)
-        }
-    }
+    /** Every billow made, for destroying them (the layer spreads that over frames). */
+    fun entities(): List<Entity> = (heaps + listOfNotNull(building)).flatMap { h -> h.billows.map { it.entity } }
 
     private fun inDisc(r: Float): Pair<Float, Float> {
         val a = random.nextFloat() * 2f * PI.toFloat()
@@ -508,11 +516,9 @@ private class WindStreams(
     private val radius: Float,
     private val ceiling: Float,
     private val random: Random,
-    private val onCreated: (Entity) -> Unit,
-    private val onDestroying: (Entity) -> Unit,
     private val perf: PerfMeter,
 ) {
-    private class Segment(val entity: Entity, opacity: Float) {
+    private class Segment(val entity: Entity, opacity: Float, val phase: Int) {
         val transform: TransformComponent? = entity.components[TransformComponent::class.java]
         init { entity.components.set(OpacityControllerComponent(opacity)) }
         var shown = false
@@ -540,7 +546,7 @@ private class WindStreams(
         var stale = false
     }
 
-    private class Plume(val entity: Entity) {
+    private class Plume(val entity: Entity, val phase: Int) {
         val transform: TransformComponent? = entity.components[TransformComponent::class.java]
         val opacity = OpacityControllerComponent(0f).also { entity.components.set(it) }
         var shownOpacity = -1f
@@ -567,6 +573,7 @@ private class WindStreams(
     private var lastView: Any? = null
     private var time = 0f
     private var retraceAt = 0
+    private var frame = 0
     private val at = FloatArray(3)
     private val to = FloatArray(3)
     private val rotation = FloatArray(4)
@@ -582,7 +589,7 @@ private class WindStreams(
             val i = building.size
             val e = clone(ribbon)
             // Fainter towards the ends, so a ribbon fades out rather than stopping.
-            if (e != null) building += Segment(e, STREAM_OPACITY * (0.45f + 0.55f * WindFlow.taper((i + 0.5f) / STREAM_SEGMENTS)))
+            if (e != null) building += Segment(e, STREAM_OPACITY * (0.45f + 0.55f * WindFlow.taper((i + 0.5f) / STREAM_SEGMENTS)), streams.size + i)
             if (building.size >= STREAM_SEGMENTS || e == null) {
                 val stream = Stream(building.toList())
                 building.clear()
@@ -593,13 +600,14 @@ private class WindStreams(
         }
         if (crestsStale) refreshCrests(ground)
         val e = clone(spray) ?: return
-        val plume = Plume(e)
+        val plume = Plume(e, plumes.size)
         launch(plume, windX, windZ, ground, first = true)
         plumes += plume
     }
 
     fun update(dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float, view: Any) {
         time += dt
+        frame++
         if (view != lastView) {
             if (lastView != null) {
                 streams.forEach { it.stale = true }
@@ -626,28 +634,13 @@ private class WindStreams(
         perf.time("plumes") { plumes.forEach { stepPlume(it, dt, windX, windZ, ground) } }
     }
 
-    fun forgetAll() {
-        building.forEach { onDestroying(it.entity) }
-        streams.forEach { s -> s.segments.forEach { onDestroying(it.entity) } }
-        plumes.forEach { onDestroying(it.entity) }
-    }
-
-    fun destroy() {
-        building.forEach { onDestroying(it.entity); it.entity.destroy(true) }
-        building.clear()
-        streams.forEach { s -> s.segments.forEach { onDestroying(it.entity); it.entity.destroy(true) } }
-        plumes.forEach { onDestroying(it.entity); it.entity.destroy(true) }
-        streams.clear()
-        plumes.clear()
-    }
+    /** Every segment and plume made, for destroying them (the layer spreads that over frames). */
+    fun entities(): List<Entity> = building.map { it.entity } + streams.flatMap { s -> s.segments.map { it.entity } } + plumes.map { it.entity }
 
     private fun clone(template: Entity): Entity? {
-        val e = perf.time("clone") { template.clone(Entity.CloneOptions()) } ?: return null
-        // Soft-edged strips blended over each other: none may write depth (see CloudBank).
-        perf.time("material") { ZoomedLandscape.modelMaterials(e).forEach { (it as? PhysicallyBasedMaterial)?.setDepthWrite(false) } }
+        val e = perf.time("clone") { template.shareClone() } ?: return null
         e.enabled = false
         parent.addChild(e)
-        perf.time("tint") { onCreated(e) }
         return e
     }
 
@@ -719,9 +712,13 @@ private class WindStreams(
                 hide(seg)
                 return@forEachIndexed
             }
+            // Its turn and size change slowly and are sent every few frames, a third of the segments each
+            // frame; its position every frame, as it slides.
+            var shape = (frame + seg.phase) % SHAPE_EVERY == 0
             if (!seg.shown) {
                 seg.entity.enabled = true
                 seg.shown = true
+                shape = true
             }
             val t = seg.transform ?: return@forEachIndexed
             t.setPosition(Vector3((at[0] + to[0]) * 0.5f, (at[1] + to[1]) * 0.5f, (at[2] + to[2]) * 0.5f))
@@ -729,7 +726,7 @@ private class WindStreams(
             val dy = cy / chord
             val dz = cz / chord
             // Turned only when its heading has changed visibly (straight stretches need nothing).
-            if (dx * seg.dx + dy * seg.dy + dz * seg.dz < 0.9998f) {
+            if (shape && dx * seg.dx + dy * seg.dy + dz * seg.dz < 0.9998f) {
                 WindFlow.rotationTo(dx, dy, dz, rotation)
                 t.setQuaternion(Quat(rotation[0], rotation[1], rotation[2], rotation[3]))
                 seg.dx = dx
@@ -739,7 +736,7 @@ private class WindStreams(
             // Long enough that each segment's faded ends overlap its neighbours'.
             val length = chord / (1f - RIBBON_END)
             val w = width * WindFlow.taper((i + 0.5f) / count).coerceAtLeast(0.15f)
-            if (abs(length - seg.sentLength) > length * 0.04f || abs(w - seg.sentWidth) > w * 0.04f) {
+            if (shape && (abs(length - seg.sentLength) > length * 0.04f || abs(w - seg.sentWidth) > w * 0.04f)) {
                 t.setScaleVector(Vector3(length, w, w))
                 seg.sentLength = length
                 seg.sentWidth = w
@@ -816,6 +813,8 @@ private class WindStreams(
             plume.opacity.opacity = o
             plume.shownOpacity = o
         }
+        // It drifts slowly: sent every other frame, half the plumes each frame (and at once when launched).
+        if (plume.steps > 1 && (frame + plume.phase) % 2 == 0) return
         plume.transform?.setPosition(Vector3(cx, cy, cz))
         if (abs(length - plume.sentLength) > length * 0.04f) {
             plume.transform?.setScaleVector(Vector3(length, width, width))
@@ -836,8 +835,9 @@ private class WindStreams(
  * the terrain as shown, zoomed or not; everything keeps to the disc.
  *
  * [ceiling] is the top of the volume; [windX], [windZ] the way the wind blows (a unit vector);
- * [onCreated] is told of every model made, so the daylight can tint it, and [onDestroying] of every one
- * about to be destroyed (its materials close with it), so the daylight lets go of it first.
+ * Every model is a copy of one of [templates] sharing its materials, so the caller tints the templates
+ * (the daylight) and the copies follow. [onCreated] and [onDestroying] are no longer called: a copy has
+ * no materials of its own to tint or to let go of.
  */
 internal class WeatherLayer(
     private val templates: WeatherTemplates,
@@ -845,9 +845,16 @@ internal class WeatherLayer(
     private val ceiling: Float,
     private var windX: Float,
     private var windZ: Float,
-    private val onCreated: (Entity) -> Unit = {},
-    private val onDestroying: (Entity) -> Unit = {},
+    @Suppress("UNUSED_PARAMETER") onCreated: (Entity) -> Unit = {},
+    @Suppress("UNUSED_PARAMETER") onDestroying: (Entity) -> Unit = {},
 ) {
+    init {
+        // Soft-edged quads and strips blended over each other: none may write depth, or a billow's clear
+        // corners would hide the billows behind it in hard rectangles. Set once here; copies share it.
+        (listOf(templates.wind, templates.spray) + templates.puffs + templates.lowPuffs + templates.darkPuffs + templates.darkLowPuffs)
+            .forEach { t -> ZoomedLandscape.modelMaterials(t).forEach { (it as? PhysicallyBasedMaterial)?.setDepthWrite(false) } }
+    }
+
     /** Turns the wind to blow along (x, z) (a unit vector in the map's frame); streams take it as they renew. */
     fun setWind(x: Float, z: Float) {
         windX = x
@@ -867,6 +874,10 @@ internal class WeatherLayer(
 
     val entity = Entity()
     private val opacity = OpacityControllerComponent(0f).also { entity.components.set(it) }
+    /** The condition shown now: its models hang under here, so the last one's can be hidden at once. */
+    private var group = Entity().also { entity.addChild(it) }
+    /** The last conditions' models, hidden, being destroyed a few a frame (see [retire]). */
+    private val retiring = ArrayDeque<Entity>()
     private val random = Random(7)
     private val disc = radius * DISC_FILL
 
@@ -894,6 +905,7 @@ internal class WeatherLayer(
         } else if (shown != WeatherKind.Clear) {
             fade = (fade + dt / FADE_S).coerceAtMost(1f)
         }
+        if (retiring.isNotEmpty()) perf.time("retire") { retire() }
         opacity.opacity = fade * fade * (3f - 2f * fade)
         entity.enabled = shown != WeatherKind.Clear && fade > 0f
         if (!entity.enabled) return
@@ -912,9 +924,6 @@ internal class WeatherLayer(
     }
 
     fun destroy() {
-        particles.forEach { onDestroying(it.entity) }
-        banks.forEach { it.forgetAll() }
-        streams?.forgetAll()
         entity.destroy(true)
     }
 
@@ -924,21 +933,23 @@ internal class WeatherLayer(
             ?: minOf(peak + 0.06f, ceiling - CEILING_MARGIN - 0.03f)
 
     private fun start(kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float) {
-        particles.forEach {
-            onDestroying(it.entity)
-            it.entity.destroy(true)
-        }
-        banks.forEach { it.destroy() }
-        streams?.destroy()
+        // The last condition's models are hidden at once (one call) and destroyed over the next frames:
+        // destroying a hundred and more in one frame stalled it.
+        group.enabled = false
+        retiring += particles.map { it.entity }
+        banks.forEach { retiring += it.entities() }
+        streams?.let { retiring += it.entities() }
+        retiring += group
+        group = Entity().also { entity.addChild(it) }
         particles.clear()
         banks.clear()
         streams = if (kind == WeatherKind.Wind) {
-            WindStreams(templates.wind, templates.spray, entity, radius, ceiling - CEILING_MARGIN, random, onCreated, onDestroying, perf)
+            WindStreams(templates.wind, templates.spray, group, radius, ceiling - CEILING_MARGIN, random, perf)
         } else null
         shown = kind
         banksFor(kind).forEach { spec ->
-            banks += if (spec.dark) CloudBank(spec, templates.darkPuffs, templates.darkLowPuffs, entity, radius, random, onCreated, onDestroying)
-            else CloudBank(spec, templates.puffs, templates.lowPuffs, entity, radius, random, onCreated, onDestroying)
+            banks += if (spec.dark) CloudBank(spec, templates.darkPuffs, templates.darkLowPuffs, group, radius, random)
+            else CloudBank(spec, templates.puffs, templates.lowPuffs, group, radius, random)
         }
         val (count, template) = when (kind) {
             WeatherKind.Rain -> RAIN_COUNT to templates.rain
@@ -976,10 +987,17 @@ internal class WeatherLayer(
     }
 
     private fun clone(template: Entity): Particle? {
-        val e = template.clone(Entity.CloneOptions()) ?: return null
-        entity.addChild(e)
-        onCreated(e)
+        val e = template.shareClone() ?: return null
+        group.addChild(e)
         return Particle(e)
+    }
+
+    /** Destroys the last conditions' hidden models, as many as fit in [RETIRE_BUDGET_NS] (the group last). */
+    private fun retire() {
+        val start = System.nanoTime()
+        while (retiring.isNotEmpty() && System.nanoTime() - start < RETIRE_BUDGET_NS) {
+            retiring.removeFirst().destroy(true)
+        }
     }
 
     private fun inDisc(r: Float): Pair<Float, Float> {
