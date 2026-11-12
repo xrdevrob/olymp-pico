@@ -51,6 +51,7 @@ import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import com.pico.spatial.ui.platform.LocalVolumeViewPointManager
 import com.pico.spatial.ui.foundation.layout.zOffset
 import kotlin.math.abs
 import kotlin.math.min
@@ -205,6 +206,8 @@ internal fun MountainCarousel(
 
     val hits: (Entity) -> Boolean = { e -> scene.items.any { it.item == e || it.puck == e } }
     val dragHits: (Entity) -> Boolean = { e -> e == scene.pad || hits(e) }
+    // The side the viewer looks from, so a sideways hand spins the ring whichever side they stand at.
+    val viewSide by rememberUpdatedState(LocalVolumeViewPointManager.current.viewpoint.value.value)
     BoxWithConstraints(
         modifier
             .fillMaxSize()
@@ -229,7 +232,7 @@ internal fun MountainCarousel(
                     },
                 ) { drag ->
                     val now = SystemClock.uptimeMillis()
-                    val items = -drag.dragAmount.x.toDp().value / DRAG_DP_PER_ITEM
+                    val items = -sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, viewSide).toDp().value / DRAG_DP_PER_ITEM
                     val dt = (now - lastTime).coerceAtLeast(1) / 1000f
                     velocity = 0.7f * velocity + 0.3f * (items / dt)
                     lastTime = now

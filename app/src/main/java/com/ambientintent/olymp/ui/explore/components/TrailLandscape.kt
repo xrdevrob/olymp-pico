@@ -84,6 +84,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import androidx.compose.runtime.rememberUpdatedState
+import com.pico.spatial.ui.platform.LocalVolumeViewPointManager
 
 // From design-spec.json `trail-landscape.props`, at the 960 dp default volume width.
 private const val BADGE_DP = 32f
@@ -147,6 +148,8 @@ private const val DRAG_REST_NS = 80_000_000L
 private const val FLUSH_MS = 120L
 private const val ZOOM_EASE = 0.12f
 private const val ZOOMED_HIT_HEIGHT_M = 0.33f
+// Levels between the map's root and anything that can be hit in it (a pin's panel is a direct child).
+private const val MAP_ENTITY_DEPTH = 6
 
 
 private fun waypointId(index: Int) = "waypoint-$index"
@@ -215,6 +218,8 @@ private class LandscapeScene {
     var glide = 0f
     var lastDragNs = 0L
     var lastPinchNs = 0L
+    /** The side of the volume the viewer stands at ([ViewPoint.value]: 0 front, 1 right, 2 back, 3 left). */
+    var viewSide = 0
     var lastFlushMs = 0L
     var perf = PerfMeter("map")
     var centreX = 0f
@@ -227,6 +232,23 @@ private class LandscapeScene {
     val outside = HashSet<Entity>()
 
     val isZoomed get() = view.k > 1f
+
+    /**
+     * Whether [entity] is part of the map: its hit box, or anything hung in its frame (pins, labels,
+     * event cards). A drag or pinch that starts on a pin then turns or zooms the map, instead of
+     * being dropped because the hand was aimed a little off the terrain.
+     */
+    fun isMapEntity(entity: Entity): Boolean {
+        if (entity == hitBox) return true
+        val root = root ?: return false
+        var e: Entity? = entity
+        repeat(MAP_ENTITY_DEPTH) {
+            if (e == null) return false
+            if (e == root) return true
+            e = e?.getParent()
+        }
+        return false
+    }
 
     /** The light at the trailhead now, tinting the terrain and the weather. */
     var daylight: DaylightTint? = null
@@ -345,6 +367,9 @@ internal fun TrailLandscape(
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
     val context = LocalContext.current
     val scene = remember(hike.id) { LandscapeScene().also { it.perf = PerfMeter("map-${hike.id}") } }
+    // The side the viewer looks from, so a sideways hand turns the map whichever side they stand at.
+    val viewpoint by LocalVolumeViewPointManager.current.viewpoint
+    scene.viewSide = viewpoint.value
     val size = Vector3(hike.landscapeSizeM[0], hike.landscapeSizeM[1], hike.landscapeSizeM[2])
     val appear = remember(hike.id) { Animatable(0f) }
     var ready by remember(hike.id) { mutableStateOf(false) }
@@ -367,11 +392,12 @@ internal fun TrailLandscape(
             .semantics { contentDescription = description }
             // Drag sideways on the map to turn it (the compass follows the same rotation); tap it to
             // close an open popover. 3D content only receives input through spatial gestures aimed at
-            // an interactable entity with a collision shape: the map's hit box.
+            // an interactable entity with a collision shape: the map's hit box, or a pin's panel (a
+            // drag or pinch may start on either; a tap on a pin is the pin's own).
             .pointerInput(hike.id) {
                 detectSpatialDragGesture(
                     context,
-                    targetedToEntity = TargetEntity.any { it == scene.hitBox },
+                    targetedToEntity = TargetEntity.any(scene::isMapEntity),
                     onDragStart = { _, _ ->
                         scene.dragging = true
                         scene.glide = 0f
@@ -387,7 +413,8 @@ internal fun TrailLandscape(
                 ) { drag ->
                     // The map follows the hand.
                     val now = System.nanoTime()
-                    val deg = -drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP
+                    val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide)
+                    val deg = -sideways.toDp().value * MAP_DRAG_DEG_PER_DP
                     val dt = ((now - scene.lastDragNs) / 1e9f).coerceIn(0.004f, 0.1f)
                     scene.turnRate = 0.6f * scene.turnRate + 0.4f * (deg / dt)
                     scene.lastDragNs = now
@@ -398,7 +425,7 @@ internal fun TrailLandscape(
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { onDismissWaypoint() }
             }
             .pointerInput(hike.id) {
-                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { pinch ->
+                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any(scene::isMapEntity)) { pinch ->
                     scene.pendingZoom *= pinch.scaleValue
                     scene.lastPinchNs = System.nanoTime()
                 }
@@ -894,7 +921,7 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
         model.enabled = !disc
         if (!disc && (model !== scene.modelShown || view != scene.modelView)) {
             // The model is the landscape unzoomed: until a disc is up it is moved to the view instead.
-            val t = ZoomView.Unzoomed.toward(view)
+            val t = ZoomView.Unzoomed.toward(view).keptInside(radius)
             model.components[TransformComponent::class.java]?.apply {
                 setScaleVector(Vector3(t.sx, t.sy, t.sx))
                 setPosition(Vector3(t.tx, t.ty, t.tz))
@@ -1083,3 +1110,15 @@ private fun WaypointPopover(
     }
 }
 
+/**
+ * The part of a hand's movement ([dx], [dz]: view pixels, x to the right of the front face, z out of
+ * it) that runs to the right as seen by a viewer at [side] of the volume (0 front, 1 right, 2 back,
+ * 3 left, as [ViewPoint.value]). From the front that is x; from the right side, where the viewer
+ * faces -x, their right is -z; and so on round the volume.
+ */
+internal fun sidewaysDrag(dx: Float, dz: Float, side: Int): Float = when (Math.floorMod(side, 4)) {
+    1 -> -dz
+    2 -> -dx
+    3 -> dz
+    else -> dx
+}
