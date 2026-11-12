@@ -9,8 +9,8 @@ through the timeline, the map moving from event to event as the voice goes.
 | Stories narrated | all 15 timelines, 182 events |
 | Clips | 364: one per event, in English and in Chinese |
 | Script length | 35–52 words in English, 70–110 characters in Chinese; about 10–25 s each |
-| Audio | mono Ogg Opus, 20 kbit/s, loudness-normalised; played by the platform `MediaPlayer` |
-| Size in the APK | __SIZE__ |
+| Audio | mono Ogg Opus, 16 kbit/s, loudness-normalised; played by the platform `MediaPlayer` (no new library) |
+| Size in the APK | about 12–13 MB once voiced (about 2 KB a second, ~17 s a clip); 1.2 MB of placeholder clips today |
 
 What changed:
 
@@ -21,7 +21,7 @@ What changed:
   the catalogue by the event's title, so a script can't drift onto the wrong event.
 - **Generated, then bundled.** `tools/narration.py` sends each script to ElevenLabs text-to-speech (the
   multilingual v2 model, one voice per language, the neighbouring scripts passed along so the
-  intonation flows from one event to the next) and encodes the result as mono Opus at 20 kbit/s, with
+  intonation flows from one event to the next) and encodes the result as mono Opus at 16 kbit/s, with
   the leading silence cut and the loudness evened out. The clips ship in the APK
   (`assets/narration/<lang>/<story>/<event>.ogg`); nothing is streamed, so the app stays offline. A
   manifest of what each clip was made from means only changed scripts are sent again. The key is read
@@ -41,3 +41,11 @@ What changed:
   `NarrationRepository` of the bundled clips, with the player behind a small `NarrationPlayer`
   interface. Unit tests cover playing, following the event picked, auto-advance over events without
   a clip, the language switch, and every way it stops.
+
+Checked in PICO Emulator 6.1 with placeholder clips (macOS voices; the event titles, and four full
+scripts for timing), with a debug launch script (`narrate`, `narrate-lang`, `narrate-auto`; tag
+`OlympNarration`): a clip starts on play; picking another event replaces it at once; pause stops it
+mid-clip with the fade; a clip's end moves on through events 10, 11 and 12 and stops after the last;
+switching to Chinese plays the Chinese clip; leaving for the trail tab, opening the place in 3D, and
+going back to the mountains each stop it mid-clip. No crashes. The ElevenLabs voices are still to be
+generated (`tools/narration.py`, once the key and voices are chosen).
