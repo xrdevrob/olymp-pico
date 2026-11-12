@@ -12,11 +12,21 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.draw.clip
+import com.pico.spatial.ui.foundation.haptic.controllerHapticFeedback
+import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
@@ -45,15 +55,16 @@ internal fun ElevationProfile(
     val marker = PicoTheme.colorScheme.labelPrimary
     val total = hike.distanceKm.toFloat().coerceAtLeast(0.001f)
 
+    val position = stringResource(R.string.profile_position, km(fraction.toDouble() * hike.distanceKm), km(hike.distanceKm))
     Canvas(
         modifier
             .fillMaxWidth()
             .height(56.dp)
-            .semantics { contentDescription = label }
-            .pointerInput(hike.id) { detectTapGestures { onScrub((it.x / size.width).coerceIn(0f, 1f)) } }
-            .pointerInput(hike.id) {
-                detectHorizontalDragGestures { change, _ -> onScrub((change.position.x / size.width).coerceIn(0f, 1f)) }
-            },
+            .semantics {
+                contentDescription = label
+                stateDescription = position
+            }
+            .scrubSurface(hike.id) { x, width -> onScrub((x / width).coerceIn(0f, 1f)) },
     ) {
         val top = 6.dp.toPx()
         val bottom = size.height - 2.dp.toPx()
@@ -62,7 +73,8 @@ internal fun ElevationProfile(
         fun y(m: Int) = bottom - (m - minElevation).toFloat() / range * (bottom - top)
         fun y(km: Double): Float {
             val p = hike.profile
-            val i = p.indexOfFirst { it.distanceKm >= km }.let { if (it <= 0) 1 else it }
+            // The hike's distance can run a hair past the last sample: beyond it, use the last segment.
+            val i = p.indexOfFirst { it.distanceKm >= km }.let { if (it < 0) p.lastIndex else it.coerceAtLeast(1) }
             val a = p[i - 1]
             val b = p[i]
             val t = if (b.distanceKm > a.distanceKm) ((km - a.distanceKm) / (b.distanceKm - a.distanceKm)).toFloat() else 0f
@@ -96,8 +108,37 @@ internal fun ElevationProfile(
         drawLine(marker.copy(alpha = 0.5f), Offset(px, top), Offset(px, bottom), strokeWidth = 1.dp.toPx())
         drawCircle(OlympColors.trailOutline, radius = 6.dp.toPx(), center = Offset(px, y(pkm)))
         drawCircle(OlympColors.trailBlue, radius = 4.dp.toPx(), center = Offset(px, y(pkm)))
-        drawCircle(marker.copy(alpha = 0f), radius = 1f, center = Offset(px, y(pkm)), style = Stroke(1f))
     }
+}
+
+/**
+ * A canvas that is tapped or dragged along to pick a point (the elevation profile, the daylight
+ * curve): it highlights under the gaze or ray like the bar's buttons, and a press gives the built-in
+ * press feedback and a controller pulse. [onPosition] gets the x of the touch and the surface width,
+ * and is always the latest one passed, so a changed callback is never missed.
+ */
+@Composable
+internal fun Modifier.scrubSurface(key: Any, onPosition: (x: Float, width: Float) -> Unit): Modifier {
+    val interaction = remember { MutableInteractionSource() }
+    val currentOnPosition by rememberUpdatedState(onPosition)
+    return this
+        .clip(RoundedCornerShape(12.dp))
+        .spatialHoverEffect()
+        .indication(interaction, LocalIndication.current)
+        .controllerHapticFeedback(interactionSource = interaction)
+        .pointerInput(key) {
+            detectTapGestures(
+                onPress = { offset ->
+                    val press = PressInteraction.Press(offset)
+                    interaction.emit(press)
+                    interaction.emit(if (tryAwaitRelease()) PressInteraction.Release(press) else PressInteraction.Cancel(press))
+                },
+                onTap = { currentOnPosition(it.x, size.width.toFloat()) },
+            )
+        }
+        .pointerInput(key) {
+            detectHorizontalDragGestures { change, _ -> currentOnPosition(change.position.x, size.width.toFloat()) }
+        }
 }
 
 private fun Steepness.color(): Color = when (this) {

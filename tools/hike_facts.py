@@ -76,7 +76,7 @@ FACTS = {
         "liftEn": "Railway stations along the way; cable car Rigi Kaltbad → Weggis",
         "liftZh": "沿途设有铁路车站；可从瑞吉卡尔特巴德乘缆车下至韦吉斯",
         "stopsEn": "Restaurants at Rigi Kulm, Staffel, Staffelhöhe and Kaltbad",
-        "stopsZh": "瑞吉山顶、施塔菲尔、施塔菲尔赫厄和卡尔特巴德均有餐厅",
+        "stopsZh": "瑞吉山顶、施塔费尔、施塔费尔赫厄和卡尔特巴德均有餐厅",
         "noteEn": "Easy downhill walk, partly on asphalt; also kept open as a winter trail",
         "noteZh": "平缓下坡，部分为柏油路；冬季也作为雪地步道开放",
         "sources": [

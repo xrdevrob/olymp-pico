@@ -4,37 +4,33 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
+import com.ambientintent.olymp.domain.model.Forecast
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.Mountain
-import androidx.compose.foundation.layout.size
-import com.ambientintent.olymp.domain.model.LiveWeather
 import com.ambientintent.olymp.domain.model.WeatherKind
-import com.ambientintent.olymp.domain.usecase.SunPositionUseCase.Daylight
 import com.ambientintent.olymp.domain.usecase.MoonPositionUseCase
+import com.ambientintent.olymp.domain.usecase.SunPositionUseCase.Daylight
+import com.ambientintent.olymp.ui.explore.VIEW_HOURS_MAX
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
+import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import java.time.Instant
 import kotlin.math.roundToInt
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
-import com.ambientintent.olymp.domain.model.Forecast
-import com.ambientintent.olymp.ui.explore.VIEW_HOURS_MAX
-
 
 internal fun WeatherKind.icon() = when (this) {
     WeatherKind.Clear -> R.drawable.ic_weather_clear
@@ -78,9 +74,11 @@ internal fun WeatherStrip(
     val time = viewTimeMs?.let(Instant::ofEpochMilli) ?: SunClock.now()
     val reading = forecast?.let { f -> viewTimeMs?.let(f::at) ?: f.current }
     val zone = runCatching { ZoneId.of(hike.timeZone) }.getOrDefault(ZoneId.of("UTC"))
-    val dark = hike.sunAt(time).daylight.let { it == Daylight.Night || it == Daylight.Twilight }
+    val daylight = hike.sunAt(time).daylight
+    val dark = daylight == Daylight.Night || daylight == Daylight.Twilight
+    val shown = whenLabel(time, zone, now = viewTimeMs == null)
     Column(
-        modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 14.dp),
+        modifier.width(if (compact) BAR_COMPACT_DP.dp else BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -121,7 +119,7 @@ internal fun WeatherStrip(
                     maxLines = 1,
                 )
                 Text(
-                    whenLabel(time, zone, now = viewTimeMs == null) + " · " + stringResource(hike.sunAt(time).daylight.label()),
+                    stringResource(R.string.weather_when, shown, stringResource(daylight.label())),
                     style = PicoTheme.typography.labelSmall,
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
@@ -136,6 +134,7 @@ internal fun WeatherStrip(
             nowMs = nowMs,
             hoursAhead = hoursAhead,
             label = stringResource(R.string.time_slider),
+            shownLabel = shown,
             onHours = { if (it != hoursAhead) onViewHours(it) },
             modifier = Modifier.padding(start = 8.dp),
         )

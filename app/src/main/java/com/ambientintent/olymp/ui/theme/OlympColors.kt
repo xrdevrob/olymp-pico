@@ -13,4 +13,7 @@ object OlympColors {
     val gradeGentle = Color(0xFF34C759) // design-style: fixed-figma-color design-spec brandColors.gradeGentle
     val gradeModerate = Color(0xFFFFCC00) // design-style: fixed-figma-color design-spec brandColors.gradeModerate
     val gradeSteep = Color(0xFFFF3B30) // design-style: fixed-figma-color design-spec brandColors.gradeSteep
+    // The Weather tab's daylight curve: the sun on it by day, the moon (in its phase) after dark.
+    val daylightSun = Color(0xFFFFD27A) // design-style: fixed-figma-color design-spec brandColors.daylightSun
+    val daylightMoon = Color(0xFFE9ECF5) // design-style: fixed-figma-color design-spec brandColors.daylightMoon
 }

@@ -11,7 +11,7 @@
     <string name="country_switzerland">Switzerland</string>
     <string name="country_china">China</string>
     <string name="country_japan">Japan</string>
-    <string name="carousel_accessibility">Mountain carousel. Swipe or tap a mountain to bring it to the front.</string>
+    <string name="carousel_accessibility">Mountain ring. Drag to spin it, or select a mountain to bring it to the front.</string>
     <string name="carousel_mountain_meta">%1$s · Summit %2$s</string>
     <string name="carousel_hike_meta">%1$s · %2$s · Summit %3$s</string>
     <string name="carousel_placeholder_puck">Terrain in preparation</string>
@@ -29,7 +29,7 @@
     <string name="strip_hike_name">%1$s · %2$s</string>
     <string name="strip_region_attribution">%1$s · %2$s</string>
     <string name="strip_stat_distance_caption">Distance</string>
-    <string name="strip_stat_time_caption">Est. walking</string>
+    <string name="strip_stat_time_caption">Walking time</string>
     <string name="strip_stat_ascent_caption">Ascent</string>
     <string name="strip_stat_descent_caption">Descent</string>
     <string name="strip_position">%1$s · %2$s</string>
@@ -40,8 +40,7 @@
 
     <!-- Landscape unavailable -->
     <string name="unavailable_title">Couldn\'t open this landscape</string>
-    <string name="unavailable_body">The terrain for %1$s · %2$s didn\'t load. Your place in the carousel is kept.</string>
-    <string name="credits_open">Credits and data sources</string>
+    <string name="unavailable_body">The terrain for %1$s · %2$s didn\'t load. You\'ll be back at this mountain in the ring.</string>
     <string name="credits_title">Credits</string>
     <string name="credits_swiss_heading">Switzerland</string>
     <string name="credits_swiss_body">Elevation, hiking routes and SWISSIMAGE aerial imagery © swisstopo.</string>
@@ -76,12 +75,6 @@
     <string name="months_range">%1$s – %2$s</string>
     <string name="months_separator">", "</string>
     <string name="waypoint_pin">%1$s: %2$s</string>
-    <string name="planner_empty">Choose a mountain to plan its hike.</string>
-    <string name="planner_preview_hint">Explore this hike to walk it on the map.</string>
-    <string name="planner_progress">%1$s of %2$s walked · %3$s</string>
-    <string name="planner_route_heading">Route</string>
-    <string name="planner_waypoint_meta">%1$s · %2$s</string>
-    <string name="planner_reached">Reached</string>
     <!-- Story mode -->
     <string name="story_heading">%1$s · %2$s</string>
     <string name="story_chapter_of">%1$d of %2$d · %3$s</string>
@@ -106,12 +99,12 @@
     <string name="timeline_open_picture">Open the picture</string>
     <string name="timeline_close_picture">Show the picture smaller</string>
     <string name="timeline_year_bce">%1$d BCE</string>
-    <string name="weather_title">At the trailhead now</string>
+    <string name="weather_title">Weather at the trailhead</string>
     <string name="weather_clear">Clear</string>
-    <string name="weather_clouds">Cloud</string>
+    <string name="weather_clouds">Cloudy</string>
     <string name="weather_rain">Rain</string>
     <string name="weather_snow">Snow</string>
-    <string name="weather_wind">Wind</string>
+    <string name="weather_wind">Windy</string>
     <string name="weather_note_clear">Sun and long views. There is little shade above the tree line: take water and sun protection.</string>
     <string name="weather_note_clouds">Views come and go. In cloud, keep to the marked trail: waymarks are hard to see.</string>
     <string name="weather_note_rain">Rock and steps turn slippery. Allow more time, and turn back if a storm builds.</string>
@@ -128,14 +121,14 @@
     <string name="compass_sw">southwest</string>
     <string name="compass_w">west</string>
     <string name="compass_nw">northwest</string>
-    <string name="weather_unavailable">The weather now is not available (no connection), so none is shown.</string>
+    <string name="weather_unavailable">No connection, so no live weather</string>
     <string name="daylight_day">Day</string>
     <string name="daylight_golden">Golden hour</string>
     <string name="daylight_twilight">Twilight</string>
     <string name="daylight_night">Night</string>
     <string name="weather_note_clear_night">A clear night is a cold one in the mountains. Walking now needs a headlamp and warm layers.</string>
     <string name="time_now">Now</string>
-    <string name="time_no_weather">No weather (offline)</string>
+    <string name="time_no_weather">Offline</string>
     <string name="time_slider">Time on the mountain, from now to 48 hours ahead</string>
     <string name="tab_trail">Trail</string>
     <string name="tab_weather">Weather</string>
@@ -154,7 +147,7 @@
     <string name="settings_tour">Tour</string>
     <string name="settings_tour_body">A short walk through the mountains, the gestures and the tabs.</string>
     <string name="settings_tour_replay">Replay tour</string>
-    <string name="settings_credits_body">Where the terrain, trails, weather, photos and scenes come from.</string>
+    <string name="settings_credits_body">Where the terrain, trails, weather and pictures come from.</string>
     <string name="tour_progress">%1$d of %2$d</string>
     <string name="tour_next">Next</string>
     <string name="tour_back">Back</string>
@@ -167,9 +160,14 @@
     <string name="tour_carousel_title">Choose a mountain</string>
     <string name="tour_carousel_body">Pinch and drag the ring to spin it. Pinch a mountain to bring it to the front, then pinch it again to explore its hike.</string>
     <string name="tour_terrain_title">Turn and zoom</string>
-    <string name="tour_terrain_body">On a hike, pinch the terrain with one hand and drag to turn it. Pinch with both hands and pull them apart to zoom in.</string>
+    <string name="tour_terrain_body">On a hike, pinch the terrain with one hand and drag to turn it. Pinch with both hands and pull them apart to zoom in, or together to zoom out.</string>
     <string name="tour_tabs_title">Trail, weather and history</string>
-    <string name="tour_tabs_body">The tabs on the left switch the bar between the trail, the weather on the mountain and its history. On the right, choose terrain or satellite.</string>
+    <string name="tour_tabs_body">On a hike, the tabs on the left switch the bar between the trail, the weather and the mountain\'s history. The rail on the right picks terrain or satellite.</string>
     <string name="tour_settings_title">Language and this tour</string>
-    <string name="tour_settings_body">The settings button in the bar below the mountains changes the language and replays this tour.</string>
+    <string name="tour_settings_body">The gear at the left of the bar opens Settings: change the language or replay this tour.</string>
+
+    <!-- V4 polish -->
+    <string name="profile_position">%1$s of %2$s</string>
+    <string name="weather_when">%1$s · %2$s</string>
+    <string name="settings_credits_show">Show credits</string>
 </resources>

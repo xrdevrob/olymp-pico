@@ -1,23 +1,21 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
@@ -25,6 +23,7 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.usecase.MoonPositionUseCase
 import com.ambientintent.olymp.domain.usecase.SunPositionUseCase
 import com.ambientintent.olymp.ui.explore.VIEW_HOURS_MAX
+import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.PicoTheme
 import java.time.Instant
 import java.time.ZoneId
@@ -34,8 +33,9 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 
 private const val SAMPLE_MIN = 20L
-private val SUN = Color(0xFFFFD27A)
-private val MOON = Color(0xFFE9ECF5)
+private const val CURVE_PAD_DP = 14f // clear of the sun's glow at either end
+private val SUN = OlympColors.daylightSun
+private val MOON = OlympColors.daylightMoon
 
 /**
  * The sun's height at the trailhead from now to [VIEW_HOURS_MAX] hours ahead, as a curve over the
@@ -44,7 +44,16 @@ private val MOON = Color(0xFFE9ECF5)
  * Tap or drag along it to show another hour.
  */
 @Composable
-internal fun DaylightCurve(hike: Hike, nowMs: Long, hoursAhead: Int, label: String, onHours: (Int) -> Unit, modifier: Modifier = Modifier) {
+internal fun DaylightCurve(
+    hike: Hike,
+    nowMs: Long,
+    hoursAhead: Int,
+    label: String,
+    /** What the hour shown is, read out to accessibility services ("Now", "Sat 07:00"). */
+    shownLabel: String,
+    onHours: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val zone = remember(hike.id) { runCatching { ZoneId.of(hike.timeZone) }.getOrDefault(ZoneId.of("UTC")) }
     // Recomputed each quarter hour at most: the curve moves slowly.
     val start = nowMs / (15 * 60_000L) * (15 * 60_000L)
@@ -55,6 +64,7 @@ internal fun DaylightCurve(hike: Hike, nowMs: Long, hoursAhead: Int, label: Stri
         }
     }
     val locale = uiLocale()
+    val density = LocalDensity.current.density
     val measurer = rememberTextMeasurer()
     val strong = PicoTheme.colorScheme.labelPrimary
     val faint = PicoTheme.colorScheme.labelTertiary
@@ -65,13 +75,17 @@ internal fun DaylightCurve(hike: Hike, nowMs: Long, hoursAhead: Int, label: Stri
         modifier
             .fillMaxWidth()
             .height(84.dp)
-            .semantics { contentDescription = label }
-            .pointerInput(hike.id) { detectTapGestures { onHours((it.x / size.width * hours).roundToInt().coerceIn(0, VIEW_HOURS_MAX)) } }
-            .pointerInput(hike.id) {
-                detectHorizontalDragGestures { change, _ -> onHours((change.position.x / size.width * hours).roundToInt().coerceIn(0, VIEW_HOURS_MAX)) }
+            .semantics {
+                contentDescription = label
+                stateDescription = shownLabel
+            }
+            // The curve is drawn inset by its padding: a touch maps to the hour drawn under it.
+            .scrubSurface(hike.id) { x, width ->
+                val inset = CURVE_PAD_DP * density
+                onHours(((x - inset) / (width - 2 * inset) * hours).roundToInt().coerceIn(0, VIEW_HOURS_MAX))
             },
     ) {
-        val pad = 10.dp.toPx()
+        val pad = CURVE_PAD_DP.dp.toPx()
         val top = pad
         val labels = 16.dp.toPx()
         val bottom = size.height - labels

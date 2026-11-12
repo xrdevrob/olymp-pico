@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import android.os.LocaleList
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
@@ -59,6 +60,12 @@ internal fun LocalizedContent(language: AppLanguage, content: @Composable () -> 
  */
 @Composable
 fun SettingsLayer(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, onOpenCredits: () -> Unit) {
+    LaunchedEffect(Unit) {
+        if (SettingsViewModelFactory.debugOpenCredits) {
+            SettingsViewModelFactory.debugOpenCredits = false
+            onOpenCredits()
+        }
+    }
     state.tourStep?.let { step ->
         TourCard(
             step = step,

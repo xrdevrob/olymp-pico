@@ -20,9 +20,13 @@ import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 
-/** `unavailable-root`: the landscape model failed to load. */
+/**
+ * `unavailable-root`: the landscape model failed to load. The message takes the bar's place, on the
+ * same glass below the volume (the bar is hidden meanwhile): drawn in the empty volume itself it had
+ * no surface, and read as dark text on the room.
+ */
 @Composable
-internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifier: Modifier = Modifier) = VolumeBar {
     Column(
         modifier.widthIn(max = 560.dp).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -46,10 +50,9 @@ internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifi
                 mountain.name.text(),
                 mountain.hike?.name?.text() ?: mountain.plannedHike?.text().orEmpty(),
             ),
-            style = PicoTheme.typography.bodyLarge,
+            style = PicoTheme.typography.bodyLargeMultiline,
             color = PicoTheme.colorScheme.labelSecondary,
             textAlign = TextAlign.Center,
-            maxLines = 2,
         )
         Button(colors = OlympButtons.colors(), onClick = onBack) { Text(stringResource(R.string.back_to_mountains)) }
     }

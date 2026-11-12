@@ -3,7 +3,6 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,26 +31,27 @@ internal fun CountryToggle(country: Country, onSelect: (Country) -> Unit, modifi
         SegmentItem(
             selected = country == Country.Switzerland,
             onClick = { onSelect(Country.Switzerland) },
-            title = { Text(stringResource(R.string.country_switzerland)) },
+            title = { Text(stringResource(R.string.country_switzerland), maxLines = 1) },
         )
         SegmentItem(
             selected = country == Country.China,
             onClick = { onSelect(Country.China) },
-            title = { Text(stringResource(R.string.country_china)) },
+            title = { Text(stringResource(R.string.country_china), maxLines = 1) },
         )
         SegmentItem(
             selected = country == Country.Japan,
             onClick = { onSelect(Country.Japan) },
-            title = { Text(stringResource(R.string.country_japan)) },
+            title = { Text(stringResource(R.string.country_japan), maxLines = 1) },
         )
     }
 }
 
 /**
- * `carousel-caption`, hosted in the window `Toolbar` at the front of the volume so it reads on
- * glass: settings and country on the left; the front mountain and its featured hike on the right,
- * laid out like the hike strip (a two-line title, then captioned stats). Tapping the front mountain
- * explores it and tapping another brings it to the front, so the bar carries no Explore button or pager.
+ * `carousel-bar` content, in the glass bar below the volume: settings and country on the left; the
+ * front mountain and its featured hike on the right, laid out like the hike strip (a two-line title,
+ * then captioned stats). Tapping the front mountain explores it and tapping another brings it to the
+ * front, so the bar carries no Explore button or pager. It fits inside the volume's default 960 dp
+ * width (the bar is cut at the volume's sides); in a [compact] volume the stats give way to the title.
  */
 @Composable
 internal fun CarouselBar(
@@ -61,10 +61,11 @@ internal fun CarouselBar(
     onOpenSettings: () -> Unit,
     /** Summit passport: this mountain's hike was walked to the finish. */
     summited: Boolean = false,
+    compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier.width(1000.dp).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp),
+        modifier.width(if (compact) BAR_COMPACT_DP.dp else CAROUSEL_BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -73,8 +74,8 @@ internal fun CarouselBar(
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenSettings) {
             Icon(painter = painterResource(R.drawable.ic_settings), contentDescription = settingsLabel)
         }
+        // "Switzerland" needs the full 300 dp; narrower, it wraps.
         CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(300.dp))
-        Spacer(Modifier.width(8.dp))
         val hike = mountain.hike
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -107,12 +108,14 @@ internal fun CarouselBar(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+        // The carousel previews the hike (its length, climb and grade); the hike strip has the rest.
         if (hike != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact = false)
-                StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact = false)
-                StripStat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption, compact = false)
-                hike.facts?.let { StripStat(null, it.difficulty, R.string.plan_grade, compact = false) }
+            if (!compact) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact = false)
+                    StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact = false)
+                    hike.facts?.let { StripStat(null, it.difficulty, R.string.plan_grade, compact = false) }
+                }
             }
         } else {
             Text(
@@ -124,3 +127,6 @@ internal fun CarouselBar(
         }
     }
 }
+
+/** The carousel bar's width: inside the volume's default 960 dp, which cuts anything wider. */
+internal const val CAROUSEL_BAR_DP = 940f
