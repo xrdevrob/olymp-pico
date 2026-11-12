@@ -103,6 +103,7 @@ pico-cli app launch "$PKG" --device "$DEVICE" > "$OUT/$label-$scenario.amstart" 
 mp=$!
 sleep "$secs"
 kill $lp || true
+adb -s $DEVICE shell "run-as $PKG cat files/perf.log" > "$OUT/$label-$scenario.perf" 2>/dev/null || true
 wait $mp || true
 adb -s $DEVICE shell dumpsys meminfo $PKG > "$OUT/$label-$scenario.meminfo-final"
 adb -s $DEVICE shell am force-stop $PKG

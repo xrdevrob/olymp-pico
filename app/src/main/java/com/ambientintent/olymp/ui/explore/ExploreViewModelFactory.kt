@@ -59,6 +59,9 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         }
         // `perf-log`: log the 3D motion loops' frame rate and main-thread time (tag OlympPerf).
         com.ambientintent.olymp.ui.explore.components.PerfMeter.enabled = lines.any { it.trim() == "perf-log" }
+        if (com.ambientintent.olymp.ui.explore.components.PerfMeter.enabled) {
+            com.ambientintent.olymp.ui.explore.components.perfFile = File(app.filesDir, "perf.log").apply { delete() }
+        }
         com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("view model")
         AnimClock.scale = lines.firstNotNullOfOrNull { l ->
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "timescale" }?.getOrNull(1)?.toFloatOrNull()

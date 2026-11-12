@@ -56,6 +56,16 @@ internal class ViewFrames {
     }
 }
 
+/** Debug file the perf lines are also written to (logcat's ring buffer and adb streams drop them). */
+@Volatile internal var perfFile: java.io.File? = null
+
+/** Logs [line] to `OlympPerf` and appends it to [perfFile]. */
+internal fun perfLog(line: String) {
+    Log.i(PerfMeter.TAG, line)
+    val file = perfFile ?: return
+    synchronized(PerfMeter) { runCatching { file.appendText("${android.os.SystemClock.uptimeMillis()} $line\n") } }
+}
+
 /**
  * Remembers the last value a per-frame loop applied: [changed] is true (and remembers [value]) only
  * when it differs from the last one, so a loop can skip writing transforms that would not change.
@@ -106,7 +116,7 @@ internal class PerfMeter(private val name: String) {
         if (now - windowStart >= 2_000_000_000L) {
             val secs = (now - windowStart) / 1e9
             val extra = named.entries.joinToString(" ") { (k, v) -> "$k=${v[0]}x mean ${"%.1f".format(v[1] / 1e6 / maxOf(v[0], 1))}ms worst ${"%.1f".format(v[2] / 1e6)}ms" }
-            Log.i(TAG, "$name fps=${"%.1f".format(frames / secs)} tick mean ${"%.2f".format(totalNs / 1e6 / frames)}ms worst ${"%.2f".format(worstNs / 1e6)}ms $extra")
+            perfLog("$name fps=${"%.1f".format(frames / secs)} tick mean ${"%.2f".format(totalNs / 1e6 / frames)}ms worst ${"%.2f".format(worstNs / 1e6)}ms $extra")
             windowStart = now
             frames = 0
             totalNs = 0
@@ -159,7 +169,7 @@ internal object PerfMarks {
     fun mark(label: String) {
         if (!PerfMeter.enabled) return
         lastMark = label
-        Log.i(PerfMeter.TAG, "mark $label +${sinceStartMs()}ms")
+        perfLog("mark $label +${sinceStartMs()}ms")
     }
 
     fun watchMainThread() {
@@ -185,7 +195,7 @@ internal object PerfMarks {
                 val overdue = android.os.SystemClock.uptimeMillis() - due
                 if (due != 0L && overdue > 150) {
                     val frames = main.stackTrace.take(40).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
-                    Log.i(PerfMeter.TAG, "sample +${overdue}ms: $frames")
+                    perfLog("sample +${overdue}ms: $frames")
                 }
             }
         }, "olymp-perf-sampler").apply { isDaemon = true }.start()
@@ -199,14 +209,14 @@ internal object PerfMarks {
                     worst = maxOf(worst, late)
                     if (late >= STALL_MS) {
                         stalls++
-                        Log.i(PerfMeter.TAG, "stall ${late}ms after '$lastMark' +${sinceStartMs()}ms")
+                        perfLog("stall ${late}ms after '$lastMark' +${sinceStartMs()}ms")
                     }
                 }
                 if (windowStart == 0L) windowStart = now
                 if (now - windowStart >= WINDOW_NS / 1_000_000) {
                     val counted = recompositions.entries.joinToString(" ") { (k, v) -> "$k=$v" }
                     recompositions.clear()
-                    Log.i(PerfMeter.TAG, "main late ${busy * 100 / (now - windowStart)}% worst ${worst}ms stalls=$stalls recomposed: $counted")
+                    perfLog("main late ${busy * 100 / (now - windowStart)}% worst ${worst}ms stalls=$stalls recomposed: $counted")
                     windowStart = now
                     beats = 0
                     worst = 0

@@ -278,7 +278,7 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
             part.mesh = mesh ?: return@forEachIndexed
             attach(layer, part)
         }
-        if (PerfMeter.enabled) android.util.Log.i("OlympPerf", "prepared ${created.count { it != null }} meshes in ${(System.nanoTime() - t0) / 1_000_000}ms")
+        if (PerfMeter.enabled) perfLog("prepared ${created.count { it != null }} meshes in ${(System.nanoTime() - t0) / 1_000_000}ms")
     }
 
     /**
