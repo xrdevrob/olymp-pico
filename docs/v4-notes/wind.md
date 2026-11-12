@@ -7,7 +7,7 @@ over the Matterhorn's faces and Fuji's cone alike, so nothing tied them to the m
 
 ## What changed
 
-- **Ribbons that follow the air over the mountain.** Wind is now drawn as 20 soft, tapered ribbons.
+- **Ribbons that follow the air over the mountain.** Wind is now drawn as 16 soft, tapered ribbons.
   Each one traces the path a parcel of air would take from upwind of the summit: it turns away from
   ground rising across its way, so it parts round a peak instead of running into it, climbs over what
   it cannot get round, and sinks back slowly past a crest, so it arcs over ridges. On Fuji the ribbons
@@ -29,28 +29,37 @@ over the Matterhorn's faces and Fuji's cone alike, so nothing tied them to the m
   (`windFromDeg`), from the west when offline, as before.
 
 Before and after captures of the Matterhorn and Fuji in wind are in `.scratch/evidence/wind-*` (not
-committed). The "after" captures are from an earlier build too: Fuji matches what was committed, but
-the Matterhorn capture predates the change that keeps ribbons off its faces.
+committed).
 
 ## Performance
 
-Measured on the PICO emulator (about 23 fps, shared with other work), map loop tick per 2 s window,
-with `perf-log`. **Not re-measured on the committed build (bf9c392).** The "after" numbers are from an
-earlier cut that made a whole ribbon per call. The committed build makes one segment per call, which
-should lower the spikes when wind starts, but the emulator was off when it was finished.
+Measured on the PICO emulator on 12 November, with `perf-log`. Each run opens the Matterhorn in clear
+weather, then switches to wind and lets it run for about a minute. The figures are the map loop's tick,
+mean and worst per 2 s window. The emulator was shared with other sessions and runs at 17-26 fps, so
+single worst values jump around; the means are steadier.
 
-| Map loop tick | Before (V3 wind) | After (earlier cut, not bf9c392) |
+| Map loop tick | V3 wind | V4 wind |
 |---|---|---|
-| Clear | 1.6-1.9 ms mean | 1.3-1.5 ms mean |
-| First seconds of wind | worst 59.8 ms | mean 10.8 ms, worst 73.6 ms; then 6-7 ms mean for about 10 s |
-| Steady wind | 2.5-4 ms mean, worst 10-18 ms | 3.8-4.5 ms mean, occasional 56-128 ms spikes |
+| Clear, before the switch | 1.5-1.7 ms mean | 1.4-1.6 ms mean (2-4 ms in a busier second run) |
+| First 8-10 s of wind | one window of 5.7 ms mean, worst 60 ms | 10-34 ms mean, worst 100-310 ms |
+| Steady wind | 2.5-4.5 ms mean, worst mostly 7-18 ms | 5-8 ms mean, worst 12-60 ms |
 
-The emulator's frame times jump around on their own (V3 wind had a 91 ms spike too), so single worst
-values say little; the steady wind costs about 1 ms more a tick than V3.
+**V4 wind costs more than V3 on the emulator, and its first seconds stall.** In steady wind the
+weather layer itself takes 2.5-5 ms a tick: ribbons 1-2 ms, plumes about 0.6 ms, cloud about 1 ms.
+That is mostly the cost of setting each segment's position (and its turn and size when they change)
+every frame. In the first seconds, creation runs over the 3 ms budget. That budget is checked only
+between calls, and one call (a cloud heap of six billows, or a ribbon segment) can take 5-15 ms on the
+emulator. One-off spikes landed in a different place in each run (a cloud heap at 98 ms, one material
+change at 260 ms). V3 made 36 entities for wind; V4 makes 104 (80 segments, 24 plumes). After the
+first measurement I cut it from 20 ribbons and 36 plumes to 16 and 24, and sent turns and sizes less
+often, which took the ribbons from 2.1 to 1.8 ms a tick.
 
-- **Made over frames.** One ribbon segment or one plume is made per call, inside the weather's 3 ms
-  per-frame creation budget and after the cloud heaps, so the 136 new entities (100 segments, 36 plumes) arrive over
-  about a second instead of in one frame.
+How much of this carries over to a PICO 4 Ultra has not been measured. The emulator runs everything
+several times slower.
+
+- **Made over frames.** One ribbon segment or one plume is made per call, after the cloud heaps, and
+  calls stop once the weather's 3 ms per-frame creation budget is spent, so the 104 new entities
+  arrive over several seconds rather than in one frame (but see above: single calls overrun it).
 - **Paths are traced once.** A ribbon traces its path (about 30 steps, five terrain samples a step)
   only when it starts. Each frame its segments just slide along it: a position, and a rotation and a
   scale only when they have visibly changed. Plumes are pointed once when they leave their crest.

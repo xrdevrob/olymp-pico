@@ -34,7 +34,7 @@ private const val SNOW_DRIFT = 0.008f
 // Wind (lengths as shares of the disc's radius): streams of air drawn as soft ribbons that follow the
 // terrain, parting round high ground and arcing over ridges, each a chain of short segments sliding
 // along a path traced once when it starts.
-private const val STREAM_COUNT = 20
+private const val STREAM_COUNT = 16
 private const val STREAM_SEGMENTS = 5
 private const val STREAM_PATH_POINTS = 30
 private const val STREAM_STEP = 0.05f
@@ -56,7 +56,7 @@ private const val STREAM_RETRACE_PER_FRAME = 3
 private const val GUST_PERIOD_S = 4.5f
 private const val GUST_WAVELENGTH = 1.3f
 // Spindrift: plumes of blown snow streaming off the summit and the highest crests.
-private const val SPRAY_COUNT = 36
+private const val SPRAY_COUNT = 24
 private const val SPRAY_CRESTS = 5
 private const val SPRAY_LIFE_S = 1.8f
 private const val SPRAY_SPEED = 0.2f
@@ -552,6 +552,9 @@ private class WindStreams(
         var age = 0f
         var life = 1f
         var speed = 1f
+        var floor = 0f
+        var sentLength = -1f
+        var steps = 0
     }
 
     private val disc = radius * DISC_FILL
@@ -726,7 +729,7 @@ private class WindStreams(
             val dy = cy / chord
             val dz = cz / chord
             // Turned only when its heading has changed visibly (straight stretches need nothing).
-            if (dx * seg.dx + dy * seg.dy + dz * seg.dz < 0.99995f) {
+            if (dx * seg.dx + dy * seg.dy + dz * seg.dz < 0.9998f) {
                 WindFlow.rotationTo(dx, dy, dz, rotation)
                 t.setQuaternion(Quat(rotation[0], rotation[1], rotation[2], rotation[3]))
                 seg.dx = dx
@@ -736,7 +739,7 @@ private class WindStreams(
             // Long enough that each segment's faded ends overlap its neighbours'.
             val length = chord / (1f - RIBBON_END)
             val w = width * WindFlow.taper((i + 0.5f) / count).coerceAtLeast(0.15f)
-            if (abs(length - seg.sentLength) > length * 0.01f || abs(w - seg.sentWidth) > w * 0.01f) {
+            if (abs(length - seg.sentLength) > length * 0.04f || abs(w - seg.sentWidth) > w * 0.04f) {
                 t.setScaleVector(Vector3(length, w, w))
                 seg.sentLength = length
                 seg.sentWidth = w
@@ -753,6 +756,8 @@ private class WindStreams(
 
     /** Sends [plume] off a crest (the summit most often), pointed down the wind. */
     private fun launch(plume: Plume, windX: Float, windZ: Float, ground: (Float, Float) -> Float, first: Boolean) {
+        plume.steps = 0
+        plume.sentLength = -1f
         val crest = crests.takeIf { it.isNotEmpty() }?.let { if (random.nextFloat() < 0.6f) it[0] else it[random.nextInt(it.size)] }
         if (crest == null) {
             plume.age = 0f
@@ -802,7 +807,9 @@ private class WindStreams(
             plume.entity.enabled = false
             return
         }
-        plume.y = max(plume.y, ground(plume.x, plume.z) + radius * 0.008f)
+        // The ground under the head changes slowly as it drifts: sampled every few frames.
+        if (plume.steps++ % 6 == 0) plume.floor = ground(plume.x, plume.z) + radius * 0.008f
+        plume.y = max(plume.y, plume.floor)
         val cy = min(plume.y + length * 0.08f, ceiling)
         val o = SPRAY_OPACITY * smoothstep(t / 0.15f) * (1f - smoothstep((t - 0.45f) / 0.55f)) * (0.55f + 0.45f * gust)
         if (abs(o - plume.shownOpacity) > 0.02f) {
@@ -810,7 +817,10 @@ private class WindStreams(
             plume.shownOpacity = o
         }
         plume.transform?.setPosition(Vector3(cx, cy, cz))
-        plume.transform?.setScaleVector(Vector3(length, width, width))
+        if (abs(length - plume.sentLength) > length * 0.04f) {
+            plume.transform?.setScaleVector(Vector3(length, width, width))
+            plume.sentLength = length
+        }
     }
 
     private fun smoothstep(x: Float): Float {
