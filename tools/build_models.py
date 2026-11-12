@@ -8,7 +8,7 @@ wins over Olymp's (hike_data.hike_path). Styles:
   * aerial  - SWISSIMAGE orthophoto (Swiss hikes only):      <id>-landscape.glb, <id>-puck.glb
   * terrain - relief map baked from the DEM (all hikes):      <id>-landscape-terrain.glb, <id>-puck-terrain.glb
 Both styles share identical geometry, so app-side placement (manifest frame, catalogue model points)
-is style independent. Output goes to assets-src/models and is then copied to
+is style independent. Output goes to assets-src/models and the GLBs and heights are then copied to
 app/src/main/assets/models (unless --no-install).
 
 Olymp conventions (read from the Olymp Swift/Metal sources):
@@ -29,7 +29,6 @@ Olymp conventions (read from the Olymp Swift/Metal sources):
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import math
 import struct
@@ -40,6 +39,7 @@ import shutil
 import numpy as np
 
 from strata import STRATA_HEIGHT_M, STRATA_WIDTH_M, strata_jpeg
+import glb_compact as gc
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import Delaunay
@@ -76,7 +76,10 @@ LANDSCAPE_RIM_SEGMENTS = 512
 LANDSCAPE_TEX = 1536       # aerial
 TERRAIN_LANDSCAPE_TEX = 1536
 TERRAIN_PUCK_TEX = 512
-TERRAIN_JPEG_QUALITY = 82
+# WebP qualities (glb_compact.py): the lowest with SSIM at least that of the JPEGs they replaced
+# (aerial JPEG 84-85: WebP 80; relief JPEG 82: WebP 88, its flat tints and fine contours need more).
+AERIAL_WEBP_QUALITY = 80
+TERRAIN_WEBP_QUALITY = 88
 PUCK_DIAMETER = 0.16       # m
 PUCK_EXAGGERATION = 1.5    # default; pucks use PUCK_RELIEF instead
 # Every carousel puck gets the same relief height, so steep and gentle mountains read alike.
@@ -281,12 +284,6 @@ def relief_image(h: dict, crop: tuple[float, float, float, float], size: int, co
     return Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
 
 
-def jpeg_bytes(img: Image.Image, quality: int) -> bytes:
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=quality, optimize=True, progressive=False, subsampling="4:2:0")
-    return buf.getvalue()
-
-
 # ---------------------------------------------------------------- geometry helpers
 
 def orient(positions: np.ndarray, tris: np.ndarray, desired: np.ndarray) -> np.ndarray:
@@ -369,7 +366,7 @@ def build_landscape(h: dict, zsign: float, style: str) -> tuple[dict, dict, byte
         h, zsign, style,
         diameter=LANDSCAPE_SIZE, exaggeration=1.0, base=LANDSCAPE_BASE,
         grid=LANDSCAPE_GRID, rim_segments=LANDSCAPE_RIM_SEGMENTS,
-        aerial_tex=LANDSCAPE_TEX, aerial_quality=84, terrain_tex=TERRAIN_LANDSCAPE_TEX,
+        aerial_tex=LANDSCAPE_TEX, aerial_quality=AERIAL_WEBP_QUALITY, terrain_tex=TERRAIN_LANDSCAPE_TEX,
         overlay=(13 * k, 8 * k, 15 * k), all_markers=True, contours=(100, 500),
     )
 
@@ -379,7 +376,7 @@ def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, di
         h, zsign, style,
         diameter=PUCK_DIAMETER, exaggeration=PUCK_EXAGGERATION, base=PUCK_BASE, relief=PUCK_RELIEF,
         grid=PUCK_GRID, rim_segments=PUCK_RIM_SEGMENTS,
-        aerial_tex=PUCK_TEX, aerial_quality=85, terrain_tex=TERRAIN_PUCK_TEX,
+        aerial_tex=PUCK_TEX, aerial_quality=AERIAL_WEBP_QUALITY, terrain_tex=TERRAIN_PUCK_TEX,
         overlay=(9, 5.5, 11), all_markers=False, contours=(0, 0),
     )
 
@@ -443,12 +440,12 @@ def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggerati
         box = (round(u0 * pw), round(v0 * ph), round(u1 * pw), round(v1 * ph))
         texture = h["photo"].crop(box).resize((size, size), Image.LANCZOS)
     else:
-        size, quality = terrain_tex, TERRAIN_JPEG_QUALITY
+        size, quality = terrain_tex, TERRAIN_WEBP_QUALITY
         k = terrain_tex / aerial_tex
         texture = relief_image(h, (u0, v0, u1, v1), size, contour_interval=contours[0], index_interval=contours[1])
     tex = draw_overlay(texture, h["route"], (u0, v0, u1, v1), outline=outline * k, line=line * k,
                        marker=marker * k, all_markers=all_markers)
-    # Pixels well outside the disc are never sampled; flatten them so the JPEG stays small.
+    # Pixels well outside the disc are never sampled; flatten them so the image stays small.
     yy, xx = np.mgrid[0:size, 0:size]
     c = (size - 1) / 2
     outside = np.hypot(xx - c, yy - c) > size / 2 * 1.03
@@ -456,7 +453,7 @@ def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggerati
     arr[outside] = (48, 50, 53)
     info = {"scale": scale, "verticalScale": vscale, "minElevation": min_elev, "baseOffset": base,
             "vertices": len(pos)}
-    return terrain, skirt, jpeg_bytes(Image.fromarray(arr), quality), info
+    return terrain, skirt, gc.webp_bytes(Image.fromarray(arr), quality), info
 
 
 # ---------------------------------------------------------------- heights for zooming
@@ -487,17 +484,19 @@ def write_heights(path: Path, h: dict, zsign: float, land: dict) -> None:
 
 # ---------------------------------------------------------------- glTF writer
 
-def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
+def write_glb(path: Path, name: str, terrain: dict, skirt: dict, image: bytes,
               copyright: str) -> tuple[list[float], list[float]]:
     bin_chunk = bytearray()
     buffer_views, accessors = [], []
 
-    def add_view(data: bytes, target: int | None) -> int:
+    def add_view(data: bytes, target: int | None, stride: int | None = None) -> int:
         while len(bin_chunk) % 4:
             bin_chunk.append(0)
         view = {"buffer": 0, "byteOffset": len(bin_chunk), "byteLength": len(data)}
         if target:
             view["target"] = target
+        if stride:
+            view["byteStride"] = stride
         bin_chunk.extend(data)
         buffer_views.append(view)
         return len(buffer_views) - 1
@@ -518,15 +517,21 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
         accessors.append(acc)
         return len(accessors) - 1
 
+    def add_quantized(acc: dict) -> int:
+        accessors.append(acc)
+        return len(accessors) - 1
+
     def primitive(p: dict, material: int) -> dict:
+        n = len(p["POSITION"])
         attrs = {"POSITION": add_accessor(p["POSITION"], "VEC3", True),
-                 "NORMAL": add_accessor(p["NORMAL"], "VEC3")}
+                 "NORMAL": add_quantized(gc.normal_accessor(n, add_view(gc.quantized_normals(p["NORMAL"]).tobytes(), 34962, gc.NORMAL_STRIDE)))}
         if "TEXCOORD_0" in p:
-            attrs["TEXCOORD_0"] = add_accessor(p["TEXCOORD_0"], "VEC2")
-        return {"attributes": attrs, "indices": add_accessor(p["indices"], "SCALAR"), "material": material, "mode": 4}
+            attrs["TEXCOORD_0"] = add_quantized(gc.uv_accessor(n, add_view(gc.quantized_uv(p["TEXCOORD_0"]).tobytes(), 34962)))
+        indices = add_accessor(gc.reorder_triangles(p["indices"]), "SCALAR")
+        return {"attributes": attrs, "indices": indices, "material": material, "mode": 4}
 
     prims = [primitive(terrain, 0), primitive(skirt, 1)]
-    image_view = add_view(jpeg, None)
+    image_view = add_view(image, None)
     strata_view = add_view(STRATA_JPEG, None)
     while len(bin_chunk) % 4:
         bin_chunk.append(0)
@@ -534,6 +539,8 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
     gltf = {
         "asset": {"version": "2.0", "generator": "olymp-pico tools/build_models.py",
                   "copyright": copyright},
+        "extensionsUsed": [gc.EXT_QUANT, gc.EXT_WEBP],
+        "extensionsRequired": [gc.EXT_QUANT, gc.EXT_WEBP],
         "scene": 0,
         "scenes": [{"name": name, "nodes": [0]}],
         "nodes": [{"name": name, "mesh": 0}],
@@ -544,10 +551,11 @@ def write_glb(path: Path, name: str, terrain: dict, skirt: dict, jpeg: bytes,
             {"name": "side", "doubleSided": True, "pbrMetallicRoughness": {
                 "baseColorTexture": {"index": 1}, "metallicFactor": 0.0, "roughnessFactor": 0.95}},
         ],
-        "textures": [{"sampler": 0, "source": 0}, {"sampler": 1, "source": 1}],
+        # The map is WebP; the strata stay JPEG (as WebP they need more bytes for the same detail).
+        "textures": [gc.webp_texture(0, 0), {"sampler": 1, "source": 1}],
         "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071},
                      {"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 33071}],
-        "images": [{"bufferView": image_view, "mimeType": "image/jpeg", "name": f"{name}-color"},
+        "images": [{"bufferView": image_view, "mimeType": gc.WEBP_MIME, "name": f"{name}-color"},
                    {"bufferView": strata_view, "mimeType": "image/jpeg", "name": "strata"}],
         "accessors": accessors,
         "bufferViews": buffer_views,
@@ -601,14 +609,14 @@ def main() -> None:
             land_file = f"{hike_id}-landscape{STYLE_SUFFIX[style]}.glb"
             puck_file = f"{hike_id}-puck{STYLE_SUFFIX[style]}.glb"
             attribution = style_attribution(h, style)
-            terrain, skirt, jpeg, land = build_landscape(h, zsign, style)
+            terrain, skirt, image, land = build_landscape(h, zsign, style)
             copyright = "Terrain and imagery © swisstopo" if style == "aerial" else attribution
             lmin, lmax = write_glb(OUT / land_file, f"{hike_id}-landscape{STYLE_SUFFIX[style]}", terrain, skirt,
-                                   jpeg, copyright)
+                                   image, copyright)
             land_tris = (len(terrain["indices"]) + len(skirt["indices"]))
-            terrain, skirt, jpeg, puck = build_puck(h, zsign, style)
+            terrain, skirt, image, puck = build_puck(h, zsign, style)
             pmin, pmax = write_glb(OUT / puck_file, f"{hike_id}-puck{STYLE_SUFFIX[style]}", terrain, skirt,
-                                   jpeg, copyright)
+                                   image, copyright)
             puck_tris = (len(terrain["indices"]) + len(skirt["indices"]))
             style_entries.append({"id": style, "landscapeFile": land_file, "puckFile": puck_file,
                                   "attribution": attribution,
@@ -648,10 +656,12 @@ def main() -> None:
     print(f"wrote {OUT / 'manifest.json'}")
 
     if not args.no_install:
-        # Mirror assets-src/models into the app (GLBs + manifest), dropping stale landscapes and pucks.
+        # Mirror assets-src/models' GLBs and heights into the app, dropping stale landscapes and pucks.
         # Other models in the folder (surround domes, carousel stage) belong to other tools: keep them.
+        # The manifest stays here: build_catalogue.py reads it, the app does not.
         INSTALL.mkdir(parents=True, exist_ok=True)
-        wanted = {"manifest.json"} | {s[k] for e in manifest for s in e["styles"] for k in ("landscapeFile", "puckFile")}
+        (INSTALL / "manifest.json").unlink(missing_ok=True)
+        wanted = {s[k] for e in manifest for s in e["styles"] for k in ("landscapeFile", "puckFile")}
         wanted |= {f"{e['id']}-heights.bin" for e in manifest if (OUT / f"{e['id']}-heights.bin").exists()}
         for f in INSTALL.iterdir():
             ours = (f.name.endswith(".glb") and ("-landscape" in f.name or "-puck" in f.name)) or f.name.endswith("-heights.bin")

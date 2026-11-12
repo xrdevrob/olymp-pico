@@ -1,0 +1,8 @@
+before front 0 place 1: place scene loaded in 4955 ms
+before front 3 place 4: place scene loaded in 2993 ms
+before front 0 place 1: place scene loaded in 4959 ms
+before front 3 place 4: place scene loaded in 5861 ms
+after front 0 place 1: place scene loaded in 5958 ms
+after front 3 place 4: place scene loaded in 6059 ms
+after front 0 place 1: place scene loaded in 4973 ms
+after front 3 place 4: place scene loaded in 5958 ms

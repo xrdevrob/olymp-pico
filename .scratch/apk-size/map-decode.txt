@@ -1,0 +1,4 @@
+matterhorn-hoernliweg-landscape            JPEG  23.7 ms  WebP  76.2 ms
+matterhorn-hoernliweg-landscape-terrain    JPEG   5.8 ms  WebP  18.0 ms
+matterhorn-hoernliweg-puck                 JPEG   4.2 ms  WebP  21.0 ms
+matterhorn-hoernliweg-puck-terrain         JPEG   0.9 ms  WebP   2.3 ms

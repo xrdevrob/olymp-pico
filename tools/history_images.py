@@ -1,12 +1,13 @@
 """Historic pictures for the timelines: public-domain and freely licensed images from Wikimedia Commons.
 
 Each picture is fetched as a Commons thumbnail (up to WIDTH px across, which also turns TIFF scans
-into JPEG), fitted within MAX_SIDE px, and written to the app's assets with its credit, which
-build_catalogue.py attaches to the timeline events (hike_timelines.py names pictures by key).
+into JPEG), fitted within the largest the app shows it (MAX_W x MAX_H px), and written to the app's
+assets as WebP with its credit, which build_catalogue.py attaches to the timeline events
+(hike_timelines.py names pictures by key).
 
     uv run --project tools python tools/history_images.py
 
-Writes app/src/main/assets/images/history/<key>.jpg and assets-src/images/history/credits.json.
+Writes app/src/main/assets/images/history/<key>.webp and assets-src/images/history/credits.json.
 """
 
 from __future__ import annotations
@@ -30,9 +31,12 @@ API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline image build)"
 # One of the standard thumbnail widths Commons asks clients to use (https://w.wiki/GHai).
 WIDTH = 1920
-# About the companion window's width on a headset; larger only grows the app.
-MAX_SIDE = 1280
-JPEG_QUALITY = 82
+# The largest the app draws a picture, in panel pixels: the large event card's picture box
+# (TimelinePins.kt: LARGE_CARD_WIDTH 600 dp less 32 dp of padding, PICTURE_MAX_HEIGHT 400 dp) at
+# PICO's 2 px per dp. More pixels than this are only scaled away when drawn.
+MAX_W, MAX_H = 1136, 800
+# The lowest WebP quality whose SSIM matched the JPEG q82 these replaced (docs/v4-notes/apk-size.md).
+WEBP_QUALITY = 85
 
 # key -> Commons file and an author to show when the file's own is missing or unhelpful.
 PICTURES = {
@@ -296,10 +300,11 @@ def build(key: str, spec: dict) -> dict:
         # (left, top, right, bottom) as fractions of the picture.
         l, t, r, b = spec["crop"]
         img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
-    img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+    img.thumbnail((MAX_W, MAX_H), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"{key}.jpg"
-    img.save(out, "JPEG", quality=JPEG_QUALITY, optimize=True, progressive=True)
+    (OUT / f"{key}.jpg").unlink(missing_ok=True)   # written as JPEG before V4
+    out = OUT / f"{key}.webp"
+    img.save(out, "WEBP", quality=WEBP_QUALITY, method=6)
     author = spec.get("author") or meta["author"] or "Unknown"
     print(f"{key}: {img.width}x{img.height}, {out.stat().st_size // 1024} KB  {meta['license']}, {author}")
     return {"asset": f"images/history/{out.name}", "author": author, "license": meta["license"], "url": meta["page"]}

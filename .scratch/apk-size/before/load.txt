@@ -1,0 +1,4 @@
+place-rigi-pano: 11-12 13:22:49.213  5116  5116 I PlaceStage: place scene loaded in 4906 ms
+place-saentis-pano: 11-12 13:23:34.262  5354  5354 I PlaceStage: place scene loaded in 3995 ms
+place-matterhorn-pano: 11-12 13:24:19.427  5577  5577 I PlaceStage: place scene loaded in 3177 ms
+place-taishan-splat: 11-12 13:25:07.223  5819  5819 I PlaceStage: place scene loaded in 2984 ms

@@ -1,0 +1,67 @@
+before-release.apk: 133.23 MB (133230069 bytes)
+
+category                                                    in APK MB   raw MB  files
+assets: history images                                          44.92    44.92    198
+assets: Gaussian splats (.spz, stored)                          34.14    34.14      2
+assets: panorama place scenes (-pano.glb)                       23.69    27.87     11
+assets: terrain-style maps (landscape/puck-terrain.glb)         13.54    19.60     30
+assets: satellite maps (landscape/puck.glb)                      7.39     9.42     10
+dex                                                              5.75     5.75      1
+assets: terrain heights (.bin)                                   1.81     1.98     15
+resources (res/, resources.arsc)                                 0.82     0.89    278
+assets: weather models (wind session)                            0.35     0.37     15
+assets: splat surround domes (-dome.glb)                         0.25     0.51      1
+assets: other (box.usdz)                                         0.17     0.22      1
+assets: other (catalogue.json)                                   0.14     0.64      1
+assets: other models (stage, sky, hiker, story)                  0.11     0.37     14
+META-INF (signatures)                                            0.02     0.05     91
+other                                                            0.01     0.04     11
+native libs                                                      0.01     0.01      1
+assets: other (dexopt/baseline.prof)                             0.01     0.01      1
+assets: other (dexopt/baseline.profm)                            0.00     0.00      1
+total entries                                                  133.12
+
+largest entries:
+    27.65 MB stored  assets/splats/taishan-red-gate-finish.spz
+     8.78 MB deflate assets/models/rigi-kulm-kaltbad-finish-pano.glb
+     6.49 MB stored  assets/splats/eiger-trail-finish.spz
+     6.49 MB deflate assets/models/saentis-tierwis-finish-pano.glb
+     5.75 MB stored  classes.dex
+     2.51 MB deflate assets/models/pilatus-tomlishorn-start-pano.glb
+     2.36 MB deflate assets/models/fuji-yoshida-trail-finish-pano.glb
+     1.05 MB deflate assets/models/matterhorn-hoernliweg-landscape.glb
+     0.96 MB deflate assets/models/rigi-kulm-kaltbad-landscape.glb
+     0.93 MB deflate assets/models/saentis-tierwis-landscape.glb
+     0.90 MB deflate assets/models/pilatus-tomlishorn-landscape.glb
+     0.86 MB deflate assets/models/eiger-trail-landscape.glb
+     0.84 MB deflate assets/models/misen-daishoin-route-finish-pano.glb
+     0.66 MB deflate assets/models/asahidake-sugatami-finish-pano.glb
+     0.63 MB deflate assets/models/yulong-xueshan-spruce-meadow-landscape-terrain.glb
+     0.63 MB deflate assets/models/huangshan-front-mountain-landscape-terrain.glb
+     0.63 MB deflate assets/models/taishan-red-gate-landscape-terrain.glb
+     0.62 MB deflate assets/models/matterhorn-hoernliweg-landscape-terrain.glb
+     0.62 MB deflate assets/models/fuji-yoshida-trail-landscape-terrain.glb
+     0.61 MB deflate assets/models/eiger-trail-landscape-terrain.glb
+     0.61 MB deflate assets/models/huashan-north-to-west-peak-landscape-terrain.glb
+     0.59 MB deflate assets/models/saentis-tierwis-landscape-terrain.glb
+     0.58 MB deflate assets/models/emeishan-golden-summit-landscape-terrain.glb
+     0.58 MB deflate assets/models/tateyama-murodo-oyama-landscape-terrain.glb
+     0.58 MB deflate assets/models/takao-trail-1-landscape-terrain.glb
+     0.57 MB deflate assets/models/matterhorn-hoernliweg-puck.glb
+     0.56 MB deflate assets/models/rigi-kulm-kaltbad-landscape-terrain.glb
+     0.56 MB deflate assets/models/rigi-kulm-kaltbad-puck.glb
+     0.55 MB deflate assets/models/pilatus-tomlishorn-landscape-terrain.glb
+     0.55 MB deflate assets/models/huashan-north-to-west-peak-finish-pano.glb
+     0.55 MB deflate assets/models/asahidake-sugatami-landscape-terrain.glb
+     0.54 MB deflate assets/models/saentis-tierwis-puck.glb
+     0.53 MB deflate assets/models/misen-daishoin-route-landscape-terrain.glb
+     0.52 MB deflate assets/models/pilatus-tomlishorn-puck.glb
+     0.52 MB stored  assets/images/history/takao-trail.jpg
+     0.50 MB deflate assets/models/eiger-trail-puck.glb
+     0.46 MB deflate assets/models/matterhorn-hoernliweg-finish-pano.glb
+     0.44 MB deflate assets/models/emeishan-golden-summit-finish-pano.glb
+     0.43 MB deflate assets/models/huangshan-front-mountain-finish-pano.glb
+     0.42 MB stored  assets/images/history/matterhorn-solvay-now.jpg
+
+native libs:
+     0.01 MB (raw 0.01) lib/arm64-v8a/libandroidx.graphics.path.so
