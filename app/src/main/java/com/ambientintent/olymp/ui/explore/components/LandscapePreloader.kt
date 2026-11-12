@@ -75,6 +75,11 @@ internal object SharedModels {
         if (loaded.isCompleted && loaded.getCompleted() == null) models.remove(asset).let { template(asset) } else loaded
     }
 
+    /** Starts loading every one of [assets] at once: loads run side by side, not one after another. */
+    fun warm(vararg assets: String) {
+        assets.forEach { template(it) }
+    }
+
     /** A new copy of [asset]'s template, for a scene to own. */
     suspend fun copy(asset: String): Entity? = template(asset).await()?.clone(Entity.CloneOptions())
 

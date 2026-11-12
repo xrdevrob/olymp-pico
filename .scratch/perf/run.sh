@@ -24,7 +24,7 @@ weather-offline"
 case $scenario in
   stress) body="wait 7000
 explore
-wait 6000
+wait 24000
 tab trail
 wait 2000
 rotate-map 90
@@ -58,14 +58,14 @@ country switzerland
 wait 4000" ;;
   place) body="wait 7000
 explore
-wait 6000
+wait 24000
 place 1
 wait 15000
 hide-place
 wait 4000" ;;
   story) body="wait 7000
 explore
-wait 7000
+wait 24000
 chapter 3
 wait 6000
 chapter 8
@@ -83,7 +83,7 @@ wait 3000"
 front $i
 wait 1500
 explore
-wait 6000
+wait 12000
 back
 wait 3000"; done
     done ;;

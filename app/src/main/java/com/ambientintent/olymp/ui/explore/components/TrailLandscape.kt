@@ -160,6 +160,7 @@ private fun timelinePlaceId(index: Int) = "timeline-place-$index"
 private const val STORY_DOT_EVERY = 2
 private const val STORY_DOT_DIAMETER_M = 0.0045f
 private const val STORY_DOT_LIFT_M = 0.002f
+private const val DOTS_PER_FRAME = 24
 
 /** Everything [applyTransform] places the map's root, markers and dots from. */
 private data class MapPose(
@@ -643,6 +644,7 @@ internal fun TrailLandscape(
         val root = scene.root
         if (!ready || story == null || root == null) return@LaunchedEffect
         suspend fun template(name: String) = SharedModels.template("models/$name.glb").await()
+        SharedModels.warm("models/story-dot.glb", "models/story-dot-loss.glb", "models/story-dot-route.glb")
         val path = template("story-dot") ?: return@LaunchedEffect
         val loss = template("story-dot-loss") ?: path
         val climb = template("story-dot-route") ?: path
@@ -659,12 +661,28 @@ internal fun TrailLandscape(
             root.addChild(scene.pin(holder, p))
             scene.storyDots += StoryDot(holder, at, fromChapter)
         }
+        // A timeline has up to 200 dots: made a few a frame (all at once stalled the main thread for
+        // up to 650 ms in the emulator, as the map rose).
+        var made = 0
+        suspend fun paced() {
+            if (++made % DOTS_PER_FRAME == 0) scene.frames.next()
+        }
         // A timeline's party only moves the view from place to place: no path behind it, only its routes.
         val last = story.route.lastIndex.coerceAtLeast(1)
-        if (!story.timeline) story.route.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(path, p, i / last.toFloat(), 0) }
+        if (!story.timeline) story.route.forEachIndexed { i, p ->
+            if (i % STORY_DOT_EVERY == 0) {
+                dot(path, p, i / last.toFloat(), 0)
+                paced()
+            }
+        }
         story.lines.forEach { line ->
             val template = if (line.loss) loss else climb
-            line.model.forEachIndexed { i, p -> if (i % STORY_DOT_EVERY == 0) dot(template, p, null, line.fromChapter) }
+            line.model.forEachIndexed { i, p ->
+                if (i % STORY_DOT_EVERY == 0) {
+                    dot(template, p, null, line.fromChapter)
+                    paced()
+                }
+            }
         }
         scene.dotsByFraction = scene.storyDots.any { it.at != null }
         applyTransform(scene)
@@ -887,6 +905,7 @@ private fun northUpYawDeg(hike: Hike): Float =
  */
 private suspend fun buildHiker(hiker: Entity, scene: LandscapeScene) {
     suspend fun part(name: String): Entity? = SharedModels.copy("models/$name.glb")
+    SharedModels.warm("models/hiker-shadow.glb", "models/hiker-halo.glb", "models/hiker-core.glb")
     val d = HIKER_DIAMETER_M
     part("hiker-shadow")?.let { shadow ->
         shadow.components[TransformComponent::class.java]?.apply {

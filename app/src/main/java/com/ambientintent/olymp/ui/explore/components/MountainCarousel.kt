@@ -14,6 +14,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.async
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -170,6 +172,7 @@ internal fun MountainCarousel(
     val perf = remember { PerfMeter("carousel") }
     androidx.compose.runtime.SideEffect { PerfMarks.recomposed("carousel") }
     val frames = remember { ViewFrames() }
+    val loads = rememberCoroutineScope()
     DisposableEffect(frames) { onDispose { frames.close() } }
     var ready by remember { mutableStateOf(false) }
     val description = stringResource(R.string.carousel_accessibility)
@@ -274,6 +277,12 @@ internal fun MountainCarousel(
             initial = { content, _ ->
                 PerfMarks.mark("carousel ${mountains.firstOrNull()?.id} building")
                 frames.attach(content)
+                // Every model starts loading at once: one after another, the five pucks alone took
+                // about five seconds in the emulator before the first carousel showed.
+                SharedModels.warm(RING_ASSET, PEDESTAL_ASSET, PEDESTAL_SUMMITED_ASSET)
+                val puckLoads = mountains.map { m ->
+                    m.hike?.style(mapStyle)?.puckAsset?.let { asset -> loads.async { asset to loadModel(asset) } }
+                }
                 // The view's local origin is its centre; its corner gives the half-extents.
                 val corner = content.convertPosition(Vector3.ZERO, ViewCoordinateSpace.Local, content.localSpatialCoordinateSpace)
                 scene.plate = PLATE_FILL * 2f * min(abs(corner.x), abs(corner.z))
@@ -329,7 +338,7 @@ internal fun MountainCarousel(
                 scene.items.forEachIndexed { i, item ->
                     mountains[i].hike?.let { hike ->
                         item.puckDiameterM = hike.puckSizeM[0]
-                        setPuck(item, hike.style(mapStyle).puckAsset)
+                        puckLoads[i]?.await()?.let { (asset, model) -> model?.let { setPuck(item, asset, it) } }
                         // Tap and drag target: a box around pedestal and puck, in item units (metres).
                         val h = scene.pedestal * PEDESTAL_HEIGHT_RATIO + scene.puck * hike.puckSizeM[1] / hike.puckSizeM[0]
                         item.item.components.set(
@@ -363,8 +372,13 @@ internal fun MountainCarousel(
     }
 }
 
+private suspend fun loadModel(asset: String): Entity? = runCatching { Entity.loadSuspend("asset://$asset") }.getOrNull()
+
 private suspend fun setPuck(item: Item, asset: String) {
-    val model: Entity = runCatching { Entity.loadSuspend("asset://$asset") }.getOrNull() ?: return
+    setPuck(item, asset, loadModel(asset) ?: return)
+}
+
+private fun setPuck(item: Item, asset: String, model: Entity) {
     item.puck?.let { item.puckHolder.removeChild(it); it.destroy(true) }
     item.puckHolder.addChild(model)
     item.puck = model
