@@ -96,7 +96,7 @@ add(CC, ["CarouselBar", "CAROUSEL_BAR_DP"], ["modifier.width(if (compact) BAR_CO
 add(CC, ["CarouselBar"], ["IconButton(colors = OlympButtons.iconColors(), onClick = onOpenSettings)", "R.drawable.ic_settings", "R.string.settings_open"],
     ["node:settings-button", "asset:icon-settings", "action:open-settings"])
 add(CC, ["CountryToggle"], ["SegmentControl(modifier = modifier)", "R.string.country_switzerland", "R.string.country_china", "R.string.country_japan",
-    "Modifier.width(if (compact) 240.dp else 270.dp)"], ["node:country-toggle"])
+    "Modifier.width(300.dp)"], ["node:country-toggle"])
 add(CC, ["CarouselBar"], ["Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp))"], ["node:bar-mountain"])
 add(CC, ["CarouselBar"], ["text = mountain.name.text()", "PicoTheme.typography.titleMedium"], ["node:mountain-name"])
 add(CC, ["CarouselBar"], ["R.string.carousel_hike_meta", "R.string.carousel_mountain_meta"], ["node:mountain-meta"])
@@ -206,7 +206,7 @@ add(C + "Compass.kt", ["Compass"], ["IconButton(", "Canvas(Modifier.size(26.dp))
 add(C + "ElevationProfile.kt", ["ElevationProfile"], [".height(56.dp)", ".scrubSurface(hike.id) { x, width -> onScrub((x / width).coerceIn(0f, 1f)) }", ".spatialHoverEffect()"], ["node:elevation-profile"])
 
 LU = C + "LandscapeUnavailable.kt"
-add(LU, ["LandscapeUnavailable"], [".widthIn(max = 560.dp)", ".backgroundMaterial(style = Material.Regular)", ".padding(32.dp)", "verticalArrangement = Arrangement.spacedBy(16.dp)"], ["node:unavailable-root"])
+add(LU, ["LandscapeUnavailable"], ["= VolumeBar {", "modifier.widthIn(max = 560.dp).padding(32.dp)", "verticalArrangement = Arrangement.spacedBy(16.dp)"], ["node:unavailable-root"])
 add(LU, ["LandscapeUnavailable"], ["modifier = Modifier.size(40.dp)", "tint = PicoTheme.colorScheme.alert"], ["node:unavailable-icon"])
 add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_title"], ["node:unavailable-title"])
 add(LU, ["LandscapeUnavailable"], ["R.string.unavailable_body"], ["node:unavailable-body"])

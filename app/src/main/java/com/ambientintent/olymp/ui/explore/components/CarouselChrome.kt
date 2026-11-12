@@ -31,17 +31,17 @@ internal fun CountryToggle(country: Country, onSelect: (Country) -> Unit, modifi
         SegmentItem(
             selected = country == Country.Switzerland,
             onClick = { onSelect(Country.Switzerland) },
-            title = { Text(stringResource(R.string.country_switzerland)) },
+            title = { Text(stringResource(R.string.country_switzerland), maxLines = 1) },
         )
         SegmentItem(
             selected = country == Country.China,
             onClick = { onSelect(Country.China) },
-            title = { Text(stringResource(R.string.country_china)) },
+            title = { Text(stringResource(R.string.country_china), maxLines = 1) },
         )
         SegmentItem(
             selected = country == Country.Japan,
             onClick = { onSelect(Country.Japan) },
-            title = { Text(stringResource(R.string.country_japan)) },
+            title = { Text(stringResource(R.string.country_japan), maxLines = 1) },
         )
     }
 }
@@ -74,7 +74,8 @@ internal fun CarouselBar(
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenSettings) {
             Icon(painter = painterResource(R.drawable.ic_settings), contentDescription = settingsLabel)
         }
-        CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(if (compact) 240.dp else 270.dp))
+        // "Switzerland" needs the full 300 dp; narrower, it wraps.
+        CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(300.dp))
         val hike = mountain.hike
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

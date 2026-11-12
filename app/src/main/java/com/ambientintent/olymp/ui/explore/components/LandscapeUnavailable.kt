@@ -1,16 +1,13 @@
 package com.ambientintent.olymp.ui.explore.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -22,19 +19,16 @@ import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.foundation.material.backgroundMaterial
-import com.pico.spatial.ui.platform.Material
 
-/** `unavailable-root`: the landscape model failed to load. */
+/**
+ * `unavailable-root`: the landscape model failed to load. The message takes the bar's place, on the
+ * same glass below the volume (the bar is hidden meanwhile): drawn in the empty volume itself it had
+ * no surface, and read as dark text on the room.
+ */
 @Composable
-internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LandscapeUnavailable(mountain: Mountain, onBack: () -> Unit, modifier: Modifier = Modifier) = VolumeBar {
     Column(
-        // On glass like the bars: it stands in the middle of the volume, in front of the room.
-        modifier
-            .widthIn(max = 560.dp)
-            .background(Color.Transparent, RoundedCornerShape(32.dp))
-            .backgroundMaterial(style = Material.Regular)
-            .padding(32.dp),
+        modifier.widthIn(max = 560.dp).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {

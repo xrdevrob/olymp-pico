@@ -17,7 +17,7 @@ What changed:
   share 16 dp sides and 12 dp top and bottom, and two widths (880 dp, 760 dp compact).
 - **The unavailable screen on glass.** When a landscape fails to load, its message stood in the middle
   of the volume as dark text on the room itself, unreadable against a light wall, with a button that
-  had no visible shape. It now stands on rounded glass like the bars.
+  had no visible shape. It now takes the bar's place, on the same glass below the volume.
 - **A steadier tour card.** The card kept changing height between one- and two-line steps, so Back and
   Next jumped; it now keeps its height, and its step count ("2 of 6") is legible.
 - **Text that wraps.** Paragraphs that wrap (the tour, Settings, the credits, the start and finish

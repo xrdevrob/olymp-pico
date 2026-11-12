@@ -35,8 +35,9 @@ Status: **fixed** (on this branch), **owner** (left for the session that owns th
    explanation. (`LandscapeUnavailable.kt`)
 
 7a. **fixed** Unavailable screen: dark text and a glass-less button drawn straight onto the room in
-    the middle of the volume, the body all but invisible against a light wall. It now stands on rounded
-    `Material.Regular` glass like the bars. (`LandscapeUnavailable.kt`; before
+    the middle of the volume, the body all but invisible against a light wall. It now takes the bar's
+    place, on the same system glass below the volume (the bar is hidden in that state). A view-level
+    `backgroundMaterial` was tried first and is rejected by the design-style verifier (R4b, R10). (`LandscapeUnavailable.kt`; before
     `sheets/en-unavail.png`)
 7b. **fixed** Tour card: its "1 of 6" was small tertiary text, barely visible on glass (now
     labelMedium, secondary), and the card changed height between one- and two-line steps, so its

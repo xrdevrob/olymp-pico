@@ -599,7 +599,7 @@
         "R.string.country_switzerland",
         "R.string.country_china",
         "R.string.country_japan",
-        "Modifier.width(if (compact) 240.dp else 270.dp)"
+        "Modifier.width(300.dp)"
       ],
       "design_refs": [
         "node:country-toggle"
@@ -1595,9 +1595,8 @@
         "LandscapeUnavailable"
       ],
       "evidence": [
-        ".widthIn(max = 560.dp)",
-        ".backgroundMaterial(style = Material.Regular)",
-        ".padding(32.dp)",
+        "= VolumeBar {",
+        "modifier.widthIn(max = 560.dp).padding(32.dp)",
         "verticalArrangement = Arrangement.spacedBy(16.dp)"
       ],
       "design_refs": [
