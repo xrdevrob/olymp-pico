@@ -13,9 +13,16 @@ mkdir -p "$OUT"
 label=$1; shift
 APK=${APK:-$ROOT/app/build/outputs/apk/debug/app-debug.apk}
 LOCK="$HOME/Library/Application Support/Claude/side-session-notes/local_4ed0149a-c277-43d8-811b-2cf87d13ab98/emu-lock.sh"
-"$LOCK" acquire perf-pass
+# The shared lock (emu-lock.sh's format), polled every second rather than every ten.
+LD="$(dirname "$LOCK")/emulator.lock"
+while ! mkdir "$LD" 2>/dev/null; do
+  age=$(( $(date +%s) - $(stat -f %m "$LD" 2>/dev/null || echo 0) ))
+  [ "$age" -gt 600 ] && rm -rf "$LD"
+  sleep 1
+done
+echo "perf-pass $(date '+%H:%M:%S')" > "$LD/owner"
 trap '"$LOCK" release perf-pass' EXIT
-adb -s $DEVICE install -r -t "$APK" >/dev/null
+adb -s $DEVICE install -r -t "$APK" || { echo "install failed: $APK"; exit 1; }
 for arg in "$@"; do
 scenario=${arg%%:*}; secs=${arg##*:}
 common="perf-log

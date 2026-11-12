@@ -1,0 +1,189 @@
+--------- beginning of main
+11-12 14:03:56.360 I/OlympPerf(18258): mark view model +1421ms
+11-12 14:03:56.410 I/OlympPerf(18258): mark explore screen composed +1471ms
+11-12 14:03:56.569 I/OlympPerf(18258): mark catalogue loaded in 205ms +1630ms
+11-12 14:03:57.327 I/OlympPerf(18258): sample +156ms: ICUResourceBundleReader.RES_GET_TYPE:355 < ICUResourceBundleReader.getArray:732 < ICUResourceBundleImpl$ResourceArray.<init>:211 < ICUResourceBundleImpl.createBundleObject:52 < ICUResourceBundleImpl$ResourceTable.handleGet:239 < ICUResourceBundle.findResourceWithFallback:1000 < ICUResourceBundle.findResourceWithFallback:987 < ICUResourceBundle.findWithFallback:351 < ICUCurrencyMetaInfo.collect:97 < ICUCurrencyMetaInfo.currencies:44 < Currency.loadCurrency:265 < Currency.-$$Nest$smloadCurrency:0 < Currency$1.createInstance:246 < Currency$1.createInstance:243 < SoftCache.getInstance:71 < Currency.createCurrency:257 < Currency.getInstance:184 < DecimalFormatSymbols.initialize:1388 < DecimalFormatSymbols.<init>:71 < DecimalFormatSymbols.<init>:63 < DecimalFormatSymbols.getInstance:109 < DecimalFormatData.<init>:59 < DecimalFormatData.getInstance:106 < NumberFormat.getInstance:981 < NumberFormat.getIntegerInstance:565 < FormattingKt.meters:41 < CarouselChromeKt.CarouselBar:100 < ExploreScreenKt.CarouselBarContent:236 < ExploreScreenKt.access$CarouselBarContent:1 < ExploreScreenKt$ExploreContent$4$10.invoke:205 < ExploreScreenKt$ExploreContent$4$10.invoke:203 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < AugmentsKt$AugmentImpl$2$1.invoke:219 < AugmentsKt$AugmentImpl$2$1.invoke:218 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < AugmentsKt$AugmentImpl$2.invoke:215 < AugmentsKt$AugmentImpl$2.invoke:213
+11-12 14:03:57.377 I/OlympPerf(18258): stall 217ms after 'catalogue loaded in 205ms' +2438ms
+11-12 14:03:57.382 I/OlympPerf(18258): mark carousel matterhorn building +2443ms
+11-12 14:03:58.264 I/OlympPerf(18258): stall 101ms after 'carousel matterhorn building' +3325ms
+11-12 14:03:58.415 I/OlympPerf(18258): main late 19% worst 217ms stalls=2 recomposed: screen=2 carousel=1
+11-12 14:03:59.239 I/OlympPerf(18258): stall 77ms after 'carousel matterhorn building' +4300ms
+11-12 14:03:59.251 I/OlympPerf(18258): mark carousel matterhorn ring +4312ms
+11-12 14:04:00.227 I/OlympPerf(18258): mark carousel matterhorn pedestals +5288ms
+11-12 14:04:00.416 I/OlympPerf(18258): main late 10% worst 77ms stalls=1 recomposed: 
+11-12 14:04:02.417 I/OlympPerf(18258): main late 5% worst 2ms stalls=0 recomposed: 
+11-12 14:04:03.570 I/OlympPerf(18258): mark script RotateBy(steps=1) +8631ms
+11-12 14:04:04.419 I/OlympPerf(18258): main late 6% worst 33ms stalls=0 recomposed: screen=1 carousel=1
+11-12 14:04:05.190 I/OlympPerf(18258): mark carousel matterhorn ready +10251ms
+11-12 14:04:06.070 I/OlympPerf(18258): mark script RotateBy(steps=1) +11131ms
+11-12 14:04:06.204 I/OlympPerf(18258): mark carousel matterhorn first frame shown +11265ms
+11-12 14:04:06.205 I/OlympPerf(18258): mark carousel huangshan building +11266ms
+11-12 14:04:06.206 I/OlympPerf(18258): mark carousel huangshan ring +11267ms
+11-12 14:04:06.216 I/OlympPerf(18258): mark carousel huangshan pedestals +11277ms
+11-12 14:04:06.216 I/OlympPerf(18258): mark carousel fuji building +11277ms
+11-12 14:04:06.217 I/OlympPerf(18258): mark carousel fuji ring +11278ms
+11-12 14:04:06.226 I/OlympPerf(18258): mark carousel fuji pedestals +11287ms
+11-12 14:04:06.419 I/OlympPerf(18258): main late 7% worst 43ms stalls=0 recomposed: screen=1 carousel=3
+11-12 14:04:06.555 I/OlympPerf(18258): mark stage pilatus +11616ms
+11-12 14:04:07.218 I/OlympPerf(18258): stall 57ms after 'stage pilatus' +12279ms
+11-12 14:04:07.219 I/OlympPerf(18258): mark landscape pilatus-tomlishorn building +12280ms
+11-12 14:04:07.222 I/OlympPerf(18258): mark landscape pilatus-tomlishorn model +12283ms
+11-12 14:04:07.261 I/OlympPerf(18258): mark landscape pilatus-tomlishorn heights +12322ms
+11-12 14:04:07.271 I/OlympPerf(18258): mark landscape pilatus-tomlishorn pins +12332ms
+11-12 14:04:08.213 I/OlympPerf(18258): stall 51ms after 'landscape pilatus-tomlishorn pins' +13274ms
+11-12 14:04:08.214 I/OlympPerf(18258): carousel fps=25.4 tick mean 0.26ms worst 1.06ms 
+11-12 14:04:08.422 I/OlympPerf(18258): main late 10% worst 57ms stalls=2 recomposed: map=1
+11-12 14:04:08.570 I/OlympPerf(18258): mark script RotateBy(steps=1) +13631ms
+11-12 14:04:09.236 I/OlympPerf(18258): stall 74ms after 'script RotateBy(steps=1)' +14297ms
+11-12 14:04:09.587 I/OlympPerf(18258): mark stage rigi +14648ms
+11-12 14:04:10.235 I/OlympPerf(18258): stall 71ms after 'stage rigi' +15296ms
+11-12 14:04:10.236 I/OlympPerf(18258): carousel fps=26.2 tick mean 0.22ms worst 0.50ms 
+11-12 14:04:10.237 I/OlympPerf(18258): mark landscape rigi-kulm-kaltbad building +15298ms
+11-12 14:04:10.239 I/OlympPerf(18258): mark landscape rigi-kulm-kaltbad model +15300ms
+11-12 14:04:10.253 I/OlympPerf(18258): mark landscape rigi-kulm-kaltbad heights +15314ms
+11-12 14:04:10.267 I/OlympPerf(18258): mark landscape rigi-kulm-kaltbad pins +15328ms
+11-12 14:04:10.273 I/OlympPerf(18258): mark landscape rigi-kulm-kaltbad ready +15334ms
+11-12 14:04:10.426 I/OlympPerf(18258): main late 13% worst 74ms stalls=2 recomposed: screen=1 carousel=3 map=1
+11-12 14:04:11.070 I/OlympPerf(18258): mark script SelectCountry(country=China) +16131ms
+11-12 14:04:11.280 I/OlympPerf(18258): stall 120ms after 'script SelectCountry(country=China)' +16341ms
+11-12 14:04:11.281 I/OlympPerf(18258): mark country China +16342ms
+11-12 14:04:11.284 I/OlympPerf(18258): mark carousel huangshan ready +16345ms
+11-12 14:04:11.285 I/OlympPerf(18258): mark carousel fuji ready +16346ms
+11-12 14:04:11.633 I/OlympPerf(18258): mark stage huangshan +16694ms
+11-12 14:04:11.793 I/OlympPerf(18258): mark country China shown +16854ms
+11-12 14:04:12.219 I/OlympPerf(18258): stall 56ms after 'country China shown' +17280ms
+11-12 14:04:12.220 I/OlympPerf(18258): mark carousel huangshan first frame shown +17281ms
+11-12 14:04:12.221 I/OlympPerf(18258): mark landscape huangshan-front-mountain building +17282ms
+11-12 14:04:12.244 I/OlympPerf(18258): carousel fps=24.9 tick mean 0.13ms worst 0.45ms 
+11-12 14:04:12.431 I/OlympPerf(18258): main late 13% worst 120ms stalls=2 recomposed: screen=1 carousel=3 map=1
+11-12 14:04:13.190 I/OlympPerf(18258): mark landscape huangshan-front-mountain model +18251ms
+11-12 14:04:13.206 I/OlympPerf(18258): mark landscape huangshan-front-mountain heights +18267ms
+11-12 14:04:13.212 I/OlympPerf(18258): mark landscape huangshan-front-mountain pins +18273ms
+11-12 14:04:13.216 I/OlympPerf(18258): mark landscape huangshan-front-mountain ready +18277ms
+11-12 14:04:14.217 I/OlympPerf(18258): mark sink start +19277ms
+11-12 14:04:14.217 I/OlympPerf(18258): mark sink end +19278ms
+11-12 14:04:14.228 I/OlympPerf(18258): carousel fps=27.4 tick mean 0.06ms worst 0.68ms 
+11-12 14:04:14.228 I/OlympPerf(18258): carousel fps=27.4 tick mean 0.03ms worst 0.20ms 
+11-12 14:04:14.251 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.02ms worst 0.05ms 
+11-12 14:04:14.433 I/OlympPerf(18258): main late 8% worst 44ms stalls=0 recomposed: map=1
+11-12 14:04:15.070 I/OlympPerf(18258): mark script SelectCountry(country=Japan) +20131ms
+11-12 14:04:15.204 I/OlympPerf(18258): prepared 23 meshes in 997ms
+11-12 14:04:15.281 I/OlympPerf(18258): stall 117ms after 'script SelectCountry(country=Japan)' +20342ms
+11-12 14:04:15.282 I/OlympPerf(18258): mark country Japan +20343ms
+11-12 14:04:15.633 I/OlympPerf(18258): mark stage fuji +20694ms
+11-12 14:04:15.793 I/OlympPerf(18258): mark country Japan shown +20853ms
+11-12 14:04:16.209 I/OlympPerf(18258): mark carousel fuji first frame shown +21270ms
+11-12 14:04:16.209 I/OlympPerf(18258): mark landscape fuji-yoshida-trail building +21270ms
+11-12 14:04:16.231 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.10ms worst 0.49ms 
+11-12 14:04:16.232 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.03ms worst 0.51ms 
+11-12 14:04:16.255 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.04ms worst 0.14ms 
+11-12 14:04:16.436 I/OlympPerf(18258): main late 13% worst 117ms stalls=1 recomposed: screen=1 carousel=2 map=1
+11-12 14:04:17.200 I/OlympPerf(18258): mark landscape fuji-yoshida-trail model +22261ms
+11-12 14:04:17.209 I/OlympPerf(18258): mark landscape fuji-yoshida-trail heights +22270ms
+11-12 14:04:17.214 I/OlympPerf(18258): mark landscape fuji-yoshida-trail pins +22275ms
+11-12 14:04:17.217 I/OlympPerf(18258): mark landscape fuji-yoshida-trail ready +22278ms
+11-12 14:04:18.201 I/OlympPerf(18258): mark sink start +23262ms
+11-12 14:04:18.201 I/OlympPerf(18258): mark sink end +23262ms
+11-12 14:04:18.235 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.02ms worst 0.08ms 
+11-12 14:04:18.236 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.03ms worst 0.07ms 
+11-12 14:04:18.258 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.03ms worst 0.06ms 
+11-12 14:04:18.438 I/OlympPerf(18258): main late 8% worst 35ms stalls=0 recomposed: map=1
+11-12 14:04:19.070 I/OlympPerf(18258): mark script SelectCountry(country=Switzerland) +24131ms
+11-12 14:04:19.194 I/OlympPerf(18258): prepared 23 meshes in 996ms
+11-12 14:04:19.267 I/OlympPerf(18258): stall 103ms after 'script SelectCountry(country=Switzerland)' +24328ms
+11-12 14:04:19.268 I/OlympPerf(18258): mark country Switzerland +24329ms
+11-12 14:04:19.619 I/OlympPerf(18258): mark stage matterhorn +24679ms
+11-12 14:04:19.777 I/OlympPerf(18258): mark country Switzerland shown +24838ms
+11-12 14:04:20.215 I/OlympPerf(18258): stall 55ms after 'country Switzerland shown' +25276ms
+11-12 14:04:20.218 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg building +25279ms
+11-12 14:04:20.242 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.02ms worst 0.03ms 
+11-12 14:04:20.242 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.10ms worst 0.44ms 
+11-12 14:04:20.265 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.05ms worst 0.93ms 
+11-12 14:04:20.439 I/OlympPerf(18258): main late 11% worst 103ms stalls=2 recomposed: screen=1 carousel=2 map=1
+11-12 14:04:21.208 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg model +26269ms
+11-12 14:04:21.218 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg heights +26279ms
+11-12 14:04:21.221 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg pins +26282ms
+11-12 14:04:21.223 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg ready +26284ms
+11-12 14:04:22.199 I/OlympPerf(18258): mark sink start +27260ms
+11-12 14:04:22.199 I/OlympPerf(18258): mark sink end +27260ms
+11-12 14:04:22.244 I/OlympPerf(18258): carousel fps=27.5 tick mean 0.02ms worst 0.04ms 
+11-12 14:04:22.244 I/OlympPerf(18258): carousel fps=27.5 tick mean 0.02ms worst 0.11ms 
+11-12 14:04:22.267 I/OlympPerf(18258): carousel fps=27.5 tick mean 0.04ms worst 0.09ms 
+11-12 14:04:22.444 I/OlympPerf(18258): main late 8% worst 44ms stalls=0 recomposed: map=1
+11-12 14:04:23.193 I/OlympPerf(18258): prepared 23 meshes in 996ms
+11-12 14:04:23.314 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg 206 story dots +28374ms
+11-12 14:04:23.314 I/OlympPerf(18258): stall 105ms after 'landscape matterhorn-hoernliweg 206 story dots' +28375ms
+11-12 14:04:24.205 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=22.9 tick mean 0.21ms worst 0.58ms 
+11-12 14:04:24.251 I/OlympPerf(18258): carousel fps=22.9 tick mean 0.02ms worst 0.16ms 
+11-12 14:04:24.251 I/OlympPerf(18258): carousel fps=22.9 tick mean 0.02ms worst 0.06ms 
+11-12 14:04:24.274 I/OlympPerf(18258): carousel fps=22.9 tick mean 0.05ms worst 0.43ms 
+11-12 14:04:24.448 I/OlympPerf(18258): main late 13% worst 105ms stalls=1 recomposed: 
+11-12 14:04:26.206 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=28.0 tick mean 0.20ms worst 0.33ms 
+11-12 14:04:26.254 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.02ms worst 0.06ms 
+11-12 14:04:26.254 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.02ms worst 0.04ms 
+11-12 14:04:26.277 I/OlympPerf(18258): carousel fps=27.5 tick mean 0.04ms worst 0.10ms 
+11-12 14:04:26.452 I/OlympPerf(18258): main late 8% worst 35ms stalls=0 recomposed: 
+11-12 14:04:28.213 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=26.9 tick mean 0.22ms worst 0.35ms 
+11-12 14:04:28.258 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.02ms worst 0.14ms 
+11-12 14:04:28.258 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.02ms worst 0.04ms 
+11-12 14:04:28.281 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.05ms worst 0.13ms 
+11-12 14:04:28.456 I/OlympPerf(18258): main late 8% worst 40ms stalls=0 recomposed: 
+11-12 14:04:30.219 I/OlympPerf(18258): stall 59ms after 'landscape matterhorn-hoernliweg 206 story dots' +35280ms
+11-12 14:04:30.220 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=25.9 tick mean 0.19ms worst 0.35ms 
+11-12 14:04:30.230 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg weather +35291ms
+11-12 14:04:30.265 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.02ms worst 0.04ms 
+11-12 14:04:30.266 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.02ms worst 0.03ms 
+11-12 14:04:30.288 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.05ms worst 0.11ms 
+11-12 14:04:30.461 I/OlympPerf(18258): main late 11% worst 59ms stalls=1 recomposed: 
+11-12 14:04:31.219 I/OlympPerf(18258): stall 59ms after 'landscape matterhorn-hoernliweg weather' +36280ms
+11-12 14:04:32.226 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=28.4 tick mean 0.29ms worst 0.84ms 
+11-12 14:04:32.271 I/OlympPerf(18258): carousel fps=27.9 tick mean 0.02ms worst 0.04ms 
+11-12 14:04:32.271 I/OlympPerf(18258): carousel fps=27.9 tick mean 0.01ms worst 0.07ms 
+11-12 14:04:32.294 I/OlympPerf(18258): carousel fps=27.9 tick mean 0.06ms worst 0.16ms 
+11-12 14:04:32.462 I/OlympPerf(18258): main late 9% worst 59ms stalls=1 recomposed: 
+11-12 14:04:33.267 I/OlympPerf(18258): mark landscape matterhorn-hoernliweg sky +38328ms
+11-12 14:04:33.269 I/OlympPerf(18258): stall 56ms after 'landscape matterhorn-hoernliweg sky' +38330ms
+11-12 14:04:34.237 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=25.9 tick mean 0.35ms worst 1.08ms 
+11-12 14:04:34.319 I/OlympPerf(18258): carousel fps=24.7 tick mean 0.07ms worst 0.30ms 
+11-12 14:04:34.319 I/OlympPerf(18258): carousel fps=25.4 tick mean 0.02ms worst 0.13ms 
+11-12 14:04:34.321 I/OlympPerf(18258): carousel fps=25.4 tick mean 0.02ms worst 0.09ms 
+11-12 14:04:34.464 I/OlympPerf(18258): main late 12% worst 56ms stalls=1 recomposed: 
+11-12 14:04:36.242 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=25.9 tick mean 0.42ms worst 0.91ms 
+11-12 14:04:36.324 I/OlympPerf(18258): carousel fps=25.9 tick mean 0.04ms worst 0.18ms 
+11-12 14:04:36.324 I/OlympPerf(18258): carousel fps=26.0 tick mean 0.02ms worst 0.21ms 
+11-12 14:04:36.362 I/OlympPerf(18258): carousel fps=25.9 tick mean 0.06ms worst 0.24ms 
+11-12 14:04:36.465 I/OlympPerf(18258): main late 8% worst 7ms stalls=0 recomposed: 
+11-12 14:04:38.243 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=26.5 tick mean 0.40ms worst 1.25ms 
+11-12 14:04:38.369 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.07ms worst 0.18ms 
+11-12 14:04:38.369 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.04ms worst 0.20ms 
+11-12 14:04:38.373 I/OlympPerf(18258): carousel fps=26.8 tick mean 0.02ms worst 0.08ms 
+11-12 14:04:38.466 I/OlympPerf(18258): main late 6% worst 5ms stalls=0 recomposed: 
+11-12 14:04:40.251 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=25.4 tick mean 0.61ms worst 4.53ms 
+11-12 14:04:40.393 I/OlympPerf(18258): carousel fps=25.2 tick mean 0.11ms worst 1.76ms 
+11-12 14:04:40.393 I/OlympPerf(18258): carousel fps=25.2 tick mean 0.02ms worst 0.13ms 
+11-12 14:04:40.394 I/OlympPerf(18258): carousel fps=25.2 tick mean 0.02ms worst 0.13ms 
+11-12 14:04:40.467 I/OlympPerf(18258): main late 10% worst 18ms stalls=0 recomposed: 
+11-12 14:04:42.262 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=25.9 tick mean 0.52ms worst 1.83ms 
+11-12 14:04:42.413 I/OlympPerf(18258): carousel fps=25.7 tick mean 0.07ms worst 0.13ms 
+11-12 14:04:42.413 I/OlympPerf(18258): carousel fps=25.7 tick mean 0.03ms worst 0.22ms 
+11-12 14:04:42.413 I/OlympPerf(18258): carousel fps=25.7 tick mean 0.02ms worst 0.06ms 
+11-12 14:04:42.469 I/OlympPerf(18258): main late 6% worst 12ms stalls=0 recomposed: 
+11-12 14:04:44.272 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=25.4 tick mean 0.36ms worst 0.87ms 
+11-12 14:04:44.422 I/OlympPerf(18258): carousel fps=25.4 tick mean 0.08ms worst 0.20ms 
+11-12 14:04:44.422 I/OlympPerf(18258): carousel fps=25.4 tick mean 0.02ms worst 0.11ms 
+11-12 14:04:44.422 I/OlympPerf(18258): carousel fps=25.4 tick mean 0.02ms worst 0.09ms 
+11-12 14:04:44.469 I/OlympPerf(18258): main late 6% worst 3ms stalls=0 recomposed: 
+11-12 14:04:46.318 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=26.4 tick mean 0.34ms worst 0.71ms 
+11-12 14:04:46.469 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.06ms worst 0.19ms 
+11-12 14:04:46.469 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.02ms worst 0.10ms 
+11-12 14:04:46.470 I/OlympPerf(18258): carousel fps=26.4 tick mean 0.02ms worst 0.11ms 
+11-12 14:04:46.472 I/OlympPerf(18258): main late 6% worst 10ms stalls=0 recomposed: 
+11-12 14:04:48.322 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=26.9 tick mean 0.30ms worst 0.60ms 
+11-12 14:04:48.470 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.06ms worst 0.39ms 
+11-12 14:04:48.471 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.02ms worst 0.12ms 
+11-12 14:04:48.471 I/OlympPerf(18258): carousel fps=27.0 tick mean 0.01ms worst 0.04ms 
+11-12 14:04:48.472 I/OlympPerf(18258): main late 5% worst 2ms stalls=0 recomposed: 
+11-12 14:04:50.369 I/OlympPerf(18258): map-matterhorn-hoernliweg fps=26.4 tick mean 0.38ms worst 1.06ms 
+11-12 14:04:50.475 I/OlympPerf(18258): main late 6% worst 2ms stalls=0 recomposed: 
+11-12 14:04:50.479 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.07ms worst 0.22ms 
+11-12 14:04:50.479 I/OlympPerf(18258): carousel fps=26.9 tick mean 0.02ms worst 0.10ms 
