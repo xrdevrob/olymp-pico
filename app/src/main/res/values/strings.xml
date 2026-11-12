@@ -170,4 +170,7 @@
     <string name="profile_position">%1$s of %2$s</string>
     <string name="weather_when">%1$s · %2$s</string>
     <string name="settings_credits_show">Show credits</string>
+    <!-- Narration -->
+    <string name="narration_play">Play the narration</string>
+    <string name="narration_pause">Pause the narration</string>
 </resources>

@@ -52,6 +52,10 @@ internal fun StoryBar(
     onBack: () -> Unit,
     onGoTo: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    /** The chapter shown has a narration clip (the play control shows only then), and it is playing. */
+    narrated: Boolean = false,
+    narrating: Boolean = false,
+    onToggleNarration: () -> Unit = {},
 ) {
     val current = story.chapters[chapter]
     Column(
@@ -77,6 +81,7 @@ internal fun StoryBar(
                     maxLines = 1,
                 )
             }
+            if (narrated) NarrationButton(narrating, onToggleNarration)
         }
         Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(current.title.text(), style = PicoTheme.typography.titleLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
@@ -107,6 +112,17 @@ internal fun StoryBar(
                 )
             }
         }
+    }
+}
+
+/** Play or pause the narration of the chapter shown. */
+@Composable
+internal fun NarrationButton(narrating: Boolean, onToggle: () -> Unit) {
+    IconButton(colors = OlympButtons.iconColors(), onClick = onToggle) {
+        Icon(
+            painter = painterResource(if (narrating) R.drawable.ic_player_pause else R.drawable.ic_player_play),
+            contentDescription = stringResource(if (narrating) R.string.narration_pause else R.string.narration_play),
+        )
     }
 }
 

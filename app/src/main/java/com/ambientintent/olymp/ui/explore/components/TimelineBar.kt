@@ -69,6 +69,10 @@ internal fun TimelineBar(
     onBack: () -> Unit,
     onGoTo: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    /** The chapter shown has a narration clip (the play control shows only then), and it is playing. */
+    narrated: Boolean = false,
+    narrating: Boolean = false,
+    onToggleNarration: () -> Unit = {},
 ) {
     val current = story.chapters[chapter]
     Column(
@@ -98,6 +102,7 @@ internal fun TimelineBar(
                     )
                 }
             }
+            if (narrated) NarrationButton(narrating, onToggleNarration)
         }
         Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             TimelineScrubber(story = story, chapter = chapter, onGoTo = onGoTo)

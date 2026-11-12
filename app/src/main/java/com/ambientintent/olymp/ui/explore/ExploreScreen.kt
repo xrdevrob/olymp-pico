@@ -45,6 +45,10 @@ import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
 import com.ambientintent.olymp.ui.explore.components.StoryBar
+import com.ambientintent.olymp.ui.explore.components.isChinese
+import com.ambientintent.olymp.domain.model.NarrationLanguage
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.ambientintent.olymp.ui.explore.components.TimelineBar
 import com.ambientintent.olymp.ui.explore.components.TrailLandscape
 import com.ambientintent.olymp.ui.explore.components.VolumeBar
@@ -305,6 +309,11 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
     val story = mountain.hike?.story ?: return
     val told = state.story ?: return
+    // Narration speaks the language the app shows, and stops when the app goes to the background.
+    val chinese = isChinese()
+    LaunchedEffect(chinese) { onEvent(ExploreEvent.SetNarrationLanguage(NarrationLanguage.of(chinese))) }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { onEvent(ExploreEvent.StopNarration) }
+    val toggleNarration = { onEvent(ExploreEvent.ToggleNarration) }
     if (story.timeline) {
         TimelineBar(
             mountain = mountain,
@@ -314,6 +323,9 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             compact = compact,
             onBack = { onEvent(ExploreEvent.BackToCarousel) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
+            narrated = told.narrated,
+            narrating = told.narrating,
+            onToggleNarration = toggleNarration,
         )
         return
     }
@@ -325,6 +337,9 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         compact = compact,
             onBack = { onEvent(ExploreEvent.BackToCarousel) },
         onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
+        narrated = told.narrated,
+        narrating = told.narrating,
+        onToggleNarration = toggleNarration,
     )
 }
 

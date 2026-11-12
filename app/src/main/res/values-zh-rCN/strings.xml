@@ -164,4 +164,7 @@
     <string name="profile_position">%1$s / %2$s</string>
     <string name="weather_when">%1$s · %2$s</string>
     <string name="settings_credits_show">查看致谢</string>
+    <!-- Narration -->
+    <string name="narration_play">播放旁白</string>
+    <string name="narration_pause">暂停旁白</string>
 </resources>

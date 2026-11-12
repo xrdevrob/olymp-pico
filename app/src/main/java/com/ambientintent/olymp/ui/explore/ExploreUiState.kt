@@ -5,6 +5,7 @@ import com.ambientintent.olymp.domain.model.CountryCatalogue
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.NarrationLanguage
 import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.model.LiveWeather
 import com.ambientintent.olymp.domain.model.Forecast
@@ -63,6 +64,10 @@ data class ExploreUiState(
     val exploreRequested: Boolean = false,
     /** Story mode on the explored hike; null while the hike view shows the trail. */
     val story: StoryUiState? = null,
+    /** The language stories are narrated in: the one the app shows (reported by the UI). */
+    val narrationLanguage: NarrationLanguage = NarrationLanguage.English,
+    /** When a chapter's clip ends, the story moves on to the next chapter and narrates it. */
+    val narrationAutoAdvance: Boolean = true,
 ) {
     val mountains: List<Mountain>
         get() = catalogues.firstOrNull { it.country == country }?.mountains.orEmpty()
@@ -112,6 +117,10 @@ data class StoryUiState(
     val position: ModelPoint?,
     /** Set once the story has been followed to its last chapter, which stamps the summit passport. */
     val stamp: Arrival? = null,
+    /** The chapter shown has a narration clip in the narration language (the play control shows). */
+    val narrated: Boolean = false,
+    /** Narration is playing (or about to start the next chapter's clip). */
+    val narrating: Boolean = false,
 )
 
 /** The summit moment: the hiker has reached the finish milestone ([finish] is its index). */
@@ -162,4 +171,11 @@ sealed interface ExploreEvent {
     data object StartStory : ExploreEvent
     data class StoryGoTo(val chapter: Int) : ExploreEvent
     data object ExitStory : ExploreEvent
+    /** Play or pause the narration of the chapter shown. */
+    data object ToggleNarration : ExploreEvent
+    /** Stop narrating (the app went to the background). */
+    data object StopNarration : ExploreEvent
+    data class SetNarrationAutoAdvance(val on: Boolean) : ExploreEvent
+    /** The language the app shows, which narration follows. */
+    data class SetNarrationLanguage(val language: NarrationLanguage) : ExploreEvent
 }
