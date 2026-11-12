@@ -51,11 +51,12 @@ internal fun TourCard(
         Column(Modifier.width(560.dp).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 text = stringResource(R.string.tour_progress, number, count),
-                style = PicoTheme.typography.labelSmall,
-                color = PicoTheme.colorScheme.labelTertiary,
+                style = PicoTheme.typography.labelMedium,
+                color = PicoTheme.colorScheme.labelSecondary,
             )
             Text(stringResource(step.title), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary)
-            Text(stringResource(step.body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
+            // Two lines at least, so the card keeps its height and its buttons stay put from step to step.
+            Text(stringResource(step.body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary, minLines = 2)
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!last) Button(colors = OlympButtons.colors(), onClick = onSkip) { Text(stringResource(R.string.tour_skip)) }
                 Spacer(Modifier.weight(1f))

@@ -61,7 +61,7 @@ internal fun FinishFacts(hike: Hike) {
 private fun Fact(label: String, value: String) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(label, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
-        Text(value, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary)
+        Text(value, style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelPrimary)
     }
 }
 
@@ -75,7 +75,7 @@ private fun Warning(text: String) {
             modifier = Modifier.size(18.dp),
             tint = PicoTheme.colorScheme.alert,
         )
-        Text(text, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelPrimary, modifier = Modifier.weight(1f))
+        Text(text, style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelPrimary, modifier = Modifier.weight(1f))
     }
 }
 

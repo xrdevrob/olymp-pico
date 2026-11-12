@@ -42,7 +42,7 @@ internal fun SettingsSheet(
                 Button(colors = OlympButtons.colors(), onClick = onReplayTour) { Text(stringResource(R.string.settings_tour_replay)) }
             }
             Section(R.string.credits_title, R.string.settings_credits_body) {
-                Button(colors = OlympButtons.colors(), onClick = onOpenCredits) { Text(stringResource(R.string.credits_open)) }
+                Button(colors = OlympButtons.colors(), onClick = onOpenCredits) { Text(stringResource(R.string.settings_credits_show)) }
             }
         }
     }
@@ -52,7 +52,7 @@ internal fun SettingsSheet(
 private fun Section(heading: Int, body: Int, control: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
-        Text(stringResource(body), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
+        Text(stringResource(body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary)
         control()
     }
 }

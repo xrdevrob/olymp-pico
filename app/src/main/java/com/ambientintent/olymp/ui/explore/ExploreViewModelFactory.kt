@@ -56,6 +56,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
             l.trim().split(Regex("\\s+")).takeIf { it.firstOrNull() == "sun-time" }?.getOrNull(1)
                 ?.let { runCatching { java.time.Instant.parse(it) }.getOrNull() }
         }
+        // `compact`: lay out the bars as in a narrow volume (the emulator cannot resize the volume).
+        debugCompact = lines.any { it.trim() == "compact" }
         val passport = PreferencesPassportRepository(app.getSharedPreferences("passport", Context.MODE_PRIVATE))
         // `passport-reset`: start the demo with an empty passport.
         if (lines.any { it.trim() == "passport-reset" }) passport.clear()
@@ -78,9 +80,14 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `time <hours ahead>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `hide-place`,
          * `story`, `chapter <index>`, `story-exit`; `place-look` looks around each place scene;
          * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
-         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
+         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading;
+         * `landscape-failed` shows the hike's unavailable screen; `compact` lays the bars out narrow.
          */
         const val DEBUG_SCRIPT = "debug_launch"
+
+        /** Debug launch script `compact`: the bars take their narrow-volume layout. */
+        @Volatile
+        internal var debugCompact = false
 
         internal fun parseDebugEvent(line: String): ExploreEvent? {
             val parts = line.trim().split(Regex("\\s+"))
@@ -96,6 +103,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "hide-place" -> ExploreEvent.HidePlace
                 "zoom" -> arg?.toFloatOrNull()?.let { ExploreEvent.ZoomMap(it) }
                 "zoom-reset" -> ExploreEvent.ResetMapZoom
+                "landscape-failed" -> ExploreEvent.LandscapeFailed
                 "time" -> arg?.toIntOrNull()?.let { ExploreEvent.SetViewHours(it) }
                 "tab" -> HikeTab.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }?.let { ExploreEvent.SelectTab(it) }
                 "back" -> ExploreEvent.BackToCarousel

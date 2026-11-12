@@ -22,3 +22,7 @@ internal fun VolumeBar(content: @Composable () -> Unit) {
         content = content,
     )
 }
+
+/** The hike bars' width (Trail, Weather), and every bar's in a compact volume. */
+internal const val BAR_DP = 880f
+internal const val BAR_COMPACT_DP = 760f

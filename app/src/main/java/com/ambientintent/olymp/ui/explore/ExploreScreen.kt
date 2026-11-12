@@ -130,7 +130,7 @@ internal fun ExploreContent(
     val preloader = rememberLandscapePreloader()
     var creditsOpen by remember { mutableStateOf(false) }
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP
+        val compact = maxWidth.value <= COMPACT_MAX_WIDTH_DP || ExploreViewModelFactory.debugCompact
         when {
             state.loading -> Unit // The catalogue is bundled and parses in milliseconds; show nothing rather than flash a label.
 
@@ -190,7 +190,7 @@ internal fun ExploreContent(
                 if (state.mode !is ExploreMode.Unavailable) {
                     VolumeBar {
                         when (val mode = state.mode) {
-                            ExploreMode.Carousel -> CarouselBarContent(state, onEvent, onOpenSettings)
+                            ExploreMode.Carousel -> CarouselBarContent(state, compact, onEvent, onOpenSettings)
                             // One feature at a time, picked in the side tab bar.
                             is ExploreMode.Hike -> when (state.shownTab) {
                                 HikeTab.Trail -> HikeStrip(state, mode, compact, onEvent)
@@ -217,7 +217,7 @@ internal fun ExploreContent(
 }
 
 @Composable
-private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit, onOpenSettings: () -> Unit) {
+private fun CarouselBarContent(state: ExploreUiState, compact: Boolean, onEvent: (ExploreEvent) -> Unit, onOpenSettings: () -> Unit) {
     val mountains = state.mountains
     if (mountains.isEmpty()) return
     val index = Math.floorMod(state.rotation, mountains.size)
@@ -227,6 +227,7 @@ private fun CarouselBarContent(state: ExploreUiState, onEvent: (ExploreEvent) ->
         mountain = mountains[index],
         onOpenSettings = onOpenSettings,
         summited = mountains[index].id in state.summited,
+        compact = compact,
     )
 }
 

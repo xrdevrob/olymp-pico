@@ -40,7 +40,7 @@ SWISS = {
         "regionZh": "伯尔尼高地",
         "hikeNameEn": "Eiger Trail",
         "hikeNameZh": "艾格步道",
-        "routeTypeZh": "点对点",
+        "routeTypeZh": "单程",
     },
     "pilatus-tomlishorn": {
         "regionZh": "瑞士中部",
@@ -50,13 +50,13 @@ SWISS = {
     "rigi-kulm-kaltbad": {
         "regionZh": "瑞士中部",
         "hikeNameZh": "山顶至卡尔特巴德",
-        "routeTypeZh": "点对点",
+        "routeTypeZh": "单程",
     },
     "saentis-tierwis": {
         "regionZh": "阿彭策尔阿尔卑斯",
         "hikeNameEn": "Tierwis Route",
         "hikeNameZh": "蒂尔维斯路线",
-        "routeTypeZh": "点对点",
+        "routeTypeZh": "单程",
     },
 }
 
@@ -145,7 +145,7 @@ JAPAN = {
     },
     "asahidake-sugatami": {
         "mountainId": "asahidake", "regionZh": "北海道",
-        "hikeNameZh": "姿见出发", "routeTypeZh": "单程 · 火山砾石路",
+        "hikeNameEn": "Sugatami Route", "hikeNameZh": "姿见路线", "routeTypeZh": "单程 · 火山砾石路",
     },
 }
 TIME_ZONES = {**{h: "Asia/Shanghai" for h in CHINA}, **{h: "Asia/Tokyo" for h in JAPAN}}

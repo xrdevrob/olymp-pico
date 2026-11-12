@@ -3,7 +3,7 @@
  "metadata": {
   "projectName": "Olymp for PICO",
   "sourceMode": "product_doc",
-  "revision": 13
+  "revision": 14
  },
  "experience": {
   "subject": "Famous mountain hikes in Switzerland, China and Japan, shown as real-terrain miniatures",
@@ -90,7 +90,9 @@
    "placeholderStone": "#FFFFFF2E",
    "gradeGentle": "#34C759",
    "gradeModerate": "#FFCC00",
-   "gradeSteep": "#FF3B30"
+   "gradeSteep": "#FF3B30",
+   "daylightSun": "#FFD27A",
+   "daylightMoon": "#E9ECF5"
   },
   "typography": {
    "display": {
@@ -204,15 +206,6 @@
  ],
  "transitions": [
   {
-   "id": "t-explore",
-   "from": "carousel",
-   "to": "landscape",
-   "trigger": {
-    "nodeId": "explore-button",
-    "event": "click-action"
-   }
-  },
-  {
    "id": "t-explore-front",
    "from": "carousel",
    "to": "landscape",
@@ -301,7 +294,7 @@
   {
    "id": "explore",
    "type": "custom",
-   "purpose": "Open the front item's hike: play the carousel's exploreMorph (bar hidden), then enter the landscape. Only enabled when the mountain has a hike",
+   "purpose": "Open the front mountain's hike (tap it in the ring): play the carousel's exploreMorph (bar hidden), then enter the landscape. Only for a mountain with a hike",
    "payload": {
     "guard": "hasTerrain",
     "set": {
@@ -311,8 +304,7 @@
      "nodeId": "mountain-carousel",
      "effect": "exploreMorph"
     },
-    "onDone": "t-explore",
-    "onDoneFromFrontTap": "t-explore-front",
+    "onDone": "t-explore-front",
     "afterSet": {
      "ui.exploring": false
     }
@@ -337,7 +329,7 @@
    "id": "back",
    "type": "transition",
    "transitionId": "t-back",
-   "purpose": "Return to the carousel with the same country and front item; stops playback, closes popover, plan and place view"
+   "purpose": "Return to the carousel with the same country and front item; closes the popover and place view"
   },
   {
    "id": "back-from-unavailable",
@@ -366,8 +358,7 @@
    "binding": "ui.mapStyle",
    "purpose": "Switch the landscape between Terrain and Aerial (same geometry, 400 ms crossfade); kept as a preference that also picks the carousel pucks' style",
    "payload": {
-    "from": "event.detail.index",
-    "mapThrough": "node.props.values"
+    "from": "node.props.value"
    }
   },
   {
@@ -405,73 +396,11 @@
    }
   },
   {
-   "id": "toggle-play",
-   "type": "custom",
-   "binding": "ui.playing",
-   "purpose": "Play the hike: the hiker walks the trail in about six seconds per walking hour while the map turns to keep the hiker on the near side; on arrival the finish opens (its place view when it has one, otherwise its popover). Tapping again pauses",
-   "payload": {
-    "durationRule": "clamp(walkMinutes x msPerWalkingMinute, minMs, maxMs)",
-    "msPerWalkingMinute": 100,
-    "minMs": 10000,
-    "maxMs": 30000,
-    "frameMs": 16,
-    "startFrom": "ui.progress unless at the finish, then 0",
-    "onStart": {
-     "ui.selectedWaypointId": null,
-     "ui.revealedPlaceId": null
-    },
-    "follow": {
-     "until": "the wearer turns the map (rotate-map / reset-map-north)",
-     "easePerFrame": 0.035,
-     "centreDeadZone": 0.12,
-     "stopsOn": [
-      "rotate-map",
-      "reset-map-north"
-     ],
-     "rule": "target = northUp + atan2(x - 0.5, z - 0.5) deg with northUp = 180 - atan2(north.x, north.z) deg, unwrapped to the turn nearest ui.mapRotationDeg; none inside the dead zone"
-    },
-    "arrival": {
-     "withPlaceView": "ui.revealedPlaceId = finish",
-     "otherwise": "ui.selectedWaypointId = finish"
-    },
-    "stopsOn": [
-     "set-progress",
-     "back",
-     "landscape-failed",
-     "set-country"
-    ]
-   }
-  },
-  {
-   "id": "open-plan",
-   "type": "set",
-   "binding": "ui.planOpen",
-   "value": true,
-   "purpose": "Open the plan sheet for the open hike"
-  },
-  {
-   "id": "close-plan",
-   "type": "dismiss",
-   "binding": "ui.planOpen",
-   "value": false,
-   "purpose": "Close the plan sheet (outside tap or Escape)"
-  },
-  {
-   "id": "step-departure",
-   "type": "custom",
-   "binding": "ui.departureMinutes",
-   "purpose": "Move the planned departure by whole 30-minute steps within 04:00-16:00; arrival and the daylight verdict update",
-   "payload": {
-    "from": "event.detail.step",
-    "rule": "clamp(value + step x planner.departureStepMinutes, departureMinMinutes, departureMaxMinutes)"
-   }
-  },
-  {
    "id": "open-credits",
-   "type": "set",
+   "type": "custom",
    "binding": "ui.creditsOpen",
    "value": true,
-   "purpose": "Open the credits sheet"
+   "purpose": "Close Settings and open the credits sheet"
   },
   {
    "id": "close-credits",
@@ -530,6 +459,73 @@
    "purpose": "Show the whole landscape again; also on leaving the hike",
    "payload": {
     "value": 1
+   }
+  },
+  {
+   "id": "tour-next",
+   "type": "custom",
+   "binding": "ui.tourStep",
+   "purpose": "Next tour step; the last one ends the tour and marks it seen"
+  },
+  {
+   "id": "tour-back",
+   "type": "custom",
+   "binding": "ui.tourStep",
+   "purpose": "Previous tour step"
+  },
+  {
+   "id": "tour-skip",
+   "type": "dismiss",
+   "binding": "ui.tourStep",
+   "value": null,
+   "purpose": "End the tour and mark it seen"
+  },
+  {
+   "id": "open-settings",
+   "type": "set",
+   "binding": "ui.settingsOpen",
+   "value": true,
+   "purpose": "Open the Settings sheet"
+  },
+  {
+   "id": "close-settings",
+   "type": "dismiss",
+   "binding": "ui.settingsOpen",
+   "value": false,
+   "purpose": "Close the Settings sheet"
+  },
+  {
+   "id": "set-language",
+   "type": "set",
+   "binding": "ui.language",
+   "purpose": "Show the app in the headset's language, English or Chinese, at once and in every window",
+   "payload": {
+    "from": "node.props.values[event.detail.index]"
+   }
+  },
+  {
+   "id": "replay-tour",
+   "type": "custom",
+   "binding": "ui.tourStep",
+   "purpose": "Close Settings and run the tour from its first step"
+  },
+  {
+   "id": "select-tab",
+   "type": "set",
+   "binding": "ui.shownTab",
+   "purpose": "Show the trail, the weather or the history in the bar",
+   "payload": {
+    "from": "node.props.value"
+   }
+  },
+  {
+   "id": "set-view-hours",
+   "type": "set",
+   "binding": "ui.viewHours",
+   "purpose": "Show the map at another hour (daylight and forecast), 0 to 48 hours ahead",
+   "payload": {
+    "from": "event.detail.hours",
+    "rule": "clamp(value, 0, 48)"
    }
   }
  ],
@@ -16813,7 +16809,9 @@
     "carousel-root",
     "landscape-root",
     "unavailable-root",
-    "catalogue-unavailable-root"
+    "catalogue-unavailable-root",
+    "map-style-rail",
+    "tour-card"
    ],
    "props": {
     "supportedLocales": [
@@ -16928,6 +16926,7 @@
    "children": [
     "mountain-carousel",
     "carousel-bar",
+    "settings-sheet",
     "credits-sheet"
    ]
   },
@@ -17142,7 +17141,7 @@
    "id": "carousel-bar",
    "kind": "spatialui",
    "component": "sui-augment",
-   "purpose": "Glass bar hanging just below the volume's bottom-front edge: credits, country, the front mountain and its hike, Explore and the pager",
+   "purpose": "Glass bar hanging just below the volume's bottom-front edge: settings, country, the front mountain and its hike's stats",
    "props": {
     "anchor": "bottom-front",
     "alignment": "top-center",
@@ -17162,39 +17161,22 @@
    "kind": "layout",
    "layout": {
     "mode": "row",
-    "widthDp": 960,
-    "gapDp": 20,
+    "widthDp": 940,
+    "gapDp": 16,
     "align": "center",
     "paddingDp": {
-     "top": 16,
-     "right": 24,
-     "bottom": 16,
-     "left": 12
+     "top": 12,
+     "right": 16,
+     "bottom": 12,
+     "left": 16
     }
    },
    "children": [
-    "credits-button",
+    "settings-button",
     "country-toggle",
     "bar-mountain",
-    "bar-actions"
+    "bar-stats"
    ]
-  },
-  {
-   "id": "credits-button",
-   "kind": "spatialui",
-   "component": "sui-icon-button",
-   "assetId": "icon-info",
-   "accessibilityLabel": "Credits and data sources",
-   "props": {
-    "size": "regular",
-    "stringKey": "credits_open",
-    "l10nAccessibility": {
-     "zh-Hans": "致谢与数据来源"
-    }
-   },
-   "events": {
-    "click-action": "open-credits"
-   }
   },
   {
    "id": "country-toggle",
@@ -17243,7 +17225,6 @@
    "children": [
     "mountain-name",
     "mountain-meta",
-    "hike-row",
     "terrain-note-text"
    ]
   },
@@ -17252,7 +17233,7 @@
    "kind": "text",
    "content": "{selectedMountain.name}",
    "textStyle": {
-    "typography": "headline",
+    "typography": "title",
     "color": "labelPrimary",
     "maxLines": 1
    },
@@ -17266,52 +17247,16 @@
   {
    "id": "mountain-meta",
    "kind": "text",
-   "content": "{selectedMountain.region} · Summit {selectedMountain.summitM|m}",
+   "content": "{selectedHike.name} · {selectedMountain.region} · Summit {selectedMountain.summitM|m}",
    "textStyle": {
-    "typography": "body",
+    "typography": "label",
     "color": "labelSecondary",
     "maxLines": 1
    },
    "props": {
-    "stringKey": "carousel_mountain_meta",
+    "stringKey": "carousel_hike_meta",
     "l10n": {
-     "zh-Hans": "{selectedMountain.region} · 海拔 {selectedMountain.summitM|m}"
-    }
-   }
-  },
-  {
-   "id": "hike-row",
-   "kind": "layout",
-   "purpose": "Featured hike: name, distance, ascent, descent and SAC grade",
-   "layout": {
-    "mode": "row",
-    "gapDp": 14,
-    "align": "center"
-   },
-   "bindings": {
-    "hidden": "!hasTerrain"
-   },
-   "children": [
-    "hike-name",
-    "hike-distance",
-    "hike-ascent",
-    "hike-descent",
-    "hike-grade"
-   ]
-  },
-  {
-   "id": "hike-name",
-   "kind": "text",
-   "content": "{selectedHike.name}",
-   "textStyle": {
-    "typography": "subtitle",
-    "color": "labelPrimary",
-    "maxLines": 1
-   },
-   "props": {
-    "stringKey": "carousel_hike_name",
-    "l10n": {
-     "zh-Hans": "{selectedHike.name}"
+     "zh-Hans": "{selectedHike.name} · {selectedMountain.region} · 海拔 {selectedMountain.summitM|m}"
     }
    }
   },
@@ -17394,45 +17339,6 @@
    }
   },
   {
-   "id": "hike-descent",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 4,
-    "align": "center"
-   },
-   "children": [
-    "hike-descent-icon",
-    "hike-descent-value"
-   ]
-  },
-  {
-   "id": "hike-descent-icon",
-   "kind": "spatialui",
-   "component": "sui-icon",
-   "assetId": "icon-descent",
-   "accessibilityLabel": "Descent",
-   "props": {
-    "size": 18,
-    "tint": "labelSecondary"
-   }
-  },
-  {
-   "id": "hike-descent-value",
-   "kind": "text",
-   "content": "{selectedHike.descentM|m}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelSecondary"
-   },
-   "props": {
-    "stringKey": "carousel_hike_descent",
-    "l10n": {
-     "zh-Hans": "{selectedHike.descentM|m}"
-    }
-   }
-  },
-  {
    "id": "hike-grade",
    "kind": "text",
    "content": "{selectedHike.facts.grade}",
@@ -17445,74 +17351,28 @@
     "stringKey": "carousel_hike_grade",
     "l10n": {
      "zh-Hans": "{selectedHike.facts.grade}"
-    }
+    },
+    "captionKey": "plan_grade"
    },
    "accessibilityLabel": "SAC hiking grade {selectedHike.facts.grade}"
   },
   {
    "id": "terrain-note-text",
    "kind": "text",
-   "content": "Terrain in preparation — this landscape arrives in a later update.",
+   "content": "Terrain in preparation",
    "textStyle": {
     "typography": "label",
     "color": "labelTertiary",
     "maxLines": 1
    },
    "props": {
-    "stringKey": "carousel_terrain_pending",
+    "stringKey": "carousel_placeholder_puck",
     "l10n": {
-     "zh-Hans": "地形制作中 — 该路线地形将在后续更新中推出。"
+     "zh-Hans": "地形制作中"
     }
    },
    "bindings": {
     "hidden": "hasTerrain"
-   }
-  },
-  {
-   "id": "bar-actions",
-   "kind": "layout",
-   "layout": {
-    "mode": "column",
-    "gapDp": 10,
-    "align": "center"
-   },
-   "children": [
-    "explore-button",
-    "carousel-pager"
-   ]
-  },
-  {
-   "id": "explore-button",
-   "kind": "spatialui",
-   "component": "sui-button",
-   "props": {
-    "text": "Explore hike",
-    "l10n": {
-     "zh-Hans": "探索路线"
-    },
-    "stringKey": "carousel_explore_hike",
-    "size": "regular"
-   },
-   "bindings": {
-    "disabled": "!hasTerrain"
-   },
-   "events": {
-    "click-action": "explore"
-   }
-  },
-  {
-   "id": "carousel-pager",
-   "kind": "spatialui",
-   "component": "sui-page-control",
-   "accessibilityLabel": "Mountain {ui.itemIndex+1} of {countryMountains.length}",
-   "props": {
-    "count": 5
-   },
-   "bindings": {
-    "index": "ui.itemIndex"
-   },
-   "events": {
-    "select": "rotate-to-item"
    }
   },
   {
@@ -17710,8 +17570,10 @@
     "trail-landscape",
     "place-view",
     "waypoint-popover",
+    "hike-tabs",
     "control-strip",
-    "plan-sheet"
+    "weather-strip",
+    "history-strip"
    ]
   },
   {
@@ -18054,6 +17916,8 @@
     "popover-name",
     "popover-elevation",
     "popover-distance",
+    "start-facts",
+    "finish-facts",
     "place-view-button"
    ]
   },
@@ -18154,7 +18018,10 @@
    },
    "children": [
     "strip-content"
-   ]
+   ],
+   "bindings": {
+    "hidden": "ui.shownTab != 'trail'"
+   }
   },
   {
    "id": "strip-content",
@@ -18165,9 +18032,9 @@
     "widthDp": 880,
     "paddingDp": {
      "top": 12,
-     "right": 24,
+     "right": 16,
      "bottom": 12,
-     "left": 8
+     "left": 16
     }
    },
    "children": [
@@ -18186,7 +18053,6 @@
    "children": [
     "back-button",
     "strip-title",
-    "plan-button",
     "strip-stats"
    ]
   },
@@ -18249,23 +18115,6 @@
     "l10n": {
      "zh-Hans": "{selectedMountain.region} · {activeStyle.attribution}"
     }
-   }
-  },
-  {
-   "id": "plan-button",
-   "kind": "spatialui",
-   "component": "sui-icon-button",
-   "assetId": "icon-info",
-   "accessibilityLabel": "Plan this hike",
-   "props": {
-    "size": "regular",
-    "stringKey": "plan_open",
-    "l10nAccessibility": {
-     "zh-Hans": "规划此路线"
-    }
-   },
-   "events": {
-    "click-action": "open-plan"
    }
   },
   {
@@ -18569,12 +18418,8 @@
    },
    "children": [
     "map-compass",
-    "zoom-buttons",
-    "play-button",
-    "pause-button",
     "strip-track",
-    "position-readout",
-    "style-toggle"
+    "position-readout"
    ]
   },
   {
@@ -18640,100 +18485,6 @@
       "fill": "labelTertiary"
      }
     }
-   }
-  },
-  {
-   "id": "zoom-buttons",
-   "kind": "layout",
-   "purpose": "Step the landscape's zoom out and in (1x to 4x, 1.5x a step)",
-   "layout": {
-    "mode": "row",
-    "gapDp": 8,
-    "align": "center"
-   },
-   "children": [
-    "zoom-out-button",
-    "zoom-in-button"
-   ]
-  },
-  {
-   "id": "zoom-out-button",
-   "kind": "spatialui",
-   "component": "sui-icon-button",
-   "assetId": "icon-zoom-out",
-   "accessibilityLabel": "Zoom out",
-   "props": {
-    "size": "regular",
-    "stringKey": "zoom_out",
-    "l10nAccessibility": {
-     "zh-Hans": "缩小"
-    }
-   },
-   "bindings": {
-    "disabled": "ui.mapZoom <= 1"
-   },
-   "events": {
-    "click-action": "zoom-map"
-   }
-  },
-  {
-   "id": "zoom-in-button",
-   "kind": "spatialui",
-   "component": "sui-icon-button",
-   "assetId": "icon-zoom-in",
-   "accessibilityLabel": "Zoom in",
-   "props": {
-    "size": "regular",
-    "stringKey": "zoom_in",
-    "l10nAccessibility": {
-     "zh-Hans": "放大"
-    }
-   },
-   "bindings": {
-    "disabled": "ui.mapZoom >= 4"
-   },
-   "events": {
-    "click-action": "zoom-map"
-   }
-  },
-  {
-   "id": "play-button",
-   "kind": "spatialui",
-   "component": "sui-icon-button",
-   "assetId": "icon-play",
-   "accessibilityLabel": "Play the hike",
-   "props": {
-    "size": "regular",
-    "stringKey": "play_hike",
-    "l10nAccessibility": {
-     "zh-Hans": "播放路线"
-    }
-   },
-   "bindings": {
-    "hidden": "ui.playing"
-   },
-   "events": {
-    "click-action": "toggle-play"
-   }
-  },
-  {
-   "id": "pause-button",
-   "kind": "spatialui",
-   "component": "sui-icon-button",
-   "assetId": "icon-pause",
-   "accessibilityLabel": "Pause",
-   "props": {
-    "size": "regular",
-    "stringKey": "pause_hike",
-    "l10nAccessibility": {
-     "zh-Hans": "暂停"
-    }
-   },
-   "bindings": {
-    "hidden": "!ui.playing"
-   },
-   "events": {
-    "click-action": "toggle-play"
    }
   },
   {
@@ -18857,690 +18608,6 @@
     "stringKey": "strip_position",
     "l10n": {
      "zh-Hans": "{position.km|km} · {position.elevationM|m}"
-    }
-   }
-  },
-  {
-   "id": "style-toggle",
-   "kind": "spatialui",
-   "component": "sui-segment-control",
-   "accessibilityLabel": "Surface style",
-   "props": {
-    "options": [
-     "Terrain",
-     "Aerial"
-    ],
-    "l10n": {
-     "zh-Hans": [
-      "地形",
-      "航拍"
-     ]
-    },
-    "stringKeys": [
-     "style_terrain",
-     "style_aerial"
-    ],
-    "values": [
-     "terrain",
-     "aerial"
-    ],
-    "size": "regular"
-   },
-   "bindings": {
-    "selected-index": "activeStyleIndex",
-    "hidden": "!hasStyleChoice"
-   },
-   "events": {
-    "select": "set-map-style"
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 200
-   }
-  },
-  {
-   "id": "plan-sheet",
-   "kind": "spatialui",
-   "component": "sui-sheet",
-   "purpose": "Hike facts and start-time planning for the open hike",
-   "props": {
-    "title": "{selectedMountain.name} · {selectedHike.name}",
-    "l10n": {
-     "zh-Hans": "{selectedMountain.name} · {selectedHike.name}"
-    },
-    "stringKey": "plan_title",
-    "dismiss-on-click-outside": true,
-    "dismiss-on-escape": true,
-    "leadingAction": "none",
-    "sacGradeNames": {
-     "T1": {
-      "en": "Hike",
-      "zh-Hans": "徒步",
-      "stringKey": "sac_t1"
-     },
-     "T2": {
-      "en": "Mountain hike",
-      "zh-Hans": "山地徒步",
-      "stringKey": "sac_t2"
-     },
-     "T3": {
-      "en": "Demanding mountain hike",
-      "zh-Hans": "高难度山地徒步",
-      "stringKey": "sac_t3"
-     },
-     "T4": {
-      "en": "Alpine hike",
-      "zh-Hans": "高山徒步",
-      "stringKey": "sac_t4"
-     },
-     "T5": {
-      "en": "Demanding alpine hike",
-      "zh-Hans": "高难度高山徒步",
-      "stringKey": "sac_t5"
-     },
-     "T6": {
-      "en": "Difficult alpine hike",
-      "zh-Hans": "艰难高山徒步",
-      "stringKey": "sac_t6"
-     }
-    }
-   },
-   "bindings": {
-    "hidden": "!ui.planOpen"
-   },
-   "events": {
-    "dismiss-request": "close-plan"
-   },
-   "children": [
-    "plan-body"
-   ]
-  },
-  {
-   "id": "plan-body",
-   "kind": "layout",
-   "layout": {
-    "mode": "column",
-    "widthDp": 620,
-    "gapDp": 14
-   },
-   "children": [
-    "plan-grade-row",
-    "plan-season-row",
-    "plan-season-warning",
-    "plan-access-row",
-    "plan-lift-row",
-    "plan-stops-row",
-    "plan-note-warning",
-    "plan-divider",
-    "plan-start-row",
-    "plan-arrive-row",
-    "plan-sunset-row",
-    "plan-daylight-ok",
-    "plan-daylight-tight",
-    "plan-daylight-dark",
-    "plan-sunset-note"
-   ]
-  },
-  {
-   "id": "plan-grade-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-grade-label",
-    "plan-grade-value",
-    "plan-grade-value-estimated"
-   ]
-  },
-  {
-   "id": "plan-grade-label",
-   "kind": "text",
-   "content": "Difficulty",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_grade",
-    "l10n": {
-     "zh-Hans": "难度"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-grade-value",
-   "kind": "text",
-   "content": "{selectedHike.facts.grade} · {gradeName}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_grade_value",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.grade} · {gradeName}"
-    }
-   },
-   "bindings": {
-    "hidden": "gradeEstimated"
-   }
-  },
-  {
-   "id": "plan-grade-value-estimated",
-   "kind": "text",
-   "content": "{selectedHike.facts.grade} · {gradeName} (estimated)",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_grade_value_estimated",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.grade} · {gradeName}（估计）"
-    }
-   },
-   "bindings": {
-    "hidden": "!gradeEstimated"
-   }
-  },
-  {
-   "id": "plan-season-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-season-label",
-    "plan-season-value"
-   ]
-  },
-  {
-   "id": "plan-season-label",
-   "kind": "text",
-   "content": "Best months",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_season",
-    "l10n": {
-     "zh-Hans": "最佳月份"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-season-value",
-   "kind": "text",
-   "content": "{selectedHike.facts.bestMonths|months}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_season_value",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.bestMonths|months}"
-    }
-   }
-  },
-  {
-   "id": "plan-season-warning",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 10,
-    "align": "start"
-   },
-   "children": [
-    "plan-season-icon",
-    "plan-season-text"
-   ],
-   "purpose": "Caution line: readable primary text flagged by an alert-tinted icon (amber text is too faint on glass)",
-   "bindings": {
-    "hidden": "plan.inSeason"
-   }
-  },
-  {
-   "id": "plan-season-icon",
-   "kind": "spatialui",
-   "component": "sui-icon",
-   "assetId": "icon-alert",
-   "accessibilityLabel": "Caution",
-   "props": {
-    "size": 20,
-    "tint": "alert"
-   }
-  },
-  {
-   "id": "plan-season-text",
-   "kind": "text",
-   "content": "Outside the usual season today: check trail and lift conditions.",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_out_of_season",
-    "l10n": {
-     "zh-Hans": "今天不在常规季节内：请确认步道与缆车情况。"
-    }
-   }
-  },
-  {
-   "id": "plan-access-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-access-label",
-    "plan-access-value"
-   ]
-  },
-  {
-   "id": "plan-access-label",
-   "kind": "text",
-   "content": "Getting there",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_access",
-    "l10n": {
-     "zh-Hans": "如何到达"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-access-value",
-   "kind": "text",
-   "content": "{selectedHike.facts.access}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_access_value",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.access}"
-    }
-   }
-  },
-  {
-   "id": "plan-lift-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-lift-label",
-    "plan-lift-value"
-   ],
-   "bindings": {
-    "hidden": "!selectedHike.facts.lift"
-   }
-  },
-  {
-   "id": "plan-lift-label",
-   "kind": "text",
-   "content": "Lift",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_lift",
-    "l10n": {
-     "zh-Hans": "缆车"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-lift-value",
-   "kind": "text",
-   "content": "{selectedHike.facts.lift}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_lift_value",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.lift}"
-    }
-   }
-  },
-  {
-   "id": "plan-stops-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-stops-label",
-    "plan-stops-value"
-   ],
-   "bindings": {
-    "hidden": "!selectedHike.facts.stops"
-   }
-  },
-  {
-   "id": "plan-stops-label",
-   "kind": "text",
-   "content": "On the way",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_stops",
-    "l10n": {
-     "zh-Hans": "途中补给"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-stops-value",
-   "kind": "text",
-   "content": "{selectedHike.facts.stops}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_stops_value",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.stops}"
-    }
-   }
-  },
-  {
-   "id": "plan-note-warning",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 10,
-    "align": "start"
-   },
-   "children": [
-    "plan-note-icon",
-    "plan-note-text"
-   ],
-   "purpose": "Caution line: readable primary text flagged by an alert-tinted icon (amber text is too faint on glass)",
-   "bindings": {
-    "hidden": "!selectedHike.facts.note"
-   }
-  },
-  {
-   "id": "plan-note-icon",
-   "kind": "spatialui",
-   "component": "sui-icon",
-   "assetId": "icon-alert",
-   "accessibilityLabel": "Caution",
-   "props": {
-    "size": 20,
-    "tint": "alert"
-   }
-  },
-  {
-   "id": "plan-note-text",
-   "kind": "text",
-   "content": "{selectedHike.facts.note}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_note",
-    "l10n": {
-     "zh-Hans": "{selectedHike.facts.note}"
-    }
-   }
-  },
-  {
-   "id": "plan-divider",
-   "kind": "spatialui",
-   "component": "sui-divider",
-   "props": {
-    "orientation": "horizontal"
-   }
-  },
-  {
-   "id": "plan-start-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16,
-    "align": "center"
-   },
-   "children": [
-    "plan-start-label",
-    "departure-stepper"
-   ]
-  },
-  {
-   "id": "plan-start-label",
-   "kind": "text",
-   "content": "Start at",
-   "textStyle": {
-    "typography": "subtitle",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_start",
-    "l10n": {
-     "zh-Hans": "出发时间"
-    }
-   }
-  },
-  {
-   "id": "departure-stepper",
-   "kind": "spatialui",
-   "component": "sui-stepper",
-   "accessibilityLabel": "Start at",
-   "props": {
-    "step": 1,
-    "stepMinutes": 30,
-    "l10nAccessibility": {
-     "zh-Hans": "出发时间"
-    }
-   },
-   "bindings": {
-    "value": "plan.departure"
-   },
-   "events": {
-    "step": "step-departure"
-   }
-  },
-  {
-   "id": "plan-arrive-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-arrive-label",
-    "plan-arrive-value"
-   ]
-  },
-  {
-   "id": "plan-arrive-label",
-   "kind": "text",
-   "content": "Arrive",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_arrive",
-    "l10n": {
-     "zh-Hans": "到达"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-arrive-value",
-   "kind": "text",
-   "content": "{plan.arrival} ({walkMinutes|duration} walking)",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_arrive_value",
-    "l10n": {
-     "zh-Hans": "{plan.arrival}（步行 {walkMinutes|duration}）"
-    }
-   }
-  },
-  {
-   "id": "plan-sunset-row",
-   "kind": "layout",
-   "layout": {
-    "mode": "row",
-    "gapDp": 16
-   },
-   "children": [
-    "plan-sunset-label",
-    "plan-sunset-value"
-   ],
-   "bindings": {
-    "hidden": "!plan.sunset"
-   }
-  },
-  {
-   "id": "plan-sunset-label",
-   "kind": "text",
-   "content": "Sunset today",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_sunset",
-    "l10n": {
-     "zh-Hans": "今日日落"
-    }
-   },
-   "layout": {
-    "mode": "row",
-    "widthDp": 140
-   }
-  },
-  {
-   "id": "plan-sunset-value",
-   "kind": "text",
-   "content": "{plan.sunset}",
-   "textStyle": {
-    "typography": "body",
-    "color": "labelPrimary"
-   },
-   "props": {
-    "stringKey": "plan_sunset_value",
-    "l10n": {
-     "zh-Hans": "{plan.sunset}"
-    }
-   }
-  },
-  {
-   "id": "plan-daylight-ok",
-   "kind": "text",
-   "content": "{plan.marginMinutes|duration} of daylight to spare",
-   "textStyle": {
-    "typography": "subtitle",
-    "color": "passable"
-   },
-   "props": {
-    "stringKey": "plan_daylight_ok",
-    "l10n": {
-     "zh-Hans": "还有 {plan.marginMinutes|duration} 的日照余量"
-    }
-   },
-   "bindings": {
-    "hidden": "!plan.isComfortable"
-   }
-  },
-  {
-   "id": "plan-daylight-tight",
-   "kind": "text",
-   "content": "Tight: only {plan.marginMinutes|duration} before sunset",
-   "textStyle": {
-    "typography": "subtitle",
-    "color": "alert"
-   },
-   "props": {
-    "stringKey": "plan_daylight_tight",
-    "l10n": {
-     "zh-Hans": "时间紧张：距日落仅 {plan.marginMinutes|duration}"
-    }
-   },
-   "bindings": {
-    "hidden": "!plan.isTight"
-   }
-  },
-  {
-   "id": "plan-daylight-dark",
-   "kind": "text",
-   "content": "You would finish {plan.lateMinutes|duration} after sunset",
-   "textStyle": {
-    "typography": "subtitle",
-    "color": "error"
-   },
-   "props": {
-    "stringKey": "plan_daylight_dark",
-    "l10n": {
-     "zh-Hans": "将在日落后 {plan.lateMinutes|duration} 才到达"
-    }
-   },
-   "bindings": {
-    "hidden": "!plan.isAfterDark"
-   }
-  },
-  {
-   "id": "plan-sunset-note",
-   "kind": "text",
-   "content": "Sunset at the trailhead without terrain; in valleys the light goes earlier.",
-   "textStyle": {
-    "typography": "caption",
-    "color": "labelTertiary"
-   },
-   "props": {
-    "stringKey": "plan_sunset_note",
-    "l10n": {
-     "zh-Hans": "日落时间按起点计算，未考虑地形；山谷中天色会更早变暗。"
     }
    }
   },
@@ -19675,6 +18742,737 @@
    "events": {
     "click-action": "retry-catalogue"
    }
+  },
+  {
+   "id": "map-style-rail",
+   "kind": "spatialui",
+   "component": "sui-augment",
+   "purpose": "Terrain or satellite, a two-tab rail at the volume's lower right in every view; the choice holds for every mountain",
+   "visibleInStates": [
+    "carousel",
+    "landscape"
+   ],
+   "props": {
+    "anchor": "bottom-right-front",
+    "alignment": "bottom-left",
+    "offsetDp": [
+     20,
+     -24,
+     0
+    ],
+    "corner-radius": 36,
+    "enable-material-background": true,
+    "followViewpoints": "all"
+   },
+   "bindings": {
+    "hidden": "!anyMountainHasSatellite"
+   },
+   "layout": {
+    "mode": "column",
+    "gapDp": 8,
+    "paddingDp": 8
+   },
+   "children": [
+    "style-terrain-tab",
+    "style-satellite-tab"
+   ]
+  },
+  {
+   "id": "style-terrain-tab",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-map-terrain",
+   "accessibilityLabel": "Terrain",
+   "props": {
+    "size": "regular",
+    "stringKey": "style_terrain",
+    "l10nAccessibility": {
+     "zh-Hans": "地形"
+    },
+    "value": "terrain",
+    "selectedFill": "fillPrimary",
+    "unselectedFill": "fillSecondary"
+   },
+   "bindings": {
+    "selected": "ui.mapStyle == 'terrain'"
+   },
+   "events": {
+    "click-action": "set-map-style"
+   }
+  },
+  {
+   "id": "style-satellite-tab",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-map-satellite",
+   "accessibilityLabel": "Satellite",
+   "props": {
+    "size": "regular",
+    "stringKey": "style_aerial",
+    "l10nAccessibility": {
+     "zh-Hans": "卫星"
+    },
+    "value": "aerial",
+    "selectedFill": "fillPrimary",
+    "unselectedFill": "fillSecondary"
+   },
+   "bindings": {
+    "selected": "ui.mapStyle == 'aerial'"
+   },
+   "events": {
+    "click-action": "set-map-style"
+   }
+  },
+  {
+   "id": "tour-card",
+   "kind": "spatialui",
+   "component": "sui-augment",
+   "purpose": "First-run tour: countries, the ring, turning and zooming the terrain, the tabs and Settings, one step at a time; shown once, replayed from Settings",
+   "props": {
+    "anchor": "top-front",
+    "alignment": "top-center",
+    "offsetDp": [
+     0,
+     40,
+     0
+    ],
+    "corner-radius": 32,
+    "enable-material-background": true,
+    "followViewpoints": "all",
+    "widthDp": 560,
+    "steps": [
+     "welcome",
+     "countries",
+     "carousel",
+     "terrain",
+     "tabs",
+     "settings"
+    ]
+   },
+   "bindings": {
+    "hidden": "ui.tourStep == null"
+   },
+   "layout": {
+    "mode": "column",
+    "gapDp": 12,
+    "paddingDp": 24
+   },
+   "children": [
+    "tour-progress",
+    "tour-title",
+    "tour-body",
+    "tour-actions"
+   ]
+  },
+  {
+   "id": "tour-progress",
+   "kind": "text",
+   "content": "{ui.tourNumber} of {ui.tourCount}",
+   "textStyle": {
+    "typography": "label",
+    "color": "labelTertiary",
+    "maxLines": 1
+   },
+   "props": {
+    "stringKey": "tour_progress",
+    "l10n": {
+     "zh-Hans": "第 {ui.tourNumber} 步，共 {ui.tourCount} 步"
+    }
+   }
+  },
+  {
+   "id": "tour-title",
+   "kind": "text",
+   "content": "{tourStep.title}",
+   "textStyle": {
+    "typography": "title",
+    "color": "labelPrimary"
+   },
+   "props": {
+    "stringKey": "tour_{step}_title",
+    "l10n": {
+     "zh-Hans": "{tourStep.title}"
+    }
+   }
+  },
+  {
+   "id": "tour-body",
+   "kind": "text",
+   "content": "{tourStep.body}",
+   "textStyle": {
+    "typography": "body",
+    "color": "labelSecondary"
+   },
+   "props": {
+    "stringKey": "tour_{step}_body",
+    "l10n": {
+     "zh-Hans": "{tourStep.body}"
+    }
+   }
+  },
+  {
+   "id": "tour-actions",
+   "kind": "layout",
+   "layout": {
+    "mode": "row",
+    "gapDp": 12,
+    "align": "center"
+   },
+   "children": [
+    "tour-skip-button",
+    "tour-back-button",
+    "tour-next-button"
+   ]
+  },
+  {
+   "id": "tour-skip-button",
+   "kind": "spatialui",
+   "component": "sui-button",
+   "props": {
+    "text": "Skip tour",
+    "l10n": {
+     "zh-Hans": "跳过导览"
+    },
+    "stringKey": "tour_skip",
+    "size": "regular"
+   },
+   "bindings": {
+    "hidden": "ui.tourLast"
+   },
+   "events": {
+    "click-action": "tour-skip"
+   }
+  },
+  {
+   "id": "tour-back-button",
+   "kind": "spatialui",
+   "component": "sui-button",
+   "props": {
+    "text": "Back",
+    "l10n": {
+     "zh-Hans": "上一步"
+    },
+    "stringKey": "tour_back",
+    "size": "regular"
+   },
+   "bindings": {
+    "hidden": "ui.tourNumber == 1"
+   },
+   "events": {
+    "click-action": "tour-back"
+   }
+  },
+  {
+   "id": "tour-next-button",
+   "kind": "spatialui",
+   "component": "sui-button",
+   "props": {
+    "text": "Next / Start exploring",
+    "l10n": {
+     "zh-Hans": "下一步 / 开始探索"
+    },
+    "stringKey": "tour_next",
+    "size": "regular"
+   },
+   "events": {
+    "click-action": "tour-next"
+   }
+  },
+  {
+   "id": "settings-button",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-settings",
+   "accessibilityLabel": "Settings",
+   "props": {
+    "size": "regular",
+    "stringKey": "settings_open",
+    "l10nAccessibility": {
+     "zh-Hans": "设置"
+    }
+   },
+   "events": {
+    "click-action": "open-settings"
+   }
+  },
+  {
+   "id": "bar-stats",
+   "kind": "layout",
+   "layout": {
+    "mode": "row",
+    "gapDp": 16,
+    "align": "center"
+   },
+   "bindings": {
+    "hidden": "!hasTerrain"
+   },
+   "children": [
+    "hike-distance",
+    "hike-ascent",
+    "hike-grade"
+   ]
+  },
+  {
+   "id": "settings-sheet",
+   "kind": "spatialui",
+   "component": "sui-sheet",
+   "purpose": "Settings: the app's language, the tour again, and the credits",
+   "props": {
+    "title": "Settings",
+    "l10n": {
+     "zh-Hans": "设置"
+    },
+    "stringKey": "settings_title",
+    "dismiss-on-click-outside": true,
+    "dismiss-on-escape": true,
+    "leadingAction": "none",
+    "trailingAction": "close"
+   },
+   "bindings": {
+    "hidden": "!ui.settingsOpen"
+   },
+   "events": {
+    "dismiss-request": "close-settings"
+   },
+   "children": [
+    "settings-body"
+   ]
+  },
+  {
+   "id": "settings-body",
+   "kind": "layout",
+   "layout": {
+    "mode": "column",
+    "widthDp": 480,
+    "gapDp": 24
+   },
+   "children": [
+    "settings-language",
+    "settings-tour",
+    "settings-credits"
+   ]
+  },
+  {
+   "id": "settings-language",
+   "kind": "layout",
+   "layout": {
+    "mode": "column",
+    "gapDp": 8
+   },
+   "children": [
+    "settings-language-heading",
+    "settings-language-body",
+    "language-toggle"
+   ]
+  },
+  {
+   "id": "settings-language-heading",
+   "kind": "text",
+   "content": "settings_language",
+   "textStyle": {
+    "typography": "title",
+    "color": "labelPrimary"
+   },
+   "props": {
+    "stringKey": "settings_language",
+    "l10n": {
+     "zh-Hans": "语言"
+    }
+   }
+  },
+  {
+   "id": "settings-language-body",
+   "kind": "text",
+   "content": "settings_language_body",
+   "textStyle": {
+    "typography": "body",
+    "color": "labelSecondary"
+   },
+   "props": {
+    "stringKey": "settings_language_body",
+    "l10n": {
+     "zh-Hans": "除非在此选择语言，Olymp 将跟随头显的系统语言。"
+    }
+   }
+  },
+  {
+   "id": "settings-tour",
+   "kind": "layout",
+   "layout": {
+    "mode": "column",
+    "gapDp": 8
+   },
+   "children": [
+    "settings-tour-heading",
+    "settings-tour-body",
+    "tour-replay-button"
+   ]
+  },
+  {
+   "id": "settings-tour-heading",
+   "kind": "text",
+   "content": "settings_tour",
+   "textStyle": {
+    "typography": "title",
+    "color": "labelPrimary"
+   },
+   "props": {
+    "stringKey": "settings_tour",
+    "l10n": {
+     "zh-Hans": "导览"
+    }
+   }
+  },
+  {
+   "id": "settings-tour-body",
+   "kind": "text",
+   "content": "settings_tour_body",
+   "textStyle": {
+    "typography": "body",
+    "color": "labelSecondary"
+   },
+   "props": {
+    "stringKey": "settings_tour_body",
+    "l10n": {
+     "zh-Hans": "简要介绍山峰、手势和各个标签。"
+    }
+   }
+  },
+  {
+   "id": "settings-credits",
+   "kind": "layout",
+   "layout": {
+    "mode": "column",
+    "gapDp": 8
+   },
+   "children": [
+    "settings-credits-heading",
+    "settings-credits-body",
+    "credits-open-button"
+   ]
+  },
+  {
+   "id": "settings-credits-heading",
+   "kind": "text",
+   "content": "credits_title",
+   "textStyle": {
+    "typography": "title",
+    "color": "labelPrimary"
+   },
+   "props": {
+    "stringKey": "credits_title",
+    "l10n": {
+     "zh-Hans": "致谢"
+    }
+   }
+  },
+  {
+   "id": "settings-credits-body",
+   "kind": "text",
+   "content": "settings_credits_body",
+   "textStyle": {
+    "typography": "body",
+    "color": "labelSecondary"
+   },
+   "props": {
+    "stringKey": "settings_credits_body",
+    "l10n": {
+     "zh-Hans": "地形、步道、天气、照片和场景的来源。"
+    }
+   }
+  },
+  {
+   "id": "language-toggle",
+   "kind": "spatialui",
+   "component": "sui-segment-control",
+   "accessibilityLabel": "Language",
+   "props": {
+    "options": [
+     "System",
+     "English",
+     "中文"
+    ],
+    "l10n": {
+     "zh-Hans": [
+      "跟随系统",
+      "English",
+      "中文"
+     ]
+    },
+    "stringKeys": [
+     "settings_language_system",
+     "settings_language_english",
+     "settings_language_chinese"
+    ],
+    "values": [
+     "system",
+     "english",
+     "chinese"
+    ],
+    "size": "regular"
+   },
+   "bindings": {
+    "selected-index": "ui.languageIndex"
+   },
+   "events": {
+    "select": "set-language"
+   },
+   "layout": {
+    "mode": "row",
+    "fill": true
+   }
+  },
+  {
+   "id": "tour-replay-button",
+   "kind": "spatialui",
+   "component": "sui-button",
+   "props": {
+    "text": "Replay tour",
+    "l10n": {
+     "zh-Hans": "重新播放导览"
+    },
+    "stringKey": "settings_tour_replay",
+    "size": "regular"
+   },
+   "events": {
+    "click-action": "replay-tour"
+   }
+  },
+  {
+   "id": "credits-open-button",
+   "kind": "spatialui",
+   "component": "sui-button",
+   "props": {
+    "text": "Show credits",
+    "l10n": {
+     "zh-Hans": "查看致谢"
+    },
+    "stringKey": "settings_credits_show",
+    "size": "regular"
+   },
+   "events": {
+    "click-action": "open-credits"
+   }
+  },
+  {
+   "id": "hike-tabs",
+   "kind": "spatialui",
+   "component": "sui-augment",
+   "purpose": "The hike's tabs, a rail at the volume's lower left: Trail, Weather and (for a hike with a story) History pick what the bar shows",
+   "props": {
+    "anchor": "bottom-left-front",
+    "alignment": "bottom-right",
+    "offsetDp": [
+     -20,
+     -24,
+     0
+    ],
+    "corner-radius": 36,
+    "enable-material-background": true,
+    "followViewpoints": "all"
+   },
+   "layout": {
+    "mode": "column",
+    "gapDp": 8,
+    "paddingDp": 8
+   },
+   "children": [
+    "tab-trail",
+    "tab-weather",
+    "tab-history"
+   ]
+  },
+  {
+   "id": "tab-trail",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-distance",
+   "accessibilityLabel": "Trail",
+   "props": {
+    "size": "regular",
+    "stringKey": "tab_trail",
+    "l10nAccessibility": {
+     "zh-Hans": "步道"
+    },
+    "value": "trail",
+    "selectedFill": "fillPrimary",
+    "unselectedFill": "fillSecondary"
+   },
+   "bindings": {
+    "selected": "ui.shownTab == 'trail'"
+   },
+   "events": {
+    "click-action": "select-tab"
+   }
+  },
+  {
+   "id": "tab-weather",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-tab-weather",
+   "accessibilityLabel": "Weather",
+   "props": {
+    "size": "regular",
+    "stringKey": "tab_weather",
+    "l10nAccessibility": {
+     "zh-Hans": "天气"
+    },
+    "value": "weather",
+    "selectedFill": "fillPrimary",
+    "unselectedFill": "fillSecondary"
+   },
+   "bindings": {
+    "selected": "ui.shownTab == 'weather'"
+   },
+   "events": {
+    "click-action": "select-tab"
+   }
+  },
+  {
+   "id": "tab-history",
+   "kind": "spatialui",
+   "component": "sui-icon-button",
+   "assetId": "icon-time",
+   "accessibilityLabel": "History",
+   "props": {
+    "size": "regular",
+    "stringKey": "tab_history",
+    "l10nAccessibility": {
+     "zh-Hans": "历史"
+    },
+    "value": "history",
+    "selectedFill": "fillPrimary",
+    "unselectedFill": "fillSecondary"
+   },
+   "bindings": {
+    "selected": "ui.shownTab == 'history'",
+    "hidden": "!selectedHike.story"
+   },
+   "events": {
+    "click-action": "select-tab"
+   }
+  },
+  {
+   "id": "start-facts",
+   "kind": "layout",
+   "purpose": "Before setting out, in the start pin's popover: difficulty, best months (flagged out of season), getting there, any caution",
+   "layout": {
+    "mode": "column",
+    "gapDp": 8
+   },
+   "bindings": {
+    "hidden": "!selectedWaypoint.isStart"
+   },
+   "props": {
+    "stringKeys": [
+     "plan_grade",
+     "plan_season",
+     "plan_out_of_season",
+     "plan_access"
+    ]
+   }
+  },
+  {
+   "id": "finish-facts",
+   "kind": "layout",
+   "purpose": "At the end, in the finish pin's popover: the lift back, food and lodging",
+   "layout": {
+    "mode": "column",
+    "gapDp": 8
+   },
+   "bindings": {
+    "hidden": "!selectedWaypoint.isFinish"
+   },
+   "props": {
+    "stringKeys": [
+     "plan_lift",
+     "plan_stops"
+    ]
+   }
+  },
+  {
+   "id": "weather-strip",
+   "kind": "layout",
+   "purpose": "The Weather tab: the hour shown at the trailhead, the sun's curve over the next 48 hours to scrub, and what the weather means on the trail",
+   "layout": {
+    "mode": "column",
+    "widthDp": 880,
+    "gapDp": 6,
+    "paddingDp": {
+     "top": 12,
+     "right": 16,
+     "bottom": 12,
+     "left": 16
+    }
+   },
+   "bindings": {
+    "hidden": "ui.shownTab != 'weather'"
+   },
+   "children": [
+    "weather-now",
+    "daylight-curve",
+    "weather-note"
+   ]
+  },
+  {
+   "id": "weather-now",
+   "kind": "text",
+   "content": "{reading.kind} · {reading.temperatureC}°",
+   "textStyle": {
+    "typography": "headline",
+    "color": "labelPrimary",
+    "maxLines": 1
+   },
+   "props": {
+    "stringKey": "weather_degrees",
+    "l10n": {
+     "zh-Hans": "{reading.kind} · {reading.temperatureC}°"
+    }
+   }
+  },
+  {
+   "id": "daylight-curve",
+   "kind": "domain_visual",
+   "rendererKey": "daylight-curve",
+   "purpose": "The sun's height at the trailhead from now to 48 hours ahead, with sunrise, sunset and the days marked; tap or drag to show another hour",
+   "accessibilityLabel": "Time on the mountain, from now to 48 hours ahead",
+   "props": {
+    "stringKey": "time_slider",
+    "heightDp": 84,
+    "sunColor": "brandColors.daylightSun",
+    "moonColor": "brandColors.daylightMoon"
+   },
+   "events": {
+    "scrub": "set-view-hours"
+   }
+  },
+  {
+   "id": "weather-note",
+   "kind": "text",
+   "content": "{wind} · {moon} · {note}",
+   "textStyle": {
+    "typography": "body",
+    "color": "labelSecondary",
+    "maxLines": 1
+   },
+   "props": {
+    "stringKey": "weather_wind_line",
+    "l10n": {
+     "zh-Hans": "{wind} · {moon} · {note}"
+    }
+   }
+  },
+  {
+   "id": "history-strip",
+   "kind": "layout",
+   "purpose": "The History tab: the mountain's story, chapter by chapter, on a timeline over the map",
+   "layout": {
+    "mode": "column",
+    "widthDp": 880
+   },
+   "bindings": {
+    "hidden": "ui.shownTab != 'history'"
+   }
   }
  ],
  "responsiveRules": [
@@ -19693,9 +19491,9 @@
       "widthDp": 760,
       "paddingDp": {
        "top": 12,
-       "right": 24,
+       "right": 16,
        "bottom": 12,
-       "left": 8
+       "left": 16
       }
      }
     },
@@ -19722,6 +19520,27 @@
     {
      "nodeId": "stat-descent-caption",
      "hidden": true
+    },
+    {
+     "nodeId": "bar-content",
+     "layout": {
+      "mode": "row",
+      "widthDp": 760,
+      "gapDp": 16,
+      "align": "center"
+     }
+    },
+    {
+     "nodeId": "bar-stats",
+     "hidden": true
+    },
+    {
+     "nodeId": "weather-strip",
+     "layout": {
+      "mode": "column",
+      "widthDp": 760,
+      "gapDp": 6
+     }
     }
    ]
   }
@@ -19768,27 +19587,6 @@
    "src": "icon70://7.0/ic_exclamation_mark_fill",
    "purpose": "Landscape failed to load; caution lines in the plan sheet (out of season, safety note). ic_exclamation_mark in this catalog draws a question mark, so the fill variant is used",
    "alt": "Warning"
-  },
-  {
-   "id": "icon-info",
-   "kind": "icon",
-   "src": "icon70://7.0/ic_info_circle",
-   "purpose": "Open credits (carousel bar) and the hike plan (control strip)",
-   "alt": "Information"
-  },
-  {
-   "id": "icon-play",
-   "kind": "icon",
-   "src": "icon70://7.0/ic_player_play",
-   "purpose": "Play the hike: the hiker walks the trail and the map follows",
-   "alt": "Play the hike"
-  },
-  {
-   "id": "icon-pause",
-   "kind": "icon",
-   "src": "icon70://7.0/ic_player_pause",
-   "purpose": "Pause hike playback",
-   "alt": "Pause"
   },
   {
    "id": "model-matterhorn-hoernliweg-puck-aerial",
@@ -20211,18 +20009,32 @@
    "alt": "Yulong Xueshan Spruce Meadow map"
   },
   {
-   "id": "icon-zoom-out",
+   "id": "icon-settings",
    "kind": "icon",
-   "src": "icon70://7.0/ic_minus",
-   "purpose": "Zoom the landscape out a step",
-   "alt": "Zoom out"
+   "src": "icon70://7.0/ic_settings",
+   "purpose": "Open Settings from the carousel bar",
+   "alt": "Settings"
   },
   {
-   "id": "icon-zoom-in",
+   "id": "icon-map-terrain",
    "kind": "icon",
-   "src": "icon70://7.0/ic_plus",
-   "purpose": "Zoom the landscape in a step",
-   "alt": "Zoom in"
+   "src": "app/src/main/res/drawable/ic_map_terrain.xml",
+   "purpose": "Map-style rail: shaded terrain",
+   "alt": "Terrain"
+  },
+  {
+   "id": "icon-map-satellite",
+   "kind": "icon",
+   "src": "app/src/main/res/drawable/ic_map_satellite.xml",
+   "purpose": "Map-style rail: satellite imagery",
+   "alt": "Satellite"
+  },
+  {
+   "id": "icon-tab-weather",
+   "kind": "icon",
+   "src": "icon70://7.0/ic_weather_clouds",
+   "purpose": "Hike tab rail: the weather on the mountain",
+   "alt": "Weather"
   }
  ]
 }

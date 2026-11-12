@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_spec": {
     "path": "design-spec.json",
-    "sha256": "a74f7f68c140e9404fa36ce319489607af8a719891310c072d16706d8f7838ee"
+    "sha256": "1b2a2a0fac3798fabf8f011efad6037a6ded74afefd30e98fc5bdd41c83a6a61"
   },
   "source_mappings": [
     {
@@ -79,6 +79,7 @@
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
+        "LandscapeLayer",
         "LandscapeState"
       ],
       "evidence": [
@@ -133,43 +134,40 @@
         "MountainCarousel"
       ],
       "evidence": [
-        "ExploreEvent.RequestExplore",
+        "val startExplore: () -> Unit = { onEvent(ExploreEvent.RequestExplore) }",
         "explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)",
         "onEvent(ExploreEvent.ExploreFront)",
-        "onExplore = { onEvent(ExploreEvent.RequestExplore) }",
         "if (it == frontIndex) startExplore()"
       ],
       "design_refs": [
         "action:explore",
-        "transition:t-explore",
         "transition:t-explore-front"
       ]
     },
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
-        "CarouselState",
+        "ExploreContent",
         "CreditsSheet"
       ],
       "evidence": [
-        "onOpenCredits = { creditsOpen = true }",
+        "overlay { creditsOpen = true }",
         "onDismiss = { creditsOpen = false }"
       ],
       "design_refs": [
-        "action:open-credits",
         "action:close-credits"
       ]
     },
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
-        "LandscapeState",
+        "ExploreContent",
         "VolumeBar",
-        "ControlStrip"
+        "HikeStrip"
       ],
       "evidence": [
         "VolumeBar {",
-        "ControlStrip("
+        "HikeTab.Trail -> HikeStrip(state, mode, compact, onEvent)"
       ],
       "design_refs": [
         "node:control-strip"
@@ -178,33 +176,123 @@
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
-        "ExploreContent"
+        "ExploreContent",
+        "WeatherStripHost"
       ],
       "evidence": [
-        "onOpenPlan = { onEvent(ExploreEvent.ShowPlan(true)) }",
-        "if (state.planOpen) PlanSheet(state = state, onEvent = onEvent)"
+        "HikeTab.Weather -> WeatherStripHost(state, mode, compact, onEvent)"
       ],
       "design_refs": [
-        "action:open-plan"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
-      "symbols": [
-        "PlanSheet"
-      ],
-      "evidence": [
-        "val close = { onEvent(ExploreEvent.ShowPlan(false)) }",
-        "trailingAction = { SheetCloseButton(onClose = close) }"
-      ],
-      "design_refs": [
-        "action:close-plan"
+        "node:weather-strip"
       ]
     },
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
       "symbols": [
-        "LandscapeState"
+        "ExploreContent",
+        "StoryStrip"
+      ],
+      "evidence": [
+        "HikeTab.History -> StoryStrip(state, mode, compact, onEvent)"
+      ],
+      "design_refs": [
+        "node:history-strip"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "HikeTabs"
+      ],
+      "evidence": [
+        "private fun HikeTabs(",
+        "Triple(HikeTab.Trail, R.drawable.ic_route, R.string.tab_trail)"
+      ],
+      "design_refs": [
+        "node:hike-tabs",
+        "node:tab-trail"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "HikeTabs"
+      ],
+      "evidence": [
+        "Triple(HikeTab.Weather, R.drawable.ic_weather_clouds, R.string.tab_weather)"
+      ],
+      "design_refs": [
+        "node:tab-weather",
+        "asset:icon-tab-weather"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "HikeTabs"
+      ],
+      "evidence": [
+        "hike.story?.let { Triple(HikeTab.History, R.drawable.ic_clock, R.string.tab_history) }"
+      ],
+      "design_refs": [
+        "node:tab-history"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "HikeTabs"
+      ],
+      "evidence": [
+        "onClick = { onEvent(ExploreEvent.SelectTab(tab)) }"
+      ],
+      "design_refs": [
+        "action:select-tab"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "MapStyleTabs"
+      ],
+      "evidence": [
+        "private fun MapStyleTabs(",
+        "right = true,"
+      ],
+      "design_refs": [
+        "node:map-style-rail"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "MapStyleTabs"
+      ],
+      "evidence": [
+        "Triple(MapStyleId.Terrain, R.drawable.ic_map_terrain, R.string.style_terrain)"
+      ],
+      "design_refs": [
+        "node:style-terrain-tab",
+        "asset:icon-map-terrain"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "MapStyleTabs"
+      ],
+      "evidence": [
+        "Triple(MapStyleId.Aerial, R.drawable.ic_map_satellite, R.string.style_aerial)"
+      ],
+      "design_refs": [
+        "node:style-satellite-tab",
+        "asset:icon-map-satellite"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreScreen.kt",
+      "symbols": [
+        "LandscapeLayer"
       ],
       "evidence": [
         "onBack = { onEvent(ExploreEvent.BackToCarousel) }",
@@ -222,8 +310,7 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.SelectCountry -> _state.update",
-        "rotation = 0,"
+        "is ExploreEvent.SelectCountry ->"
       ],
       "design_refs": [
         "action:set-country"
@@ -236,8 +323,8 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.BringToFront -> _state.update",
-        "CarouselLayoutUseCase.rotationToFront"
+        "is ExploreEvent.BringToFront ->",
+        "CarouselLayoutUseCase"
       ],
       "design_refs": [
         "action:rotate-to-item"
@@ -250,9 +337,7 @@
         "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.ExploreFront -> {",
-        "progress = hikeProgress(hike, 0f)",
-        "mapRotationDeg = playback.openingRotationDeg(hike.route, hike.northX, hike.northZ),"
+        "ExploreEvent.ExploreFront ->"
       ],
       "design_refs": [
         "action:enter-landscape"
@@ -265,8 +350,7 @@
         "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.BackToCarousel -> _state.update",
-        "mode = ExploreMode.Carousel, progress = null, selectedWaypoint = null, planOpen = false"
+        "ExploreEvent.BackToCarousel -> _state.update"
       ],
       "design_refs": [
         "action:back"
@@ -293,22 +377,7 @@
         "load"
       ],
       "evidence": [
-        ".onFailure { e -> _state.update { it.copy(loading = false, error ="
-      ],
-      "design_refs": [
-        "action:catalogue-failed",
-        "transition:t-catalogue-failed"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
-      "symbols": [
-        "ExploreViewModel",
-        "load"
-      ],
-      "evidence": [
-        "ExploreEvent.Retry -> load()",
-        ".onSuccess { catalogues ->"
+        "ExploreEvent.Retry -> load()"
       ],
       "design_refs": [
         "action:retry-catalogue",
@@ -319,11 +388,24 @@
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
+        "load"
+      ],
+      "evidence": [
+        "error ="
+      ],
+      "design_refs": [
+        "action:catalogue-failed",
+        "transition:t-catalogue-failed"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "symbols": [
+        "ExploreViewModel",
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.SetProgress -> _state.update",
-        "hikeProgress(hike, event.fraction)"
+        "is ExploreEvent.SetProgress ->"
       ],
       "design_refs": [
         "action:set-progress"
@@ -336,7 +418,7 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.SelectMapStyle -> _state.update { it.copy(mapStyle = event.style) }"
+        "is ExploreEvent.SelectMapStyle ->"
       ],
       "design_refs": [
         "action:set-map-style"
@@ -349,8 +431,7 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.SelectWaypoint -> _state.update",
-        "it.copy(selectedWaypoint = event.index.takeIf { i -> i != it.selectedWaypoint })"
+        "is ExploreEvent.SelectWaypoint ->"
       ],
       "design_refs": [
         "action:select-waypoint"
@@ -363,7 +444,7 @@
         "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.DismissWaypoint -> _state.update { it.copy(selectedWaypoint = null) }"
+        "ExploreEvent.DismissWaypoint ->"
       ],
       "design_refs": [
         "action:dismiss-waypoint"
@@ -376,7 +457,7 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.RotateMap -> _state.update { it.copy(mapRotationDeg = it.mapRotationDeg + event.deltaDeg) }"
+        "is ExploreEvent.RotateMap ->"
       ],
       "design_refs": [
         "action:rotate-map"
@@ -389,8 +470,7 @@
         "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.ResetMapNorth -> _state.update",
-        "((it.mapRotationDeg % 360f) + 540f) % 360f - 180f"
+        "ExploreEvent.ResetMapNorth ->"
       ],
       "design_refs": [
         "action:reset-map-north"
@@ -400,17 +480,13 @@
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
       "symbols": [
         "ExploreViewModel",
-        "startPlayback",
-        "stopPlayback"
+        "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.TogglePlay -> if (_state.value.playing) stopPlayback() else startPlayback()",
-        "FOLLOW_EASE = 0.035f",
-        "FRAME_MS = 16L",
-        "arrival = stamp.copy(secondsLeft = ARRIVAL_COUNTDOWN_S.takeIf { hasScene })"
+        "is ExploreEvent.ZoomMap ->"
       ],
       "design_refs": [
-        "action:toggle-play"
+        "action:zoom-map"
       ]
     },
     {
@@ -420,12 +496,10 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.StepDeparture -> _state.update",
-        "HikePlanUseCase.DEPARTURE_STEP_MIN",
-        "coerceIn(HikePlanUseCase.DEPARTURE_RANGE_MIN)"
+        "ExploreEvent.ResetMapZoom ->"
       ],
       "design_refs": [
-        "action:step-departure"
+        "action:reset-map-zoom"
       ]
     },
     {
@@ -435,8 +509,21 @@
         "onEvent"
       ],
       "evidence": [
-        "is ExploreEvent.ShowPlace -> _state.update",
-        "it.copy(revealedPlace = event.index, selectedWaypoint = null)"
+        "is ExploreEvent.SetViewHours ->",
+        "coerceIn(0, VIEW_HOURS_MAX)"
+      ],
+      "design_refs": [
+        "action:set-view-hours"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
+      "symbols": [
+        "ExploreViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "is ExploreEvent.ShowPlace ->"
       ],
       "design_refs": [
         "action:show-place"
@@ -449,7 +536,7 @@
         "onEvent"
       ],
       "evidence": [
-        "ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }"
+        "ExploreEvent.HidePlace ->"
       ],
       "design_refs": [
         "action:hide-place"
@@ -474,11 +561,13 @@
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
-        "CarouselBar"
+        "CarouselBar",
+        "CAROUSEL_BAR_DP"
       ],
       "evidence": [
-        "modifier.width(960.dp).padding(start = 12.dp, end = 24.dp, top = 16.dp, bottom = 16.dp)",
-        "horizontalArrangement = Arrangement.spacedBy(20.dp)"
+        "modifier.width(if (compact) BAR_COMPACT_DP.dp else CAROUSEL_BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp)",
+        "horizontalArrangement = Arrangement.spacedBy(16.dp)",
+        "CAROUSEL_BAR_DP = 940f"
       ],
       "design_refs": [
         "node:bar-content"
@@ -490,12 +579,14 @@
         "CarouselBar"
       ],
       "evidence": [
-        "IconButton(colors = OlympButtons.iconColors(), onClick = onOpenCredits",
-        "R.drawable.ic_info_circle"
+        "IconButton(colors = OlympButtons.iconColors(), onClick = onOpenSettings)",
+        "R.drawable.ic_settings",
+        "R.string.settings_open"
       ],
       "design_refs": [
-        "node:credits-button",
-        "asset:icon-info"
+        "node:settings-button",
+        "asset:icon-settings",
+        "action:open-settings"
       ]
     },
     {
@@ -508,7 +599,7 @@
         "R.string.country_switzerland",
         "R.string.country_china",
         "R.string.country_japan",
-        "Modifier.width(300.dp)"
+        "Modifier.width(if (compact) 240.dp else 270.dp)"
       ],
       "design_refs": [
         "node:country-toggle"
@@ -533,7 +624,7 @@
       ],
       "evidence": [
         "text = mountain.name.text()",
-        "PicoTheme.typography.headlineSmall"
+        "PicoTheme.typography.titleMedium"
       ],
       "design_refs": [
         "node:mountain-name"
@@ -545,6 +636,7 @@
         "CarouselBar"
       ],
       "evidence": [
+        "R.string.carousel_hike_meta",
         "R.string.carousel_mountain_meta"
       ],
       "design_refs": [
@@ -557,82 +649,51 @@
         "CarouselBar"
       ],
       "evidence": [
-        "horizontalArrangement = Arrangement.spacedBy(14.dp)",
-        "if (hike != null)"
+        "if (!compact) {",
+        "Row(horizontalArrangement = Arrangement.spacedBy(16.dp))"
       ],
       "design_refs": [
-        "node:hike-row"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
-      "symbols": [
-        "CarouselBar"
-      ],
-      "evidence": [
-        "text = hike.name.text()",
-        "PicoTheme.typography.titleSmall"
-      ],
-      "design_refs": [
-        "node:hike-name"
+        "node:bar-stats"
       ]
     },
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar",
-        "Stat"
+        "StripStat"
       ],
       "evidence": [
-        "Stat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)",
-        "modifier = Modifier.size(STAT_ICON_DP.dp)"
+        "StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption"
       ],
       "design_refs": [
         "node:hike-distance",
         "node:hike-distance-icon",
-        "node:hike-distance-value",
-        "asset:icon-distance"
+        "node:hike-distance-value"
       ]
     },
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar",
-        "Stat"
+        "StripStat"
       ],
       "evidence": [
-        "Stat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)"
+        "StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption"
       ],
       "design_refs": [
         "node:hike-ascent",
         "node:hike-ascent-icon",
-        "node:hike-ascent-value",
-        "asset:icon-ascent"
+        "node:hike-ascent-value"
       ]
     },
     {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
       "symbols": [
         "CarouselBar",
-        "Stat"
+        "StripStat"
       ],
       "evidence": [
-        "Stat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption)"
-      ],
-      "design_refs": [
-        "node:hike-descent",
-        "node:hike-descent-icon",
-        "node:hike-descent-value",
-        "asset:icon-descent"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
-      "symbols": [
-        "CarouselBar"
-      ],
-      "evidence": [
-        "Text(it.difficulty, style = PicoTheme.typography.labelLarge"
+        "StripStat(null, it.difficulty, R.string.plan_grade"
       ],
       "design_refs": [
         "node:hike-grade"
@@ -644,48 +705,11 @@
         "CarouselBar"
       ],
       "evidence": [
-        "R.string.carousel_terrain_pending",
+        "R.string.carousel_placeholder_puck",
         "PicoTheme.colorScheme.labelTertiary"
       ],
       "design_refs": [
         "node:terrain-note-text"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
-      "symbols": [
-        "CarouselBar"
-      ],
-      "evidence": [
-        "verticalArrangement = Arrangement.spacedBy(10.dp)"
-      ],
-      "design_refs": [
-        "node:bar-actions"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
-      "symbols": [
-        "CarouselBar"
-      ],
-      "evidence": [
-        "Button(colors = OlympButtons.colors(), onClick = onExplore, enabled = mountain.hike != null)",
-        "R.string.carousel_explore_hike"
-      ],
-      "design_refs": [
-        "node:explore-button"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/CarouselChrome.kt",
-      "symbols": [
-        "CarouselBar"
-      ],
-      "evidence": [
-        "PageControl(currentIndex = index, onClickAction = onSelectIndex, totalDots = count)"
-      ],
-      "design_refs": [
-        "node:carousel-pager"
       ]
     },
     {
@@ -709,7 +733,7 @@
         "CreditsSheet"
       ],
       "evidence": [
-        "Modifier.width(560.dp).heightIn(max = 640.dp).verticalScroll(rememberScrollState())",
+        "verticalScroll(rememberScrollState())",
         "verticalArrangement = Arrangement.spacedBy(16.dp)"
       ],
       "design_refs": [
@@ -776,6 +800,304 @@
       ]
     },
     {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet"
+      ],
+      "evidence": [
+        "Sheet(",
+        "trailingAction = { SheetCloseButton(onClose = onDismiss) }",
+        "R.string.settings_title"
+      ],
+      "design_refs": [
+        "node:settings-sheet"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet"
+      ],
+      "evidence": [
+        "Column(Modifier.width(480.dp), verticalArrangement = Arrangement.spacedBy(24.dp))"
+      ],
+      "design_refs": [
+        "node:settings-body"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet",
+        "Section"
+      ],
+      "evidence": [
+        "Section(R.string.settings_language, R.string.settings_language_body)"
+      ],
+      "design_refs": [
+        "node:settings-language",
+        "node:settings-language-heading",
+        "node:settings-language-body"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet",
+        "Section"
+      ],
+      "evidence": [
+        "Section(R.string.settings_tour, R.string.settings_tour_body)"
+      ],
+      "design_refs": [
+        "node:settings-tour",
+        "node:settings-tour-heading",
+        "node:settings-tour-body"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet",
+        "Section"
+      ],
+      "evidence": [
+        "Section(R.string.credits_title, R.string.settings_credits_body)"
+      ],
+      "design_refs": [
+        "node:settings-credits",
+        "node:settings-credits-heading",
+        "node:settings-credits-body"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "LanguageToggle"
+      ],
+      "evidence": [
+        "SegmentControl(modifier = Modifier.fillMaxWidth())",
+        "AppLanguage.Chinese to R.string.settings_language_chinese"
+      ],
+      "design_refs": [
+        "node:language-toggle"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet"
+      ],
+      "evidence": [
+        "R.string.settings_tour_replay"
+      ],
+      "design_refs": [
+        "node:tour-replay-button"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/SettingsSheet.kt",
+      "symbols": [
+        "SettingsSheet"
+      ],
+      "evidence": [
+        "R.string.settings_credits_show"
+      ],
+      "design_refs": [
+        "node:credits-open-button"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsViewModel.kt",
+      "symbols": [
+        "SettingsViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "SettingsEvent.CloseSettings -> _state.update { it.copy(settingsOpen = false) }"
+      ],
+      "design_refs": [
+        "action:close-settings"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsViewModel.kt",
+      "symbols": [
+        "SettingsViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "is SettingsEvent.SelectLanguage -> {",
+        "repository.language = event.language"
+      ],
+      "design_refs": [
+        "action:set-language"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsViewModel.kt",
+      "symbols": [
+        "SettingsViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "SettingsEvent.ReplayTour -> _state.update { withTour(it.copy(settingsOpen = false), tour.first()) }"
+      ],
+      "design_refs": [
+        "action:replay-tour"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsViewModel.kt",
+      "symbols": [
+        "SettingsViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "SettingsEvent.TourNext -> _state.update"
+      ],
+      "design_refs": [
+        "action:tour-next"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsViewModel.kt",
+      "symbols": [
+        "SettingsViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "SettingsEvent.TourBack -> _state.update"
+      ],
+      "design_refs": [
+        "action:tour-back"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsViewModel.kt",
+      "symbols": [
+        "SettingsViewModel",
+        "onEvent"
+      ],
+      "evidence": [
+        "SettingsEvent.TourSkip -> {"
+      ],
+      "design_refs": [
+        "action:tour-skip"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/SettingsScreen.kt",
+      "symbols": [
+        "SettingsLayer"
+      ],
+      "evidence": [
+        "onEvent(SettingsEvent.CloseSettings)",
+        "onOpenCredits()"
+      ],
+      "design_refs": [
+        "action:open-credits"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "anchor = NormalizedPoint3D.TopFront",
+        "AugmentContentAlignment.TopCenter",
+        "enableMaterialBackground = true"
+      ],
+      "design_refs": [
+        "node:tour-card"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "R.string.tour_progress, number, count"
+      ],
+      "design_refs": [
+        "node:tour-progress"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "stringResource(step.title)"
+      ],
+      "design_refs": [
+        "node:tour-title"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "stringResource(step.body)"
+      ],
+      "design_refs": [
+        "node:tour-body"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)"
+      ],
+      "design_refs": [
+        "node:tour-actions"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "R.string.tour_skip"
+      ],
+      "design_refs": [
+        "node:tour-skip-button"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "R.string.tour_back"
+      ],
+      "design_refs": [
+        "node:tour-back-button"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/settings/components/TourCard.kt",
+      "symbols": [
+        "TourCard"
+      ],
+      "evidence": [
+        "R.string.tour_next"
+      ],
+      "design_refs": [
+        "node:tour-next-button"
+      ]
+    },
+    {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/MountainCarousel.kt",
       "symbols": [
         "MountainCarousel"
@@ -823,9 +1145,8 @@
       "evidence": [
         "SpatialView(",
         "onLoadFailed()",
-        "onRotateMap(-drag.dragAmount.x.toDp().value * MAP_DRAG_DEG_PER_DP)",
         "buildHiker(hiker, scene)",
-        "WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { onSelectWaypoint(index) })"
+        "WaypointMarker("
       ],
       "design_refs": [
         "node:trail-landscape"
@@ -838,7 +1159,6 @@
       ],
       "evidence": [
         "GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS)",
-        "GaussianSplattingComponent().apply { gaussianSplattingResource = res",
         "AttachmentPanel(id = PANEL_ID)"
       ],
       "design_refs": [
@@ -851,8 +1171,7 @@
         "PlacePanel"
       ],
       "evidence": [
-        "Modifier.padding(horizontal = 24.dp, vertical = 16.dp)",
-        "horizontalArrangement = Arrangement.spacedBy(16.dp)"
+        "Modifier.padding(horizontal = 24.dp, vertical = 16.dp)"
       ],
       "design_refs": [
         "node:place-credit",
@@ -889,7 +1208,7 @@
         "PlacePanel"
       ],
       "evidence": [
-        "Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }"
+        "R.string.place_back_to_map"
       ],
       "design_refs": [
         "node:place-back-button"
@@ -915,7 +1234,7 @@
         "WaypointPopover"
       ],
       "evidence": [
-        "Modifier.width(POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)"
+        "padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)"
       ],
       "design_refs": [
         "node:popover-body"
@@ -975,10 +1294,84 @@
         "WaypointPopover"
       ],
       "evidence": [
-        "Text(if (countdown != null) stringResource(R.string.arrival_stand_here, countdown) else stringResource(R.string.place_view))"
+        "R.string.place_view"
       ],
       "design_refs": [
         "node:place-view-button"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailFacts.kt",
+      "symbols": [
+        "StartFacts",
+        "Fact",
+        "Warning"
+      ],
+      "evidence": [
+        "internal fun StartFacts(hike: Hike, estimatedGrade: Boolean)",
+        "R.string.plan_out_of_season",
+        "R.string.plan_access",
+        "R.drawable.ic_exclamation_mark_fill"
+      ],
+      "design_refs": [
+        "node:start-facts",
+        "asset:icon-alert"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/TrailFacts.kt",
+      "symbols": [
+        "FinishFacts",
+        "Fact"
+      ],
+      "evidence": [
+        "internal fun FinishFacts(hike: Hike)",
+        "R.string.plan_lift",
+        "R.string.plan_stops"
+      ],
+      "design_refs": [
+        "node:finish-facts"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/WeatherMenu.kt",
+      "symbols": [
+        "WeatherStrip"
+      ],
+      "evidence": [
+        "R.string.weather_degrees",
+        "PicoTheme.typography.headlineSmall"
+      ],
+      "design_refs": [
+        "node:weather-now"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/WeatherMenu.kt",
+      "symbols": [
+        "WeatherStrip"
+      ],
+      "evidence": [
+        "R.string.weather_wind_line",
+        "R.string.weather_moon"
+      ],
+      "design_refs": [
+        "node:weather-note"
+      ]
+    },
+    {
+      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/DaylightCurve.kt",
+      "symbols": [
+        "DaylightCurve"
+      ],
+      "evidence": [
+        "internal fun DaylightCurve(",
+        ".height(84.dp)",
+        "OlympColors.daylightSun",
+        "OlympColors.daylightMoon"
+      ],
+      "design_refs": [
+        "node:daylight-curve"
       ]
     },
     {
@@ -987,7 +1380,7 @@
         "ControlStrip"
       ],
       "evidence": [
-        "modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)",
+        "modifier.width(if (compact) BAR_COMPACT_DP.dp else BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp)",
         "verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)"
       ],
       "design_refs": [
@@ -1000,7 +1393,7 @@
         "ControlStrip"
       ],
       "evidence": [
-        "IconButton(colors = OlympButtons.iconColors(), onClick = onBack",
+        "IconButton(colors = OlympButtons.iconColors(), onClick = onBack)",
         "R.drawable.ic_arrow_left"
       ],
       "design_refs": [
@@ -1050,18 +1443,6 @@
         "ControlStrip"
       ],
       "evidence": [
-        "IconButton(colors = OlympButtons.iconColors(), onClick = onOpenPlan"
-      ],
-      "design_refs": [
-        "node:plan-button"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
-      "symbols": [
-        "ControlStrip"
-      ],
-      "evidence": [
         "Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp))"
       ],
       "design_refs": [
@@ -1084,7 +1465,8 @@
         "node:stat-distance-line",
         "node:stat-distance-icon",
         "node:stat-distance-value",
-        "node:stat-distance-caption"
+        "node:stat-distance-caption",
+        "asset:icon-distance"
       ]
     },
     {
@@ -1119,7 +1501,8 @@
         "node:stat-ascent-line",
         "node:stat-ascent-icon",
         "node:stat-ascent-value",
-        "node:stat-ascent-caption"
+        "node:stat-ascent-caption",
+        "asset:icon-ascent"
       ]
     },
     {
@@ -1137,7 +1520,8 @@
         "node:stat-descent-line",
         "node:stat-descent-icon",
         "node:stat-descent-value",
-        "node:stat-descent-caption"
+        "node:stat-descent-caption",
+        "asset:icon-descent"
       ]
     },
     {
@@ -1150,23 +1534,6 @@
       ],
       "design_refs": [
         "node:strip-bottom-row"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
-      "symbols": [
-        "ControlStrip"
-      ],
-      "evidence": [
-        "IconButton(colors = OlympButtons.iconColors(), onClick = onTogglePlay",
-        "R.drawable.ic_player_play",
-        "R.drawable.ic_player_pause"
-      ],
-      "design_refs": [
-        "node:play-button",
-        "node:pause-button",
-        "asset:icon-play",
-        "asset:icon-pause"
       ]
     },
     {
@@ -1194,20 +1561,6 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
-      "symbols": [
-        "StyleToggle"
-      ],
-      "evidence": [
-        "if (hike.styles.size > 1)",
-        "SegmentControl(modifier = Modifier.width(200.dp))",
-        "MapStyleId.Terrain to R.string.style_terrain"
-      ],
-      "design_refs": [
-        "node:style-toggle"
-      ]
-    },
-    {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/Compass.kt",
       "symbols": [
         "Compass"
@@ -1223,325 +1576,17 @@
       ]
     },
     {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ControlStrip.kt",
-      "symbols": [
-        "ControlStrip"
-      ],
-      "evidence": [
-        "ZoomButtons(zoom = mapZoom, onZoomBy = onZoomBy)"
-      ],
-      "design_refs": [
-        "node:zoom-buttons"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ZoomButtons.kt",
-      "symbols": [
-        "ZoomButtons"
-      ],
-      "evidence": [
-        "onClick = { onZoomBy(1f / MAP_ZOOM_STEP) }, enabled = zoom > 1f",
-        "R.drawable.ic_minus",
-        "R.string.zoom_out"
-      ],
-      "design_refs": [
-        "node:zoom-out-button",
-        "asset:icon-zoom-out"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ZoomButtons.kt",
-      "symbols": [
-        "ZoomButtons"
-      ],
-      "evidence": [
-        "onClick = { onZoomBy(MAP_ZOOM_STEP) }, enabled = zoom < MAP_ZOOM_MAX",
-        "R.drawable.ic_plus",
-        "R.string.zoom_in"
-      ],
-      "design_refs": [
-        "node:zoom-in-button",
-        "asset:icon-zoom-in"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
-      "symbols": [
-        "ExploreViewModel"
-      ],
-      "evidence": [
-        "it.copy(mapZoom = (it.mapZoom * event.factor).coerceIn(1f, MAP_ZOOM_MAX))"
-      ],
-      "design_refs": [
-        "action:zoom-map"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/ExploreViewModel.kt",
-      "symbols": [
-        "ExploreViewModel"
-      ],
-      "evidence": [
-        "ExploreEvent.ResetMapZoom -> _state.update { it.copy(mapZoom = 1f) }"
-      ],
-      "design_refs": [
-        "action:reset-map-zoom"
-      ]
-    },
-    {
       "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/ElevationProfile.kt",
       "symbols": [
         "ElevationProfile"
       ],
       "evidence": [
         ".height(56.dp)",
-        "detectTapGestures { onScrub((it.x / size.width).coerceIn(0f, 1f)) }"
+        ".scrubSurface(hike.id) { x, width -> onScrub((x / width).coerceIn(0f, 1f)) }",
+        ".spatialHoverEffect()"
       ],
       "design_refs": [
         "node:elevation-profile"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanSheet.kt",
-      "symbols": [
-        "PlanSheet",
-        "PlannerContent"
-      ],
-      "evidence": [
-        "R.string.plan_title, mountain.name.text(), hike.name.text()",
-        "PlannerContent("
-      ],
-      "design_refs": [
-        "node:plan-sheet"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp))"
-      ],
-      "design_refs": [
-        "node:plan-body"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "R.string.plan_grade",
-        "R.string.plan_grade_value_estimated",
-        "R.string.plan_grade_value,",
-        "modifier = Modifier.width(140.dp)"
-      ],
-      "design_refs": [
-        "node:plan-grade-row",
-        "node:plan-grade-label",
-        "node:plan-grade-value",
-        "node:plan-grade-value-estimated"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "Fact(stringResource(R.string.plan_season), months(facts.bestMonths))"
-      ],
-      "design_refs": [
-        "node:plan-season-row",
-        "node:plan-season-label",
-        "node:plan-season-value"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Warning"
-      ],
-      "evidence": [
-        "if (!plan.inSeason) Warning(stringResource(R.string.plan_out_of_season))",
-        "R.drawable.ic_exclamation_mark_fill",
-        "modifier = Modifier.size(20.dp)"
-      ],
-      "design_refs": [
-        "node:plan-season-warning",
-        "node:plan-season-icon",
-        "node:plan-season-text",
-        "asset:icon-alert"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "Fact(stringResource(R.string.plan_access), facts.access.text())"
-      ],
-      "design_refs": [
-        "node:plan-access-row",
-        "node:plan-access-label",
-        "node:plan-access-value"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "facts.lift?.let { Fact(stringResource(R.string.plan_lift), it.text()) }"
-      ],
-      "design_refs": [
-        "node:plan-lift-row",
-        "node:plan-lift-label",
-        "node:plan-lift-value"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "facts.stops?.let { Fact(stringResource(R.string.plan_stops), it.text()) }"
-      ],
-      "design_refs": [
-        "node:plan-stops-row",
-        "node:plan-stops-label",
-        "node:plan-stops-value"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Warning"
-      ],
-      "evidence": [
-        "facts.note?.let { Warning(it.text()) }"
-      ],
-      "design_refs": [
-        "node:plan-note-warning",
-        "node:plan-note-icon",
-        "node:plan-note-text"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "HorizontalDivider()"
-      ],
-      "design_refs": [
-        "node:plan-divider"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "Text(stringResource(R.string.plan_start)",
-        "value = clock(plan.departure),"
-      ],
-      "design_refs": [
-        "node:plan-start-row",
-        "node:plan-start-label",
-        "node:departure-stepper"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "R.string.plan_arrive_value, clock(plan.arrival), duration(plan.walkingMinutes)"
-      ],
-      "design_refs": [
-        "node:plan-arrive-row",
-        "node:plan-arrive-label",
-        "node:plan-arrive-value"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails",
-        "Fact"
-      ],
-      "evidence": [
-        "plan.sunset?.let { Fact(stringResource(R.string.plan_sunset), clock(it)) }"
-      ],
-      "design_refs": [
-        "node:plan-sunset-row",
-        "node:plan-sunset-label",
-        "node:plan-sunset-value"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "R.string.plan_daylight_ok, duration(margin)) to PicoTheme.colorScheme.passable"
-      ],
-      "design_refs": [
-        "node:plan-daylight-ok"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "R.string.plan_daylight_tight, duration(margin)) to PicoTheme.colorScheme.alert"
-      ],
-      "design_refs": [
-        "node:plan-daylight-tight"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "R.string.plan_daylight_dark, duration(abs(margin))) to PicoTheme.colorScheme.error"
-      ],
-      "design_refs": [
-        "node:plan-daylight-dark"
-      ]
-    },
-    {
-      "file": "src/main/java/com/ambientintent/olymp/ui/explore/components/PlanDetails.kt",
-      "symbols": [
-        "PlanDetails"
-      ],
-      "evidence": [
-        "R.string.plan_sunset_note"
-      ],
-      "design_refs": [
-        "node:plan-sunset-note"
       ]
     },
     {
@@ -1550,7 +1595,9 @@
         "LandscapeUnavailable"
       ],
       "evidence": [
-        "modifier.widthIn(max = 560.dp).padding(32.dp)",
+        ".widthIn(max = 560.dp)",
+        ".backgroundMaterial(style = Material.Regular)",
+        ".padding(32.dp)",
         "verticalArrangement = Arrangement.spacedBy(16.dp)"
       ],
       "design_refs": [
@@ -1588,8 +1635,7 @@
         "LandscapeUnavailable"
       ],
       "evidence": [
-        "R.string.unavailable_body",
-        "maxLines = 2"
+        "R.string.unavailable_body"
       ],
       "design_refs": [
         "node:unavailable-body"
@@ -1907,7 +1953,9 @@
           "carousel-root",
           "landscape-root",
           "unavailable-root",
-          "catalogue-unavailable-root"
+          "catalogue-unavailable-root",
+          "map-style-rail",
+          "tour-card"
         ]
       },
       "carousel-root": {
@@ -1918,6 +1966,7 @@
         "children": [
           "mountain-carousel",
           "carousel-bar",
+          "settings-sheet",
           "credits-sheet"
         ],
         "visibleInStates": [
@@ -2108,38 +2157,22 @@
         "kind": "layout",
         "layout": {
           "mode": "row",
-          "widthDp": 960,
-          "gapDp": 20,
+          "widthDp": 940,
+          "gapDp": 16,
           "align": "center",
           "paddingDp": {
-            "top": 16,
-            "right": 24,
-            "bottom": 16,
-            "left": 12
+            "top": 12,
+            "right": 16,
+            "bottom": 12,
+            "left": 16
           }
         },
         "children": [
-          "credits-button",
+          "settings-button",
           "country-toggle",
           "bar-mountain",
-          "bar-actions"
+          "bar-stats"
         ]
-      },
-      "credits-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-info",
-        "props": {
-          "size": "regular",
-          "stringKey": "credits_open",
-          "l10nAccessibility": {
-            "zh-Hans": "致谢与数据来源"
-          }
-        },
-        "events": {
-          "click-action": "open-credits"
-        },
-        "accessibilityLabel": "Credits and data sources"
       },
       "country-toggle": {
         "kind": "spatialui",
@@ -2186,7 +2219,6 @@
         "children": [
           "mountain-name",
           "mountain-meta",
-          "hike-row",
           "terrain-note-text"
         ]
       },
@@ -2200,56 +2232,23 @@
           }
         },
         "textStyle": {
-          "typography": "headline",
+          "typography": "title",
           "color": "labelPrimary",
           "maxLines": 1
         }
       },
       "mountain-meta": {
         "kind": "text",
-        "content": "{selectedMountain.region} · Summit {selectedMountain.summitM|m}",
+        "content": "{selectedHike.name} · {selectedMountain.region} · Summit {selectedMountain.summitM|m}",
         "props": {
-          "stringKey": "carousel_mountain_meta",
+          "stringKey": "carousel_hike_meta",
           "l10n": {
-            "zh-Hans": "{selectedMountain.region} · 海拔 {selectedMountain.summitM|m}"
+            "zh-Hans": "{selectedHike.name} · {selectedMountain.region} · 海拔 {selectedMountain.summitM|m}"
           }
         },
         "textStyle": {
-          "typography": "body",
+          "typography": "label",
           "color": "labelSecondary",
-          "maxLines": 1
-        }
-      },
-      "hike-row": {
-        "kind": "layout",
-        "bindings": {
-          "hidden": "!hasTerrain"
-        },
-        "layout": {
-          "mode": "row",
-          "gapDp": 14,
-          "align": "center"
-        },
-        "children": [
-          "hike-name",
-          "hike-distance",
-          "hike-ascent",
-          "hike-descent",
-          "hike-grade"
-        ]
-      },
-      "hike-name": {
-        "kind": "text",
-        "content": "{selectedHike.name}",
-        "props": {
-          "stringKey": "carousel_hike_name",
-          "l10n": {
-            "zh-Hans": "{selectedHike.name}"
-          }
-        },
-        "textStyle": {
-          "typography": "subtitle",
-          "color": "labelPrimary",
           "maxLines": 1
         }
       },
@@ -2325,42 +2324,6 @@
           "color": "labelSecondary"
         }
       },
-      "hike-descent": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 4,
-          "align": "center"
-        },
-        "children": [
-          "hike-descent-icon",
-          "hike-descent-value"
-        ]
-      },
-      "hike-descent-icon": {
-        "kind": "spatialui",
-        "component": "sui-icon",
-        "assetId": "icon-descent",
-        "props": {
-          "size": 18,
-          "tint": "labelSecondary"
-        },
-        "accessibilityLabel": "Descent"
-      },
-      "hike-descent-value": {
-        "kind": "text",
-        "content": "{selectedHike.descentM|m}",
-        "props": {
-          "stringKey": "carousel_hike_descent",
-          "l10n": {
-            "zh-Hans": "{selectedHike.descentM|m}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelSecondary"
-        }
-      },
       "hike-grade": {
         "kind": "text",
         "content": "{selectedHike.facts.grade}",
@@ -2368,7 +2331,8 @@
           "stringKey": "carousel_hike_grade",
           "l10n": {
             "zh-Hans": "{selectedHike.facts.grade}"
-          }
+          },
+          "captionKey": "plan_grade"
         },
         "textStyle": {
           "typography": "label",
@@ -2379,11 +2343,11 @@
       },
       "terrain-note-text": {
         "kind": "text",
-        "content": "Terrain in preparation — this landscape arrives in a later update.",
+        "content": "Terrain in preparation",
         "props": {
-          "stringKey": "carousel_terrain_pending",
+          "stringKey": "carousel_placeholder_puck",
           "l10n": {
-            "zh-Hans": "地形制作中 — 该路线地形将在后续更新中推出。"
+            "zh-Hans": "地形制作中"
           }
         },
         "bindings": {
@@ -2394,50 +2358,6 @@
           "color": "labelTertiary",
           "maxLines": 1
         }
-      },
-      "bar-actions": {
-        "kind": "layout",
-        "layout": {
-          "mode": "column",
-          "gapDp": 10,
-          "align": "center"
-        },
-        "children": [
-          "explore-button",
-          "carousel-pager"
-        ]
-      },
-      "explore-button": {
-        "kind": "spatialui",
-        "component": "sui-button",
-        "props": {
-          "text": "Explore hike",
-          "l10n": {
-            "zh-Hans": "探索路线"
-          },
-          "stringKey": "carousel_explore_hike",
-          "size": "regular"
-        },
-        "bindings": {
-          "disabled": "!hasTerrain"
-        },
-        "events": {
-          "click-action": "explore"
-        }
-      },
-      "carousel-pager": {
-        "kind": "spatialui",
-        "component": "sui-page-control",
-        "props": {
-          "count": 5
-        },
-        "bindings": {
-          "index": "ui.itemIndex"
-        },
-        "events": {
-          "select": "rotate-to-item"
-        },
-        "accessibilityLabel": "Mountain {ui.itemIndex+1} of {countryMountains.length}"
       },
       "credits-sheet": {
         "kind": "spatialui",
@@ -2616,8 +2536,10 @@
           "trail-landscape",
           "place-view",
           "waypoint-popover",
+          "hike-tabs",
           "control-strip",
-          "plan-sheet"
+          "weather-strip",
+          "history-strip"
         ],
         "visibleInStates": [
           "landscape"
@@ -2914,6 +2836,8 @@
           "popover-name",
           "popover-elevation",
           "popover-distance",
+          "start-facts",
+          "finish-facts",
           "place-view-button"
         ]
       },
@@ -3005,6 +2929,9 @@
           "enable-material-background": true,
           "followViewpoints": "all"
         },
+        "bindings": {
+          "hidden": "ui.shownTab != 'trail'"
+        },
         "children": [
           "strip-content"
         ]
@@ -3017,9 +2944,9 @@
           "widthDp": 880,
           "paddingDp": {
             "top": 12,
-            "right": 24,
+            "right": 16,
             "bottom": 12,
-            "left": 8
+            "left": 16
           }
         },
         "children": [
@@ -3037,7 +2964,6 @@
         "children": [
           "back-button",
           "strip-title",
-          "plan-button",
           "strip-stats"
         ]
       },
@@ -3097,22 +3023,6 @@
           "color": "labelSecondary",
           "maxLines": 1
         }
-      },
-      "plan-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-info",
-        "props": {
-          "size": "regular",
-          "stringKey": "plan_open",
-          "l10nAccessibility": {
-            "zh-Hans": "规划此路线"
-          }
-        },
-        "events": {
-          "click-action": "open-plan"
-        },
-        "accessibilityLabel": "Plan this hike"
       },
       "strip-stats": {
         "kind": "layout",
@@ -3393,12 +3303,8 @@
         },
         "children": [
           "map-compass",
-          "zoom-buttons",
-          "play-button",
-          "pause-button",
           "strip-track",
-          "position-readout",
-          "style-toggle"
+          "position-readout"
         ]
       },
       "map-compass": {
@@ -3446,94 +3352,6 @@
           "heightDp": 56
         },
         "accessibilityLabel": "Compass. Drag to turn the map; tap to face north."
-      },
-      "zoom-buttons": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 8,
-          "align": "center"
-        },
-        "children": [
-          "zoom-out-button",
-          "zoom-in-button"
-        ]
-      },
-      "zoom-out-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-zoom-out",
-        "props": {
-          "size": "regular",
-          "stringKey": "zoom_out",
-          "l10nAccessibility": {
-            "zh-Hans": "缩小"
-          }
-        },
-        "bindings": {
-          "disabled": "ui.mapZoom <= 1"
-        },
-        "events": {
-          "click-action": "zoom-map"
-        },
-        "accessibilityLabel": "Zoom out"
-      },
-      "zoom-in-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-zoom-in",
-        "props": {
-          "size": "regular",
-          "stringKey": "zoom_in",
-          "l10nAccessibility": {
-            "zh-Hans": "放大"
-          }
-        },
-        "bindings": {
-          "disabled": "ui.mapZoom >= 4"
-        },
-        "events": {
-          "click-action": "zoom-map"
-        },
-        "accessibilityLabel": "Zoom in"
-      },
-      "play-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-play",
-        "props": {
-          "size": "regular",
-          "stringKey": "play_hike",
-          "l10nAccessibility": {
-            "zh-Hans": "播放路线"
-          }
-        },
-        "bindings": {
-          "hidden": "ui.playing"
-        },
-        "events": {
-          "click-action": "toggle-play"
-        },
-        "accessibilityLabel": "Play the hike"
-      },
-      "pause-button": {
-        "kind": "spatialui",
-        "component": "sui-icon-button",
-        "assetId": "icon-pause",
-        "props": {
-          "size": "regular",
-          "stringKey": "pause_hike",
-          "l10nAccessibility": {
-            "zh-Hans": "暂停"
-          }
-        },
-        "bindings": {
-          "hidden": "!ui.playing"
-        },
-        "events": {
-          "click-action": "toggle-play"
-        },
-        "accessibilityLabel": "Pause"
       },
       "strip-track": {
         "kind": "layout",
@@ -3613,648 +3431,6 @@
           "typography": "label",
           "color": "labelSecondary",
           "maxLines": 1
-        }
-      },
-      "style-toggle": {
-        "kind": "spatialui",
-        "component": "sui-segment-control",
-        "props": {
-          "options": [
-            "Terrain",
-            "Aerial"
-          ],
-          "l10n": {
-            "zh-Hans": [
-              "地形",
-              "航拍"
-            ]
-          },
-          "stringKeys": [
-            "style_terrain",
-            "style_aerial"
-          ],
-          "values": [
-            "terrain",
-            "aerial"
-          ],
-          "size": "regular"
-        },
-        "bindings": {
-          "selected-index": "activeStyleIndex",
-          "hidden": "!hasStyleChoice"
-        },
-        "events": {
-          "select": "set-map-style"
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 200
-        },
-        "accessibilityLabel": "Surface style"
-      },
-      "plan-sheet": {
-        "kind": "spatialui",
-        "component": "sui-sheet",
-        "props": {
-          "title": "{selectedMountain.name} · {selectedHike.name}",
-          "l10n": {
-            "zh-Hans": "{selectedMountain.name} · {selectedHike.name}"
-          },
-          "stringKey": "plan_title",
-          "dismiss-on-click-outside": true,
-          "dismiss-on-escape": true,
-          "leadingAction": "none",
-          "sacGradeNames": {
-            "T1": {
-              "en": "Hike",
-              "zh-Hans": "徒步",
-              "stringKey": "sac_t1"
-            },
-            "T2": {
-              "en": "Mountain hike",
-              "zh-Hans": "山地徒步",
-              "stringKey": "sac_t2"
-            },
-            "T3": {
-              "en": "Demanding mountain hike",
-              "zh-Hans": "高难度山地徒步",
-              "stringKey": "sac_t3"
-            },
-            "T4": {
-              "en": "Alpine hike",
-              "zh-Hans": "高山徒步",
-              "stringKey": "sac_t4"
-            },
-            "T5": {
-              "en": "Demanding alpine hike",
-              "zh-Hans": "高难度高山徒步",
-              "stringKey": "sac_t5"
-            },
-            "T6": {
-              "en": "Difficult alpine hike",
-              "zh-Hans": "艰难高山徒步",
-              "stringKey": "sac_t6"
-            }
-          }
-        },
-        "bindings": {
-          "hidden": "!ui.planOpen"
-        },
-        "events": {
-          "dismiss-request": "close-plan"
-        },
-        "children": [
-          "plan-body"
-        ]
-      },
-      "plan-body": {
-        "kind": "layout",
-        "layout": {
-          "mode": "column",
-          "widthDp": 620,
-          "gapDp": 14
-        },
-        "children": [
-          "plan-grade-row",
-          "plan-season-row",
-          "plan-season-warning",
-          "plan-access-row",
-          "plan-lift-row",
-          "plan-stops-row",
-          "plan-note-warning",
-          "plan-divider",
-          "plan-start-row",
-          "plan-arrive-row",
-          "plan-sunset-row",
-          "plan-daylight-ok",
-          "plan-daylight-tight",
-          "plan-daylight-dark",
-          "plan-sunset-note"
-        ]
-      },
-      "plan-grade-row": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-grade-label",
-          "plan-grade-value",
-          "plan-grade-value-estimated"
-        ]
-      },
-      "plan-grade-label": {
-        "kind": "text",
-        "content": "Difficulty",
-        "props": {
-          "stringKey": "plan_grade",
-          "l10n": {
-            "zh-Hans": "难度"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-grade-value": {
-        "kind": "text",
-        "content": "{selectedHike.facts.grade} · {gradeName}",
-        "props": {
-          "stringKey": "plan_grade_value",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.grade} · {gradeName}"
-          }
-        },
-        "bindings": {
-          "hidden": "gradeEstimated"
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-grade-value-estimated": {
-        "kind": "text",
-        "content": "{selectedHike.facts.grade} · {gradeName} (estimated)",
-        "props": {
-          "stringKey": "plan_grade_value_estimated",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.grade} · {gradeName}（估计）"
-          }
-        },
-        "bindings": {
-          "hidden": "!gradeEstimated"
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-season-row": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-season-label",
-          "plan-season-value"
-        ]
-      },
-      "plan-season-label": {
-        "kind": "text",
-        "content": "Best months",
-        "props": {
-          "stringKey": "plan_season",
-          "l10n": {
-            "zh-Hans": "最佳月份"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-season-value": {
-        "kind": "text",
-        "content": "{selectedHike.facts.bestMonths|months}",
-        "props": {
-          "stringKey": "plan_season_value",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.bestMonths|months}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-season-warning": {
-        "kind": "layout",
-        "bindings": {
-          "hidden": "plan.inSeason"
-        },
-        "layout": {
-          "mode": "row",
-          "gapDp": 10,
-          "align": "start"
-        },
-        "children": [
-          "plan-season-icon",
-          "plan-season-text"
-        ]
-      },
-      "plan-season-icon": {
-        "kind": "spatialui",
-        "component": "sui-icon",
-        "assetId": "icon-alert",
-        "props": {
-          "size": 20,
-          "tint": "alert"
-        },
-        "accessibilityLabel": "Caution"
-      },
-      "plan-season-text": {
-        "kind": "text",
-        "content": "Outside the usual season today: check trail and lift conditions.",
-        "props": {
-          "stringKey": "plan_out_of_season",
-          "l10n": {
-            "zh-Hans": "今天不在常规季节内：请确认步道与缆车情况。"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-access-row": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-access-label",
-          "plan-access-value"
-        ]
-      },
-      "plan-access-label": {
-        "kind": "text",
-        "content": "Getting there",
-        "props": {
-          "stringKey": "plan_access",
-          "l10n": {
-            "zh-Hans": "如何到达"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-access-value": {
-        "kind": "text",
-        "content": "{selectedHike.facts.access}",
-        "props": {
-          "stringKey": "plan_access_value",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.access}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-lift-row": {
-        "kind": "layout",
-        "bindings": {
-          "hidden": "!selectedHike.facts.lift"
-        },
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-lift-label",
-          "plan-lift-value"
-        ]
-      },
-      "plan-lift-label": {
-        "kind": "text",
-        "content": "Lift",
-        "props": {
-          "stringKey": "plan_lift",
-          "l10n": {
-            "zh-Hans": "缆车"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-lift-value": {
-        "kind": "text",
-        "content": "{selectedHike.facts.lift}",
-        "props": {
-          "stringKey": "plan_lift_value",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.lift}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-stops-row": {
-        "kind": "layout",
-        "bindings": {
-          "hidden": "!selectedHike.facts.stops"
-        },
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-stops-label",
-          "plan-stops-value"
-        ]
-      },
-      "plan-stops-label": {
-        "kind": "text",
-        "content": "On the way",
-        "props": {
-          "stringKey": "plan_stops",
-          "l10n": {
-            "zh-Hans": "途中补给"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-stops-value": {
-        "kind": "text",
-        "content": "{selectedHike.facts.stops}",
-        "props": {
-          "stringKey": "plan_stops_value",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.stops}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-note-warning": {
-        "kind": "layout",
-        "bindings": {
-          "hidden": "!selectedHike.facts.note"
-        },
-        "layout": {
-          "mode": "row",
-          "gapDp": 10,
-          "align": "start"
-        },
-        "children": [
-          "plan-note-icon",
-          "plan-note-text"
-        ]
-      },
-      "plan-note-icon": {
-        "kind": "spatialui",
-        "component": "sui-icon",
-        "assetId": "icon-alert",
-        "props": {
-          "size": 20,
-          "tint": "alert"
-        },
-        "accessibilityLabel": "Caution"
-      },
-      "plan-note-text": {
-        "kind": "text",
-        "content": "{selectedHike.facts.note}",
-        "props": {
-          "stringKey": "plan_note",
-          "l10n": {
-            "zh-Hans": "{selectedHike.facts.note}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-divider": {
-        "kind": "spatialui",
-        "component": "sui-divider",
-        "props": {
-          "orientation": "horizontal"
-        }
-      },
-      "plan-start-row": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 16,
-          "align": "center"
-        },
-        "children": [
-          "plan-start-label",
-          "departure-stepper"
-        ]
-      },
-      "plan-start-label": {
-        "kind": "text",
-        "content": "Start at",
-        "props": {
-          "stringKey": "plan_start",
-          "l10n": {
-            "zh-Hans": "出发时间"
-          }
-        },
-        "textStyle": {
-          "typography": "subtitle",
-          "color": "labelPrimary"
-        }
-      },
-      "departure-stepper": {
-        "kind": "spatialui",
-        "component": "sui-stepper",
-        "props": {
-          "step": 1,
-          "stepMinutes": 30,
-          "l10nAccessibility": {
-            "zh-Hans": "出发时间"
-          }
-        },
-        "bindings": {
-          "value": "plan.departure"
-        },
-        "events": {
-          "step": "step-departure"
-        },
-        "accessibilityLabel": "Start at"
-      },
-      "plan-arrive-row": {
-        "kind": "layout",
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-arrive-label",
-          "plan-arrive-value"
-        ]
-      },
-      "plan-arrive-label": {
-        "kind": "text",
-        "content": "Arrive",
-        "props": {
-          "stringKey": "plan_arrive",
-          "l10n": {
-            "zh-Hans": "到达"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-arrive-value": {
-        "kind": "text",
-        "content": "{plan.arrival} ({walkMinutes|duration} walking)",
-        "props": {
-          "stringKey": "plan_arrive_value",
-          "l10n": {
-            "zh-Hans": "{plan.arrival}（步行 {walkMinutes|duration}）"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-sunset-row": {
-        "kind": "layout",
-        "bindings": {
-          "hidden": "!plan.sunset"
-        },
-        "layout": {
-          "mode": "row",
-          "gapDp": 16
-        },
-        "children": [
-          "plan-sunset-label",
-          "plan-sunset-value"
-        ]
-      },
-      "plan-sunset-label": {
-        "kind": "text",
-        "content": "Sunset today",
-        "props": {
-          "stringKey": "plan_sunset",
-          "l10n": {
-            "zh-Hans": "今日日落"
-          }
-        },
-        "layout": {
-          "mode": "row",
-          "widthDp": 140
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelTertiary"
-        }
-      },
-      "plan-sunset-value": {
-        "kind": "text",
-        "content": "{plan.sunset}",
-        "props": {
-          "stringKey": "plan_sunset_value",
-          "l10n": {
-            "zh-Hans": "{plan.sunset}"
-          }
-        },
-        "textStyle": {
-          "typography": "body",
-          "color": "labelPrimary"
-        }
-      },
-      "plan-daylight-ok": {
-        "kind": "text",
-        "content": "{plan.marginMinutes|duration} of daylight to spare",
-        "props": {
-          "stringKey": "plan_daylight_ok",
-          "l10n": {
-            "zh-Hans": "还有 {plan.marginMinutes|duration} 的日照余量"
-          }
-        },
-        "bindings": {
-          "hidden": "!plan.isComfortable"
-        },
-        "textStyle": {
-          "typography": "subtitle",
-          "color": "passable"
-        }
-      },
-      "plan-daylight-tight": {
-        "kind": "text",
-        "content": "Tight: only {plan.marginMinutes|duration} before sunset",
-        "props": {
-          "stringKey": "plan_daylight_tight",
-          "l10n": {
-            "zh-Hans": "时间紧张：距日落仅 {plan.marginMinutes|duration}"
-          }
-        },
-        "bindings": {
-          "hidden": "!plan.isTight"
-        },
-        "textStyle": {
-          "typography": "subtitle",
-          "color": "alert"
-        }
-      },
-      "plan-daylight-dark": {
-        "kind": "text",
-        "content": "You would finish {plan.lateMinutes|duration} after sunset",
-        "props": {
-          "stringKey": "plan_daylight_dark",
-          "l10n": {
-            "zh-Hans": "将在日落后 {plan.lateMinutes|duration} 才到达"
-          }
-        },
-        "bindings": {
-          "hidden": "!plan.isAfterDark"
-        },
-        "textStyle": {
-          "typography": "subtitle",
-          "color": "error"
-        }
-      },
-      "plan-sunset-note": {
-        "kind": "text",
-        "content": "Sunset at the trailhead without terrain; in valleys the light goes earlier.",
-        "props": {
-          "stringKey": "plan_sunset_note",
-          "l10n": {
-            "zh-Hans": "日落时间按起点计算，未考虑地形；山谷中天色会更早变暗。"
-          }
-        },
-        "textStyle": {
-          "typography": "caption",
-          "color": "labelTertiary"
         }
       },
       "unavailable-root": {
@@ -4378,6 +3554,690 @@
         "events": {
           "click-action": "retry-catalogue"
         }
+      },
+      "map-style-rail": {
+        "kind": "spatialui",
+        "component": "sui-augment",
+        "props": {
+          "anchor": "bottom-right-front",
+          "alignment": "bottom-left",
+          "offsetDp": [
+            20,
+            -24,
+            0
+          ],
+          "corner-radius": 36,
+          "enable-material-background": true,
+          "followViewpoints": "all"
+        },
+        "bindings": {
+          "hidden": "!anyMountainHasSatellite"
+        },
+        "layout": {
+          "mode": "column",
+          "gapDp": 8,
+          "paddingDp": 8
+        },
+        "children": [
+          "style-terrain-tab",
+          "style-satellite-tab"
+        ],
+        "visibleInStates": [
+          "carousel",
+          "landscape"
+        ]
+      },
+      "style-terrain-tab": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-map-terrain",
+        "props": {
+          "size": "regular",
+          "stringKey": "style_terrain",
+          "l10nAccessibility": {
+            "zh-Hans": "地形"
+          },
+          "value": "terrain",
+          "selectedFill": "fillPrimary",
+          "unselectedFill": "fillSecondary"
+        },
+        "bindings": {
+          "selected": "ui.mapStyle == 'terrain'"
+        },
+        "events": {
+          "click-action": "set-map-style"
+        },
+        "accessibilityLabel": "Terrain"
+      },
+      "style-satellite-tab": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-map-satellite",
+        "props": {
+          "size": "regular",
+          "stringKey": "style_aerial",
+          "l10nAccessibility": {
+            "zh-Hans": "卫星"
+          },
+          "value": "aerial",
+          "selectedFill": "fillPrimary",
+          "unselectedFill": "fillSecondary"
+        },
+        "bindings": {
+          "selected": "ui.mapStyle == 'aerial'"
+        },
+        "events": {
+          "click-action": "set-map-style"
+        },
+        "accessibilityLabel": "Satellite"
+      },
+      "tour-card": {
+        "kind": "spatialui",
+        "component": "sui-augment",
+        "props": {
+          "anchor": "top-front",
+          "alignment": "top-center",
+          "offsetDp": [
+            0,
+            40,
+            0
+          ],
+          "corner-radius": 32,
+          "enable-material-background": true,
+          "followViewpoints": "all",
+          "widthDp": 560,
+          "steps": [
+            "welcome",
+            "countries",
+            "carousel",
+            "terrain",
+            "tabs",
+            "settings"
+          ]
+        },
+        "bindings": {
+          "hidden": "ui.tourStep == null"
+        },
+        "layout": {
+          "mode": "column",
+          "gapDp": 12,
+          "paddingDp": 24
+        },
+        "children": [
+          "tour-progress",
+          "tour-title",
+          "tour-body",
+          "tour-actions"
+        ]
+      },
+      "tour-progress": {
+        "kind": "text",
+        "content": "{ui.tourNumber} of {ui.tourCount}",
+        "props": {
+          "stringKey": "tour_progress",
+          "l10n": {
+            "zh-Hans": "第 {ui.tourNumber} 步，共 {ui.tourCount} 步"
+          }
+        },
+        "textStyle": {
+          "typography": "label",
+          "color": "labelTertiary",
+          "maxLines": 1
+        }
+      },
+      "tour-title": {
+        "kind": "text",
+        "content": "{tourStep.title}",
+        "props": {
+          "stringKey": "tour_{step}_title",
+          "l10n": {
+            "zh-Hans": "{tourStep.title}"
+          }
+        },
+        "textStyle": {
+          "typography": "title",
+          "color": "labelPrimary"
+        }
+      },
+      "tour-body": {
+        "kind": "text",
+        "content": "{tourStep.body}",
+        "props": {
+          "stringKey": "tour_{step}_body",
+          "l10n": {
+            "zh-Hans": "{tourStep.body}"
+          }
+        },
+        "textStyle": {
+          "typography": "body",
+          "color": "labelSecondary"
+        }
+      },
+      "tour-actions": {
+        "kind": "layout",
+        "layout": {
+          "mode": "row",
+          "gapDp": 12,
+          "align": "center"
+        },
+        "children": [
+          "tour-skip-button",
+          "tour-back-button",
+          "tour-next-button"
+        ]
+      },
+      "tour-skip-button": {
+        "kind": "spatialui",
+        "component": "sui-button",
+        "props": {
+          "text": "Skip tour",
+          "l10n": {
+            "zh-Hans": "跳过导览"
+          },
+          "stringKey": "tour_skip",
+          "size": "regular"
+        },
+        "bindings": {
+          "hidden": "ui.tourLast"
+        },
+        "events": {
+          "click-action": "tour-skip"
+        }
+      },
+      "tour-back-button": {
+        "kind": "spatialui",
+        "component": "sui-button",
+        "props": {
+          "text": "Back",
+          "l10n": {
+            "zh-Hans": "上一步"
+          },
+          "stringKey": "tour_back",
+          "size": "regular"
+        },
+        "bindings": {
+          "hidden": "ui.tourNumber == 1"
+        },
+        "events": {
+          "click-action": "tour-back"
+        }
+      },
+      "tour-next-button": {
+        "kind": "spatialui",
+        "component": "sui-button",
+        "props": {
+          "text": "Next / Start exploring",
+          "l10n": {
+            "zh-Hans": "下一步 / 开始探索"
+          },
+          "stringKey": "tour_next",
+          "size": "regular"
+        },
+        "events": {
+          "click-action": "tour-next"
+        }
+      },
+      "settings-button": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-settings",
+        "props": {
+          "size": "regular",
+          "stringKey": "settings_open",
+          "l10nAccessibility": {
+            "zh-Hans": "设置"
+          }
+        },
+        "events": {
+          "click-action": "open-settings"
+        },
+        "accessibilityLabel": "Settings"
+      },
+      "bar-stats": {
+        "kind": "layout",
+        "bindings": {
+          "hidden": "!hasTerrain"
+        },
+        "layout": {
+          "mode": "row",
+          "gapDp": 16,
+          "align": "center"
+        },
+        "children": [
+          "hike-distance",
+          "hike-ascent",
+          "hike-grade"
+        ]
+      },
+      "settings-sheet": {
+        "kind": "spatialui",
+        "component": "sui-sheet",
+        "props": {
+          "title": "Settings",
+          "l10n": {
+            "zh-Hans": "设置"
+          },
+          "stringKey": "settings_title",
+          "dismiss-on-click-outside": true,
+          "dismiss-on-escape": true,
+          "leadingAction": "none",
+          "trailingAction": "close"
+        },
+        "bindings": {
+          "hidden": "!ui.settingsOpen"
+        },
+        "events": {
+          "dismiss-request": "close-settings"
+        },
+        "children": [
+          "settings-body"
+        ]
+      },
+      "settings-body": {
+        "kind": "layout",
+        "layout": {
+          "mode": "column",
+          "widthDp": 480,
+          "gapDp": 24
+        },
+        "children": [
+          "settings-language",
+          "settings-tour",
+          "settings-credits"
+        ]
+      },
+      "settings-language": {
+        "kind": "layout",
+        "layout": {
+          "mode": "column",
+          "gapDp": 8
+        },
+        "children": [
+          "settings-language-heading",
+          "settings-language-body",
+          "language-toggle"
+        ]
+      },
+      "settings-language-heading": {
+        "kind": "text",
+        "content": "settings_language",
+        "props": {
+          "stringKey": "settings_language",
+          "l10n": {
+            "zh-Hans": "语言"
+          }
+        },
+        "textStyle": {
+          "typography": "title",
+          "color": "labelPrimary"
+        }
+      },
+      "settings-language-body": {
+        "kind": "text",
+        "content": "settings_language_body",
+        "props": {
+          "stringKey": "settings_language_body",
+          "l10n": {
+            "zh-Hans": "除非在此选择语言，Olymp 将跟随头显的系统语言。"
+          }
+        },
+        "textStyle": {
+          "typography": "body",
+          "color": "labelSecondary"
+        }
+      },
+      "settings-tour": {
+        "kind": "layout",
+        "layout": {
+          "mode": "column",
+          "gapDp": 8
+        },
+        "children": [
+          "settings-tour-heading",
+          "settings-tour-body",
+          "tour-replay-button"
+        ]
+      },
+      "settings-tour-heading": {
+        "kind": "text",
+        "content": "settings_tour",
+        "props": {
+          "stringKey": "settings_tour",
+          "l10n": {
+            "zh-Hans": "导览"
+          }
+        },
+        "textStyle": {
+          "typography": "title",
+          "color": "labelPrimary"
+        }
+      },
+      "settings-tour-body": {
+        "kind": "text",
+        "content": "settings_tour_body",
+        "props": {
+          "stringKey": "settings_tour_body",
+          "l10n": {
+            "zh-Hans": "简要介绍山峰、手势和各个标签。"
+          }
+        },
+        "textStyle": {
+          "typography": "body",
+          "color": "labelSecondary"
+        }
+      },
+      "settings-credits": {
+        "kind": "layout",
+        "layout": {
+          "mode": "column",
+          "gapDp": 8
+        },
+        "children": [
+          "settings-credits-heading",
+          "settings-credits-body",
+          "credits-open-button"
+        ]
+      },
+      "settings-credits-heading": {
+        "kind": "text",
+        "content": "credits_title",
+        "props": {
+          "stringKey": "credits_title",
+          "l10n": {
+            "zh-Hans": "致谢"
+          }
+        },
+        "textStyle": {
+          "typography": "title",
+          "color": "labelPrimary"
+        }
+      },
+      "settings-credits-body": {
+        "kind": "text",
+        "content": "settings_credits_body",
+        "props": {
+          "stringKey": "settings_credits_body",
+          "l10n": {
+            "zh-Hans": "地形、步道、天气、照片和场景的来源。"
+          }
+        },
+        "textStyle": {
+          "typography": "body",
+          "color": "labelSecondary"
+        }
+      },
+      "language-toggle": {
+        "kind": "spatialui",
+        "component": "sui-segment-control",
+        "props": {
+          "options": [
+            "System",
+            "English",
+            "中文"
+          ],
+          "l10n": {
+            "zh-Hans": [
+              "跟随系统",
+              "English",
+              "中文"
+            ]
+          },
+          "stringKeys": [
+            "settings_language_system",
+            "settings_language_english",
+            "settings_language_chinese"
+          ],
+          "values": [
+            "system",
+            "english",
+            "chinese"
+          ],
+          "size": "regular"
+        },
+        "bindings": {
+          "selected-index": "ui.languageIndex"
+        },
+        "events": {
+          "select": "set-language"
+        },
+        "layout": {
+          "mode": "row",
+          "fill": true
+        },
+        "accessibilityLabel": "Language"
+      },
+      "tour-replay-button": {
+        "kind": "spatialui",
+        "component": "sui-button",
+        "props": {
+          "text": "Replay tour",
+          "l10n": {
+            "zh-Hans": "重新播放导览"
+          },
+          "stringKey": "settings_tour_replay",
+          "size": "regular"
+        },
+        "events": {
+          "click-action": "replay-tour"
+        }
+      },
+      "credits-open-button": {
+        "kind": "spatialui",
+        "component": "sui-button",
+        "props": {
+          "text": "Show credits",
+          "l10n": {
+            "zh-Hans": "查看致谢"
+          },
+          "stringKey": "settings_credits_show",
+          "size": "regular"
+        },
+        "events": {
+          "click-action": "open-credits"
+        }
+      },
+      "hike-tabs": {
+        "kind": "spatialui",
+        "component": "sui-augment",
+        "props": {
+          "anchor": "bottom-left-front",
+          "alignment": "bottom-right",
+          "offsetDp": [
+            -20,
+            -24,
+            0
+          ],
+          "corner-radius": 36,
+          "enable-material-background": true,
+          "followViewpoints": "all"
+        },
+        "layout": {
+          "mode": "column",
+          "gapDp": 8,
+          "paddingDp": 8
+        },
+        "children": [
+          "tab-trail",
+          "tab-weather",
+          "tab-history"
+        ]
+      },
+      "tab-trail": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-distance",
+        "props": {
+          "size": "regular",
+          "stringKey": "tab_trail",
+          "l10nAccessibility": {
+            "zh-Hans": "步道"
+          },
+          "value": "trail",
+          "selectedFill": "fillPrimary",
+          "unselectedFill": "fillSecondary"
+        },
+        "bindings": {
+          "selected": "ui.shownTab == 'trail'"
+        },
+        "events": {
+          "click-action": "select-tab"
+        },
+        "accessibilityLabel": "Trail"
+      },
+      "tab-weather": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-tab-weather",
+        "props": {
+          "size": "regular",
+          "stringKey": "tab_weather",
+          "l10nAccessibility": {
+            "zh-Hans": "天气"
+          },
+          "value": "weather",
+          "selectedFill": "fillPrimary",
+          "unselectedFill": "fillSecondary"
+        },
+        "bindings": {
+          "selected": "ui.shownTab == 'weather'"
+        },
+        "events": {
+          "click-action": "select-tab"
+        },
+        "accessibilityLabel": "Weather"
+      },
+      "tab-history": {
+        "kind": "spatialui",
+        "component": "sui-icon-button",
+        "assetId": "icon-time",
+        "props": {
+          "size": "regular",
+          "stringKey": "tab_history",
+          "l10nAccessibility": {
+            "zh-Hans": "历史"
+          },
+          "value": "history",
+          "selectedFill": "fillPrimary",
+          "unselectedFill": "fillSecondary"
+        },
+        "bindings": {
+          "selected": "ui.shownTab == 'history'",
+          "hidden": "!selectedHike.story"
+        },
+        "events": {
+          "click-action": "select-tab"
+        },
+        "accessibilityLabel": "History"
+      },
+      "start-facts": {
+        "kind": "layout",
+        "props": {
+          "stringKeys": [
+            "plan_grade",
+            "plan_season",
+            "plan_out_of_season",
+            "plan_access"
+          ]
+        },
+        "bindings": {
+          "hidden": "!selectedWaypoint.isStart"
+        },
+        "layout": {
+          "mode": "column",
+          "gapDp": 8
+        }
+      },
+      "finish-facts": {
+        "kind": "layout",
+        "props": {
+          "stringKeys": [
+            "plan_lift",
+            "plan_stops"
+          ]
+        },
+        "bindings": {
+          "hidden": "!selectedWaypoint.isFinish"
+        },
+        "layout": {
+          "mode": "column",
+          "gapDp": 8
+        }
+      },
+      "weather-strip": {
+        "kind": "layout",
+        "bindings": {
+          "hidden": "ui.shownTab != 'weather'"
+        },
+        "layout": {
+          "mode": "column",
+          "widthDp": 880,
+          "gapDp": 6,
+          "paddingDp": {
+            "top": 12,
+            "right": 16,
+            "bottom": 12,
+            "left": 16
+          }
+        },
+        "children": [
+          "weather-now",
+          "daylight-curve",
+          "weather-note"
+        ]
+      },
+      "weather-now": {
+        "kind": "text",
+        "content": "{reading.kind} · {reading.temperatureC}°",
+        "props": {
+          "stringKey": "weather_degrees",
+          "l10n": {
+            "zh-Hans": "{reading.kind} · {reading.temperatureC}°"
+          }
+        },
+        "textStyle": {
+          "typography": "headline",
+          "color": "labelPrimary",
+          "maxLines": 1
+        }
+      },
+      "daylight-curve": {
+        "kind": "domain_visual",
+        "rendererKey": "daylight-curve",
+        "props": {
+          "stringKey": "time_slider",
+          "heightDp": 84,
+          "sunColor": "brandColors.daylightSun",
+          "moonColor": "brandColors.daylightMoon"
+        },
+        "events": {
+          "scrub": "set-view-hours"
+        },
+        "accessibilityLabel": "Time on the mountain, from now to 48 hours ahead"
+      },
+      "weather-note": {
+        "kind": "text",
+        "content": "{wind} · {moon} · {note}",
+        "props": {
+          "stringKey": "weather_wind_line",
+          "l10n": {
+            "zh-Hans": "{wind} · {moon} · {note}"
+          }
+        },
+        "textStyle": {
+          "typography": "body",
+          "color": "labelSecondary",
+          "maxLines": 1
+        }
+      },
+      "history-strip": {
+        "kind": "layout",
+        "bindings": {
+          "hidden": "ui.shownTab != 'history'"
+        },
+        "layout": {
+          "mode": "column",
+          "widthDp": 880
+        }
       }
     },
     "states": {
@@ -4404,14 +4264,6 @@
       }
     },
     "transitions": {
-      "t-explore": {
-        "from": "carousel",
-        "to": "landscape",
-        "trigger": {
-          "nodeId": "explore-button",
-          "event": "click-action"
-        }
-      },
       "t-explore-front": {
         "from": "carousel",
         "to": "landscape",
@@ -4497,8 +4349,7 @@
             "nodeId": "mountain-carousel",
             "effect": "exploreMorph"
           },
-          "onDone": "t-explore",
-          "onDoneFromFrontTap": "t-explore-front",
+          "onDone": "t-explore-front",
           "afterSet": {
             "ui.exploring": false
           }
@@ -4540,8 +4391,7 @@
         "type": "set",
         "binding": "ui.mapStyle",
         "payload": {
-          "from": "event.detail.index",
-          "mapThrough": "node.props.values"
+          "from": "node.props.value"
         }
       },
       "select-waypoint": {
@@ -4570,62 +4420,8 @@
           "rule": "value - (((value % 360) + 540) % 360 - 180)"
         }
       },
-      "toggle-play": {
-        "type": "custom",
-        "binding": "ui.playing",
-        "payload": {
-          "durationRule": "clamp(walkMinutes x msPerWalkingMinute, minMs, maxMs)",
-          "msPerWalkingMinute": 100,
-          "minMs": 10000,
-          "maxMs": 30000,
-          "frameMs": 16,
-          "startFrom": "ui.progress unless at the finish, then 0",
-          "onStart": {
-            "ui.selectedWaypointId": null,
-            "ui.revealedPlaceId": null
-          },
-          "follow": {
-            "until": "the wearer turns the map (rotate-map / reset-map-north)",
-            "easePerFrame": 0.035,
-            "centreDeadZone": 0.12,
-            "stopsOn": [
-              "rotate-map",
-              "reset-map-north"
-            ],
-            "rule": "target = northUp + atan2(x - 0.5, z - 0.5) deg with northUp = 180 - atan2(north.x, north.z) deg, unwrapped to the turn nearest ui.mapRotationDeg; none inside the dead zone"
-          },
-          "arrival": {
-            "withPlaceView": "ui.revealedPlaceId = finish",
-            "otherwise": "ui.selectedWaypointId = finish"
-          },
-          "stopsOn": [
-            "set-progress",
-            "back",
-            "landscape-failed",
-            "set-country"
-          ]
-        }
-      },
-      "open-plan": {
-        "type": "set",
-        "binding": "ui.planOpen",
-        "value": true
-      },
-      "close-plan": {
-        "type": "dismiss",
-        "binding": "ui.planOpen",
-        "value": false
-      },
-      "step-departure": {
-        "type": "custom",
-        "binding": "ui.departureMinutes",
-        "payload": {
-          "from": "event.detail.step",
-          "rule": "clamp(value + step x planner.departureStepMinutes, departureMinMinutes, departureMaxMinutes)"
-        }
-      },
       "open-credits": {
-        "type": "set",
+        "type": "custom",
         "binding": "ui.creditsOpen",
         "value": true
       },
@@ -4673,6 +4469,55 @@
         "payload": {
           "value": 1
         }
+      },
+      "tour-next": {
+        "type": "custom",
+        "binding": "ui.tourStep"
+      },
+      "tour-back": {
+        "type": "custom",
+        "binding": "ui.tourStep"
+      },
+      "tour-skip": {
+        "type": "dismiss",
+        "binding": "ui.tourStep",
+        "value": null
+      },
+      "open-settings": {
+        "type": "set",
+        "binding": "ui.settingsOpen",
+        "value": true
+      },
+      "close-settings": {
+        "type": "dismiss",
+        "binding": "ui.settingsOpen",
+        "value": false
+      },
+      "set-language": {
+        "type": "set",
+        "binding": "ui.language",
+        "payload": {
+          "from": "node.props.values[event.detail.index]"
+        }
+      },
+      "replay-tour": {
+        "type": "custom",
+        "binding": "ui.tourStep"
+      },
+      "select-tab": {
+        "type": "set",
+        "binding": "ui.shownTab",
+        "payload": {
+          "from": "node.props.value"
+        }
+      },
+      "set-view-hours": {
+        "type": "set",
+        "binding": "ui.viewHours",
+        "payload": {
+          "from": "event.detail.hours",
+          "rule": "clamp(value, 0, 48)"
+        }
       }
     },
     "responsiveRules": {
@@ -4690,9 +4535,9 @@
               "widthDp": 760,
               "paddingDp": {
                 "top": 12,
-                "right": 24,
+                "right": 16,
                 "bottom": 12,
-                "left": 8
+                "left": 16
               }
             }
           },
@@ -4719,6 +4564,27 @@
           {
             "nodeId": "stat-descent-caption",
             "hidden": true
+          },
+          {
+            "nodeId": "bar-content",
+            "layout": {
+              "mode": "row",
+              "widthDp": 760,
+              "gapDp": 16,
+              "align": "center"
+            }
+          },
+          {
+            "nodeId": "bar-stats",
+            "hidden": true
+          },
+          {
+            "nodeId": "weather-strip",
+            "layout": {
+              "mode": "column",
+              "widthDp": 760,
+              "gapDp": 6
+            }
           }
         ]
       }
@@ -4758,21 +4624,6 @@
         "kind": "icon",
         "src": "icon70://7.0/ic_exclamation_mark_fill",
         "alt": "Warning"
-      },
-      "icon-info": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_info_circle",
-        "alt": "Information"
-      },
-      "icon-play": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_player_play",
-        "alt": "Play the hike"
-      },
-      "icon-pause": {
-        "kind": "icon",
-        "src": "icon70://7.0/ic_player_pause",
-        "alt": "Pause"
       },
       "model-matterhorn-hoernliweg-puck-aerial": {
         "kind": "model",
@@ -5074,15 +4925,25 @@
         "src": "design/preview-assets/yulong-xueshan-spruce-meadow-map-terrain.webp",
         "alt": "Yulong Xueshan Spruce Meadow map"
       },
-      "icon-zoom-out": {
+      "icon-settings": {
         "kind": "icon",
-        "src": "icon70://7.0/ic_minus",
-        "alt": "Zoom out"
+        "src": "icon70://7.0/ic_settings",
+        "alt": "Settings"
       },
-      "icon-zoom-in": {
+      "icon-map-terrain": {
         "kind": "icon",
-        "src": "icon70://7.0/ic_plus",
-        "alt": "Zoom in"
+        "src": "app/src/main/res/drawable/ic_map_terrain.xml",
+        "alt": "Terrain"
+      },
+      "icon-map-satellite": {
+        "kind": "icon",
+        "src": "app/src/main/res/drawable/ic_map_satellite.xml",
+        "alt": "Satellite"
+      },
+      "icon-tab-weather": {
+        "kind": "icon",
+        "src": "icon70://7.0/ic_weather_clouds",
+        "alt": "Weather"
       }
     }
   }
