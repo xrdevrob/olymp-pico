@@ -166,8 +166,10 @@ internal object PerfMarks {
         if (!PerfMeter.enabled || watching) return
         watching = true
         // A heartbeat on the main looper (not Choreographer, which ticks about once a second in a
-        // volume): how late each beat runs is how long the main thread was busy before it.
-        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        // volume): how late each beat runs is how long the main thread was busy before it. Async, so
+        // a view traversal's sync barrier (held until the volume's next vsync, up to a second) does
+        // not hold it back while the thread is idle; coroutines on Dispatchers.Main are async too.
+        val handler = android.os.Handler.createAsync(android.os.Looper.getMainLooper())
         val beatMs = 5L
         var due = 0L
         var windowStart = 0L
