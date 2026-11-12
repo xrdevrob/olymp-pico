@@ -1,0 +1,1352 @@
+1778120 mark view model +663ms
+1778159 mark explore screen composed +703ms
+1778304 mark catalogue loaded in 177ms +848ms
+1779165 sample +166ms: TextKt.Text-w6ahP1s:110 < ComposableSingletons$CarouselChromeKt$lambda$1269519302$1.invoke:35 < ComposableSingletons$CarouselChromeKt$lambda$1269519302$1.invoke:35 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < SegmentControlsKt$SegmentItem$4$1$1.invoke:168 < SegmentControlsKt$SegmentItem$4$1$1.invoke:161 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < TextKt$ProvideTextStyle$1.invoke:253 < TextKt$ProvideTextStyle$1.invoke:253 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < TextKt.ProvideTextStyle:253 < SegmentControlsKt$SegmentItem$4$1.invoke:161 < SegmentControlsKt$SegmentItem$4$1.invoke:160 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < CompositionLocalsKt.ProvideContentColor-Iv8Zu3U:42 < SegmentControlsKt.SegmentItem-yKJFJhA:158 < CarouselChromeKt$CountryToggle$1.invoke:32 < CarouselChromeKt$CountryToggle$1.invoke:31 < ComposableLambdaImpl.invoke:131 < ComposableLambdaImpl.invoke:52 < SegmentControlsKt$SegmentControl$1$1.invoke:90 < SegmentControlsKt$SegmentControl$1$1.invoke:90 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < SegmentControlsKt.SegmentControl-Dp0Yld8:90 < CarouselChromeKt.CountryToggle:31 < CarouselChromeKt.CarouselBar:76 < ExploreScreenKt.CarouselBarContent:236 < ExploreScreenKt.access$CarouselBarContent:1 < ExploreScreenKt$ExploreContent$4$10.invoke:205 < ExploreScreenKt$ExploreContent$4$10.invoke:203 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52
+1779227 stall 229ms after 'catalogue loaded in 177ms' +1771ms
+1779231 mark carousel matterhorn building +1775ms
+1780089 stall 92ms after 'carousel matterhorn building' +2633ms
+1780165 main late 19% worst 229ms stalls=2 recomposed: screen=2 carousel=1
+1781051 mark carousel matterhorn ring +3595ms
+1781072 mark carousel matterhorn pedestals +3616ms
+1782027 mark carousel matterhorn ready +4571ms
+1782169 main late 8% worst 34ms stalls=0 recomposed: 
+1783033 mark carousel matterhorn first frame shown +5577ms
+1783034 mark carousel huangshan building +5578ms
+1783036 mark carousel huangshan ring +5580ms
+1783048 mark carousel huangshan pedestals +5592ms
+1783048 mark carousel fuji building +5592ms
+1783050 mark carousel fuji ring +5594ms
+1783059 mark carousel fuji pedestals +5603ms
+1783385 mark stage matterhorn +5929ms
+1784038 mark landscape matterhorn-hoernliweg building +6582ms
+1784173 main late 10% worst 36ms stalls=0 recomposed: carousel=3 map=1
+1785190 sample +188ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.addToDisplayAsUser:1357 < ViewRootImpl.setView:1683 < WindowManagerGlobal.addView:552 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1785255 stall 256ms after 'landscape matterhorn-hoernliweg building' +7799ms
+1785256 carousel fps=22.9 tick mean 0.09ms worst 1.02ms 
+1785305 mark carousel huangshan ready +7849ms
+1785306 mark script SelectCountry(country=Switzerland) +7850ms
+1786049 mark carousel fuji ready +8593ms
+1786054 mark landscape matterhorn-hoernliweg model +8598ms
+1786081 mark landscape matterhorn-hoernliweg heights +8625ms
+1786092 mark landscape matterhorn-hoernliweg pins +8636ms
+1786177 main late 20% worst 256ms stalls=1 recomposed: carousel=1
+1787073 stall 73ms after 'landscape matterhorn-hoernliweg pins' +9617ms
+1787087 mark landscape matterhorn-hoernliweg ready +9631ms
+1787283 carousel fps=29.6 tick mean 0.06ms worst 0.11ms 
+1788136 stall 136ms after 'landscape matterhorn-hoernliweg ready' +10680ms
+1788139 carousel fps=25.1 tick mean 0.05ms worst 0.84ms 
+1788152 mark sink start +10696ms
+1788152 mark sink end +10696ms
+1788180 main late 15% worst 136ms stalls=2 recomposed: carousel=1 map=1
+1788306 mark script BringToFront(index=0) +10850ms
+1789041 prepared 23 meshes in 900ms
+1789056 stall 57ms after 'script BringToFront(index=0)' +11600ms
+1789076 carousel fps=26.5 tick mean 0.06ms worst 0.56ms 
+1789311 carousel fps=23.2 tick mean 0.05ms worst 0.25ms 
+1789435 mark landscape matterhorn-hoernliweg 206 story dots +11979ms
+1789806 mark script ExploreFront +12350ms
+1789822 mark rise start +12366ms
+1790176 stall 179ms after 'rise start' +12720ms
+1790178 carousel fps=22.6 tick mean 0.03ms worst 0.06ms 
+1790183 map-matterhorn-hoernliweg fps=22.5 tick mean 0.76ms worst 3.32ms 
+1790185 main late 22% worst 179ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1791125 stall 126ms after 'rise start' +13669ms
+1791133 carousel fps=19.9 tick mean 0.02ms worst 0.04ms 
+1791334 carousel fps=22.2 tick mean 0.10ms worst 0.56ms 
+1791435 mark rise end +13978ms
+1792127 stall 129ms after 'rise end' +14671ms
+1792185 main late 18% worst 129ms stalls=2 recomposed: 
+1792188 map-matterhorn-hoernliweg fps=24.9 tick mean 1.69ms worst 3.34ms 
+1792189 carousel fps=25.4 tick mean 0.02ms worst 0.06ms 
+1793146 stall 147ms after 'rise end' +15690ms
+1793151 carousel fps=24.8 tick mean 0.02ms worst 0.07ms 
+1793348 carousel fps=25.3 tick mean 0.03ms worst 0.07ms 
+1794101 stall 103ms after 'rise end' +16645ms
+1794187 main late 16% worst 147ms stalls=2 recomposed: 
+1794222 carousel fps=25.6 tick mean 0.02ms worst 0.11ms 
+1794223 map-matterhorn-hoernliweg fps=25.6 tick mean 0.25ms worst 0.41ms 
+1795061 stall 63ms after 'rise end' +17605ms
+1795157 carousel fps=28.4 tick mean 0.02ms worst 0.04ms 
+1795370 carousel fps=25.2 tick mean 0.05ms worst 0.12ms 
+1796093 stall 94ms after 'rise end' +18637ms
+1796190 main late 12% worst 94ms stalls=2 recomposed: 
+1796250 carousel fps=26.6 tick mean 0.02ms worst 0.09ms 
+1796252 map-matterhorn-hoernliweg fps=26.6 tick mean 0.26ms worst 0.67ms 
+1797189 carousel fps=27.1 tick mean 0.02ms worst 0.10ms 
+1797392 carousel fps=26.7 tick mean 0.05ms worst 0.14ms 
+1798192 main late 6% worst 37ms stalls=0 recomposed: 
+1798256 carousel fps=27.4 tick mean 0.02ms worst 0.05ms 
+1798257 map-matterhorn-hoernliweg fps=27.4 tick mean 0.24ms worst 0.47ms 
+1799205 carousel fps=27.3 tick mean 0.02ms worst 0.07ms 
+1799409 carousel fps=27.3 tick mean 0.05ms worst 0.12ms 
+1800194 main late 5% worst 2ms stalls=0 recomposed: 
+1800306 carousel fps=26.8 tick mean 0.02ms worst 0.05ms 
+1800307 map-matterhorn-hoernliweg fps=26.8 tick mean 0.26ms worst 0.42ms 
+1801254 carousel fps=26.8 tick mean 0.02ms worst 0.06ms 
+1801456 carousel fps=26.9 tick mean 0.06ms worst 0.27ms 
+1801809 mark script BackToCarousel +24353ms
+1801820 mark sink start +24364ms
+1802201 stall 203ms after 'sink start' +24745ms
+1802202 main late 14% worst 203ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1802312 map-matterhorn-hoernliweg fps=24.9 tick mean 0.70ms worst 2.80ms 
+1802351 carousel fps=24.9 tick mean 0.02ms worst 0.07ms 
+1802522 mark sink end +25066ms
+1802558 mark stage matterhorn +25101ms
+1803091 stall 91ms after 'stage matterhorn' +25635ms
+1803306 carousel fps=24.4 tick mean 0.02ms worst 0.03ms 
+1803462 carousel fps=24.4 tick mean 0.09ms worst 0.60ms 
+1804076 stall 77ms after 'stage matterhorn' +26620ms
+1804088 mark landscape matterhorn-hoernliweg weather +26632ms
+1804204 main late 13% worst 91ms stalls=2 recomposed: 
+1804350 map-matterhorn-hoernliweg fps=24.5 tick mean 1.08ms worst 2.16ms 
+1804399 carousel fps=24.9 tick mean 0.02ms worst 0.04ms 
+1804810 mark script BringToFront(index=1) +27354ms
+1805141 stall 141ms after 'script BringToFront(index=1)' +27685ms
+1805353 carousel fps=24.4 tick mean 0.02ms worst 0.05ms 
+1805493 mark stage eiger +28037ms
+1805506 carousel fps=24.5 tick mean 0.12ms worst 0.37ms 
+1806186 stall 188ms after 'stage eiger' +28730ms
+1806189 mark landscape eiger-trail building +28733ms
+1806191 mark landscape eiger-trail model +28735ms
+1806201 mark landscape eiger-trail heights +28745ms
+1806205 mark landscape eiger-trail pins +28749ms
+1806208 mark landscape eiger-trail ready +28752ms
+1806209 main late 22% worst 188ms stalls=2 recomposed: screen=1 carousel=3 map=1
+1806311 mark script ExploreFront +28855ms
+1806443 carousel fps=24.5 tick mean 0.02ms worst 0.07ms 
+1807194 stall 196ms after 'script ExploreFront' +29738ms
+1807201 mark landscape eiger-trail weather +29745ms
+1807358 carousel fps=21.0 tick mean 0.02ms worst 0.06ms 
+1807398 mark landscape eiger-trail 128 story dots +29942ms
+1807410 mark rise start +29954ms
+1807513 carousel fps=20.9 tick mean 0.21ms worst 1.81ms 
+1808262 sample +240ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1808373 sample +370ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1808477 sample +475ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1808592 sample +581ms: TreeMap$DescendingSubMap.<init>:2301 < TreeMap.descendingMap:1211 < TreeMap.descendingKeySet:1145 < WindowOnBackInvokedDispatcher.getTopCallback:428 < WindowOnBackInvokedDispatcher.clear:344 < WindowOnBackInvokedDispatcher.detachFromWindow:165 < ViewRootImpl.doDie:10512 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1808699 sample +694ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.remove:1423 < ViewRootImpl.dispatchDetachedFromWindow:6900 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1808806 sample +800ms: Entity.nativeSetEnabled:-2 < Entity.lambda$setEnabled$0$com-pico-spatial-foundation-extensions-spatial-ecs-Entity:369 < Entity$$ExternalSyntheticLambda43.run:0 < Entity.runIfNotDestroyed:1363 < Entity.setEnabled:369 < Entity.a:3 < Entity$$ExternalSyntheticLambda13.invoke:0 < Entity.setEnabled:3 < TrailLandscapeKt.applyTransform:881 < TrailLandscapeKt.access$applyTransform:1 < TrailLandscapeKt$TrailLandscape$19$1.invokeSuspend$lambda$2:774 < TrailLandscapeKt$TrailLandscape$19$1.$r8$lambda$OuL4k6N6VCVR81msARD_j8Fa5bA:0 < TrailLandscapeKt$TrailLandscape$19$1$$ExternalSyntheticLambda0.invoke:0 < PerfMeter.frame:105 < TrailLandscapeKt$TrailLandscape$19$1.invokeSuspend:728 < BaseContinuationImpl.resumeWith:33 < ScopeCoroutine.afterResume:28 < AbstractCoroutine.resumeWith:100 < BaseContinuationImpl.resumeWith:46 < DispatchedTask.run:99 < AndroidUiDispatcher.performTrampolineDispatch:79 < AndroidUiDispatcher.access$performTrampolineDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:68 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1808814 carousel fps=12.2 tick mean 0.02ms worst 0.10ms 
+1808821 prepared 23 meshes in 1592ms
+1808926 sample +908ms: View.measure:28428 < AbstractComposeView.internalOnMeasure$ui:314 < AbstractComposeView.onMeasure:301 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < LinearLayout.measureChildBeforeLayout:1608 < LinearLayout.measureVertical:878 < LinearLayout.onMeasure:721 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < DecorView.onMeasure:738 < View.measure:28485 < ViewRootImpl.performMeasure:5142 < ViewRootImpl.measureHierarchy:3503 < ViewRootImpl.performTraversals:3811 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1809047 sample +1046ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1809160 sample +1150ms: ScatterMap.<init>:252 < ScatterMap.<init>:0 < MutableScatterMap.<init>:634 < MutableScatterMap.<init>:633 < ScatterMapKt.mutableScatterMapOf:210 < SemanticsConfiguration.<init>:34 < SemanticsOwner.getUnmergedRootSemanticsNode:58 < SemanticsOwnerKt.getAllUncoveredSemanticsNodesToIntObjectMap:162 < AndroidComposeViewAccessibilityDelegateCompat.getCurrentSemanticsNodes:351 < AndroidComposeViewAccessibilityDelegateCompat.canScroll-0AR0LA0$ui:434 < AndroidComposeView.canScrollVertically:2839 < SpatialHoverUtils.isScrollable:130 < SpatialHoverUtils.isScrollItem:115 < SpatialHoverUtils.updateSpatialHover:148 < SpaceViewImpl.updateAndroidHoverState:1369 < SpaceViewRootImplImpl.traverseAndroidHoverStateChangedViews:1903 < ThreadedRenderer.draw:820 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1809268 sample +1267ms: Lambda.<init>:10 < LayoutNode$calculateSemanticsConfiguration$1.<init>:5 < LayoutNode.calculateSemanticsConfiguration:486 < LayoutNode.invalidateSemantics$ui:451 < LayoutNode.attach$ui:575 < AndroidComposeView.<init>:1013 < Wrapper_androidKt.setContent:70 < AbstractComposeView.ensureCompositionCreated:265 < AbstractComposeView.onAttachedToWindow:295 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewRootImpl.performTraversals:3729 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1809342 stall 1342ms after 'rise start' +31886ms
+1809343 main late 54% worst 1342ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1809351 mark rise end +31895ms
+1809369 map-eiger-trail fps=8.0 tick mean 3.18ms worst 16.35ms 
+1809373 carousel fps=6.9 tick mean 0.02ms worst 0.03ms 
+1809577 sample +223ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IInputMethodManager$Stub$Proxy.startInputOrWindowGainedFocusAsync:1194 < IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocusAsync:420 < InputMethodManager.startInputInner:3594 < InputMethodManager.startInputOnWindowFocusGainInternal:1160 < InputMethodManager.-$$Nest$mstartInputOnWindowFocusGainInternal:0 < InputMethodManager$DelegateImpl.onPostWindowGainedFocus:971 < ImeFocusController.onPostWindowFocus:118 < ViewRootImpl.handleWindowFocusChanged:4923 < ViewRootImpl.-$$Nest$mhandleWindowFocusChanged:0 < ViewRootImpl$ViewRootHandler.handleMessageImpl:7299 < ViewRootImpl$ViewRootHandler.handleMessage:7209 < Handler.dispatchMessage:110 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1809586 stall 239ms after 'rise end' +32130ms
+1809606 carousel fps=6.7 tick mean 0.03ms worst 0.07ms 
+1809768 mark landscape eiger-trail sky +32312ms
+1809774 stall 183ms after 'landscape eiger-trail sky' +32318ms
+1810098 stall 96ms after 'landscape eiger-trail sky' +32642ms
+1810820 carousel fps=16.4 tick mean 0.02ms worst 0.06ms 
+1811347 main late 31% worst 239ms stalls=3 recomposed: 
+1811399 map-eiger-trail fps=24.6 tick mean 1.07ms worst 3.82ms 
+1811400 carousel fps=25.2 tick mean 0.02ms worst 0.05ms 
+1811653 carousel fps=25.9 tick mean 0.03ms worst 0.09ms 
+1812100 stall 100ms after 'landscape eiger-trail sky' +34644ms
+1812869 carousel fps=26.8 tick mean 0.02ms worst 0.05ms 
+1813083 stall 84ms after 'landscape eiger-trail sky' +35627ms
+1813352 main late 14% worst 100ms stalls=2 recomposed: 
+1813411 map-eiger-trail fps=25.3 tick mean 0.36ms worst 0.78ms 
+1813412 carousel fps=25.3 tick mean 0.02ms worst 0.04ms 
+1813667 carousel fps=25.3 tick mean 0.03ms worst 0.05ms 
+1814061 stall 64ms after 'landscape eiger-trail sky' +36605ms
+1814873 carousel fps=25.5 tick mean 0.02ms worst 0.05ms 
+1815354 main late 9% worst 64ms stalls=1 recomposed: 
+1815422 carousel fps=26.9 tick mean 0.01ms worst 0.04ms 
+1815426 map-eiger-trail fps=26.8 tick mean 0.30ms worst 0.56ms 
+1815675 carousel fps=26.9 tick mean 0.05ms worst 0.16ms 
+1816881 carousel fps=26.9 tick mean 0.02ms worst 0.04ms 
+1817358 main late 6% worst 22ms stalls=0 recomposed: 
+1817425 carousel fps=26.5 tick mean 0.02ms worst 0.04ms 
+1817427 map-eiger-trail fps=26.5 tick mean 0.34ms worst 0.59ms 
+1817679 carousel fps=26.4 tick mean 0.06ms worst 0.11ms 
+1818312 mark script BackToCarousel +40856ms
+1818313 mark sink start +40857ms
+1818901 carousel fps=26.2 tick mean 0.02ms worst 0.07ms 
+1819201 stall 202ms after 'sink start' +41745ms
+1819202 mark sink end +41746ms
+1819359 main late 16% worst 202ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1819463 map-eiger-trail fps=24.6 tick mean 0.95ms worst 5.16ms 
+1819464 carousel fps=25.0 tick mean 0.02ms worst 0.05ms 
+1819555 mark stage eiger +42099ms
+1819722 carousel fps=25.0 tick mean 0.11ms worst 0.71ms 
+1820086 stall 86ms after 'stage eiger' +42629ms
+1820928 carousel fps=24.7 tick mean 0.02ms worst 0.04ms 
+1821072 stall 71ms after 'stage eiger' +43616ms
+1821313 mark script BringToFront(index=2) +43857ms
+1821363 main late 14% worst 86ms stalls=2 recomposed: 
+1821476 carousel fps=25.8 tick mean 0.02ms worst 0.11ms 
+1821476 map-eiger-trail fps=25.3 tick mean 0.77ms worst 3.41ms 
+1821729 carousel fps=25.9 tick mean 0.06ms worst 0.25ms 
+1822086 stall 89ms after 'script BringToFront(index=2)' +44630ms
+1822437 mark stage pilatus +44981ms
+1822814 mark script ExploreFront +45358ms
+1822957 carousel fps=26.1 tick mean 0.02ms worst 0.06ms 
+1823214 sample +213ms: LayoutNodeLayoutDelegate.getLayoutNode$ui:32 < MeasurePassDelegate.getLayoutNode:84 < MeasurePassDelegate.placeOuterCoordinator-MLgxB_4:683 < MeasurePassDelegate.placeSelf-MLgxB_4:673 < MeasurePassDelegate.placeAt-f8xVGno:598 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeRelative:680 < Placeable$PlacementScope.placeRelative$default:264 < LayoutNode.place$ui:1043 < MeasureAndLayoutDelegate.remeasureAndRelayoutIfNeeded:605 < MeasureAndLayoutDelegate.access$remeasureAndRelayoutIfNeeded:44 < MeasureAndLayoutDelegate.measureAndLayout:403 < AndroidComposeView.onLayout:1931 < View.layout:25699 < ViewGroup.layout:6707 < AbstractComposeView.internalOnLayout$ui:335 < DialogLayout.internalOnLayout:454 < DialogLayout.internalOnLayout$ui:520 < AbstractComposeView.onLayout:325 < View.layout:25699 < ViewGroup.layout:6707 < FrameLayout.layoutChildren:332 < FrameLayout.onLayout:270 < View.layout:25699 < ViewGroup.layout:6707 < FrameLayout.layoutChildren:332 < FrameLayout.onLayout:270 < View.layout:25699 < ViewGroup.layout:6707 < FrameLayout.layoutChildren:332 < FrameLayout.onLayout:270 < DecorView.onLayout:777 < View.layout:25699 < ViewGroup.layout:6707 < ViewRootImpl.performLayout:5218 < ViewRootImpl.performTraversals:4351 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933
+1823219 stall 218ms after 'script ExploreFront' +45762ms
+1823222 mark landscape pilatus-tomlishorn building +45766ms
+1823368 main late 18% worst 218ms stalls=2 recomposed: screen=2 carousel=4 map=1
+1823478 carousel fps=25.5 tick mean 0.02ms worst 0.04ms 
+1823731 carousel fps=25.5 tick mean 0.19ms worst 0.58ms 
+1824087 stall 88ms after 'landscape pilatus-tomlishorn building' +46631ms
+1824089 mark landscape pilatus-tomlishorn model +46633ms
+1824100 mark landscape pilatus-tomlishorn heights +46644ms
+1824102 mark landscape pilatus-tomlishorn pins +46646ms
+1824105 mark landscape pilatus-tomlishorn ready +46649ms
+1825032 carousel fps=24.6 tick mean 0.02ms worst 0.07ms 
+1825104 stall 106ms after 'landscape pilatus-tomlishorn ready' +47648ms
+1825112 mark landscape pilatus-tomlishorn weather +47656ms
+1825125 mark landscape pilatus-tomlishorn sky +47669ms
+1825141 mark landscape pilatus-tomlishorn 32 story dots +47685ms
+1825305 mark rise start +47849ms
+1825368 main late 17% worst 106ms stalls=2 recomposed: map=1
+1825519 carousel fps=24.5 tick mean 0.01ms worst 0.05ms 
+1825776 carousel fps=24.4 tick mean 0.05ms worst 0.38ms 
+1826028 prepared 23 meshes in 886ms
+1826055 stall 58ms after 'rise start' +48599ms
+1826917 mark rise end +49461ms
+1827035 carousel fps=25.0 tick mean 0.01ms worst 0.06ms 
+1827060 stall 59ms after 'rise end' +49604ms
+1827164 map-pilatus-tomlishorn fps=28.9 tick mean 0.58ms worst 1.55ms 
+1827369 main late 10% worst 59ms stalls=2 recomposed: 
+1827567 carousel fps=26.4 tick mean 0.01ms worst 0.02ms 
+1827822 carousel fps=26.4 tick mean 0.03ms worst 0.10ms 
+1828075 stall 74ms after 'rise end' +50619ms
+1829092 stall 92ms after 'rise end' +51636ms
+1829094 carousel fps=26.2 tick mean 0.01ms worst 0.04ms 
+1829213 map-pilatus-tomlishorn fps=25.4 tick mean 0.29ms worst 0.48ms 
+1829372 main late 12% worst 92ms stalls=2 recomposed: 
+1829617 carousel fps=25.4 tick mean 0.01ms worst 0.03ms 
+1829869 carousel fps=25.4 tick mean 0.05ms worst 0.09ms 
+1830053 stall 55ms after 'rise end' +52597ms
+1831095 carousel fps=28.5 tick mean 0.02ms worst 0.07ms 
+1831243 map-pilatus-tomlishorn fps=27.1 tick mean 0.29ms worst 0.60ms 
+1831377 main late 9% worst 55ms stalls=1 recomposed: 
+1831646 carousel fps=27.1 tick mean 0.01ms worst 0.06ms 
+1831899 carousel fps=27.1 tick mean 0.05ms worst 0.15ms 
+1832061 stall 61ms after 'rise end' +54605ms
+1833098 carousel fps=27.0 tick mean 0.02ms worst 0.07ms 
+1833285 map-pilatus-tomlishorn fps=26.4 tick mean 0.33ms worst 0.79ms 
+1833379 main late 9% worst 61ms stalls=1 recomposed: 
+1833690 carousel fps=26.4 tick mean 0.01ms worst 0.04ms 
+1833944 carousel fps=26.4 tick mean 0.06ms worst 0.17ms 
+1834816 mark script BackToCarousel +57360ms
+1834819 mark sink start +57363ms
+1835183 stall 185ms after 'sink start' +57727ms
+1835185 carousel fps=23.0 tick mean 0.02ms worst 0.04ms 
+1835292 map-pilatus-tomlishorn fps=25.9 tick mean 0.38ms worst 0.97ms 
+1835380 main late 14% worst 185ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1835527 mark sink end +58071ms
+1835536 mark stage pilatus +58080ms
+1835693 carousel fps=26.0 tick mean 0.01ms worst 0.04ms 
+1835947 carousel fps=26.0 tick mean 0.08ms worst 0.46ms 
+1836049 stall 51ms after 'stage pilatus' +58593ms
+1837234 carousel fps=30.3 tick mean 0.01ms worst 0.03ms 
+1837336 map-pilatus-tomlishorn fps=26.4 tick mean 0.54ms worst 1.70ms 
+1837384 main late 8% worst 51ms stalls=1 recomposed: 
+1837742 carousel fps=26.4 tick mean 0.01ms worst 0.03ms 
+1837816 mark script BringToFront(index=3) +60360ms
+1837994 carousel fps=26.4 tick mean 0.04ms worst 0.14ms 
+1838067 stall 66ms after 'script BringToFront(index=3)' +60611ms
+1838420 mark stage rigi +60963ms
+1839069 stall 68ms after 'stage rigi' +61613ms
+1839071 mark landscape rigi-kulm-kaltbad building +61615ms
+1839276 carousel fps=26.9 tick mean 0.02ms worst 0.12ms 
+1839318 mark script ExploreFront +61861ms
+1839387 main late 10% worst 68ms stalls=2 recomposed: screen=1 carousel=3 map=1
+1839748 carousel fps=26.9 tick mean 0.01ms worst 0.04ms 
+1840042 carousel fps=26.4 tick mean 0.20ms worst 0.76ms 
+1840143 stall 142ms after 'script ExploreFront' +62687ms
+1840147 mark landscape rigi-kulm-kaltbad model +62691ms
+1840155 mark landscape rigi-kulm-kaltbad heights +62699ms
+1840158 mark landscape rigi-kulm-kaltbad pins +62702ms
+1840161 mark landscape rigi-kulm-kaltbad ready +62705ms
+1841138 stall 137ms after 'landscape rigi-kulm-kaltbad ready' +63682ms
+1841146 mark landscape rigi-kulm-kaltbad weather +63690ms
+1841159 mark landscape rigi-kulm-kaltbad sky +63703ms
+1841204 mark landscape rigi-kulm-kaltbad 70 story dots +63748ms
+1841291 carousel fps=22.3 tick mean 0.01ms worst 0.06ms 
+1841362 mark rise start +63906ms
+1841391 main late 21% worst 142ms stalls=2 recomposed: screen=1 carousel=1 map=2
+1841755 carousel fps=22.4 tick mean 0.01ms worst 0.03ms 
+1842068 carousel fps=22.2 tick mean 0.04ms worst 0.19ms 
+1842071 prepared 23 meshes in 888ms
+1842121 stall 124ms after 'rise start' +64665ms
+1842963 mark rise end +65507ms
+1843063 stall 64ms after 'rise end' +65607ms
+1843219 map-rigi-kulm-kaltbad fps=27.8 tick mean 0.76ms worst 1.76ms 
+1843317 carousel fps=26.2 tick mean 0.01ms worst 0.03ms 
+1843392 main late 14% worst 124ms stalls=2 recomposed: 
+1843771 carousel fps=26.3 tick mean 0.01ms worst 0.06ms 
+1844048 stall 51ms after 'rise end' +66592ms
+1844071 carousel fps=27.9 tick mean 0.04ms worst 0.07ms 
+1845247 map-rigi-kulm-kaltbad fps=26.6 tick mean 0.32ms worst 0.78ms 
+1845356 carousel fps=27.0 tick mean 0.01ms worst 0.08ms 
+1845392 main late 10% worst 51ms stalls=1 recomposed: 
+1845812 carousel fps=27.0 tick mean 0.01ms worst 0.03ms 
+1846090 stall 93ms after 'rise end' +68634ms
+1846092 carousel fps=25.7 tick mean 0.05ms worst 0.11ms 
+1847085 stall 88ms after 'rise end' +69629ms
+1847256 map-rigi-kulm-kaltbad fps=25.4 tick mean 0.31ms worst 0.51ms 
+1847357 carousel fps=25.5 tick mean 0.01ms worst 0.05ms 
+1847396 main late 13% worst 93ms stalls=2 recomposed: 
+1847813 carousel fps=25.5 tick mean 0.02ms worst 0.11ms 
+1848052 stall 54ms after 'rise end' +70596ms
+1848099 carousel fps=27.4 tick mean 0.05ms worst 0.14ms 
+1849296 map-rigi-kulm-kaltbad fps=27.0 tick mean 0.32ms worst 1.89ms 
+1849397 carousel fps=27.0 tick mean 0.02ms worst 0.05ms 
+1849400 main late 10% worst 54ms stalls=1 recomposed: 
+1849853 carousel fps=27.0 tick mean 0.02ms worst 0.04ms 
+1850058 stall 59ms after 'rise end' +72602ms
+1850106 carousel fps=26.9 tick mean 0.05ms worst 0.11ms 
+1851299 map-rigi-kulm-kaltbad fps=27.0 tick mean 0.29ms worst 0.72ms 
+1851319 mark script BackToCarousel +73863ms
+1851324 mark sink start +73868ms
+1851399 carousel fps=27.0 tick mean 0.02ms worst 0.05ms 
+1851400 main late 10% worst 59ms stalls=1 recomposed: 
+1851856 carousel fps=27.0 tick mean 0.01ms worst 0.03ms 
+1852170 sample +170ms: HardwareRenderer.nPause:-2 < HardwareRenderer.pause:537 < ViewRootImpl.relayoutWindow:9950 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1852205 stall 205ms after 'sink start' +74749ms
+1852206 mark sink end +74750ms
+1852207 carousel fps=23.8 tick mean 0.10ms worst 0.89ms 
+1852557 mark stage rigi +75101ms
+1853082 stall 84ms after 'stage rigi' +75626ms
+1853335 map-rigi-kulm-kaltbad fps=25.0 tick mean 0.95ms worst 3.25ms 
+1853403 main late 18% worst 205ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1853438 carousel fps=25.5 tick mean 0.01ms worst 0.03ms 
+1853897 carousel fps=25.5 tick mean 0.01ms worst 0.02ms 
+1854241 carousel fps=30.5 tick mean 0.04ms worst 0.17ms 
+1854320 mark script BringToFront(index=4) +76863ms
+1855060 stall 59ms after 'script BringToFront(index=4)' +77604ms
+1855368 map-rigi-kulm-kaltbad fps=26.6 tick mean 0.26ms worst 0.91ms 
+1855403 main late 9% worst 59ms stalls=1 recomposed: screen=1 carousel=3
+1855411 mark stage saentis +77955ms
+1855470 carousel fps=26.6 tick mean 0.02ms worst 0.05ms 
+1855821 mark script ExploreFront +78365ms
+1855926 carousel fps=26.6 tick mean 0.01ms worst 0.07ms 
+1856180 sample +178ms: NodeKindKt.calculateNodeKindSetFrom:224 < NodeKindKt.calculateNodeKindSetFromIncludingDelegates:433 < NodeChain.createAndInsertNodeAsChild:566 < NodeChain.updateFrom$ui:180 < LayoutNode.applyModifier:980 < LayoutNode.attach$ui:534 < LayoutNode.attach$ui:561 < LayoutNode.attach$ui:561 < LayoutNode.insertAt$ui:316 < UiApplier.insertBottomUp:29 < UiApplier.insertBottomUp:21 < Operation$PostInsertNodeFixup.execute:777 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < FixupList.executeAndFlushAllPendingFixups:54 < Operation$InsertSlotsWithFixups.execute:683 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90 < CompositionImpl.applyChangesInLocked:1120 < CompositionImpl.applyChanges:1160 < Recomposer.composeInitial$runtime:1299 < ComposerImpl$CompositionContextImpl.composeInitial$runtime:2993 < ComposerImpl$CompositionContextImpl.composeInitial$runtime:2993 < CompositionImpl.composeInitial:672 < CompositionImpl.setContent:639 < WrappedComposition$setContent$1.invoke:125 < WrappedComposition$setContent$1.invoke:116 < AndroidComposeView.setOnViewTreeOwnersAvailable:2204 < WrappedComposition.setContent:116 < WrappedComposition.onStateChanged:170 < LifecycleRegistry$ObserverWithState.dispatchEvent:316 < LifecycleRegistry.addObserver:193 < WrappedComposition$setContent$1.invoke:123 < WrappedComposition$setContent$1.invoke:116 < AndroidComposeView.onAttachedToWindow:2299 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754
+1856189 stall 187ms after 'script ExploreFront' +78733ms
+1856192 mark landscape saentis-tierwis building +78736ms
+1856193 mark landscape saentis-tierwis model +78737ms
+1856200 mark landscape saentis-tierwis heights +78744ms
+1856202 mark landscape saentis-tierwis pins +78746ms
+1856205 mark landscape saentis-tierwis ready +78749ms
+1856251 carousel fps=24.4 tick mean 0.19ms worst 0.98ms 
+1857104 stall 104ms after 'landscape saentis-tierwis ready' +79648ms
+1857111 mark landscape saentis-tierwis weather +79655ms
+1857171 mark landscape saentis-tierwis sky +79715ms
+1857173 mark landscape saentis-tierwis 2 story dots +79717ms
+1857182 stall 73ms after 'landscape saentis-tierwis 2 story dots' +79726ms
+1857404 mark rise start +79948ms
+1857408 main late 23% worst 187ms stalls=3 recomposed: screen=1 carousel=1 map=2
+1857507 carousel fps=22.6 tick mean 0.02ms worst 0.14ms 
+1857962 carousel fps=22.6 tick mean 0.01ms worst 0.05ms 
+1858040 prepared 23 meshes in 864ms
+1858116 stall 116ms after 'rise start' +80660ms
+1858270 carousel fps=24.8 tick mean 0.06ms worst 0.39ms 
+1859015 mark rise end +81559ms
+1859059 stall 61ms after 'rise end' +81603ms
+1859215 map-saentis-tierwis fps=28.4 tick mean 0.46ms worst 1.75ms 
+1859412 main late 13% worst 116ms stalls=2 recomposed: 
+1859518 carousel fps=26.9 tick mean 0.01ms worst 0.07ms 
+1859974 carousel fps=26.8 tick mean 0.01ms worst 0.03ms 
+1860068 stall 70ms after 'rise end' +82612ms
+1860272 carousel fps=27.0 tick mean 0.05ms worst 0.17ms 
+1861091 stall 94ms after 'rise end' +83635ms
+1861247 map-saentis-tierwis fps=26.6 tick mean 0.28ms worst 0.64ms 
+1861412 main late 13% worst 94ms stalls=2 recomposed: 
+1861550 carousel fps=26.6 tick mean 0.01ms worst 0.03ms 
+1862018 carousel fps=26.4 tick mean 0.01ms worst 0.02ms 
+1862078 stall 79ms after 'rise end' +84622ms
+1862300 carousel fps=25.2 tick mean 0.05ms worst 0.11ms 
+1863285 map-saentis-tierwis fps=25.5 tick mean 0.28ms worst 0.51ms 
+1863416 main late 9% worst 79ms stalls=1 recomposed: 
+1863587 carousel fps=25.5 tick mean 0.01ms worst 0.03ms 
+1864024 carousel fps=26.4 tick mean 0.01ms worst 0.03ms 
+1864317 carousel fps=27.3 tick mean 0.05ms worst 0.09ms 
+1865309 map-saentis-tierwis fps=27.2 tick mean 0.27ms worst 0.48ms 
+1865419 main late 5% worst 14ms stalls=0 recomposed: 
+1865615 carousel fps=27.1 tick mean 0.02ms worst 0.11ms 
+1866028 carousel fps=27.4 tick mean 0.01ms worst 0.05ms 
+1866361 carousel fps=26.9 tick mean 0.07ms worst 0.31ms 
+1867359 map-saentis-tierwis fps=26.8 tick mean 0.32ms worst 0.63ms 
+1867421 main late 5% worst 2ms stalls=0 recomposed: 
+1867661 carousel fps=26.9 tick mean 0.02ms worst 0.06ms 
+1867823 mark script BackToCarousel +90367ms
+1867824 mark sink start +90368ms
+1868172 stall 171ms after 'sink start' +90716ms
+1868173 carousel fps=24.2 tick mean 0.01ms worst 0.05ms 
+1868378 carousel fps=25.8 tick mean 0.10ms worst 0.46ms 
+1868524 mark stage saentis +91068ms
+1868531 mark sink end +91075ms
+1869074 stall 74ms after 'sink end' +91618ms
+1869384 map-saentis-tierwis fps=25.7 tick mean 0.43ms worst 1.33ms 
+1869425 main late 17% worst 171ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1869683 carousel fps=25.7 tick mean 0.01ms worst 0.03ms 
+1870190 carousel fps=30.8 tick mean 0.01ms worst 0.02ms 
+1870392 carousel fps=26.8 tick mean 0.06ms worst 0.26ms 
+1870823 mark script SelectCountry(country=China) +93367ms
+1871122 stall 124ms after 'script SelectCountry(country=China)' +93665ms
+1871122 mark country China +93666ms
+1871429 main late 13% worst 124ms stalls=1 recomposed: screen=1
+1871473 mark stage huangshan +94016ms
+1871631 mark country China shown +94175ms
+1871701 carousel fps=25.3 tick mean 0.02ms worst 0.04ms 
+1872069 stall 68ms after 'country China shown' +94613ms
+1872071 mark carousel huangshan first frame shown +94615ms
+1872071 mark landscape huangshan-front-mountain building +94615ms
+1872224 carousel fps=25.6 tick mean 0.01ms worst 0.07ms 
+1872425 carousel fps=25.6 tick mean 0.11ms worst 0.55ms 
+1873043 mark landscape huangshan-front-mountain model +95587ms
+1873059 mark landscape huangshan-front-mountain heights +95603ms
+1873063 mark landscape huangshan-front-mountain pins +95607ms
+1873065 mark landscape huangshan-front-mountain ready +95609ms
+1873429 main late 9% worst 68ms stalls=1 recomposed: carousel=3 map=1
+1873705 carousel fps=27.0 tick mean 0.03ms worst 0.41ms 
+1873823 mark script BringToFront(index=0) +96367ms
+1874074 stall 74ms after 'script BringToFront(index=0)' +96618ms
+1874081 mark landscape huangshan-front-mountain weather +96625ms
+1874094 mark landscape huangshan-front-mountain sky +96638ms
+1874102 mark landscape huangshan-front-mountain 13 story dots +96646ms
+1874106 mark sink start +96650ms
+1874106 mark sink end +96650ms
+1874225 carousel fps=25.0 tick mean 0.01ms worst 0.03ms 
+1874427 carousel fps=25.0 tick mean 0.03ms worst 0.08ms 
+1875038 prepared 23 meshes in 934ms
+1875052 stall 54ms after 'sink end' +97596ms
+1875324 mark script ExploreFront +97868ms
+1875331 mark rise start +97875ms
+1875430 main late 12% worst 74ms stalls=2 recomposed: map=1
+1875713 carousel fps=25.4 tick mean 0.09ms worst 1.83ms 
+1876125 stall 127ms after 'rise start' +98669ms
+1876126 map-huangshan-front-mountain fps=25.2 tick mean 0.38ms worst 1.10ms 
+1876250 carousel fps=25.7 tick mean 0.01ms worst 0.03ms 
+1876456 carousel fps=25.6 tick mean 0.02ms worst 0.05ms 
+1876945 mark rise end +99489ms
+1877125 stall 125ms after 'rise end' +99669ms
+1877433 main late 16% worst 127ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1877744 carousel fps=25.1 tick mean 0.04ms worst 0.58ms 
+1878124 stall 126ms after 'rise end' +100668ms
+1878138 map-huangshan-front-mountain fps=25.9 tick mean 0.57ms worst 2.28ms 
+1878282 carousel fps=26.1 tick mean 0.01ms worst 0.05ms 
+1878486 carousel fps=26.1 tick mean 0.02ms worst 0.04ms 
+1879147 stall 149ms after 'rise end' +101691ms
+1879433 main late 18% worst 149ms stalls=2 recomposed: 
+1879765 carousel fps=25.7 tick mean 0.02ms worst 0.09ms 
+1880148 map-huangshan-front-mountain fps=29.3 tick mean 0.33ms worst 1.02ms 
+1880300 carousel fps=26.3 tick mean 0.01ms worst 0.06ms 
+1880501 carousel fps=26.3 tick mean 0.02ms worst 0.06ms 
+1881435 main late 9% worst 43ms stalls=0 recomposed: 
+1881803 carousel fps=27.0 tick mean 0.02ms worst 0.08ms 
+1882195 map-huangshan-front-mountain fps=26.9 tick mean 0.25ms worst 0.64ms 
+1882347 carousel fps=26.9 tick mean 0.01ms worst 0.03ms 
+1882550 carousel fps=26.8 tick mean 0.04ms worst 0.31ms 
+1883439 main late 8% worst 43ms stalls=0 recomposed: 
+1883850 carousel fps=26.9 tick mean 0.03ms worst 0.12ms 
+1884211 map-huangshan-front-mountain fps=26.3 tick mean 0.36ms worst 1.64ms 
+1884357 carousel fps=26.4 tick mean 0.02ms worst 0.11ms 
+1884562 carousel fps=26.3 tick mean 0.06ms worst 1.19ms 
+1885278 stall 90ms after 'rise end' +107821ms
+1885439 main late 12% worst 90ms stalls=1 recomposed: 
+1885900 carousel fps=24.4 tick mean 0.04ms worst 0.12ms 
+1886213 map-huangshan-front-mountain fps=24.5 tick mean 0.69ms worst 7.88ms 
+1886363 carousel fps=24.9 tick mean 0.02ms worst 0.21ms 
+1886567 carousel fps=24.9 tick mean 0.07ms worst 1.52ms 
+1887325 mark script BackToCarousel +109869ms
+1887329 mark sink start +109873ms
+1887440 main late 6% worst 8ms stalls=0 recomposed: 
+1887911 carousel fps=26.9 tick mean 0.08ms worst 0.76ms 
+1888185 sample +182ms: SpannableStringInternal.length:168 < StaticLayoutParams.<init>:144 < StaticLayoutFactory.create:78 < TextLayout.<init>:264 < TextLayout.<init>:121 < AndroidParagraph.constructTextLayout:604 < AndroidParagraph.constructTextLayout$default:593 < AndroidParagraph.<init>:181 < AndroidParagraph.<init>:0 < AndroidParagraph_androidKt.ActualParagraph-4FmOz70:100 < ParagraphKt.Paragraph-czeN-Hc:653 < ParagraphLayoutCache.layoutText-K40F9xA$foundation:299 < ParagraphLayoutCache.layoutWithConstraints-K40F9xA:186 < TextStringSimpleNode.measure-3p2s80s:357 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < RowColumnMeasurePolicyKt.measure:126 < RowColumnMeasurePolicyKt.measure$default:77 < ColumnMeasurePolicy.measure-3p2s80s:211 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < InnerNodeCoordinator.measure:173 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < BoxMeasurePolicy.measure-3p2s80s:145 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < PaddingValuesModifier.measure-3p2s80s:470 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < SpatialGraphicsModifierNode.measure-3p2s80s:87
+1888231 stall 230ms after 'sink start' +110775ms
+1888231 mark sink end +110775ms
+1888232 map-huangshan-front-mountain fps=21.3 tick mean 0.50ms worst 3.76ms 
+1888385 carousel fps=25.2 tick mean 0.02ms worst 0.14ms 
+1888584 mark stage huangshan +111128ms
+1888587 carousel fps=25.2 tick mean 0.03ms worst 0.09ms 
+1889445 main late 17% worst 230ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1889949 carousel fps=25.0 tick mean 0.03ms worst 0.29ms 
+1890234 map-huangshan-front-mountain fps=30.0 tick mean 0.59ms worst 2.34ms 
+1890326 mark script BringToFront(index=1) +112870ms
+1890392 carousel fps=26.9 tick mean 0.01ms worst 0.04ms 
+1890593 carousel fps=26.9 tick mean 0.03ms worst 0.05ms 
+1891397 mark stage taishan +113941ms
+1891448 main late 8% worst 42ms stalls=0 recomposed: screen=1 carousel=3
+1891826 mark script ExploreFront +114370ms
+1891965 carousel fps=26.8 tick mean 0.22ms worst 4.49ms 
+1892192 sample +191ms: Float.intBitsToFloat:-2 < RectKt.Rect-tz77jQw:291 < SizeKt.toRect-uvyYCjk:181 < RectangleShapeKt$RectangleShape$1.createOutline-Pq9zytI:30 < RectangleShapeKt$RectangleShape$1.createOutline-Pq9zytI:28 < ReusableGraphicsLayerScope.updateOutline$ui:498 < NodeCoordinator$updateLayerParameters$1.invoke:739 < NodeCoordinator$updateLayerParameters$1.invoke:724 < SnapshotStateObserver.observeReads:699 < NodeCoordinator.updateLayerParameters:2232 < NodeCoordinator.updateLayerParameters$default:708 < NodeCoordinator.updateLayerBlock:683 < NodeCoordinator.updateLayerBlock$default:658 < NodeCoordinator.placeSelf-MLgxB_4:536 < NodeCoordinator.placeAt-f8xVGno:487 < InnerNodeCoordinator.placeAt-f8xVGno:196 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeWithLayer-aW-9-wM:734 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:345 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:330 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.placeOuterCoordinator-MLgxB_4:1125 < MeasurePassDelegate.placeSelf-MLgxB_4:673 < MeasurePassDelegate.placeAt-f8xVGno:598 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeRelativeWithLayer:718 < Placeable$PlacementScope.placeRelativeWithLayer$default:333 < RootMeasurePolicy$measure$2.invoke:42 < RootMeasurePolicy$measure$2.invoke:38 < LookaheadCapablePlaceable$layout$1.placeChildren:232 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < MeasurePassDelegate$layoutChildrenBlock$1.invoke:190 < MeasurePassDelegate$layoutChildrenBlock$1.invoke:183 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.layoutChildren:989 < MeasurePassDelegate.onNodePlaced$ui:410 < InnerNodeCoordinator.onAfterPlaceAt:208 < InnerNodeCoordinator.placeAt-f8xVGno:197 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.place:693
+1892194 stall 194ms after 'script ExploreFront' +114738ms
+1892197 mark landscape taishan-red-gate building +114741ms
+1892198 mark landscape taishan-red-gate model +114742ms
+1892210 mark landscape taishan-red-gate heights +114754ms
+1892213 mark landscape taishan-red-gate pins +114757ms
+1892215 mark landscape taishan-red-gate ready +114759ms
+1892396 carousel fps=25.4 tick mean 0.01ms worst 0.06ms 
+1892598 carousel fps=25.4 tick mean 0.03ms worst 0.09ms 
+1893114 stall 117ms after 'landscape taishan-red-gate ready' +115658ms
+1893122 mark landscape taishan-red-gate weather +115666ms
+1893134 mark landscape taishan-red-gate sky +115678ms
+1893142 mark landscape taishan-red-gate 16 story dots +115686ms
+1893415 mark rise start +115959ms
+1893450 main late 21% worst 194ms stalls=2 recomposed: screen=1 carousel=1 map=2
+1893983 carousel fps=23.8 tick mean 0.06ms worst 0.44ms 
+1894043 prepared 23 meshes in 899ms
+1894112 stall 112ms after 'rise start' +116656ms
+1894424 carousel fps=25.2 tick mean 0.01ms worst 0.04ms 
+1894629 carousel fps=25.1 tick mean 0.02ms worst 0.07ms 
+1895017 mark rise end +117561ms
+1895052 stall 52ms after 'rise end' +117596ms
+1895149 map-taishan-red-gate fps=29.4 tick mean 0.54ms worst 2.00ms 
+1895451 main late 12% worst 112ms stalls=2 recomposed: 
+1896036 carousel fps=26.8 tick mean 0.02ms worst 0.04ms 
+1896049 stall 52ms after 'rise end' +118593ms
+1896455 carousel fps=27.1 tick mean 0.01ms worst 0.02ms 
+1896658 carousel fps=27.1 tick mean 0.02ms worst 0.06ms 
+1897189 map-taishan-red-gate fps=27.4 tick mean 0.29ms worst 0.46ms 
+1897451 main late 8% worst 52ms stalls=1 recomposed: 
+1898069 stall 68ms after 'rise end' +120613ms
+1898070 carousel fps=27.0 tick mean 0.02ms worst 0.09ms 
+1898477 carousel fps=27.2 tick mean 0.01ms worst 0.03ms 
+1898678 carousel fps=27.2 tick mean 0.04ms worst 0.15ms 
+1899092 stall 95ms after 'rise end' +121636ms
+1899212 map-taishan-red-gate fps=25.2 tick mean 0.27ms worst 0.59ms 
+1899454 main late 12% worst 95ms stalls=2 recomposed: 
+1900050 stall 52ms after 'rise end' +122594ms
+1900073 carousel fps=27.0 tick mean 0.02ms worst 0.07ms 
+1900512 carousel fps=25.5 tick mean 0.01ms worst 0.03ms 
+1900715 carousel fps=25.5 tick mean 0.03ms worst 0.07ms 
+1901111 stall 110ms after 'rise end' +123655ms
+1901219 map-taishan-red-gate fps=26.4 tick mean 0.27ms worst 0.66ms 
+1901454 main late 13% worst 110ms stalls=2 recomposed: 
+1902051 stall 53ms after 'rise end' +124595ms
+1902077 carousel fps=26.5 tick mean 0.02ms worst 0.07ms 
+1902518 carousel fps=26.4 tick mean 0.02ms worst 0.12ms 
+1902717 carousel fps=26.5 tick mean 0.04ms worst 0.26ms 
+1903253 map-taishan-red-gate fps=27.0 tick mean 0.28ms worst 0.67ms 
+1903458 main late 10% worst 53ms stalls=1 recomposed: 
+1903829 mark script BackToCarousel +126373ms
+1903838 mark sink start +126382ms
+1904140 stall 141ms after 'sink start' +126684ms
+1904141 carousel fps=24.7 tick mean 0.04ms worst 0.42ms 
+1904493 mark stage taishan +127036ms
+1904549 carousel fps=26.1 tick mean 0.01ms worst 0.04ms 
+1904551 mark sink end +127095ms
+1904751 carousel fps=26.1 tick mean 0.04ms worst 0.07ms 
+1905160 stall 160ms after 'sink end' +127704ms
+1905258 map-taishan-red-gate fps=24.9 tick mean 0.62ms worst 2.23ms 
+1905462 main late 20% worst 160ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1906062 stall 64ms after 'sink end' +128605ms
+1906143 carousel fps=29.5 tick mean 0.08ms worst 0.50ms 
+1906570 carousel fps=26.2 tick mean 0.01ms worst 0.03ms 
+1906771 carousel fps=26.2 tick mean 0.04ms worst 0.10ms 
+1906831 mark script BringToFront(index=2) +129374ms
+1907136 stall 136ms after 'script BringToFront(index=2)' +129680ms
+1907295 map-taishan-red-gate fps=27.0 tick mean 0.73ms worst 2.15ms 
+1907463 main late 14% worst 136ms stalls=2 recomposed: screen=1 carousel=3
+1907486 mark stage huashan +130030ms
+1908080 stall 79ms after 'stage huashan' +130624ms
+1908082 mark landscape huashan-north-to-west-peak building +130626ms
+1908083 mark landscape huashan-north-to-west-peak model +130627ms
+1908091 mark landscape huashan-north-to-west-peak heights +130635ms
+1908094 mark landscape huashan-north-to-west-peak pins +130638ms
+1908096 mark landscape huashan-north-to-west-peak ready +130640ms
+1908144 carousel fps=26.0 tick mean 0.13ms worst 0.64ms 
+1908331 mark script ExploreFront +130875ms
+1908583 carousel fps=26.3 tick mean 0.01ms worst 0.03ms 
+1908784 carousel fps=26.3 tick mean 0.03ms worst 0.07ms 
+1909170 stall 172ms after 'script ExploreFront' +131714ms
+1909174 mark landscape huashan-north-to-west-peak weather +131718ms
+1909189 mark landscape huashan-north-to-west-peak sky +131733ms
+1909191 mark landscape huashan-north-to-west-peak 4 story dots +131735ms
+1909296 mark rise start +131840ms
+1909467 main late 18% worst 172ms stalls=2 recomposed: map=2 screen=1 carousel=1
+1910069 prepared 23 meshes in 876ms
+1910128 stall 128ms after 'rise start' +132672ms
+1910153 carousel fps=22.4 tick mean 0.10ms worst 1.14ms 
+1910594 carousel fps=23.9 tick mean 0.01ms worst 0.02ms 
+1910798 carousel fps=23.8 tick mean 0.02ms worst 0.07ms 
+1910907 mark rise end +133451ms
+1911079 stall 80ms after 'rise end' +133623ms
+1911238 map-huashan-north-to-west-peak fps=27.9 tick mean 0.56ms worst 1.21ms 
+1911469 main late 15% worst 128ms stalls=2 recomposed: 
+1912066 stall 67ms after 'rise end' +134610ms
+1912160 carousel fps=28.9 tick mean 0.02ms worst 0.14ms 
+1912626 carousel fps=26.6 tick mean 0.01ms worst 0.03ms 
+1912827 carousel fps=26.6 tick mean 0.04ms worst 0.13ms 
+1913255 map-huashan-north-to-west-peak fps=26.8 tick mean 0.31ms worst 0.79ms 
+1913472 main late 10% worst 67ms stalls=1 recomposed: 
+1914054 stall 57ms after 'rise end' +136598ms
+1914209 carousel fps=27.3 tick mean 0.02ms worst 0.05ms 
+1914664 carousel fps=27.0 tick mean 0.01ms worst 0.05ms 
+1914866 carousel fps=27.0 tick mean 0.03ms worst 0.11ms 
+1915081 stall 83ms after 'rise end' +137625ms
+1915288 map-huashan-north-to-west-peak fps=27.0 tick mean 0.28ms worst 0.64ms 
+1915472 main late 11% worst 83ms stalls=2 recomposed: 
+1916087 stall 90ms after 'rise end' +138631ms
+1916259 carousel fps=25.8 tick mean 0.02ms worst 0.05ms 
+1916666 carousel fps=26.0 tick mean 0.01ms worst 0.05ms 
+1916869 carousel fps=26.0 tick mean 0.04ms worst 0.08ms 
+1917051 stall 51ms after 'rise end' +139595ms
+1917313 map-huashan-north-to-west-peak fps=25.2 tick mean 0.25ms worst 0.44ms 
+1917474 main late 12% worst 90ms stalls=2 recomposed: 
+1918278 carousel fps=27.2 tick mean 0.02ms worst 0.05ms 
+1918685 carousel fps=27.2 tick mean 0.01ms worst 0.04ms 
+1918889 carousel fps=27.2 tick mean 0.03ms worst 0.07ms 
+1919329 map-huashan-north-to-west-peak fps=26.8 tick mean 0.30ms worst 1.07ms 
+1919475 main late 7% worst 24ms stalls=0 recomposed: 
+1920315 carousel fps=27.0 tick mean 0.02ms worst 0.08ms 
+1920332 mark script BackToCarousel +142876ms
+1920340 mark sink start +142883ms
+1920720 carousel fps=27.0 tick mean 0.01ms worst 0.05ms 
+1920920 carousel fps=27.1 tick mean 0.03ms worst 0.06ms 
+1921161 sample +158ms: ViewGroup.getAndVerifyPreorderedIndex:2157 < ViewGroup.dispatchDraw:4550 < View.updateDisplayListIfDirty:23980 < View.draw:24885 < ViewGroup.drawChild:4797 < ViewGroup.dispatchDraw:4553 < View.draw:25157 < DecorView.draw:797 < View.updateDisplayListIfDirty:23989 < ThreadedRenderer.updateViewTreeDisplayList:713 < ThreadedRenderer.updateRootDisplayList:719 < ThreadedRenderer.draw:817 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1921164 mark sink end +143708ms
+1921166 stall 165ms after 'sink end' +143710ms
+1921372 map-huashan-north-to-west-peak fps=25.9 tick mean 0.42ms worst 2.43ms 
+1921484 main late 14% worst 165ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1921516 mark stage huashan +144060ms
+1922095 stall 95ms after 'stage huashan' +144639ms
+1922317 carousel fps=24.5 tick mean 0.08ms worst 0.84ms 
+1922722 carousel fps=24.5 tick mean 0.05ms worst 2.08ms 
+1922923 carousel fps=24.5 tick mean 0.03ms worst 0.11ms 
+1923333 mark script BringToFront(index=3) +145877ms
+1923400 map-huashan-north-to-west-peak fps=25.6 tick mean 0.57ms worst 2.44ms 
+1923486 main late 11% worst 95ms stalls=1 recomposed: 
+1924053 stall 51ms after 'script BringToFront(index=3)' +146597ms
+1924360 carousel fps=26.9 tick mean 0.08ms worst 0.41ms 
+1924404 mark stage emeishan +146948ms
+1924765 carousel fps=26.9 tick mean 0.01ms worst 0.03ms 
+1924835 mark script ExploreFront +147378ms
+1924967 carousel fps=26.9 tick mean 0.03ms worst 0.12ms 
+1925152 stall 152ms after 'script ExploreFront' +147696ms
+1925154 mark landscape emeishan-golden-summit building +147698ms
+1925487 main late 15% worst 152ms stalls=2 recomposed: screen=2 carousel=4 map=1
+1926095 stall 97ms after 'landscape emeishan-golden-summit building' +148639ms
+1926097 mark landscape emeishan-golden-summit model +148641ms
+1926105 mark landscape emeishan-golden-summit heights +148649ms
+1926108 mark landscape emeishan-golden-summit pins +148652ms
+1926110 mark landscape emeishan-golden-summit ready +148654ms
+1926403 carousel fps=25.9 tick mean 0.11ms worst 0.76ms 
+1926807 carousel fps=25.9 tick mean 0.01ms worst 0.03ms 
+1927020 carousel fps=25.8 tick mean 0.03ms worst 0.09ms 
+1927100 stall 99ms after 'landscape emeishan-golden-summit ready' +149644ms
+1927109 mark landscape emeishan-golden-summit weather +149653ms
+1927132 mark landscape emeishan-golden-summit sky +149676ms
+1927134 mark landscape emeishan-golden-summit 1 story dots +149678ms
+1927310 mark rise start +149854ms
+1927490 main late 15% worst 99ms stalls=2 recomposed: map=1
+1928036 prepared 23 meshes in 899ms
+1928064 stall 63ms after 'rise start' +150608ms
+1928420 carousel fps=25.3 tick mean 0.02ms worst 0.04ms 
+1928824 carousel fps=25.3 tick mean 0.01ms worst 0.03ms 
+1928921 mark rise end +151465ms
+1929026 carousel fps=25.4 tick mean 0.02ms worst 0.06ms 
+1929143 map-emeishan-golden-summit fps=29.9 tick mean 0.47ms worst 2.82ms 
+1929494 main late 9% worst 63ms stalls=1 recomposed: 
+1930058 stall 59ms after 'rise end' +152602ms
+1930467 carousel fps=26.9 tick mean 0.02ms worst 0.04ms 
+1930874 carousel fps=26.8 tick mean 0.01ms worst 0.03ms 
+1931036 carousel fps=26.9 tick mean 0.02ms worst 0.05ms 
+1931082 stall 82ms after 'rise end' +153626ms
+1931154 map-emeishan-golden-summit fps=25.4 tick mean 0.30ms worst 0.69ms 
+1931493 main late 11% worst 82ms stalls=2 recomposed: 
+1932077 stall 75ms after 'rise end' +154620ms
+1932500 carousel fps=25.1 tick mean 0.02ms worst 0.10ms 
+1932903 carousel fps=25.1 tick mean 0.01ms worst 0.07ms 
+1933045 carousel fps=25.4 tick mean 0.03ms worst 0.07ms 
+1933200 map-emeishan-golden-summit fps=26.4 tick mean 0.29ms worst 0.70ms 
+1933495 main late 10% worst 75ms stalls=1 recomposed: 
+1934545 carousel fps=26.9 tick mean 0.02ms worst 0.06ms 
+1934950 carousel fps=26.9 tick mean 0.01ms worst 0.03ms 
+1935054 carousel fps=27.9 tick mean 0.03ms worst 0.06ms 
+1935237 map-emeishan-golden-summit fps=27.0 tick mean 0.26ms worst 0.43ms 
+1935499 main late 7% worst 41ms stalls=0 recomposed: 
+1936577 carousel fps=27.1 tick mean 0.02ms worst 0.04ms 
+1936836 mark script BackToCarousel +159380ms
+1936847 mark sink start +159391ms
+1936981 carousel fps=27.1 tick mean 0.01ms worst 0.02ms 
+1937186 carousel fps=24.4 tick mean 0.03ms worst 0.06ms 
+1937189 stall 188ms after 'sink start' +159733ms
+1937247 map-emeishan-golden-summit fps=24.4 tick mean 0.33ms worst 1.03ms 
+1937500 main late 15% worst 188ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1937539 mark stage emeishan +160083ms
+1937550 mark sink end +160094ms
+1938081 stall 82ms after 'sink end' +160625ms
+1938587 carousel fps=25.9 tick mean 0.10ms worst 0.77ms 
+1938990 carousel fps=25.9 tick mean 0.01ms worst 0.05ms 
+1939192 carousel fps=30.9 tick mean 0.03ms worst 0.07ms 
+1939297 map-emeishan-golden-summit fps=28.3 tick mean 0.49ms worst 2.41ms 
+1939500 main late 10% worst 82ms stalls=1 recomposed: 
+1939838 mark script BringToFront(index=4) +162382ms
+1940054 stall 56ms after 'script BringToFront(index=4)' +162598ms
+1940405 mark stage yulong-xueshan +162949ms
+1940616 carousel fps=26.6 tick mean 0.12ms worst 1.68ms 
+1941058 stall 61ms after 'stage yulong-xueshan' +163602ms
+1941060 carousel fps=26.1 tick mean 0.01ms worst 0.04ms 
+1941061 mark landscape yulong-xueshan-spruce-meadow building +163605ms
+1941061 mark landscape yulong-xueshan-spruce-meadow model +163605ms
+1941070 mark landscape yulong-xueshan-spruce-meadow heights +163614ms
+1941073 mark landscape yulong-xueshan-spruce-meadow pins +163617ms
+1941075 mark landscape yulong-xueshan-spruce-meadow ready +163619ms
+1941219 carousel fps=26.6 tick mean 0.03ms worst 0.17ms 
+1941338 mark script ExploreFront +163882ms
+1941500 main late 10% worst 61ms stalls=2 recomposed: screen=1 carousel=3 map=1
+1942131 stall 133ms after 'script ExploreFront' +164675ms
+1942138 mark landscape yulong-xueshan-spruce-meadow weather +164682ms
+1942150 mark landscape yulong-xueshan-spruce-meadow sky +164694ms
+1942154 mark landscape yulong-xueshan-spruce-meadow 9 story dots +164698ms
+1942276 mark rise start +164820ms
+1942662 carousel fps=24.4 tick mean 0.13ms worst 0.64ms 
+1943058 prepared 23 meshes in 902ms
+1943117 stall 116ms after 'rise start' +165661ms
+1943120 carousel fps=24.3 tick mean 0.01ms worst 0.03ms 
+1943270 carousel fps=23.9 tick mean 0.02ms worst 0.07ms 
+1943503 main late 17% worst 133ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1943882 mark rise end +166426ms
+1944098 stall 97ms after 'rise end' +166642ms
+1944159 map-yulong-xueshan-spruce-meadow fps=26.5 tick mean 0.56ms worst 1.29ms 
+1944708 carousel fps=25.9 tick mean 0.02ms worst 0.06ms 
+1945085 stall 87ms after 'rise end' +167629ms
+1945132 carousel fps=27.8 tick mean 0.01ms worst 0.04ms 
+1945291 carousel fps=26.2 tick mean 0.03ms worst 0.06ms 
+1945502 main late 14% worst 97ms stalls=2 recomposed: 
+1946054 stall 55ms after 'rise end' +168598ms
+1946209 map-yulong-xueshan-spruce-meadow fps=27.8 tick mean 0.27ms worst 1.38ms 
+1946716 carousel fps=26.4 tick mean 0.02ms worst 0.05ms 
+1947069 stall 69ms after 'rise end' +169613ms
+1947139 carousel fps=27.4 tick mean 0.01ms worst 0.02ms 
+1947324 carousel fps=26.6 tick mean 0.03ms worst 0.08ms 
+1947504 main late 11% worst 69ms stalls=2 recomposed: 
+1948238 map-yulong-xueshan-spruce-meadow fps=26.6 tick mean 0.25ms worst 0.46ms 
+1948743 carousel fps=26.6 tick mean 0.02ms worst 0.03ms 
+1949139 carousel fps=27.5 tick mean 0.01ms worst 0.02ms 
+1949354 carousel fps=26.6 tick mean 0.03ms worst 0.07ms 
+1949504 main late 8% worst 46ms stalls=0 recomposed: 
+1950240 map-yulong-xueshan-spruce-meadow fps=27.0 tick mean 0.27ms worst 0.52ms 
+1950746 carousel fps=27.0 tick mean 0.02ms worst 0.06ms 
+1951171 carousel fps=27.6 tick mean 0.01ms worst 0.05ms 
+1951373 carousel fps=27.2 tick mean 0.03ms worst 0.06ms 
+1951506 main late 6% worst 33ms stalls=0 recomposed: 
+1952253 map-yulong-xueshan-spruce-meadow fps=27.3 tick mean 0.27ms worst 0.61ms 
+1952758 carousel fps=27.3 tick mean 0.02ms worst 0.06ms 
+1953203 carousel fps=27.1 tick mean 0.01ms worst 0.03ms 
+1953340 mark script BackToCarousel +175884ms
+1953345 mark sink start +175889ms
+1953405 carousel fps=27.1 tick mean 0.03ms worst 0.06ms 
+1953506 main late 5% worst 2ms stalls=0 recomposed: 
+1954145 stall 146ms after 'sink start' +176688ms
+1954145 mark sink end +176689ms
+1954302 map-yulong-xueshan-spruce-meadow fps=25.9 tick mean 0.43ms worst 2.02ms 
+1954497 mark stage yulong-xueshan +177041ms
+1954803 carousel fps=25.9 tick mean 0.08ms worst 0.80ms 
+1955242 carousel fps=26.0 tick mean 0.01ms worst 0.09ms 
+1955444 carousel fps=26.0 tick mean 0.03ms worst 0.07ms 
+1955509 main late 13% worst 146ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1956084 stall 84ms after 'stage yulong-xueshan' +178628ms
+1956307 map-yulong-xueshan-spruce-meadow fps=25.4 tick mean 0.35ms worst 1.07ms 
+1956341 mark script SelectCountry(country=Japan) +178885ms
+1956814 carousel fps=25.4 tick mean 0.03ms worst 0.14ms 
+1957148 stall 151ms after 'script SelectCountry(country=Japan)' +179692ms
+1957149 mark country Japan +179693ms
+1957271 carousel fps=23.7 tick mean 0.01ms worst 0.02ms 
+1957471 carousel fps=23.7 tick mean 0.03ms worst 0.07ms 
+1957500 mark stage fuji +180044ms
+1957509 main late 16% worst 151ms stalls=2 recomposed: screen=1
+1957659 mark country Japan shown +180203ms
+1958088 stall 90ms after 'country Japan shown' +180632ms
+1958090 mark carousel fuji first frame shown +180634ms
+1958090 mark landscape fuji-yoshida-trail building +180634ms
+1958847 carousel fps=25.6 tick mean 0.09ms worst 0.79ms 
+1959088 stall 88ms after 'landscape fuji-yoshida-trail building' +181632ms
+1959090 mark landscape fuji-yoshida-trail model +181634ms
+1959098 mark landscape fuji-yoshida-trail heights +181642ms
+1959102 mark landscape fuji-yoshida-trail pins +181646ms
+1959106 mark landscape fuji-yoshida-trail ready +181650ms
+1959291 carousel fps=26.2 tick mean 0.03ms worst 0.44ms 
+1959342 mark script BringToFront(index=0) +181886ms
+1959493 carousel fps=26.2 tick mean 0.03ms worst 0.15ms 
+1959513 main late 12% worst 90ms stalls=2 recomposed: carousel=3 map=1
+1960080 stall 81ms after 'script BringToFront(index=0)' +182624ms
+1960088 mark landscape fuji-yoshida-trail weather +182632ms
+1960102 mark landscape fuji-yoshida-trail sky +182646ms
+1960117 mark landscape fuji-yoshida-trail 31 story dots +182661ms
+1960119 mark sink start +182663ms
+1960119 mark sink end +182663ms
+1960843 mark script ExploreFront +183387ms
+1960850 carousel fps=24.0 tick mean 0.01ms worst 0.04ms 
+1960857 mark rise start +183401ms
+1961053 prepared 23 meshes in 935ms
+1961153 stall 155ms after 'rise start' +183697ms
+1961338 carousel fps=23.0 tick mean 0.09ms worst 1.83ms 
+1961496 carousel fps=23.0 tick mean 0.03ms worst 0.43ms 
+1961513 main late 20% worst 155ms stalls=2 recomposed: map=2 screen=1 carousel=1
+1962119 stall 119ms after 'rise start' +184663ms
+1962133 map-fuji-yoshida-trail fps=24.0 tick mean 0.78ms worst 4.17ms 
+1962462 mark rise end +185006ms
+1962888 carousel fps=24.5 tick mean 0.01ms worst 0.03ms 
+1963091 stall 94ms after 'rise end' +185635ms
+1963348 carousel fps=26.4 tick mean 0.01ms worst 0.03ms 
+1963500 carousel fps=26.4 tick mean 0.01ms worst 0.03ms 
+1963514 main late 15% worst 119ms stalls=2 recomposed: 
+1964114 stall 116ms after 'rise end' +186658ms
+1964139 map-fuji-yoshida-trail fps=26.9 tick mean 0.33ms worst 0.80ms 
+1964932 carousel fps=26.4 tick mean 0.01ms worst 0.02ms 
+1965350 carousel fps=27.0 tick mean 0.01ms worst 0.05ms 
+1965501 carousel fps=27.0 tick mean 0.01ms worst 0.03ms 
+1965517 main late 11% worst 116ms stalls=1 recomposed: 
+1966094 stall 97ms after 'rise end' +188638ms
+1966143 map-fuji-yoshida-trail fps=27.4 tick mean 0.26ms worst 0.58ms 
+1966961 carousel fps=26.6 tick mean 0.01ms worst 0.03ms 
+1967158 stall 160ms after 'rise end' +189702ms
+1967369 carousel fps=25.3 tick mean 0.02ms worst 0.14ms 
+1967520 main late 18% worst 160ms stalls=2 recomposed: 
+1967539 carousel fps=25.0 tick mean 0.05ms worst 0.59ms 
+1968169 map-fuji-yoshida-trail fps=21.7 tick mean 0.43ms worst 2.30ms 
+1968172 stall 171ms after 'rise end' +190716ms
+1968978 carousel fps=23.8 tick mean 0.02ms worst 0.09ms 
+1969144 stall 146ms after 'rise end' +191688ms
+1969399 carousel fps=24.1 tick mean 0.02ms worst 0.08ms 
+1969519 main late 20% worst 171ms stalls=2 recomposed: 
+1969550 carousel fps=24.4 tick mean 0.03ms worst 0.09ms 
+1970053 stall 54ms after 'rise end' +192597ms
+1970207 map-fuji-yoshida-trail fps=29.9 tick mean 0.34ms worst 1.97ms 
+1971027 carousel fps=25.9 tick mean 0.01ms worst 0.03ms 
+1971436 carousel fps=27.0 tick mean 0.02ms worst 0.12ms 
+1971523 main late 9% worst 54ms stalls=1 recomposed: 
+1971587 carousel fps=27.0 tick mean 0.03ms worst 0.10ms 
+1972255 map-fuji-yoshida-trail fps=27.3 tick mean 0.32ms worst 0.67ms 
+1972844 mark script BackToCarousel +195388ms
+1972847 mark sink start +195391ms
+1973193 sample +192ms: SnapshotKt.access$getGlobalSnapshot$p:1 < TransparentObserverMutableSnapshot.getCurrentSnapshot:1705 < TransparentObserverMutableSnapshot.getSnapshotId:1716 < SnapshotStateObserver.observeReads:675 < NodeCoordinator.updateLayerParameters:2232 < NodeCoordinator.updateLayerParameters$default:708 < NodeCoordinator.updateLayerBlock:683 < NodeCoordinator.updateLayerBlock$default:658 < NodeCoordinator.placeSelf-MLgxB_4:536 < NodeCoordinator.placeAt-f8xVGno:487 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:275 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeWithLayer:731 < Placeable$PlacementScope.placeWithLayer$default:354 < BlockGraphicsLayerModifier$measure$1.invoke:729 < BlockGraphicsLayerModifier$measure$1.invoke:728 < LookaheadCapablePlaceable$layout$1.placeChildren:232 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < LayoutModifierNodeCoordinator.onAfterPlaceAt:303 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:276 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeRelative:680 < Placeable$PlacementScope.placeRelative$default:264 < FillNode.measure_3p2s80s$lambda$0:723 < FillNode.$r8$lambda$f-ln7Z4lUh6zx8SIanNdrANizCg:0 < FillNode$$ExternalSyntheticLambda0.invoke:0 < LookaheadCapablePlaceable$layout$1.placeChildren:232 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < LayoutModifierNodeCoordinator.onAfterPlaceAt:303 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:276 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.place-70tqf50:696 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:343 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:330 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.placeOuterCoordinator-MLgxB_4:1125 < MeasurePassDelegate.placeSelf-MLgxB_4:673 < MeasurePassDelegate.placeAt-f8xVGno:598 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.place:693
+1973203 carousel fps=25.3 tick mean 0.01ms worst 0.04ms 
+1973206 stall 206ms after 'sink start' +195750ms
+1973460 carousel fps=25.7 tick mean 0.06ms worst 0.65ms 
+1973523 main late 15% worst 206ms stalls=1 recomposed: screen=1 carousel=1 map=1
+1973548 mark sink end +196092ms
+1973555 mark stage fuji +196099ms
+1973612 carousel fps=25.7 tick mean 0.03ms worst 0.08ms 
+1974091 stall 92ms after 'stage fuji' +196635ms
+1974298 map-fuji-yoshida-trail fps=25.5 tick mean 0.42ms worst 3.26ms 
+1975083 stall 85ms after 'stage fuji' +197627ms
+1975204 carousel fps=29.5 tick mean 0.01ms worst 0.02ms 
+1975508 carousel fps=25.4 tick mean 0.05ms worst 0.41ms 
+1975523 main late 13% worst 92ms stalls=2 recomposed: 
+1975661 carousel fps=25.4 tick mean 0.04ms worst 0.16ms 
+1975846 mark script BringToFront(index=1) +198389ms
+1976216 sample +200ms: AbstractStringBuilder.putStringAt:1690 < AbstractStringBuilder.append:549 < StringBuilder.append:186 < NumberFormat.getPatternForStyleAndNumberingSystem:1535 < NumberFormatterImpl.macrosToMicroGenerator:267 < NumberFormatterImpl.preProcessUnsafe:120 < NumberFormatterImpl.formatStatic:67 < LocalizedNumberFormatter.formatImpl:159 < DecimalFormat.format:722 < DecimalFormat.format:871 < DecimalFormat.format:644 < Format.format:159 < FormattingKt.meters:41 < CarouselChromeKt.CarouselBar:100 < ExploreScreenKt.CarouselBarContent:236 < ExploreScreenKt.access$CarouselBarContent:1 < ExploreScreenKt$ExploreContent$4$10.invoke:205 < ExploreScreenKt$ExploreContent$4$10.invoke:203 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl$invoke$1.invoke:123 < ComposableLambdaImpl$invoke$1.invoke:123 < RecomposeScopeImpl.compose:201 < ComposerImpl.recomposeToGroupEnd:1690 < ComposerImpl.skipCurrentGroup:2026 < ComposerImpl.doCompose-aFTiNEg:2659 < ComposerImpl.recompose-aFTiNEg$runtime:2583 < CompositionImpl.recompose:1080 < Recomposer.performRecompose:1406 < Recomposer.access$performRecompose:159 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:638 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355
+1976288 stall 288ms after 'script BringToFront(index=1)' +198832ms
+1976303 map-fuji-yoshida-trail fps=20.5 tick mean 0.41ms worst 1.44ms 
+1976643 mark stage takao +199186ms
+1977264 sample +208ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1977369 sample +342ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1977472 sample +443ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1977620 sample +554ms: System.nativePullComponentUpdateEvents:-2 < System.pullComponentUpdateEvents:54 < System$Companion.beforeFrameUpdate$spatialsdk_core_core:265 < SpatialApp$initializeEngine$3.beforeFramecallback:5 < SpaceChoreographerImpl.beginSpatialFrame:177 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1977631 carousel fps=14.8 tick mean 0.03ms worst 0.23ms 
+1977638 carousel fps=14.1 tick mean 0.78ms worst 5.39ms 
+1977731 sample +699ms: GrowingArrayUtils.append:46 < ColorStateList.inflate:417 < ColorStateList.createFromXmlInner:303 < ResourcesImpl.loadComplexColorForCookie:1349 < ResourcesImpl.loadComplexColorFromName:1182 < ResourcesImpl.loadColorStateList:1261 < Resources.getColor:1099 < DecorView.<init>:311 < PhoneWindow.generateDecor:2521 < PhoneWindow.installDecor:2921 < PhoneWindow.setContentView:603 < PhoneWindow.setContentView:594 < ViewAttachment.setContentView:156 < AttachmentDisplayOwner.setContent:1 < AttachmentPanelLegacyDelegate.setContent:1 < AttachmentPanelLegacyDelegate.create:65 < AttachmentPanel.create:1 < ViewAttachments.a:88 < ViewAttachments.setAttachments$spatialsdk_core_core:354 < SpatialView.setAttachments:7 < SpatialViewKt.SpatialView$lambda$22:135 < SpatialViewKt.$r8$lambda$YyhtvM4QRVn1z_cNjYAIAVxyEdk:0 < SpatialViewKt$$ExternalSyntheticLambda10.invoke:0 < ViewFactoryHolder$updateBlock$1.invoke:361 < ViewFactoryHolder$updateBlock$1.invoke:361 < SnapshotStateObserver.observeReads:699 < AndroidViewHolder$runUpdate$1.invoke:884 < AndroidViewHolder$runUpdate$1.invoke:219 < AndroidViewHolder.onAttachedToWindow:314 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.addViewInner:5579 < ViewGroup.addView:5345 < ViewGroup.addView:5285 < ViewGroup.addView:5257 < AndroidComposeView.addAndroidView:1633 < AndroidViewHolder$layoutNode$1$3.invoke:455 < AndroidViewHolder$layoutNode$1$3.invoke:454 < LayoutNode.attach$ui:569 < LayoutNode.attach$ui:561
+1977834 sample +805ms: View.measure:28428 < AndroidViewHolder$layoutNode$1$5.measure:535 < InnerNodeCoordinator.measure-BRTryo0:143 < FillNode.measure-3p2s80s:721 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < BoxMeasurePolicy.measure-3p2s80s:145 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < FillNode.measure-3p2s80s:721 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < BoxMeasurePolicy.measure-3p2s80s:168 < BoxWithConstraintsKt.BoxWithConstraints$lambda$0$0:68 < BoxWithConstraintsKt.$r8$lambda$p9yh-8kbO_kwrsRP1ZyRK8puGy8:0 < BoxWithConstraintsKt$$ExternalSyntheticLambda0.invoke:0 < LayoutNodeSubcompositionsState$createMeasurePolicy$1.measure-3p2s80s:956 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < FillNode.measure-3p2s80s:721 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < SizeNode.measure-3p2s80s:865 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179
+1977859 stall 832ms after 'stage takao' +200403ms
+1977859 main late 55% worst 832ms stalls=2 recomposed: screen=1 carousel=3 map=1
+1977859 mark script ExploreFront +200403ms
+1977861 carousel fps=12.7 tick mean 0.12ms worst 0.84ms 
+1977864 mark landscape takao-trail-1 building +200408ms
+1978236 sample +238ms: HardwareRenderer.nPause:-2 < HardwareRenderer.pause:537 < ViewRootImpl.relayoutWindow:9950 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1978265 stall 268ms after 'landscape takao-trail-1 building' +200809ms
+1978268 mark landscape takao-trail-1 model +200812ms
+1978276 mark landscape takao-trail-1 heights +200820ms
+1978279 mark landscape takao-trail-1 pins +200823ms
+1978283 mark landscape takao-trail-1 ready +200827ms
+1979259 sample +248ms: HardwareRenderer.nDestroyHardwareResources:-2 < HardwareRenderer.clearContent:598 < ThreadedRenderer.destroyHardwareResources:513 < ViewRootImpl.destroyHardwareRenderer:10604 < ViewRootImpl.dispatchDetachedFromWindow:6881 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1979360 sample +362ms: HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:556 < ViewRootImpl.performDraw:5721 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1979421 stall 423ms after 'landscape takao-trail-1 ready' +201965ms
+1979440 mark landscape takao-trail-1 weather +201984ms
+1979518 mark landscape takao-trail-1 sky +202062ms
+1979553 mark landscape takao-trail-1 24 story dots +202097ms
+1979563 mark rise start +202107ms
+1979567 stall 141ms after 'rise start' +202111ms
+1979662 carousel fps=19.2 tick mean 0.02ms worst 0.05ms 
+1979662 carousel fps=19.3 tick mean 0.13ms worst 0.72ms 
+1979860 main late 45% worst 423ms stalls=3 recomposed: screen=1 carousel=1 map=2
+1979870 carousel fps=20.9 tick mean 0.05ms worst 0.39ms 
+1980176 sample +175ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1980277 sample +279ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1980344 prepared 23 meshes in 789ms
+1980382 sample +381ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.remove:1423 < ViewRootImpl.dispatchDetachedFromWindow:6900 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1980483 sample +485ms: HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:515 < ThreadedRenderer.draw:845 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1980523 stall 525ms after 'rise start' +203067ms
+1981075 stall 74ms after 'rise start' +203619ms
+1981175 mark rise end +203719ms
+1981642 map-takao-trail-1 fps=22.6 tick mean 0.85ms worst 8.77ms 
+1981695 carousel fps=22.1 tick mean 0.01ms worst 0.02ms 
+1981695 carousel fps=22.1 tick mean 0.02ms worst 0.22ms 
+1981860 main late 33% worst 525ms stalls=2 recomposed: 
+1981898 carousel fps=22.2 tick mean 0.02ms worst 0.08ms 
+1982061 stall 64ms after 'rise end' +204605ms
+1983064 stall 66ms after 'rise end' +205607ms
+1983683 map-takao-trail-1 fps=26.0 tick mean 0.42ms worst 2.42ms 
+1983734 carousel fps=26.0 tick mean 0.01ms worst 0.03ms 
+1983734 carousel fps=26.0 tick mean 0.02ms worst 0.09ms 
+1983860 main late 11% worst 66ms stalls=2 recomposed: 
+1983936 carousel fps=26.0 tick mean 0.02ms worst 0.05ms 
+1984088 stall 91ms after 'rise end' +206632ms
+1985129 stall 128ms after 'rise end' +207673ms
+1985694 map-takao-trail-1 fps=24.4 tick mean 0.33ms worst 1.12ms 
+1985740 carousel fps=24.4 tick mean 0.01ms worst 0.04ms 
+1985740 carousel fps=24.4 tick mean 0.02ms worst 0.15ms 
+1985864 main late 15% worst 128ms stalls=2 recomposed: 
+1985942 carousel fps=24.4 tick mean 0.03ms worst 0.06ms 
+1987733 map-takao-trail-1 fps=27.0 tick mean 0.30ms worst 0.64ms 
+1987783 carousel fps=26.9 tick mean 0.01ms worst 0.03ms 
+1987783 carousel fps=26.9 tick mean 0.02ms worst 0.03ms 
+1987868 main late 7% worst 34ms stalls=0 recomposed: 
+1987982 carousel fps=27.0 tick mean 0.02ms worst 0.06ms 
+1989763 map-takao-trail-1 fps=27.1 tick mean 0.30ms worst 0.63ms 
+1989813 carousel fps=27.1 tick mean 0.01ms worst 0.04ms 
+1989813 carousel fps=27.1 tick mean 0.02ms worst 0.06ms 
+1989860 mark script BackToCarousel +212404ms
+1989871 main late 4% worst 3ms stalls=0 recomposed: 
+1989872 mark sink start +212416ms
+1990203 stall 201ms after 'sink start' +212747ms
+1990204 carousel fps=24.8 tick mean 0.04ms worst 0.07ms 
+1990556 mark stage takao +213100ms
+1990579 mark sink end +213123ms
+1991093 stall 95ms after 'sink end' +213637ms
+1991765 map-takao-trail-1 fps=25.0 tick mean 0.59ms worst 1.56ms 
+1991816 carousel fps=25.5 tick mean 0.01ms worst 0.02ms 
+1991816 carousel fps=25.5 tick mean 0.09ms worst 0.54ms 
+1991872 main late 20% worst 201ms stalls=2 recomposed: screen=1 carousel=1 map=1
+1992086 stall 87ms after 'sink end' +214630ms
+1992205 carousel fps=29.5 tick mean 0.02ms worst 0.08ms 
+1992861 mark script BringToFront(index=2) +215405ms
+1993398 mark stage tateyama +215942ms
+1993766 map-takao-trail-1 fps=25.5 tick mean 0.61ms worst 3.01ms 
+1993859 carousel fps=25.5 tick mean 0.02ms worst 0.09ms 
+1993859 carousel fps=25.5 tick mean 0.12ms worst 0.57ms 
+1993877 main late 11% worst 87ms stalls=1 recomposed: screen=1 carousel=3
+1994071 stall 71ms after 'stage tateyama' +216615ms
+1994073 mark landscape tateyama-murodo-oyama building +216617ms
+1994074 mark landscape tateyama-murodo-oyama model +216617ms
+1994082 mark landscape tateyama-murodo-oyama heights +216626ms
+1994084 mark landscape tateyama-murodo-oyama pins +216628ms
+1994086 mark landscape tateyama-murodo-oyama ready +216630ms
+1994227 carousel fps=26.7 tick mean 0.03ms worst 0.07ms 
+1994362 mark script ExploreFront +216906ms
+1995216 sample +217ms: DepthSortedSet.isEmpty:105 < DepthSortedSetsForDifferentPasses.isEmpty:248 < DepthSortedSetsForDifferentPasses.isNotEmpty:263 < MeasureAndLayoutDelegate.measureOnly:432 < AndroidComposeView.onMeasure:1896 < View.measure:28485 < AbstractComposeView.internalOnMeasure$ui:314 < AbstractComposeView.onMeasure:301 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < LinearLayout.measureChildBeforeLayout:1608 < LinearLayout.measureVertical:878 < LinearLayout.onMeasure:721 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < DecorView.onMeasure:738 < View.measure:28485 < ViewRootImpl.performMeasure:5142 < ViewRootImpl.performTraversals:4270 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1995284 stall 286ms after 'script ExploreFront' +217828ms
+1995295 mark landscape tateyama-murodo-oyama weather +217839ms
+1995311 mark landscape tateyama-murodo-oyama sky +217855ms
+1995327 mark landscape tateyama-murodo-oyama 30 story dots +217871ms
+1995333 mark rise start +217877ms
+1995867 carousel fps=21.9 tick mean 0.01ms worst 0.05ms 
+1995867 carousel fps=21.9 tick mean 0.09ms worst 1.02ms 
+1995877 main late 23% worst 286ms stalls=2 recomposed: map=2 screen=1 carousel=1
+1996064 prepared 23 meshes in 735ms
+1996125 stall 127ms after 'rise start' +218669ms
+1996229 carousel fps=21.5 tick mean 0.03ms worst 0.09ms 
+1996949 mark rise end +219493ms
+1997085 stall 83ms after 'rise end' +219629ms
+1997346 map-tateyama-murodo-oyama fps=27.0 tick mean 0.76ms worst 4.16ms 
+1997879 main late 15% worst 127ms stalls=2 recomposed: 
+1997898 carousel fps=26.1 tick mean 0.02ms worst 0.05ms 
+1997898 carousel fps=26.1 tick mean 0.02ms worst 0.06ms 
+1998229 sample +221ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1998306 carousel fps=20.2 tick mean 0.03ms worst 0.11ms 
+1998331 sample +330ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1998342 stall 341ms after 'rise end' +220886ms
+1999110 stall 110ms after 'rise end' +221654ms
+1999371 map-tateyama-murodo-oyama fps=22.7 tick mean 0.40ms worst 1.37ms 
+1999881 main late 27% worst 341ms stalls=2 recomposed: 
+1999921 carousel fps=22.7 tick mean 0.02ms worst 0.07ms 
+1999921 carousel fps=22.7 tick mean 0.03ms worst 0.12ms 
+2000245 sample +237ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2000373 sample +350ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2000483 sample +481ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2000604 sample +599ms: Objects.requireNonNull:258 < AssetManager.applyStyle:1250 < ResourcesImpl$ThemeImpl.obtainStyledAttributes:1558 < Resources$Theme.obtainStyledAttributes:1624 < Context.obtainStyledAttributes:1103 < WindowManagerGlobal.addView:456 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2000706 sample +705ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < ISpatialContainerManager$Stub$Proxy.getSpatialContainerInfoByWindowToken:764 < SpatialContainerManager.getSpatialContainerInfoByWindowToken:434 < SpaceViewRootImplImpl.updateWindowContainerIdFromSpatialInfo:1364 < SpaceViewRootImplImpl.onSetView:240 < ViewRootImpl.setView:1852 < WindowManagerGlobal.addView:552 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2000721 carousel fps=19.0 tick mean 0.04ms worst 0.11ms 
+2000813 sample +807ms: ScatterMapKt.loadedCapacity:1199 < MutableScatterMap.initializeGrowth:674 < MutableScatterMap.initializeMetadata:670 < MutableScatterMap.initializeStorage:653 < MutableScatterMap.<init>:640 < MutableScatterMap.<init>:633 < ScatterMapKt.mutableScatterMapOf:210 < ScopeMap.constructor-impl$default:27 < CompositionImpl.<init>:559 < CompositionImpl.<init>:442 < CompositionKt.Composition:354 < Wrapper_androidKt.doSetContent:90 < Wrapper_androidKt.setContent:73 < AbstractComposeView.ensureCompositionCreated:265 < AbstractComposeView.onAttachedToWindow:295 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewGroup.dispatchAttachedToWindow:3754 < ViewRootImpl.performTraversals:3729 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2000893 stall 893ms after 'rise end' +223437ms
+2001110 stall 108ms after 'rise end' +223654ms
+2001382 map-tateyama-murodo-oyama fps=16.9 tick mean 0.38ms worst 1.53ms 
+2001885 main late 53% worst 893ms stalls=2 recomposed: 
+2001935 carousel fps=16.9 tick mean 0.01ms worst 0.05ms 
+2001935 carousel fps=16.9 tick mean 0.02ms worst 0.08ms 
+2002054 stall 57ms after 'rise end' +224598ms
+2002766 carousel fps=27.4 tick mean 0.03ms worst 0.08ms 
+2003105 stall 107ms after 'rise end' +225649ms
+2003405 map-tateyama-murodo-oyama fps=26.2 tick mean 0.29ms worst 1.31ms 
+2003890 main late 13% worst 107ms stalls=2 recomposed: 
+2003959 carousel fps=26.2 tick mean 0.01ms worst 0.04ms 
+2003959 carousel fps=26.2 tick mean 0.02ms worst 0.05ms 
+2004803 carousel fps=26.0 tick mean 0.03ms worst 0.13ms 
+2005435 map-tateyama-murodo-oyama fps=27.1 tick mean 0.26ms worst 1.66ms 
+2005891 main late 8% worst 39ms stalls=0 recomposed: 
+2005991 carousel fps=27.1 tick mean 0.01ms worst 0.04ms 
+2005992 carousel fps=27.1 tick mean 0.02ms worst 0.08ms 
+2006363 mark script BackToCarousel +228907ms
+2006370 mark sink start +228914ms
+2006812 carousel fps=27.4 tick mean 0.03ms worst 0.08ms 
+2007230 sample +229ms: HardwareRenderer.nDestroy:-2 < HardwareRenderer.destroy:252 < ThreadedRenderer.destroy:365 < ViewRootImpl.destroyHardwareRenderer:10606 < ViewRootImpl.dispatchDetachedFromWindow:6881 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < Dialog.dismissDialog:405 < Dialog.dismiss:387 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$lambda$7$$inlined$onDispose$1.dispose:604 < DisposableEffectImpl.onForgotten:89 < RememberEventDispatcher.dispatchRememberObservers:211 < CompositionImpl.applyChangesInLocked:1133 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2007313 stall 313ms after 'sink start' +229857ms
+2007314 mark sink end +229858ms
+2007464 map-tateyama-murodo-oyama fps=24.2 tick mean 0.57ms worst 2.77ms 
+2007667 mark stage tateyama +230211ms
+2007894 main late 22% worst 313ms stalls=1 recomposed: screen=1 carousel=1 map=1
+2008096 carousel fps=23.8 tick mean 0.01ms worst 0.04ms 
+2008096 carousel fps=23.8 tick mean 0.08ms worst 0.95ms 
+2008114 stall 116ms after 'stage tateyama' +230658ms
+2008842 carousel fps=21.2 tick mean 0.04ms worst 0.49ms 
+2009365 mark script BringToFront(index=3) +231909ms
+2009509 map-tateyama-murodo-oyama fps=21.0 tick mean 1.95ms worst 15.64ms 
+2009896 main late 22% worst 116ms stalls=1 recomposed: 
+2010134 stall 132ms after 'script BringToFront(index=3)' +232678ms
+2010134 carousel fps=21.1 tick mean 0.02ms worst 0.06ms 
+2010135 carousel fps=21.1 tick mean 0.04ms worst 0.27ms 
+2010492 mark stage misen +233036ms
+2010867 mark script ExploreFront +233411ms
+2010889 carousel fps=21.5 tick mean 0.13ms worst 3.52ms 
+2011255 sample +252ms: Class.getSimpleNameNative:-2 < Class.getSimpleName:1886 < EntityManager$EntityData.removeComponent:116 < Entity.onRemoveComponent:655 < Entity.onRemoveComponent$spatialsdk_core_core:1 < Entity$ComponentSet.a:26 < Entity$ComponentSet.clear:3 < Entity.k:1 < Entity$$ExternalSyntheticLambda2.invoke:0 < Entity.onEntityDestroyed$spatialsdk_core_core:4 < EventManager.onCallbackEvent:14 < EventManager.access$onCallbackEvent:1 < EventManager$eventManagerCallBack$1.onCallback:1 < EventManager.onCallbackEvent:40 < Entity.nativeDestroyEntity:-2 < Entity.destroy:1356 < Entity.a:10309 < Entity$$ExternalSyntheticLambda33.invoke:0 < Entity.a:10313 < Entity.a:10307 < Entity$$ExternalSyntheticLambda7.invoke:0 < Entity.executeECRunnable$spatialsdk_core_core:4 < Entity.destroy:2 < TrailLandscapeKt$TrailLandscape$lambda$75$lambda$74$$inlined$onDispose$1.dispose:605 < DisposableEffectImpl.onForgotten:89 < RememberEventDispatcher.dispatchRememberObservers:211 < CompositionImpl.applyChangesInLocked:1133 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900
+2011450 sample +384ms: Float.intBitsToFloat:-2 < PainterNode.hasSpecifiedAndFiniteHeight-uvyYCjk:475 < PainterNode.modifyConstraints-ZezNO4M:278 < PainterNode.measure-3p2s80s:171 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < BoxMeasurePolicy.measure-3p2s80s:145 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < InnerNodeCoordinator.measure:173 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < RowColumnMeasurePolicyKt.measure:126 < RowColumnMeasurePolicyKt.measure$default:77 < RowMeasurePolicy.measure-3p2s80s:142 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < PaddingValuesModifier.measure-3p2s80s:470 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < SizeNode.measure-3p2s80s:865 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < UnspecifiedConstraintsNode.measure-3p2s80s:1092 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093
+2011552 sample +550ms: WindowInsets.insetInsets:1270 < WindowInsets.insetUnchecked:1193 < WindowInsets.inset:1160 < DecorView.onApplyWindowInsets:1033 < View.dispatchApplyWindowInsets:12779 < ViewGroup.dispatchApplyWindowInsets:7768 < ViewRootImpl.dispatchApplyInsets:3590 < ViewRootImpl.performTraversals:4058 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2011567 stall 567ms after 'script ExploreFront' +234111ms
+2011569 map-tateyama-murodo-oyama fps=14.6 tick mean 3.04ms worst 20.14ms 
+2011570 mark landscape misen-daishoin-route building +234114ms
+2011586 mark landscape misen-daishoin-route model +234130ms
+2011603 mark landscape misen-daishoin-route heights +234147ms
+2011606 mark landscape misen-daishoin-route pins +234150ms
+2011624 mark landscape misen-daishoin-route ready +234168ms
+2011897 main late 48% worst 567ms stalls=2 recomposed: screen=2 carousel=4 map=1
+2012168 sample +170ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.remove:1423 < ViewRootImpl.dispatchDetachedFromWindow:6900 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2012270 sample +271ms: BLASTBufferQueue.nativeCreate:-2 < BLASTBufferQueue.<init>:94 < ViewRootImpl.updateBlastSurfaceIfNeeded:2897 < ViewRootImpl.relayoutWindow:9981 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2012312 stall 314ms after 'landscape misen-daishoin-route ready' +234856ms
+2012326 mark landscape misen-daishoin-route weather +234870ms
+2012350 mark landscape misen-daishoin-route sky +234894ms
+2012357 mark landscape misen-daishoin-route 7 story dots +234901ms
+2012362 carousel fps=15.7 tick mean 0.93ms worst 13.40ms 
+2012362 carousel fps=16.2 tick mean 0.01ms worst 0.06ms 
+2012384 stall 67ms after 'landscape misen-daishoin-route 7 story dots' +234928ms
+2012475 stall 51ms after 'landscape misen-daishoin-route 7 story dots' +235019ms
+2012826 mark rise start +235370ms
+2012904 carousel fps=15.4 tick mean 0.01ms worst 0.04ms 
+2013217 sample +215ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2013256 prepared 23 meshes in 896ms
+2013318 sample +317ms: HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:515 < ThreadedRenderer.draw:845 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2013431 sample +430ms: MeasurePassDelegate.remeasure:504 < LayoutNode.remeasure$ui:1299 < MeasureAndLayoutDelegate.doRemeasure:379 < MeasureAndLayoutDelegate.remeasureOnly:654 < MeasureAndLayoutDelegate.measureOnly:447 < AndroidComposeView.onMeasure:1896 < View.measure:28485 < AbstractComposeView.internalOnMeasure$ui:314 < AbstractComposeView.onMeasure:301 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < LinearLayout.measureChildBeforeLayout:1608 < LinearLayout.measureVertical:878 < LinearLayout.onMeasure:721 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < DecorView.onMeasure:738 < View.measure:28485 < ViewRootImpl.performMeasure:5142 < ViewRootImpl.performTraversals:4270 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2013467 stall 467ms after 'rise start' +236011ms
+2013898 main late 57% worst 467ms stalls=4 recomposed: map=1
+2014083 stall 83ms after 'rise start' +236627ms
+2014392 carousel fps=21.7 tick mean 0.02ms worst 0.14ms 
+2014392 carousel fps=21.7 tick mean 0.03ms worst 0.20ms 
+2014409 map-misen-daishoin-route fps=21.5 tick mean 0.86ms worst 3.47ms 
+2014439 mark rise end +236983ms
+2014950 carousel fps=20.5 tick mean 0.02ms worst 0.06ms 
+2015167 sample +166ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2015272 sample +270ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.remove:1423 < ViewRootImpl.dispatchDetachedFromWindow:6900 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2015376 sample +375ms: FilterQuality.access$getLow$cp:22 < FilterQuality$Companion.getLow-f-v9h1I:37 < SpatialPaintProxyImpl.<init>:53 < PaintExtKt.SpatialPaintProxy:46 < AndroidPaint.<init>:40 < AndroidPaint.<init>:44 < AndroidPaint_androidKt.Paint:27 < CanvasDrawScope.obtainFillPaint:565 < CanvasDrawScope.selectPaint:580 < CanvasDrawScope.configurePaint-2qPWKa0:628 < CanvasDrawScope.configurePaint-2qPWKa0$default:620 < CanvasDrawScope.drawRoundRect-u-Aw5IA:310 < LayoutNodeDrawScope.drawRoundRect-u-Aw5IA:17 < DrawScope.drawRoundRect-u-Aw5IA$default:622 < TimelinePinsKt.TimelinePlaceMarker$lambda$22$lambda$19$lambda$11$lambda$10:119 < TimelinePinsKt.$r8$lambda$Sowlir_2_o9dCQNqfgtlCADyTXI:0 < TimelinePinsKt$$ExternalSyntheticLambda12.invoke:0 < DrawBackgroundModifier.draw:126 < LayoutNodeDrawScope.drawDirect-eZhPAX0$ui:132 < LayoutNodeDrawScope.draw-eZhPAX0$ui:119 < NodeCoordinator.drawContainedDrawModifiers:610 < NodeCoordinator.draw:599 < LayoutNode.draw$ui:1079 < InnerNodeCoordinator.performDraw:221 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.draw:599 < LayoutNode.draw$ui:1079 < InnerNodeCoordinator.performDraw:221 < NodeCoordinator.drawContainedDrawModifiers:607 < NodeCoordinator.access$drawContainedDrawModifiers:75 < NodeCoordinator$drawBlock$drawBlockCallToDrawModifiers$1.invoke:633 < NodeCoordinator$drawBlock$drawBlockCallToDrawModifiers$1.invoke:632 < SnapshotStateObserver.observeReads:728 < NodeCoordinator$drawBlock$1.invoke:1843 < NodeCoordinator$drawBlock$1.invoke:635 < GraphicsLayerOwnerLayer$recordLambda$1.invoke:316 < GraphicsLayerOwnerLayer$recordLambda$1.invoke:314 < GraphicsLayer.drawWithChildTracking:449 < GraphicsLayer.access$drawWithChildTracking:63 < GraphicsLayer$clipDrawBlock$1.invoke:79
+2015386 stall 387ms after 'rise end' +237930ms
+2015899 main late 33% worst 387ms stalls=2 recomposed: 
+2016293 sample +289ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2016399 sample +399ms: SeempLog.seemp_println_native:-2 < SeempLog.record_vg_layout:111 < WindowManagerImpl.updateViewLayout:171 < Dialog.onWindowAttributesChanged:862 < Window.dispatchWindowAttributesChanged:1323 < PhoneWindow.dispatchWindowAttributesChanged:3243 < Window.setDefaultWindowFormat:2204 < PhoneWindow.setDefaultWindowFormat:3991 < DecorView.drawableChanged:1803 < DecorView.setWindowBackground:982 < DecorView.setBackgroundDrawable:989 < SpaceViewRootImplImpl.updateMaterialBackground:1405 < SpaceWindowManagerGlobalImpl.afterAddView:73 < WindowManagerGlobal.addView:565 < WindowManagerImpl.addView:164 < Dialog.show:353 < SpatialDialogAsPopupKt.SpatialDialogAsPopup$lambda$7:286 < SpatialDialogAsPopupKt.$r8$lambda$tUcz_0hjdxnu0OnbYIP9h8c4SWw:0 < SpatialDialogAsPopupKt$$ExternalSyntheticLambda2.invoke:0 < DisposableEffectImpl.onRemembered:85 < RememberEventDispatcher.dispatchRememberList:256 < RememberEventDispatcher.dispatchRememberObservers:228 < CompositionImpl.applyChangesInLocked:1133 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384
+2016470 stall 472ms after 'rise end' +239014ms
+2016473 carousel fps=15.4 tick mean 0.02ms worst 0.06ms 
+2016473 carousel fps=15.4 tick mean 0.02ms worst 0.06ms 
+2016473 map-misen-daishoin-route fps=15.5 tick mean 0.72ms worst 6.02ms 
+2016987 carousel fps=19.1 tick mean 0.05ms worst 0.27ms 
+2017062 stall 63ms after 'rise end' +239606ms
+2017377 stall 55ms after 'rise end' +239921ms
+2017669 sample +205ms: AndroidUiDispatcher.nextTask:73 < AndroidUiDispatcher.performTrampolineDispatch:77 < AndroidUiDispatcher.access$performTrampolineDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.run:57 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2017689 stall 232ms after 'rise end' +240232ms
+2017902 main late 53% worst 472ms stalls=4 recomposed: 
+2018070 stall 68ms after 'rise end' +240614ms
+2018489 carousel fps=27.3 tick mean 0.01ms worst 0.05ms 
+2018490 carousel fps=27.3 tick mean 0.03ms worst 0.46ms 
+2018491 map-misen-daishoin-route fps=27.3 tick mean 0.30ms worst 0.95ms 
+2019087 carousel fps=22.4 tick mean 0.04ms worst 0.15ms 
+2019129 stall 129ms after 'rise end' +241673ms
+2019902 main late 17% worst 129ms stalls=2 recomposed: 
+2020191 sample +185ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2020217 stall 212ms after 'rise end' +242761ms
+2020520 carousel fps=24.1 tick mean 0.01ms worst 0.04ms 
+2020520 carousel fps=24.1 tick mean 0.02ms worst 0.09ms 
+2020521 map-misen-daishoin-route fps=24.1 tick mean 0.36ms worst 1.30ms 
+2021089 carousel fps=27.0 tick mean 0.04ms worst 0.11ms 
+2021903 main late 22% worst 212ms stalls=1 recomposed: 
+2022148 stall 149ms after 'rise end' +244692ms
+2022522 carousel fps=25.0 tick mean 0.02ms worst 0.11ms 
+2022523 carousel fps=25.0 tick mean 0.02ms worst 0.10ms 
+2022560 map-misen-daishoin-route fps=24.5 tick mean 0.46ms worst 3.70ms 
+2022873 mark script BackToCarousel +245417ms
+2022882 mark sink start +245426ms
+2023228 sample +230ms: HardwareRenderer.nPause:-2 < HardwareRenderer.pause:537 < ViewRootImpl.relayoutWindow:9950 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2023266 stall 268ms after 'sink start' +245810ms
+2023268 carousel fps=21.1 tick mean 0.04ms worst 0.14ms 
+2023595 mark sink end +246139ms
+2023620 mark stage misen +246164ms
+2023904 main late 35% worst 268ms stalls=2 recomposed: screen=1 carousel=1 map=1
+2024201 stall 201ms after 'stage misen' +246745ms
+2024574 map-misen-daishoin-route fps=20.9 tick mean 2.57ms worst 44.67ms 
+2024574 carousel fps=20.9 tick mean 0.01ms worst 0.05ms 
+2024575 carousel fps=21.0 tick mean 0.04ms worst 0.49ms 
+2025115 stall 117ms after 'stage misen' +247659ms
+2025279 carousel fps=24.4 tick mean 0.03ms worst 0.22ms 
+2025882 mark script BringToFront(index=4) +248426ms
+2025914 main late 28% worst 201ms stalls=2 recomposed: 
+2026393 mark stage asahidake +248937ms
+2026602 carousel fps=24.7 tick mean 0.02ms worst 0.34ms 
+2026602 carousel fps=24.7 tick mean 0.14ms worst 1.02ms 
+2026608 map-misen-daishoin-route fps=24.6 tick mean 1.28ms worst 29.08ms 
+2027160 sample +159ms: Path.nApproximate:-2 < Path.approximate:809 < PathInterpolator.initPath:164 < PathInterpolator.initCubic:160 < PathInterpolator.parseInterpolatorFromTypeArray:144 < PathInterpolator.<init>:106 < AnimationUtils.createInterpolatorFromXml:494 < AnimationUtils.loadInterpolator:418 < DecorView.<init>:300 < PhoneWindow.generateDecor:2521 < PhoneWindow.installDecor:2921 < PhoneWindow.setContentView:603 < PhoneWindow.setContentView:594 < ViewAttachment.setContentView:156 < AttachmentDisplayOwner.setContent:1 < AttachmentPanelLegacyDelegate.setContent:1 < AttachmentPanelLegacyDelegate.create:65 < AttachmentPanel.create:1 < ViewAttachments.a:88 < ViewAttachments.setAttachments$spatialsdk_core_core:354 < SpatialView.setAttachments:7 < SpatialViewKt.SpatialView$lambda$22:135 < SpatialViewKt.$r8$lambda$YyhtvM4QRVn1z_cNjYAIAVxyEdk:0 < SpatialViewKt$$ExternalSyntheticLambda10.invoke:0 < ViewFactoryHolder$updateBlock$1.invoke:361 < ViewFactoryHolder$updateBlock$1.invoke:361 < SnapshotStateObserver.observeReads:699 < AndroidViewHolder$runUpdate$1.invoke:884 < AndroidViewHolder$runUpdate$1.invoke:219 < AndroidViewHolder.onAttachedToWindow:314 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.addViewInner:5579 < ViewGroup.addView:5345 < ViewGroup.addView:5285 < ViewGroup.addView:5257 < AndroidComposeView.addAndroidView:1633 < AndroidViewHolder$layoutNode$1$3.invoke:455 < AndroidViewHolder$layoutNode$1$3.invoke:454 < LayoutNode.attach$ui:569
+2027205 stall 207ms after 'stage asahidake' +249748ms
+2027206 mark landscape asahidake-sugatami building +249750ms
+2027285 carousel fps=24.9 tick mean 0.13ms worst 5.06ms 
+2027383 mark script ExploreFront +249927ms
+2027916 main late 23% worst 207ms stalls=1 recomposed: screen=1 carousel=3 map=1
+2028186 sample +172ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IContentService$Stub$Proxy.unregisterContentObserver:1017 < ContentResolver.unregisterContentObserver:2757 < SpaceViewRootImplImpl.unregisterDebugInputPackageObs:1518 < SpaceViewRootImplImpl.onDoDie:275 < ViewRootImpl.doDie:10555 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < ViewAttachmentScheduler.tickOnVsync:66 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2028287 sample +287ms: AssetManager.nativeGetResourceValue:-2 < AssetManager.getResourceValue:657 < ResourcesImpl.getValue:283 < Resources.getDimension:778 < WindowOnBackInvokedDispatcher.updateContext:448 < PhoneWindow.onViewRootImplSet:2284 < DecorView.onAttachedToWindow:1862 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewRootImpl.performTraversals:3729 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2028347 stall 347ms after 'script ExploreFront' +250891ms
+2028350 mark landscape asahidake-sugatami model +250894ms
+2028359 mark landscape asahidake-sugatami heights +250903ms
+2028362 mark landscape asahidake-sugatami pins +250906ms
+2028364 mark landscape asahidake-sugatami ready +250908ms
+2028613 carousel fps=21.4 tick mean 0.10ms worst 3.34ms 
+2028613 carousel fps=21.4 tick mean 0.14ms worst 1.03ms 
+2029188 stall 191ms after 'landscape asahidake-sugatami ready' +251732ms
+2029198 mark landscape asahidake-sugatami weather +251742ms
+2029214 mark landscape asahidake-sugatami sky +251758ms
+2029215 mark landscape asahidake-sugatami 2 story dots +251759ms
+2029289 carousel fps=21.0 tick mean 0.05ms worst 0.56ms 
+2029564 mark rise start +252108ms
+2029919 main late 31% worst 347ms stalls=2 recomposed: screen=1 carousel=1 map=2
+2030182 prepared 23 meshes in 965ms
+2030193 sample +194ms: AbstractComposeView.onMeasure:302 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < View.measure:28485 < ViewGroup.measureChildWithMargins:7285 < FrameLayout.onMeasure:194 < DecorView.onMeasure:738 < View.measure:28485 < ViewRootImpl.performMeasure:5142 < ViewRootImpl.measureHierarchy:3503 < ViewRootImpl.performTraversals:3851 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2030239 stall 241ms after 'rise start' +252783ms
+2030645 carousel fps=22.6 tick mean 0.01ms worst 0.05ms 
+2030645 carousel fps=22.6 tick mean 0.02ms worst 0.06ms 
+2031176 stall 179ms after 'rise start' +253720ms
+2031178 mark rise end +253722ms
+2031227 map-asahidake-sugatami fps=24.9 tick mean 0.56ms worst 1.80ms 
+2031326 carousel fps=23.6 tick mean 0.02ms worst 0.04ms 
+2031919 main late 24% worst 241ms stalls=2 recomposed: 
+2032177 stall 175ms after 'rise end' +254721ms
+2032690 carousel fps=24.4 tick mean 0.02ms worst 0.10ms 
+2032690 carousel fps=24.5 tick mean 0.02ms worst 0.12ms 
+2033166 stall 165ms after 'rise end' +255710ms
+2033228 map-asahidake-sugatami fps=25.5 tick mean 0.35ms worst 1.14ms 
+2033376 carousel fps=25.4 tick mean 0.03ms worst 0.08ms 
+2033924 main late 20% worst 175ms stalls=2 recomposed: 
+2034205 sample +203ms: ArrayList.<init>:175 < AppSpatialConfig.<init>:55 < AppSpatialConfig$1.createFromParcel:87 < AppSpatialConfig$1.createFromParcel:84 < SpaceApplicationInfoImpl.readFromParcel:269 < ApplicationInfo.<init>:2387 < ApplicationInfo.<init>:0 < ApplicationInfo$1.$r8$lambda$1E1P6HJEl7Ns7qcxzJ0zM-xcHGA:3 < ApplicationInfo$1$$ExternalSyntheticLambda0.readRawParceled:0 < Parcel.readSquashed:3017 < ApplicationInfo$1.createFromParcel:2284 < ApplicationInfo$1.createFromParcel:2281 < ComponentInfo.<init>:248 < ActivityInfo.<init>:2384 < ActivityInfo.<init>:0 < ActivityInfo$1.createFromParcel:2376 < ActivityInfo$1.createFromParcel:2374 < Parcel.readTypedObject:4324 < TaskInfo.readTaskFromParcel:571 < ActivityManager$RunningTaskInfo.readFromParcel:2930 < ActivityManager$RunningTaskInfo.<init>:2920 < ActivityManager$RunningTaskInfo.<init>:0 < ActivityManager$RunningTaskInfo$1.createFromParcel:2941 < ActivityManager$RunningTaskInfo$1.createFromParcel:2939 < SpatialContainerInfo.readFromParcel:353 < SpatialContainerInfo.<init>:228 < SpatialContainerInfo$1.createFromParcel:260 < SpatialContainerInfo$1.createFromParcel:257 < Parcel.readTypedObject:4324 < ISpatialContainerManager$Stub$Proxy.getSpatialContainerInfoByWindowToken:766 < SpatialContainerManager.getSpatialContainerInfoByWindowToken:434 < SpaceViewRootImplImpl.updateWindowContainerIdFromSpatialInfo:1364 < SpaceViewRootImplImpl.onSetView:240 < ViewRootImpl.setView:1852 < WindowManagerGlobal.addView:552 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0
+2034306 sample +306ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2034324 stall 324ms after 'rise end' +256868ms
+2034696 carousel fps=23.4 tick mean 0.01ms worst 0.06ms 
+2034696 carousel fps=23.4 tick mean 0.02ms worst 0.07ms 
+2035091 stall 94ms after 'rise end' +257635ms
+2035247 map-asahidake-sugatami fps=24.8 tick mean 0.30ms worst 1.35ms 
+2035398 carousel fps=23.2 tick mean 0.03ms worst 0.08ms 
+2035925 main late 24% worst 324ms stalls=2 recomposed: 
+2036178 stall 177ms after 'rise end' +258722ms
+2036742 carousel fps=24.9 tick mean 0.02ms worst 0.05ms 
+2036743 carousel fps=24.9 tick mean 0.02ms worst 0.04ms 
+2037093 stall 92ms after 'rise end' +259637ms
+2037290 map-asahidake-sugatami fps=23.5 tick mean 0.44ms worst 1.55ms 
+2037445 carousel fps=24.4 tick mean 0.05ms worst 0.51ms 
+2037931 main late 23% worst 177ms stalls=2 recomposed: 
+2038778 carousel fps=24.1 tick mean 0.03ms worst 0.28ms 
+2038780 carousel fps=24.1 tick mean 0.03ms worst 0.26ms 
+2039315 map-asahidake-sugatami fps=24.2 tick mean 0.97ms worst 10.32ms 
+2039385 mark script BackToCarousel +261929ms
+2039394 mark sink start +261938ms
+2039460 carousel fps=24.8 tick mean 0.04ms worst 0.55ms 
+2039934 main late 14% worst 47ms stalls=0 recomposed: 
+2040205 sample +181ms: HardwareRenderer.nDestroy:-2 < HardwareRenderer.destroy:252 < ThreadedRenderer.destroy:365 < ViewRootImpl.destroyHardwareRenderer:10606 < ViewRootImpl.dispatchDetachedFromWindow:6881 < ViewRootImpl.doDie:10516 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < Dialog.dismissDialog:405 < Dialog.dismiss:387 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$lambda$7$$inlined$onDispose$1.dispose:604 < DisposableEffectImpl.onForgotten:89 < RememberEventDispatcher.dispatchRememberObservers:211 < CompositionImpl.applyChangesInLocked:1133 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2040329 sample +305ms: IntOffset.equals-impl0:7 < NodeCoordinator.placeSelf-MLgxB_4:543 < NodeCoordinator.placeAt-f8xVGno:487 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:275 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeWithLayer:731 < Placeable$PlacementScope.placeWithLayer$default:354 < SimpleGraphicsLayerModifier$measure$1.invoke:847 < SimpleGraphicsLayerModifier$measure$1.invoke:846 < LookaheadCapablePlaceable$layout$1.placeChildren:232 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < LayoutModifierNodeCoordinator.onAfterPlaceAt:303 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:276 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.place-70tqf50:696 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:343 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:330 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.placeOuterCoordinator-MLgxB_4:1125 < MeasurePassDelegate.placeSelf-MLgxB_4:673 < MeasurePassDelegate.placeAt-f8xVGno:598 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.place-70tqf50:696 < Placeable$PlacementScope.place-70tqf50$default:291 < BoxKt.placeInBox:220 < BoxKt.access$placeInBox:1 < BoxMeasurePolicy.measure_3p2s80s$lambda$4:199 < BoxMeasurePolicy.$r8$lambda$porpClLbrtWQNiQQoqFAHP6PePU:0 < BoxMeasurePolicy$$ExternalSyntheticLambda2.invoke:0 < LayoutNodeSubcompositionsState$Scope$layout$1.placeChildren:1385 < LayoutNodeSubcompositionsState$createMeasurePolicy$1$measure-3p2s80s$$inlined$createMeasureResult$2.placeChildren:1580 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < MeasurePassDelegate$layoutChildrenBlock$1.invoke:190 < MeasurePassDelegate$layoutChildrenBlock$1.invoke:183 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.layoutChildren:989 < MeasurePassDelegate.onNodePlaced$ui:410 < InnerNodeCoordinator.onAfterPlaceAt:208 < InnerNodeCoordinator.placeAt-f8xVGno:197 < Placeable.access$placeAt-f8xVGno:39
+2040369 mark sink end +262913ms
+2040372 stall 371ms after 'sink end' +262916ms
+2040722 mark stage asahidake +263266ms
+2040815 carousel fps=23.0 tick mean 0.02ms worst 0.07ms 
+2040816 carousel fps=23.1 tick mean 0.10ms worst 1.71ms 
+2041084 stall 82ms after 'stage asahidake' +263628ms
+2041332 map-asahidake-sugatami fps=22.8 tick mean 0.60ms worst 3.32ms 
+2041478 carousel fps=22.8 tick mean 0.03ms worst 0.14ms 
+2041937 main late 26% worst 371ms stalls=2 recomposed: screen=1 carousel=1 map=1
+2042855 carousel fps=26.5 tick mean 0.01ms worst 0.03ms 
+2042857 carousel fps=26.5 tick mean 0.03ms worst 0.20ms 
+2043142 stall 143ms after 'stage asahidake' +265686ms
+2043344 map-asahidake-sugatami fps=25.4 tick mean 0.65ms worst 1.66ms 
+2043505 carousel fps=26.2 tick mean 0.04ms worst 0.12ms 
+2044034 main late 19% worst 143ms stalls=1 recomposed: 
+2044205 stall 237ms after 'stage asahidake' +266749ms
+2044875 carousel fps=23.3 tick mean 0.02ms worst 0.11ms 
+2044875 carousel fps=22.8 tick mean 0.02ms worst 0.06ms 
+2045358 map-asahidake-sugatami fps=23.3 tick mean 1.16ms worst 8.85ms 
+2045505 carousel fps=24.0 tick mean 0.03ms worst 0.37ms 
+2045966 main late 16% worst 237ms stalls=1 recomposed: 
+2046914 carousel fps=27.0 tick mean 0.02ms worst 0.05ms 
+2046915 carousel fps=27.0 tick mean 0.02ms worst 0.03ms 
+2047358 map-asahidake-sugatami fps=26.5 tick mean 0.54ms worst 1.28ms 
+2047508 carousel fps=27.0 tick mean 0.03ms worst 0.11ms 
+2047966 main late 6% worst 10ms stalls=0 recomposed: 
+2048920 carousel fps=26.9 tick mean 0.02ms worst 0.29ms 
+2048921 carousel fps=26.9 tick mean 0.02ms worst 0.07ms 
+2049368 map-asahidake-sugatami fps=25.9 tick mean 0.76ms worst 2.97ms 
+2049547 carousel fps=26.0 tick mean 0.04ms worst 0.38ms 
+2049966 main late 9% worst 18ms stalls=0 recomposed: 
+2050923 carousel fps=26.0 tick mean 0.02ms worst 0.08ms 
+2050924 carousel fps=26.0 tick mean 0.03ms worst 0.11ms 
+2051413 map-asahidake-sugatami fps=26.4 tick mean 0.65ms worst 3.52ms 
+2051560 carousel fps=26.8 tick mean 0.04ms worst 0.19ms 
+2051968 main late 5% worst 4ms stalls=0 recomposed: 
+2052964 carousel fps=26.4 tick mean 0.02ms worst 0.13ms 
+2052965 carousel fps=26.5 tick mean 0.04ms worst 0.35ms 
+2053461 map-asahidake-sugatami fps=25.9 tick mean 0.75ms worst 2.58ms 
+2053565 carousel fps=26.4 tick mean 0.05ms worst 0.36ms 
+2053970 main late 5% worst 13ms stalls=0 recomposed: 
+2054388 stall 66ms after 'stage asahidake' +276932ms
+2054653 stall 225ms after 'stage asahidake' +277196ms
+2054796 stall 87ms after 'stage asahidake' +277340ms
+2054840 sample +184ms: MessageQueue.nativePollOnce:-2 < MessageQueue.nextLegacy:904 < MessageQueue.next:1016 < Looper.loopOnce:225 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+2055010 carousel fps=22.5 tick mean 0.01ms worst 0.03ms 
+2055011 carousel fps=22.5 tick mean 0.09ms worst 1.49ms 
+2055011 stall 51ms after 'stage asahidake' +277555ms
+2055503 map-asahidake-sugatami fps=21.6 tick mean 2.08ms worst 36.06ms 
+2055603 carousel fps=22.1 tick mean 0.06ms worst 0.90ms 
+2055973 main late 38% worst 225ms stalls=4 recomposed: 
+2057018 carousel fps=26.9 tick mean 0.01ms worst 0.03ms 
+2057029 carousel fps=26.8 tick mean 0.03ms worst 0.19ms 
+2057519 map-asahidake-sugatami fps=25.8 tick mean 0.33ms worst 1.01ms 
+2057650 carousel fps=25.9 tick mean 0.04ms worst 0.11ms 
+2057974 main late 15% worst 35ms stalls=0 recomposed: 
+2059024 carousel fps=25.9 tick mean 0.22ms worst 9.95ms 
+2059038 carousel fps=26.4 tick mean 0.04ms worst 0.27ms 
+2059555 map-asahidake-sugatami fps=26.0 tick mean 0.47ms worst 4.01ms 
+2059652 carousel fps=25.9 tick mean 0.65ms worst 30.32ms 
+2059978 main late 8% worst 12ms stalls=0 recomposed: 
+2061032 carousel fps=26.9 tick mean 0.02ms worst 0.15ms 
+2061044 carousel fps=26.9 tick mean 0.05ms worst 0.71ms 
+2061556 map-asahidake-sugatami fps=27.0 tick mean 0.27ms worst 0.85ms 
+2061657 carousel fps=26.9 tick mean 0.04ms worst 0.11ms 
+2061980 main late 4% worst 2ms stalls=0 recomposed: 
+2063033 carousel fps=27.0 tick mean 0.01ms worst 0.05ms 
+2063045 carousel fps=27.0 tick mean 0.02ms worst 0.05ms 
+2063558 map-asahidake-sugatami fps=27.0 tick mean 0.23ms worst 0.51ms 
+2063659 carousel fps=27.0 tick mean 0.03ms worst 0.10ms 
+2063984 main late 5% worst 2ms stalls=0 recomposed: 
+2065040 carousel fps=26.9 tick mean 0.05ms worst 1.85ms 
+2065053 carousel fps=26.9 tick mean 0.02ms worst 0.06ms 
+2065606 map-asahidake-sugatami fps=26.4 tick mean 0.30ms worst 0.69ms 
+2065661 carousel fps=27.0 tick mean 0.03ms worst 0.11ms 
+2065988 main late 5% worst 3ms stalls=0 recomposed: 
+2067040 carousel fps=26.0 tick mean 0.03ms worst 0.24ms 
+2067054 carousel fps=26.0 tick mean 0.03ms worst 0.07ms 
+2067632 map-asahidake-sugatami fps=26.2 tick mean 0.51ms worst 5.09ms 
+2067672 carousel fps=26.4 tick mean 0.06ms worst 0.52ms 
+2067992 main late 13% worst 30ms stalls=0 recomposed: 
+2068575 stall 104ms after 'stage asahidake' +291109ms
+2069048 carousel fps=24.9 tick mean 0.03ms worst 0.13ms 
+2069062 carousel fps=24.9 tick mean 0.03ms worst 0.13ms 
+2069669 map-asahidake-sugatami fps=24.1 tick mean 1.68ms worst 57.26ms 
+2069720 carousel fps=24.9 tick mean 0.08ms worst 1.03ms 
+2069993 main late 15% worst 104ms stalls=1 recomposed: 
+2071051 carousel fps=26.4 tick mean 0.04ms worst 0.12ms 
+2071065 carousel fps=26.5 tick mean 0.04ms worst 0.16ms 
+2071715 map-asahidake-sugatami fps=25.9 tick mean 0.46ms worst 1.76ms 
+2071766 carousel fps=26.9 tick mean 0.03ms worst 0.23ms 
+2071998 main late 4% worst 7ms stalls=0 recomposed: 
+2073054 carousel fps=27.5 tick mean 0.01ms worst 0.07ms 
+2073066 carousel fps=27.0 tick mean 0.03ms worst 0.12ms 
+2073759 map-asahidake-sugatami fps=26.9 tick mean 0.25ms worst 0.74ms 
+2073810 carousel fps=26.9 tick mean 0.04ms worst 0.23ms 
+2074024 main late 6% worst 23ms stalls=0 recomposed: 
+2075067 carousel fps=25.9 tick mean 0.02ms worst 0.06ms 
+2075067 carousel fps=25.5 tick mean 0.03ms worst 0.14ms 
+2075777 map-asahidake-sugatami fps=25.8 tick mean 0.53ms worst 6.14ms 
+2075821 carousel fps=26.4 tick mean 0.05ms worst 0.80ms 
+2076026 main late 7% worst 9ms stalls=0 recomposed: 
+2077071 stall 68ms after 'stage asahidake' +299614ms
+2077077 carousel fps=24.4 tick mean 0.02ms worst 0.10ms 
+2077077 carousel fps=24.4 tick mean 0.02ms worst 0.08ms 
+2077792 map-asahidake-sugatami fps=22.3 tick mean 0.56ms worst 5.98ms 
+2077845 carousel fps=23.2 tick mean 0.03ms worst 0.12ms 
+2078030 main late 12% worst 68ms stalls=1 recomposed: 
+2079083 carousel fps=26.4 tick mean 0.01ms worst 0.02ms 
+2079084 carousel fps=26.9 tick mean 0.02ms worst 0.05ms 
+2079815 map-asahidake-sugatami fps=27.2 tick mean 0.27ms worst 1.35ms 
+2079865 carousel fps=26.7 tick mean 0.02ms worst 0.05ms 
+2080033 main late 6% worst 5ms stalls=0 recomposed: 
+2081092 carousel fps=27.4 tick mean 0.02ms worst 0.06ms 
+2081093 carousel fps=27.4 tick mean 0.02ms worst 0.18ms 
+2081816 map-asahidake-sugatami fps=27.0 tick mean 0.28ms worst 0.96ms 
+2081915 carousel fps=26.8 tick mean 0.04ms worst 0.18ms 
+2082038 main late 4% worst 7ms stalls=0 recomposed: 
+2083099 carousel fps=26.4 tick mean 0.03ms worst 0.08ms 
+2083101 carousel fps=26.4 tick mean 0.05ms worst 0.84ms 
+2083864 map-asahidake-sugatami fps=25.9 tick mean 0.41ms worst 1.80ms 
+2083957 carousel fps=26.4 tick mean 0.04ms worst 0.26ms 
+2084039 main late 8% worst 18ms stalls=0 recomposed: 
+2085101 carousel fps=25.5 tick mean 0.02ms worst 0.13ms 
+2085101 carousel fps=25.5 tick mean 0.16ms worst 5.08ms 
+2085882 map-asahidake-sugatami fps=24.8 tick mean 0.69ms worst 9.29ms 
+2085985 carousel fps=25.2 tick mean 0.08ms worst 0.73ms 
+2086040 main late 17% worst 26ms stalls=0 recomposed: 
+2087150 carousel fps=26.8 tick mean 0.01ms worst 0.04ms 
+2087150 carousel fps=26.8 tick mean 0.03ms worst 0.18ms 
+2087917 map-asahidake-sugatami fps=27.0 tick mean 0.29ms worst 0.84ms 
+2088000 carousel fps=27.3 tick mean 0.05ms worst 1.07ms 
+2088040 main late 5% worst 2ms stalls=0 recomposed: 
+2089163 carousel fps=26.8 tick mean 0.03ms worst 0.12ms 
+2089164 carousel fps=26.8 tick mean 0.03ms worst 0.06ms 
+2089924 map-asahidake-sugatami fps=26.9 tick mean 0.37ms worst 0.96ms 
+2090011 carousel fps=27.3 tick mean 0.04ms worst 0.19ms 
+2090045 main late 6% worst 3ms stalls=0 recomposed: 
+2091201 carousel fps=26.5 tick mean 0.02ms worst 0.07ms 
+2091202 carousel fps=26.5 tick mean 0.04ms worst 0.39ms 
+2091965 map-asahidake-sugatami fps=26.0 tick mean 0.32ms worst 1.00ms 
+2092022 carousel fps=26.9 tick mean 0.03ms worst 0.08ms 
+2092045 main late 5% worst 6ms stalls=0 recomposed: 
+2093226 carousel fps=26.4 tick mean 0.02ms worst 0.06ms 
+2093230 carousel fps=26.1 tick mean 0.03ms worst 0.19ms 
+2093993 map-asahidake-sugatami fps=26.1 tick mean 0.32ms worst 0.83ms 
+2094023 carousel fps=26.5 tick mean 0.04ms worst 0.21ms 
+2094045 main late 7% worst 20ms stalls=0 recomposed: 
+2095255 carousel fps=26.9 tick mean 0.02ms worst 0.06ms 
+2095256 carousel fps=27.1 tick mean 0.03ms worst 0.09ms 
+2095999 map-asahidake-sugatami fps=27.4 tick mean 0.27ms worst 0.77ms 
+2096032 carousel fps=27.4 tick mean 0.04ms worst 0.18ms 
+2096046 main late 4% worst 2ms stalls=0 recomposed: 
+2097257 carousel fps=27.0 tick mean 0.01ms worst 0.04ms 
+2097257 carousel fps=27.0 tick mean 0.02ms worst 0.04ms 
+2098010 map-asahidake-sugatami fps=27.3 tick mean 0.28ms worst 1.58ms 
+2098043 carousel fps=27.4 tick mean 0.04ms worst 0.26ms 
+2098048 main late 5% worst 16ms stalls=0 recomposed: 
+2099306 carousel fps=26.8 tick mean 0.01ms worst 0.03ms 
+2099306 carousel fps=26.8 tick mean 0.02ms worst 0.24ms 
+2100066 main late 9% worst 48ms stalls=0 recomposed: 
+2100067 carousel fps=24.7 tick mean 0.03ms worst 0.13ms 
+2100084 map-asahidake-sugatami fps=25.6 tick mean 0.35ms worst 4.01ms 
+2101355 carousel fps=23.4 tick mean 0.05ms worst 0.61ms 
+2101356 carousel fps=23.4 tick mean 0.06ms worst 1.69ms 
+2102066 main late 10% worst 38ms stalls=0 recomposed: 
+2102068 carousel fps=27.0 tick mean 0.05ms worst 1.00ms 
+2102092 map-asahidake-sugatami fps=26.9 tick mean 0.34ms worst 2.17ms 
+2103398 carousel fps=26.4 tick mean 0.02ms worst 0.18ms 
+2103406 carousel fps=26.3 tick mean 0.04ms worst 0.76ms 
+2104068 main late 16% worst 31ms stalls=0 recomposed: 
+2104080 carousel fps=25.8 tick mean 0.05ms worst 0.12ms 
+2104099 map-asahidake-sugatami fps=24.4 tick mean 0.57ms worst 3.63ms 
+2105427 stall 51ms after 'stage asahidake' +327971ms
+2105430 carousel fps=20.7 tick mean 0.04ms worst 0.73ms 
+2105430 carousel fps=20.7 tick mean 0.05ms worst 0.55ms 
+2105545 stall 76ms after 'stage asahidake' +328089ms
+2105610 stall 59ms after 'stage asahidake' +328153ms
+2105708 stall 68ms after 'stage asahidake' +328252ms
+2106070 main late 42% worst 76ms stalls=4 recomposed: 
+2106123 carousel fps=18.2 tick mean 0.13ms worst 3.19ms 
+2106131 map-asahidake-sugatami fps=17.7 tick mean 1.23ms worst 13.44ms 
+2107573 stall 77ms after 'stage asahidake' +330115ms
+2107581 carousel fps=16.7 tick mean 0.43ms worst 14.48ms 
+2107585 carousel fps=16.7 tick mean 0.04ms worst 0.26ms 
+2108069 main late 38% worst 77ms stalls=1 recomposed: 

@@ -7,13 +7,20 @@ rise, a place Stage), how busy the main thread is (an async heartbeat every 5 ms
 while it is late) and recompositions, to logcat and to the app's `files/perf.log`. The scenarios and
 raw numbers are in `.scratch/perf/` (`before.md`, `after.md`).
 
-| Emulator, same scripts | Before | After |
+| Emulator, same scripts, final build | Before | After |
 | --- | --- | --- |
-| Explore until the terrain starts to rise | 19.6 s | 6.0 s |
-| Switching country | 1.6 s, main thread blocked up to 300 ms | 0.7 s, up to 120 ms |
+| First carousel frame after launch | 13.3 s | 6.8 s |
+| Explore until the terrain starts to rise | 17.7 s | 4.4 s |
+| Switching country | 1.5 s | 0.9 s |
 | Carousel loops at rest (three, also under the hike view) | 0.3 ms a step each, every frame | 0.05 ms, nothing written |
-| Main thread busy on the carousel | 17.5%, worst gap 450 ms | 9.1%, worst gap 220 ms |
+| Main thread busy on the carousel | 16.5%, worst gap 450 ms | 12.8%, worst gap 285 ms |
+| Story chapters | main thread 12.9% busy, map 2.5 ms a step | 7.1%, 0.75 ms |
+| Rain on the map | map 12.1 ms a step, worst 460 ms | 7.1 ms, worst 94 ms |
 | Catalogue (640 KB) at launch | 150-410 ms on the main thread | off the main thread |
+
+Unchanged: turning and zooming the map (about 8 ms a step in both, the zoomed relief's own work)
+and opening a place Stage (4.9-8.7 s in both builds, the splat's load, which varied with the
+emulator's load).
 
 What changed:
 
@@ -31,7 +38,10 @@ What changed:
 - **No whole-screen recomposition while a story plays.** A chapter's travel updated the screen's
   state 60 times a second for the party's place, which only the 3D map reads, on its own frames.
 - **Memory.** The zoomed terrain's 23 meshes are released when a hike's scene goes, and the
-  per-hike model templates that were never destroyed are gone.
+  per-hike model templates that were never destroyed are gone. Visiting all 15 hikes in turn, each
+  rising and building its zoomed terrain, PSS went up and down between 197 and 240 MB and ended at
+  223 MB, with no steady rise; the old build reached the zoomed terrain on only 2 of the 15 visits in
+  the same time, so the tour does not show its leak.
 
 **Turning and pinching.** The SDK's gesture code (`foundation` 6.1.9, decompiled) shows the tap
 detector's consumed down does not drop a drag: the drag detector takes a consumed down, nothing

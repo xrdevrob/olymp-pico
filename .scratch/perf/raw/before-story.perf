@@ -1,0 +1,309 @@
+965246 mark view model +1429ms
+965436 mark catalogue parsed in 183ms on main +1619ms
+965619 mark explore screen composed +1802ms
+965626 mark carousel matterhorn building +1809ms
+965636 mark carousel huangshan building +1819ms
+965638 mark carousel fuji building +1821ms
+965972 mark stage matterhorn +2155ms
+966268 sample +246ms: DecimalFormatSymbols$1.createInstance:1890 < SoftCache.getInstance:71 < DecimalFormatSymbols.getCachedLocaleData:1346 < DecimalFormatSymbols.initialize:1358 < DecimalFormatSymbols.<init>:71 < DecimalFormatSymbols.<init>:63 < DecimalFormatSymbols.getInstance:109 < DecimalFormatData.<init>:59 < DecimalFormatData.getInstance:106 < NumberFormat.getInstance:981 < NumberFormat.getIntegerInstance:565 < FormattingKt.meters:41 < CarouselChromeKt.CarouselBar:100 < ExploreScreenKt.CarouselBarContent:230 < ExploreScreenKt.access$CarouselBarContent:1 < ExploreScreenKt$ExploreContent$4$9.invoke:199 < ExploreScreenKt$ExploreContent$4$9.invoke:197 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < AugmentsKt$AugmentImpl$2$1.invoke:219 < AugmentsKt$AugmentImpl$2$1.invoke:218 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < AugmentsKt$AugmentImpl$2.invoke:215 < AugmentsKt$AugmentImpl$2.invoke:213 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4$1.invoke:277 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4$1.invoke:276 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < WindowMaterialsKt.WindowMaterialProvider:55 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4.invoke:276 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4.invoke:275 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < SpatialDialogAsPopupKt.DialogLayout:1036 < SpatialDialogAsPopupKt.access$DialogLayout:1
+966361 stall 363ms after 'stage matterhorn' +2544ms
+966364 mark landscape matterhorn-hoernliweg building +2547ms
+966374 mark carousel fuji ring +2557ms
+966385 mark carousel matterhorn ring +2568ms
+966387 mark carousel huangshan ring +2570ms
+967088 stall 87ms after 'carousel huangshan ring' +3271ms
+967640 main late 27% worst 363ms stalls=2 recomposed: screen=1 carousel=3 map=1
+968086 stall 86ms after 'carousel huangshan ring' +4269ms
+968107 mark carousel fuji pedestals +4290ms
+968119 mark carousel huangshan pedestals +4302ms
+968131 mark carousel matterhorn pedestals +4314ms
+968133 mark landscape matterhorn-hoernliweg model +4316ms
+968192 mark landscape matterhorn-hoernliweg heights +4375ms
+969108 stall 108ms after 'landscape matterhorn-hoernliweg heights' +5291ms
+969642 main late 17% worst 108ms stalls=2 recomposed: 
+970115 stall 115ms after 'landscape matterhorn-hoernliweg heights' +6298ms
+971194 sample +189ms: BaseBundle.<init>:166 < Bundle.<init>:150 < SpatialContainerParams.<init>:261 < SpatialContainerParams$StageParamsBuilder.<init>:944 < SpatialContainerManager.convertSpatialContainerInfoToParams:326 < SpaceWindowManagerGlobalImpl.beforeAddWindowToDisplay:63 < WindowManagerGlobal.addView:521 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+971251 stall 253ms after 'landscape matterhorn-hoernliweg heights' +7434ms
+971643 main late 25% worst 253ms stalls=2 recomposed: 
+972130 stall 130ms after 'landscape matterhorn-hoernliweg heights' +8313ms
+972437 mark script ExploreFront +8620ms
+973199 sample +200ms: View.getUniqueDrawingId:28105 < AndroidGraphicsContext$UniqueDrawingIdApi29.getUniqueDrawingId:176 < AndroidGraphicsContext.getUniqueDrawingId:165 < AndroidGraphicsContext.createGraphicsLayer:116 < GraphicsLayerOwnerLayer.reuseLayer:378 < AndroidComposeView.createLayer:2009 < Owner.createLayer$default:275 < NodeCoordinator.updateLayerBlock:678 < NodeCoordinator.updateLayerBlock$default:658 < NodeCoordinator.placeSelf-MLgxB_4:536 < NodeCoordinator.placeAt-f8xVGno:487 < InnerNodeCoordinator.placeAt-f8xVGno:196 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeWithLayer:731 < Placeable$PlacementScope.placeWithLayer$default:354 < SpatialGraphicsModifierNode.measure_3p2s80s$lambda$2:89 < SpatialGraphicsModifierNode.$r8$lambda$ikeE0gsR12HTVPBntHkLfp5-JcE:0 < SpatialGraphicsModifierNode$$ExternalSyntheticLambda1.invoke:0 < LookaheadCapablePlaceable$layout$1.placeChildren:232 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < LayoutModifierNodeCoordinator.onAfterPlaceAt:303 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:276 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.placeWithLayer:731 < Placeable$PlacementScope.placeWithLayer$default:354 < BlockGraphicsLayerModifier$measure$1.invoke:729 < BlockGraphicsLayerModifier$measure$1.invoke:728 < LookaheadCapablePlaceable$layout$1.placeChildren:232 < WrappedMeasureResult$copyWithDepth$1.placeChildren:24 < LayoutModifierNodeCoordinator.onAfterPlaceAt:303 < LayoutModifierNodeCoordinator.placeAt-f8xVGno:276 < Placeable.access$placeAt-f8xVGno:39 < Placeable$PlacementScope.place-70tqf50:696 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:343 < MeasurePassDelegate$placeOuterCoordinatorBlock$1.invoke:330 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.placeOuterCoordinator-MLgxB_4:1125 < MeasurePassDelegate.placeSelf-MLgxB_4:673 < MeasurePassDelegate.placeAt-f8xVGno:598 < Placeable.access$placeAt-f8xVGno:39
+973239 stall 241ms after 'script ExploreFront' +9422ms
+973246 mark carousel fuji ready +9429ms
+973248 mark carousel matterhorn ready +9431ms
+973249 mark carousel huangshan ready +9432ms
+973646 main late 23% worst 241ms stalls=2 recomposed: screen=1 carousel=1 map=1
+974100 stall 99ms after 'carousel huangshan ready' +10283ms
+975228 sample +231ms: HardwareRenderer.nPause:-2 < HardwareRenderer.pause:537 < ViewRootImpl.relayoutWindow:9950 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+975238 stall 241ms after 'carousel huangshan ready' +11421ms
+975648 main late 21% worst 241ms stalls=2 recomposed: carousel=3
+976108 stall 109ms after 'carousel huangshan ready' +12291ms
+976110 carousel fps=24.9 tick mean 0.52ms worst 2.31ms 
+976111 carousel fps=24.9 tick mean 0.32ms worst 1.78ms 
+976111 carousel fps=24.9 tick mean 0.34ms worst 1.70ms 
+977162 stall 164ms after 'carousel huangshan ready' +13345ms
+977653 main late 21% worst 164ms stalls=2 recomposed: 
+978099 stall 99ms after 'carousel huangshan ready' +14282ms
+978113 carousel fps=25.0 tick mean 0.31ms worst 1.44ms 
+978114 carousel fps=25.0 tick mean 0.24ms worst 1.09ms 
+978115 carousel fps=25.4 tick mean 0.44ms worst 1.35ms 
+979167 stall 168ms after 'carousel huangshan ready' +15349ms
+979630 stall 83ms after 'carousel huangshan ready' +15813ms
+979656 main late 22% worst 168ms stalls=3 recomposed: 
+980160 carousel fps=27.4 tick mean 0.39ms worst 1.72ms 
+980161 carousel fps=27.3 tick mean 0.42ms worst 1.85ms 
+980161 carousel fps=27.3 tick mean 0.37ms worst 2.42ms 
+981659 main late 6% worst 4ms stalls=0 recomposed: 
+982212 carousel fps=25.8 tick mean 0.44ms worst 1.54ms 
+982213 carousel fps=25.8 tick mean 0.24ms worst 1.01ms 
+982213 carousel fps=25.8 tick mean 0.22ms worst 1.25ms 
+983661 main late 8% worst 15ms stalls=0 recomposed: 
+984102 mark landscape matterhorn-hoernliweg weather +20285ms
+984258 carousel fps=24.0 tick mean 0.32ms worst 0.94ms 
+984258 carousel fps=24.9 tick mean 0.42ms worst 1.51ms 
+984259 carousel fps=24.4 tick mean 0.46ms worst 2.41ms 
+985663 main late 7% worst 25ms stalls=0 recomposed: 
+986259 carousel fps=25.0 tick mean 0.46ms worst 2.76ms 
+986260 carousel fps=25.0 tick mean 0.28ms worst 1.20ms 
+986261 carousel fps=25.0 tick mean 0.34ms worst 1.18ms 
+987168 mark landscape matterhorn-hoernliweg sky +23351ms
+987179 mark landscape matterhorn-hoernliweg pins +23362ms
+987182 stall 53ms after 'landscape matterhorn-hoernliweg pins' +23365ms
+987665 main late 11% worst 53ms stalls=1 recomposed: 
+988114 stall 117ms after 'landscape matterhorn-hoernliweg pins' +24297ms
+988265 carousel fps=24.4 tick mean 0.48ms worst 5.45ms 
+988266 carousel fps=24.4 tick mean 0.21ms worst 0.85ms 
+988266 carousel fps=24.4 tick mean 0.18ms worst 0.76ms 
+989137 stall 138ms after 'landscape matterhorn-hoernliweg pins' +25320ms
+989672 main late 18% worst 138ms stalls=2 recomposed: 
+990108 stall 109ms after 'landscape matterhorn-hoernliweg pins' +26290ms
+990133 mark landscape matterhorn-hoernliweg ready +26316ms
+990278 carousel fps=22.8 tick mean 0.54ms worst 2.14ms 
+990279 carousel fps=22.8 tick mean 0.23ms worst 0.68ms 
+990280 carousel fps=22.8 tick mean 0.25ms worst 0.74ms 
+991095 stall 97ms after 'landscape matterhorn-hoernliweg ready' +27278ms
+991334 mark rise start +27517ms
+991669 main late 22% worst 109ms stalls=2 recomposed: map=1
+992130 prepared 23 meshes in 1027ms
+992140 stall 135ms after 'rise start' +28323ms
+992290 carousel fps=23.4 tick mean 0.30ms worst 4.06ms 
+992301 carousel fps=23.7 tick mean 0.42ms worst 1.73ms 
+992303 carousel fps=23.7 tick mean 0.23ms worst 1.11ms 
+992942 mark rise end +29125ms
+993131 stall 133ms after 'rise end' +29314ms
+993135 map-matterhorn-hoernliweg fps=24.1 tick mean 0.96ms worst 5.65ms 
+993668 main late 19% worst 135ms stalls=2 recomposed: 
+994198 stall 201ms after 'rise end' +30381ms
+994373 mark landscape matterhorn-hoernliweg 206 story dots +30555ms
+994375 carousel fps=20.2 tick mean 0.15ms worst 0.32ms 
+994375 carousel fps=20.3 tick mean 0.12ms worst 0.34ms 
+994376 carousel fps=20.6 tick mean 0.30ms worst 1.32ms 
+994376 stall 167ms after 'landscape matterhorn-hoernliweg 206 story dots' +30559ms
+995158 sample +158ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+995183 stall 183ms after 'landscape matterhorn-hoernliweg 206 story dots' +31366ms
+995186 map-matterhorn-hoernliweg fps=19.5 tick mean 1.58ms worst 14.83ms 
+995672 main late 34% worst 201ms stalls=3 recomposed: 
+996155 stall 154ms after 'landscape matterhorn-hoernliweg 206 story dots' +32338ms
+996377 carousel fps=18.0 tick mean 0.35ms worst 1.75ms 
+996378 carousel fps=17.5 tick mean 0.14ms worst 0.47ms 
+996379 carousel fps=17.5 tick mean 0.17ms worst 0.88ms 
+996442 mark script StoryGoTo(chapter=3) +32625ms
+997168 sample +169ms: SlotWriter.getCapacity:3271 < SlotWriter.saveCurrentGroupEnd:2717 < SlotWriter.beginInsert:1765 < Operation$InsertSlotsWithFixups.execute:690 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90 < CompositionImpl.applyChangesInLocked:1120 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+997258 stall 261ms after 'script StoryGoTo(chapter=3)' +33441ms
+997260 map-matterhorn-hoernliweg fps=16.4 tick mean 2.22ms worst 6.02ms 
+997677 main late 30% worst 261ms stalls=2 recomposed: screen=1
+998172 sample +171ms: Entity.getChildrenEntityCollection$spatialsdk_core_core:1 < r0.a:2 < q0.containsEventSource:5 < EventManager.trigger$spatialsdk_core_core:910 < System$Companion.dispatchContainerUpdate$spatialsdk_core_core:2 < z.update:13 < SpatialContainerImpl$Refresh3DRunnable.run:74 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1371 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+998174 stall 174ms after 'script StoryGoTo(chapter=3)' +34357ms
+998385 carousel fps=22.9 tick mean 0.27ms worst 4.30ms 
+998386 carousel fps=22.9 tick mean 0.11ms worst 0.25ms 
+998386 carousel fps=22.9 tick mean 0.11ms worst 0.45ms 
+999086 stall 87ms after 'script StoryGoTo(chapter=3)' +35269ms
+999282 map-matterhorn-hoernliweg fps=27.2 tick mean 1.74ms worst 5.22ms 
+999678 main late 18% worst 174ms stalls=2 recomposed: screen=2
+1000416 carousel fps=23.6 tick mean 0.20ms worst 0.61ms 
+1000418 carousel fps=23.6 tick mean 0.13ms worst 0.36ms 
+1000419 carousel fps=23.6 tick mean 0.17ms worst 1.39ms 
+1001050 stall 51ms after 'script StoryGoTo(chapter=3)' +37233ms
+1001306 map-matterhorn-hoernliweg fps=23.7 tick mean 2.33ms worst 9.43ms 
+1001681 main late 13% worst 51ms stalls=1 recomposed: screen=2
+1002073 stall 74ms after 'script StoryGoTo(chapter=3)' +38256ms
+1002444 carousel fps=23.7 tick mean 0.23ms worst 1.28ms 
+1002446 carousel fps=23.7 tick mean 0.27ms worst 4.31ms 
+1002447 carousel fps=23.7 tick mean 0.16ms worst 0.70ms 
+1002447 mark script StoryGoTo(chapter=8) +38630ms
+1003199 sample +190ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IContentService$Stub$Proxy.unregisterContentObserver:1017 < ContentResolver.unregisterContentObserver:2757 < SpaceViewRootImplImpl.unregisterDebugInputPackageObs:1518 < SpaceViewRootImplImpl.onDoDie:275 < ViewRootImpl.doDie:10555 < ViewRootImpl.die:10488 < WindowManagerGlobal.removeViewLocked:665 < WindowManagerGlobal.removeView:606 < WindowManagerImpl.removeViewImmediate:225 < Dialog.dismissDialog:405 < Dialog.dismiss:387 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$lambda$7$$inlined$onDispose$1.dispose:604 < DisposableEffectImpl.onForgotten:89 < RememberEventDispatcher.dispatchRememberObservers:211 < CompositionImpl.applyChangesInLocked:1133 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1003305 sample +296ms: ArrayList.indexOf:293 < ArrayList.contains:282 < ImplFactory.getImplClass:56 < ImplFactory.getClass:24 < ImplFactory.getImpl:89 < RenderNode.<init>:2411 < RenderNode.create:252 < View.getDrawableRenderNode:25434 < View.drawBackground:25378 < View.draw:25146 < DecorView.draw:797 < View.updateDisplayListIfDirty:23989 < ThreadedRenderer.updateViewTreeDisplayList:713 < ThreadedRenderer.updateRootDisplayList:719 < ThreadedRenderer.draw:817 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1003354 stall 348ms after 'script StoryGoTo(chapter=8)' +39537ms
+1003359 map-matterhorn-hoernliweg fps=17.0 tick mean 4.03ms worst 22.60ms 
+1003685 main late 32% worst 348ms stalls=2 recomposed: screen=2
+1004123 stall 126ms after 'script StoryGoTo(chapter=8)' +40306ms
+1004476 carousel fps=20.7 tick mean 0.17ms worst 0.39ms 
+1004477 carousel fps=20.7 tick mean 0.14ms worst 1.06ms 
+1004477 carousel fps=20.7 tick mean 0.12ms worst 0.50ms 
+1005167 sample +151ms: Canvas.nInitRaster:-2 < Canvas.<init>:99 < Surface$CompatibleCanvas.<init>:1400 < Surface$CompatibleCanvas.<init>:0 < Surface.<init>:145 < BLASTBufferQueue.nativeGetSurface:-2 < BLASTBufferQueue.createSurfaceWithHandle:114 < ViewRootImpl.updateBlastSurfaceIfNeeded:2911 < ViewRootImpl.relayoutWindow:9981 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1005234 stall 232ms after 'script StoryGoTo(chapter=8)' +41417ms
+1005360 map-matterhorn-hoernliweg fps=25.0 tick mean 1.81ms worst 4.31ms 
+1005686 main late 24% worst 232ms stalls=2 recomposed: screen=2
+1006055 stall 56ms after 'script StoryGoTo(chapter=8)' +42237ms
+1006509 carousel fps=22.6 tick mean 0.22ms worst 0.63ms 
+1006509 carousel fps=22.6 tick mean 0.16ms worst 0.62ms 
+1006510 carousel fps=22.6 tick mean 0.15ms worst 0.74ms 
+1007415 map-matterhorn-hoernliweg fps=24.3 tick mean 2.09ms worst 9.72ms 
+1007686 main late 12% worst 56ms stalls=1 recomposed: screen=2
+1008087 stall 83ms after 'script StoryGoTo(chapter=8)' +44270ms
+1008453 mark script StoryGoTo(chapter=12) +44636ms
+1008556 carousel fps=24.4 tick mean 0.24ms worst 1.02ms 
+1008557 carousel fps=24.4 tick mean 0.18ms worst 0.61ms 
+1008557 carousel fps=24.4 tick mean 0.14ms worst 0.58ms 
+1009147 stall 146ms after 'script StoryGoTo(chapter=12)' +45330ms
+1009458 map-matterhorn-hoernliweg fps=24.0 tick mean 1.61ms worst 5.38ms 
+1009690 main late 19% worst 146ms stalls=2 recomposed: screen=2
+1010191 sample +186ms: SpaceViewImpl.setDepthMeasureSpec:569 < SpaceViewImpl.setChildDepthMeasureSpec:587 < ViewGroup.measureChildWithMargins:7282 < FrameLayout.onMeasure:194 < View.layout:25680 < ViewGroup.layout:6707 < LinearLayout.setChildFrame:1891 < LinearLayout.layoutVertical:1729 < LinearLayout.onLayout:1638 < View.layout:25699 < ViewGroup.layout:6707 < FrameLayout.layoutChildren:332 < FrameLayout.onLayout:270 < DecorView.onLayout:777 < View.layout:25699 < ViewGroup.layout:6707 < ViewRootImpl.performLayout:5218 < ViewRootImpl.performTraversals:4351 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1010271 stall 274ms after 'script StoryGoTo(chapter=12)' +46454ms
+1010587 carousel fps=23.1 tick mean 0.14ms worst 0.45ms 
+1010588 carousel fps=23.1 tick mean 0.10ms worst 0.21ms 
+1010588 carousel fps=23.1 tick mean 0.10ms worst 0.27ms 
+1011166 stall 167ms after 'script StoryGoTo(chapter=12)' +47349ms
+1011465 map-matterhorn-hoernliweg fps=22.9 tick mean 1.50ms worst 4.28ms 
+1011694 main late 27% worst 274ms stalls=2 recomposed: screen=2
+1012225 sample +220ms: HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:515 < ThreadedRenderer.draw:845 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1012235 stall 231ms after 'script StoryGoTo(chapter=12)' +48418ms
+1012523 stall 77ms after 'script StoryGoTo(chapter=12)' +48706ms
+1012636 carousel fps=20.6 tick mean 0.27ms worst 2.54ms 
+1012638 carousel fps=20.5 tick mean 0.17ms worst 0.99ms 
+1012652 carousel fps=20.8 tick mean 0.46ms worst 7.18ms 
+1013512 map-matterhorn-hoernliweg fps=20.5 tick mean 3.55ms worst 11.66ms 
+1013697 main late 32% worst 231ms stalls=2 recomposed: screen=2
+1014453 mark script ExitStory +50636ms
+1014693 carousel fps=23.5 tick mean 0.25ms worst 0.90ms 
+1014693 carousel fps=23.7 tick mean 0.19ms worst 1.05ms 
+1014693 carousel fps=23.8 tick mean 0.14ms worst 0.49ms 
+1015154 sample +154ms: Offset.equals-impl0:7 < AndroidComposeViewAccessibilityDelegateCompat.canScroll-moWRBKg:444 < AndroidComposeViewAccessibilityDelegateCompat.canScroll-0AR0LA0$ui:434 < AndroidComposeView.canScrollHorizontally:2835 < SpatialHoverUtils.isScrollable:131 < SpatialHoverUtils.isScrollItem:115 < SpatialHoverUtils.updateSpatialHover:148 < SpaceViewImpl.updateAndroidHoverState:1369 < SpaceViewRootImplImpl.traverseAndroidHoverStateChangedViews:1903 < ThreadedRenderer.draw:820 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+1015155 stall 156ms after 'script ExitStory' +51338ms
+1015519 map-matterhorn-hoernliweg fps=23.9 tick mean 2.44ms worst 42.65ms buildCoarse=1x mean 83.0ms worst 83.0ms uploadCoarse=2x mean 20.0ms worst 37.3ms
+1015700 main late 15% worst 156ms stalls=1 recomposed: screen=2
+1016754 carousel fps=23.8 tick mean 0.12ms worst 0.27ms 
+1016755 carousel fps=23.8 tick mean 0.09ms worst 0.19ms 
+1016755 carousel fps=23.8 tick mean 0.09ms worst 0.21ms 
+1017569 map-matterhorn-hoernliweg fps=21.5 tick mean 7.58ms worst 43.48ms build=1x mean 357.1ms worst 357.1ms upload=19x mean 13.3ms worst 40.4ms
+1017703 main late 19% worst 45ms stalls=0 recomposed: 
+1018792 carousel fps=23.1 tick mean 0.15ms worst 0.46ms 
+1018792 carousel fps=23.1 tick mean 0.10ms worst 0.23ms 
+1018793 carousel fps=23.1 tick mean 0.10ms worst 0.18ms 
+1019605 map-matterhorn-hoernliweg fps=22.6 tick mean 3.70ms worst 28.18ms 
+1019709 main late 17% worst 32ms stalls=0 recomposed: 
+1020838 carousel fps=21.0 tick mean 0.24ms worst 1.25ms 
+1020839 carousel fps=21.0 tick mean 0.17ms worst 0.75ms 
+1020840 carousel fps=21.0 tick mean 0.26ms worst 4.47ms 
+1021631 map-matterhorn-hoernliweg fps=23.2 tick mean 2.74ms worst 31.24ms 
+1021713 main late 6% worst 5ms stalls=0 recomposed: 
+1022848 carousel fps=25.4 tick mean 0.21ms worst 0.59ms 
+1022849 carousel fps=25.4 tick mean 0.14ms worst 0.51ms 
+1022849 carousel fps=25.4 tick mean 0.13ms worst 0.41ms 
+1023631 map-matterhorn-hoernliweg fps=25.0 tick mean 1.93ms worst 5.32ms 
+1023713 main late 6% worst 5ms stalls=0 recomposed: 
+1024851 carousel fps=25.0 tick mean 0.19ms worst 0.78ms 
+1024854 carousel fps=24.9 tick mean 0.14ms worst 0.44ms 
+1024854 carousel fps=24.9 tick mean 0.10ms worst 0.29ms 
+1025637 map-matterhorn-hoernliweg fps=23.9 tick mean 2.50ms worst 10.76ms 
+1025713 main late 8% worst 12ms stalls=0 recomposed: 
+1026888 carousel fps=25.0 tick mean 0.21ms worst 0.57ms 
+1026888 carousel fps=25.1 tick mean 0.14ms worst 0.57ms 
+1026889 carousel fps=25.1 tick mean 0.12ms worst 0.43ms 
+1027638 map-matterhorn-hoernliweg fps=25.5 tick mean 1.79ms worst 5.62ms 
+1027719 main late 5% worst 6ms stalls=0 recomposed: 
+1028926 carousel fps=25.6 tick mean 0.37ms worst 1.81ms 
+1028927 carousel fps=25.5 tick mean 0.16ms worst 0.68ms 
+1028927 carousel fps=25.5 tick mean 0.13ms worst 0.64ms 
+1029668 map-matterhorn-hoernliweg fps=22.7 tick mean 3.71ms worst 18.19ms 
+1029719 main late 11% worst 24ms stalls=0 recomposed: 
+1030959 carousel fps=24.6 tick mean 0.18ms worst 0.69ms 
+1030961 carousel fps=24.6 tick mean 0.18ms worst 2.27ms 
+1030961 carousel fps=24.6 tick mean 0.19ms worst 2.04ms 
+1031698 map-matterhorn-hoernliweg fps=23.6 tick mean 2.80ms worst 15.84ms 
+1031722 main late 9% worst 16ms stalls=0 recomposed: 
+1033003 carousel fps=24.0 tick mean 0.27ms worst 4.29ms 
+1033005 carousel fps=24.0 tick mean 0.18ms worst 2.35ms 
+1033006 carousel fps=24.0 tick mean 0.12ms worst 0.43ms 
+1033722 main late 9% worst 20ms stalls=0 recomposed: 
+1033735 map-matterhorn-hoernliweg fps=24.6 tick mean 2.64ms worst 20.86ms 
+1035011 carousel fps=26.4 tick mean 0.18ms worst 0.49ms 
+1035011 carousel fps=26.4 tick mean 0.10ms worst 0.34ms 
+1035011 carousel fps=26.4 tick mean 0.17ms worst 4.11ms 
+1035724 main late 7% worst 7ms stalls=0 recomposed: 
+1035783 map-matterhorn-hoernliweg fps=25.4 tick mean 1.75ms worst 6.51ms 
+1037013 carousel fps=26.0 tick mean 0.18ms worst 0.33ms 
+1037014 carousel fps=26.0 tick mean 0.11ms worst 0.62ms 
+1037014 carousel fps=25.5 tick mean 0.15ms worst 0.37ms 
+1037728 main late 5% worst 18ms stalls=0 recomposed: 
+1037832 map-matterhorn-hoernliweg fps=25.4 tick mean 1.46ms worst 4.85ms 
+1039017 carousel fps=24.5 tick mean 0.38ms worst 5.01ms 
+1039019 carousel fps=24.4 tick mean 0.18ms worst 1.88ms 
+1039020 carousel fps=23.9 tick mean 0.25ms worst 2.65ms 
+1039728 main late 10% worst 27ms stalls=0 recomposed: 
+1039857 map-matterhorn-hoernliweg fps=23.7 tick mean 2.58ms worst 11.73ms 
+1040837 stall 81ms after 'script ExitStory' +77020ms
+1040938 stall 50ms after 'script ExitStory' +77121ms
+1041021 carousel fps=22.9 tick mean 0.43ms worst 3.49ms 
+1041022 carousel fps=23.0 tick mean 0.20ms worst 1.46ms 
+1041023 carousel fps=23.0 tick mean 0.17ms worst 0.97ms 
+1041731 main late 21% worst 81ms stalls=2 recomposed: 
+1041881 map-matterhorn-hoernliweg fps=21.2 tick mean 5.41ms worst 79.45ms 
+1043023 carousel fps=26.5 tick mean 0.16ms worst 0.60ms 
+1043024 carousel fps=26.5 tick mean 0.11ms worst 0.26ms 
+1043024 carousel fps=26.5 tick mean 0.11ms worst 0.31ms 
+1043734 main late 5% worst 2ms stalls=0 recomposed: 
+1043891 map-matterhorn-hoernliweg fps=25.9 tick mean 1.55ms worst 3.73ms 
+1045034 carousel fps=27.3 tick mean 0.13ms worst 0.38ms 
+1045035 carousel fps=27.3 tick mean 0.09ms worst 0.31ms 
+1045035 carousel fps=27.3 tick mean 0.10ms worst 0.52ms 
+1045737 main late 6% worst 5ms stalls=0 recomposed: 
+1045932 map-matterhorn-hoernliweg fps=26.0 tick mean 1.38ms worst 4.47ms 
+1046093 stall 72ms after 'script ExitStory' +82276ms
+1046197 stall 79ms after 'script ExitStory' +82380ms
+1046286 stall 84ms after 'script ExitStory' +82469ms
+1047049 carousel fps=21.4 tick mean 0.58ms worst 14.97ms 
+1047050 carousel fps=21.3 tick mean 0.26ms worst 2.42ms 
+1047050 carousel fps=21.3 tick mean 0.26ms worst 3.77ms 
+1047736 main late 26% worst 84ms stalls=3 recomposed: 
+1047949 map-matterhorn-hoernliweg fps=19.8 tick mean 6.69ms worst 56.80ms 
+1049062 carousel fps=25.4 tick mean 0.32ms worst 2.17ms 
+1049067 carousel fps=25.3 tick mean 0.15ms worst 0.84ms 
+1049068 carousel fps=25.3 tick mean 0.12ms worst 0.31ms 
+1049741 main late 9% worst 18ms stalls=0 recomposed: 
+1049964 map-matterhorn-hoernliweg fps=24.3 tick mean 2.35ms worst 7.46ms 
+1051070 carousel fps=26.4 tick mean 0.21ms worst 0.82ms 
+1051071 carousel fps=26.4 tick mean 0.15ms worst 1.29ms 
+1051071 carousel fps=26.5 tick mean 0.12ms worst 0.60ms 
+1051744 main late 7% worst 8ms stalls=0 recomposed: 
+1051994 map-matterhorn-hoernliweg fps=25.1 tick mean 1.73ms worst 4.47ms 
+1053079 carousel fps=26.9 tick mean 0.18ms worst 0.68ms 
+1053080 carousel fps=26.9 tick mean 0.10ms worst 0.36ms 
+1053080 carousel fps=26.9 tick mean 0.11ms worst 0.46ms 
+1053746 main late 5% worst 3ms stalls=0 recomposed: 
+1054001 map-matterhorn-hoernliweg fps=26.4 tick mean 1.51ms worst 3.73ms 
+1055083 carousel fps=26.4 tick mean 0.15ms worst 0.53ms 
+1055085 carousel fps=26.4 tick mean 0.24ms worst 7.16ms 
+1055085 carousel fps=26.4 tick mean 0.09ms worst 0.24ms 
+1055749 main late 6% worst 11ms stalls=0 recomposed: 
+1056014 map-matterhorn-hoernliweg fps=25.8 tick mean 1.68ms worst 5.11ms 
+1057092 carousel fps=26.9 tick mean 0.20ms worst 0.63ms 
+1057093 carousel fps=26.9 tick mean 0.11ms worst 0.26ms 
+1057093 carousel fps=26.9 tick mean 0.09ms worst 0.30ms 
+1057752 main late 5% worst 2ms stalls=0 recomposed: 
+1058020 map-matterhorn-hoernliweg fps=25.9 tick mean 1.50ms worst 5.20ms 
+1059092 carousel fps=26.0 tick mean 0.39ms worst 11.49ms 
+1059093 carousel fps=26.0 tick mean 0.20ms worst 5.09ms 
+1059093 carousel fps=26.0 tick mean 0.10ms worst 0.38ms 
+1059756 main late 6% worst 12ms stalls=0 recomposed: 
+1060026 map-matterhorn-hoernliweg fps=25.4 tick mean 1.44ms worst 3.54ms 
+1061103 carousel fps=27.4 tick mean 0.14ms worst 0.58ms 
+1061103 carousel fps=27.4 tick mean 0.09ms worst 0.23ms 
+1061103 carousel fps=27.4 tick mean 0.08ms worst 0.16ms 
+1061758 main late 6% worst 5ms stalls=0 recomposed: 
+1062026 map-matterhorn-hoernliweg fps=26.0 tick mean 1.43ms worst 3.52ms 
+1063105 carousel fps=27.0 tick mean 0.18ms worst 2.52ms 
+1063105 carousel fps=27.0 tick mean 0.10ms worst 0.44ms 
+1063105 carousel fps=27.0 tick mean 0.09ms worst 0.27ms 
+1063763 main late 4% worst 4ms stalls=0 recomposed: 
+1064036 map-matterhorn-hoernliweg fps=26.4 tick mean 1.33ms worst 3.93ms 

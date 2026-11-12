@@ -1,0 +1,381 @@
+--------- beginning of main
+11-12 22:05:05.714 I/OlympPerf( 4920): mark view model +4440ms
+11-12 22:05:05.763 I/OlympPerf( 4920): mark explore screen composed +4489ms
+11-12 22:05:05.927 I/OlympPerf( 4920): mark catalogue loaded in 206ms +4652ms
+11-12 22:05:06.571 I/OlympPerf( 4920): sample +164ms: Intrinsics.checkNotNull:33 < AndroidClipboardManager.<init>:60 < AndroidComposeView.<init>:688 < Wrapper_androidKt.setContent:70 < AbstractComposeView.ensureCompositionCreated:265 < AbstractComposeView.createComposition:209 < DialogLayout.setContent:475 < DialogWrapper.setContent:786 < SpatialDialogAsPopupKt.SpatialDialogAsPopup:260 < AugmentsKt.AugmentImpl-dxWqOSs:196 < AugmentsKt.Augment--0D1a9g:91 < AugmentsKt.Augment--0D1a9g:144 < SideTabsKt.SideTabs:34 < ExploreScreenKt.MapStyleTabs:288 < ExploreScreenKt.access$MapStyleTabs:1 < ExploreScreenKt$ExploreContent$4.invoke:201 < ExploreScreenKt$ExploreContent$4.invoke:141 < ComposableLambdaImpl.invoke:131 < ComposableLambdaImpl.invoke$lambda$0:133 < ComposableLambdaImpl.$r8$lambda$qz3voikrQeNn5XJEtUlXR2wfzBw:0 < ComposableLambdaImpl$$ExternalSyntheticLambda16.invoke:0 < RecomposeScopeImpl.compose:201 < ComposerImpl.recomposeToGroupEnd:1690 < ComposerImpl.skipCurrentGroup:2026 < ComposerImpl.doCompose-aFTiNEg:2659 < ComposerImpl.recompose-aFTiNEg$runtime:2583 < CompositionImpl.recompose:1080 < Recomposer.performRecompose:1406 < Recomposer.access$performRecompose:159 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:638 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355
+11-12 22:05:06.674 I/OlympPerf( 4920): sample +267ms: SpatialViewEntityCollection.<init>:2 < p0.<init>:2 < SpatialView.b:1 < SpatialView$$ExternalSyntheticLambda0.invoke:0 < SynchronizedLazyImpl.getValue:83 < SpatialView.getContent:1 < SpatialView.getEntities$spatialsdk_core_core:1 < SpatialView.onHostLifecycleEvent:6 < SpatialViewLifecycleObserverState.update:193 < SpatialViewKt.SpatialView$lambda$22:128 < SpatialViewKt.$r8$lambda$YyhtvM4QRVn1z_cNjYAIAVxyEdk:0 < SpatialViewKt$$ExternalSyntheticLambda10.invoke:0 < ViewFactoryHolder$updateBlock$1.invoke:361 < ViewFactoryHolder$updateBlock$1.invoke:361 < SnapshotStateObserver.observeReads:699 < AndroidViewHolder$runUpdate$1.invoke:884 < AndroidViewHolder$runUpdate$1.invoke:219 < AndroidViewHolder.onAttachedToWindow:314 < View.dispatchAttachedToWindow:23157 < ViewGroup.dispatchAttachedToWindow:3747 < ViewGroup.addViewInner:5579 < ViewGroup.addView:5345 < ViewGroup.addView:5285 < ViewGroup.addView:5257 < AndroidComposeView.addAndroidView:1633 < AndroidViewHolder$layoutNode$1$3.invoke:455 < AndroidViewHolder$layoutNode$1$3.invoke:454 < LayoutNode.attach$ui:569 < LayoutNode.insertAt$ui:316 < UiApplier.insertBottomUp:29 < UiApplier.insertBottomUp:21 < Operation$PostInsertNodeFixup.execute:777 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < FixupList.executeAndFlushAllPendingFixups:54 < Operation$InsertSlotsWithFixups.execute:683 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90 < CompositionImpl.applyChangesInLocked:1120
+11-12 22:05:06.775 I/OlympPerf( 4920): sample +370ms: PainterResources_androidKt.loadVectorResource:103 < PainterResources_androidKt.painterResource:69 < SideTabsKt$SideTabs$1$1$1$1.invoke:59 < SideTabsKt$SideTabs$1$1$1$1.invoke:58 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < IconButtonKt$BasicIconButton$1.invoke:99 < IconButtonKt$BasicIconButton$1.invoke:98 < ComposableLambdaImpl.invoke:131 < ComposableLambdaImpl.invoke:52 < ButtonKt$BasicButton$3$1$1.invoke:202 < ButtonKt$BasicButton$3$1$1.invoke:194 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < TextKt$ProvideTextStyle$1.invoke:253 < TextKt$ProvideTextStyle$1.invoke:253 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < TextKt.ProvideTextStyle:253 < ButtonKt$BasicButton$3$1.invoke:194 < ButtonKt$BasicButton$3$1.invoke:193 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < CompositionLocalsKt.ProvideContentColor-Iv8Zu3U:42 < ButtonKt.BasicButton-dwXlQo4:191 < IconButtonKt.BasicIconButton-BWouIbE:85 < IconButtonKt.IconButton:58 < SideTabsKt$SideTabs$1.invoke:48 < SideTabsKt$SideTabs$1.invoke:41 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < AugmentsKt$AugmentImpl$2$1.invoke:219 < AugmentsKt$AugmentImpl$2$1.invoke:218 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < AugmentsKt$AugmentImpl$2.invoke:215 < AugmentsKt$AugmentImpl$2.invoke:213
+11-12 22:05:06.878 I/OlympPerf( 4920): sample +472ms: PathNode.<init>:29 < PathNode.<init>:0 < PathNode.<init>:29 < PathNode$LineTo.<init>:80 < PathNodeKt.addPathNodes:317 < PathParser.pathStringToNodes:170 < PathParser.pathStringToNodes$default:84 < XmlVectorParser_androidKt.parsePath:275 < XmlVectorParser_androidKt.parseCurrentVectorNode:100 < VectorResources_androidKt.loadVectorResourceInner:93 < PainterResources_androidKt.loadVectorResource:106 < PainterResources_androidKt.painterResource:69 < CarouselChromeKt.CarouselBar:91 < ExploreScreenKt.CarouselBarContent:236 < ExploreScreenKt.access$CarouselBarContent:1 < ExploreScreenKt$ExploreContent$4$10.invoke:205 < ExploreScreenKt$ExploreContent$4$10.invoke:203 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < AugmentsKt$AugmentImpl$2$1.invoke:219 < AugmentsKt$AugmentImpl$2$1.invoke:218 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < AugmentsKt$AugmentImpl$2.invoke:215 < AugmentsKt$AugmentImpl$2.invoke:213 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4$1.invoke:277 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4$1.invoke:276 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < WindowMaterialsKt.WindowMaterialProvider:55 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4.invoke:276 < SpatialDialogAsPopupKt$SpatialDialogAsPopup$dialog$1$1$1$4.invoke:275 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < SpatialDialogAsPopupKt.DialogLayout:1036 < SpatialDialogAsPopupKt.access$DialogLayout:1
+11-12 22:05:06.980 I/OlympPerf( 4920): sample +574ms: LineBreak$Strategy.equals-impl0:5 < AndroidParagraph_androidKt.toLayoutBreakStrategy-xImikfE:652 < AndroidParagraph_androidKt.access$toLayoutBreakStrategy-xImikfE:1 < AndroidParagraph.<init>:168 < AndroidParagraph.<init>:0 < AndroidParagraph_androidKt.ActualParagraph-4FmOz70:100 < ParagraphKt.Paragraph-czeN-Hc:653 < ParagraphLayoutCache.layoutText-K40F9xA$foundation:299 < ParagraphLayoutCache.layoutWithConstraints-K40F9xA:186 < TextStringSimpleNode.measure-3p2s80s:357 < LayoutModifierNode.measure:76 < LayoutModifierNodeCoordinator.measure-BRTryo0:207 < LayoutModifierNodeCoordinator.measure:231 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < RowColumnMeasurePolicyKt.measure:126 < RowColumnMeasurePolicyKt.measure$default:77 < RowMeasurePolicy.measure-3p2s80s:142 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < InnerNodeCoordinator.measure:173 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485 < RowColumnMeasurePolicyKt.measure:126 < RowColumnMeasurePolicyKt.measure$default:77 < ColumnMeasurePolicy.measure-3p2s80s:211 < MeasurePolicy.measure:100 < InnerNodeCoordinator.measure-BRTryo0:143 < InnerNodeCoordinator.measure:173 < MeasurePassDelegate$performMeasureBlock$1.invoke:180 < MeasurePassDelegate$performMeasureBlock$1.invoke:179 < SnapshotStateObserver.observeReads:699 < MeasurePassDelegate.remeasure:1093 < MeasurePassDelegate.measure-BRTryo0:485
+11-12 22:05:07.027 I/OlympPerf( 4920): stall 623ms after 'catalogue loaded in 206ms' +5753ms
+11-12 22:05:07.037 I/OlympPerf( 4920): mark carousel matterhorn building +5762ms
+11-12 22:05:07.646 I/OlympPerf( 4920): sample +234ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:07.754 I/OlympPerf( 4920): sample +344ms: HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:556 < ViewRootImpl.performDraw:5721 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:07.850 I/OlympPerf( 4920): stall 440ms after 'carousel matterhorn building' +6575ms
+11-12 22:05:07.850 I/OlympPerf( 4920): main late 58% worst 623ms stalls=2 recomposed: screen=2 carousel=1
+11-12 22:05:08.564 I/OlympPerf( 4920): sample +154ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:08.574 I/OlympPerf( 4920): stall 169ms after 'carousel matterhorn building' +7299ms
+11-12 22:05:08.638 I/OlympPerf( 4920): mark carousel matterhorn ring +7363ms
+11-12 22:05:08.720 I/OlympPerf( 4920): mark carousel matterhorn pedestals +7445ms
+11-12 22:05:08.722 I/OlympPerf( 4920): stall 124ms after 'carousel matterhorn pedestals' +7447ms
+11-12 22:05:08.964 I/OlympPerf( 4920): stall 51ms after 'carousel matterhorn pedestals' +7684ms
+11-12 22:05:09.032 I/OlympPerf( 4920): stall 68ms after 'carousel matterhorn pedestals' +7757ms
+11-12 22:05:09.491 I/OlympPerf( 4920): mark carousel matterhorn ready +8217ms
+11-12 22:05:09.850 I/OlympPerf( 4920): main late 36% worst 169ms stalls=4 recomposed: 
+11-12 22:05:10.509 I/OlympPerf( 4920): stall 109ms after 'carousel matterhorn ready' +9234ms
+11-12 22:05:10.513 I/OlympPerf( 4920): mark carousel matterhorn first frame shown +9238ms
+11-12 22:05:10.515 I/OlympPerf( 4920): mark carousel huangshan building +9240ms
+11-12 22:05:10.523 I/OlympPerf( 4920): mark carousel huangshan ring +9248ms
+11-12 22:05:10.545 I/OlympPerf( 4920): mark carousel huangshan pedestals +9270ms
+11-12 22:05:10.546 I/OlympPerf( 4920): mark carousel fuji building +9271ms
+11-12 22:05:10.547 I/OlympPerf( 4920): mark carousel fuji ring +9272ms
+11-12 22:05:10.564 I/OlympPerf( 4920): mark carousel fuji pedestals +9289ms
+11-12 22:05:10.573 I/OlympPerf( 4920): stall 59ms after 'carousel fuji pedestals' +9298ms
+11-12 22:05:10.929 I/OlympPerf( 4920): mark stage matterhorn +9655ms
+11-12 22:05:11.038 I/OlympPerf( 4920): stall 64ms after 'stage matterhorn' +9763ms
+11-12 22:05:11.645 I/OlympPerf( 4920): sample +201ms: LayoutNodeLayoutDelegate.onCoordinatesUsed:337 < NodeCoordinator.onCoordinatesUsed$ui:402 < NodeCoordinator.localToRoot-MK-Hz9U:1303 < NodeCoordinator.localToWindow-MK-Hz9U:1141 < LayoutCoordinatesKt.boundsInWindow:229 < LayoutCoordinatesKt.boundsInWindow$default:212 < SpatialDialogAsPopupKt.SpatialDialogAsPopup$lambda$12:326 < SpatialDialogAsPopupKt.$r8$lambda$U9TLMG6Vcy6OMnQ-4k_j6t79Uco:0 < SpatialDialogAsPopupKt$$ExternalSyntheticLambda5.invoke:0 < OnGloballyPositionedNode.onGloballyPositioned:75 < LayoutNode.dispatchOnPositionedCallbacks$ui:1263 < OnPositionedDispatcher.dispatchHierarchy:82 < OnPositionedDispatcher.dispatchHierarchy:85 < OnPositionedDispatcher.dispatch:71 < MeasureAndLayoutDelegate.dispatchOnPositionedCallbacks:742 < AndroidComposeView.updatePositionCacheAndDispatch:1986 < AndroidComposeView.onLayout:1936 < View.layout:25699 < ViewGroup.layout:6707 < AbstractComposeView.internalOnLayout$ui:335 < AbstractComposeView.onLayout:325 < View.layout:25699 < ViewGroup.layout:6707 < FrameLayout.layoutChildren:332 < FrameLayout.onLayout:270 < View.layout:25699 < ViewGroup.layout:6707 < LinearLayout.setChildFrame:1891 < LinearLayout.layoutVertical:1729 < LinearLayout.onLayout:1638 < View.layout:25699 < ViewGroup.layout:6707 < FrameLayout.layoutChildren:332 < FrameLayout.onLayout:270 < DecorView.onLayout:777 < View.layout:25699 < ViewGroup.layout:6707 < ViewRootImpl.performLayout:5218 < ViewRootImpl.performTraversals:4351 < ViewRootImpl.doTraversal:3179
+11-12 22:05:11.673 I/OlympPerf( 4920): stall 268ms after 'stage matterhorn' +10399ms
+11-12 22:05:11.676 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg building +10401ms
+11-12 22:05:12.005 I/OlympPerf( 4920): sample +201ms: ShapeResource.nativeCreateBox:-2 < ShapeResource.createBox:74 < ShapeResource$Companion.createBox:2 < MountainCarouselKt$MountainCarousel$10$1$1.invokeSuspend:345 < BaseContinuationImpl.resumeWith:33 < DispatchedTask.run:101 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:12.140 I/OlympPerf( 4920): stall 336ms after 'landscape matterhorn-hoernliweg building' +10865ms
+11-12 22:05:12.140 I/OlympPerf( 4920): main late 49% worst 336ms stalls=5 recomposed: carousel=3 map=1
+11-12 22:05:12.501 I/OlympPerf( 4920): stall 101ms after 'landscape matterhorn-hoernliweg building' +11227ms
+11-12 22:05:12.542 I/OlympPerf( 4920): carousel fps=16.3 tick mean 0.52ms worst 5.97ms 
+11-12 22:05:12.816 I/OlympPerf( 4920): mark carousel huangshan ready +11542ms
+11-12 22:05:12.928 I/OlympPerf( 4920): mark script ExploreFront +11653ms
+11-12 22:05:13.010 I/OlympPerf( 4920): mark carousel fuji ready +11735ms
+11-12 22:05:13.449 I/OlympPerf( 4920): stall 58ms after 'carousel fuji ready' +12173ms
+11-12 22:05:13.748 I/OlympPerf( 4920): sample +258ms: AssetManager.nativeOpenXmlAsset:-2 < AssetManager.openXmlBlockAsset:1230 < ResourcesImpl.loadXmlResourceParser:1404 < Resources.loadXmlResourceParser:2613 < Resources.loadXmlResourceParser:2570 < Resources.getXml:1334 < PainterResources_androidKt.loadVectorResource:102 < PainterResources_androidKt.painterResource:69 < SideTabsKt$SideTabs$1$1$1$1.invoke:59 < SideTabsKt$SideTabs$1$1$1$1.invoke:58 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl$invoke$1.invoke:123 < ComposableLambdaImpl$invoke$1.invoke:123 < RecomposeScopeImpl.compose:201 < ComposerImpl.recomposeToGroupEnd:1690 < ComposerImpl.skipToGroupEnd:2084 < IconButtonKt.IconButton:70 < SideTabsKt$SideTabs$1.invoke:48 < SideTabsKt$SideTabs$1.invoke:41 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < AugmentsKt$AugmentImpl$2$1.invoke:219 < AugmentsKt$AugmentImpl$2$1.invoke:218 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl.invoke:52 < CompositionLocalKt.CompositionLocalProvider:398 < AugmentsKt$AugmentImpl$2.invoke:215 < AugmentsKt$AugmentImpl$2.invoke:213 < ComposableLambdaImpl.invoke:122 < ComposableLambdaImpl$invoke$1.invoke:123 < ComposableLambdaImpl$invoke$1.invoke:123 < RecomposeScopeImpl.compose:201 < ComposerImpl.recomposeToGroupEnd:1690 < ComposerImpl.skipCurrentGroup:2026 < ComposerImpl.doCompose-aFTiNEg:2659 < ComposerImpl.recompose-aFTiNEg$runtime:2583 < CompositionImpl.recompose:1080 < Recomposer.performRecompose:1406 < Recomposer.access$performRecompose:159 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:638
+11-12 22:05:13.851 I/OlympPerf( 4920): sample +398ms: BinderProxy.transactNative:-2 < BinderProxy.transact:625 < IWindowSession$Stub$Proxy.relayout:1464 < ViewRootImpl.relayoutWindow:9894 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:13.949 I/OlympPerf( 4920): stall 496ms after 'carousel fuji ready' +12674ms
+11-12 22:05:13.956 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg model +12681ms
+11-12 22:05:13.990 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg heights +12715ms
+11-12 22:05:14.005 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg pins +12730ms
+11-12 22:05:14.141 I/OlympPerf( 4920): main late 48% worst 496ms stalls=3 recomposed: screen=1 carousel=3 map=1
+11-12 22:05:14.582 I/OlympPerf( 4920): sample +152ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:14.768 I/OlympPerf( 4920): sample +332ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:14.881 I/OlympPerf( 4920): sample +469ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:15.171 I/OlympPerf( 4920): sample +572ms: String.charAt:-2 < String.equals:1287 < CaseMapper.toLowerCase:49 < String.toLowerCase:3218 < DisplayProperties.tryParseBoolean:22 < DisplayProperties.debug_layout:192 < View$AttachInfo.<init>:32518 < ViewRootImpl.<init>:1334 < ViewRootImpl.<init>:1306 < WindowManagerGlobal.addView:526 < WindowManagerImpl.addView:164 < ViewAttachmentScheduler.tickOnVsync:82 < ViewAttachmentScheduler.lambda$scheduleVSync$0:52 < ViewAttachmentScheduler.$r8$lambda$cV6BG7WNRnYUrT-QHKF5VryIY0A:0 < ViewAttachmentScheduler$$ExternalSyntheticLambda0.doFrame:0 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:15.244 I/OlympPerf( 4920): carousel fps=12.2 tick mean 1.57ms worst 35.78ms 
+11-12 22:05:15.407 I/OlympPerf( 4920): sample +918ms: StateFlowImpl.get_state$volatile$FU:2 < StateFlowImpl.updateState:436 < StateFlowImpl.setValue:321 < Recomposer.deriveStateLocked:360 < Recomposer.access$deriveStateLocked:159 < Recomposer$recompositionRunner$2.invokeSuspend$lambda$0:1160 < Recomposer$recompositionRunner$2.$r8$lambda$jbKdzZo3bTCIHTxjeyZ3PmjzbnE:0 < Recomposer$recompositionRunner$2$$ExternalSyntheticLambda0.invoke:0 < SnapshotKt.advanceGlobalSnapshot:2023 < SnapshotKt.advanceGlobalSnapshot:2037 < SnapshotKt.access$advanceGlobalSnapshot:1 < Snapshot$Companion.sendApplyNotifications:689 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:619 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:15.508 I/OlympPerf( 4920): sample +1099ms: HardwareRenderer.nPause:-2 < HardwareRenderer.pause:537 < ViewRootImpl.relayoutWindow:9950 < ViewRootImpl.performTraversals:3953 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:15.546 I/OlympPerf( 4920): stall 1137ms after 'landscape matterhorn-hoernliweg pins' +14271ms
+11-12 22:05:15.710 I/OlympPerf( 4920): sample +159ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:15.811 I/OlympPerf( 4920): sample +260ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:15.912 I/OlympPerf( 4920): sample +361ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:16.013 I/OlympPerf( 4920): sample +462ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:16.073 I/OlympPerf( 4920): carousel fps=6.6 tick mean 0.09ms worst 0.39ms 
+11-12 22:05:16.074 I/OlympPerf( 4920): carousel fps=7.1 tick mean 0.38ms worst 4.29ms 
+11-12 22:05:16.115 I/OlympPerf( 4920): sample +563ms: HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:515 < ThreadedRenderer.draw:845 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:16.152 I/OlympPerf( 4920): stall 602ms after 'landscape matterhorn-hoernliweg pins' +14878ms
+11-12 22:05:16.153 I/OlympPerf( 4920): main late 89% worst 1137ms stalls=2 recomposed: 
+11-12 22:05:16.170 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg ready +14895ms
+11-12 22:05:16.628 I/OlympPerf( 4920): sample +219ms: Intrinsics.checkNotNullParameter:130 < AttachmentPanelBuilderImpl.bindCurrentSpatialView:3 < SpatialViewKt.SpatialView$lambda$22:132 < SpatialViewKt.$r8$lambda$YyhtvM4QRVn1z_cNjYAIAVxyEdk:0 < SpatialViewKt$$ExternalSyntheticLambda10.invoke:0 < ViewFactoryHolder$updateBlock$1.invoke:361 < ViewFactoryHolder$updateBlock$1.invoke:361 < SnapshotStateObserver.observeReads:699 < AndroidViewHolder$runUpdate$1.invoke:884 < AndroidViewHolder$runUpdate$1.invoke:219 < AndroidViewHolder.setUpdate:151 < ViewFactoryHolder.setUpdateBlock:361 < AndroidView_androidKt$AndroidView$2$2.invoke:228 < AndroidView_androidKt$AndroidView$2$2.invoke:228 < Applier.apply:180 < Operation$UpdateNode.execute:565 < Operation.executeWithComposeStackTrace:63 < Operations.executeAndFlushAllPendingOperations:350 < ChangeList.executeAndFlushAllPendingChanges:90 < CompositionImpl.applyChangesInLocked:1120 < CompositionImpl.applyChanges:1160 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:716 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621
+11-12 22:05:16.725 I/OlympPerf( 4920): stall 321ms after 'landscape matterhorn-hoernliweg ready' +15450ms
+11-12 22:05:17.294 I/OlympPerf( 4920): stall 66ms after 'landscape matterhorn-hoernliweg ready' +16019ms
+11-12 22:05:17.295 I/OlympPerf( 4920): carousel fps=14.6 tick mean 0.05ms worst 0.10ms 
+11-12 22:05:17.370 I/OlympPerf( 4920): mark rise start +16095ms
+11-12 22:05:17.596 I/OlympPerf( 4920): sample +191ms: StringFactory.newStringFromBytes:-2 < StringLatin1.newString:770 < StringBuilder.toString:474 < ModelComponent.k:3 < ModelComponent$$ExternalSyntheticLambda18.invoke:0 < Entity.executeECRunnable$spatialsdk_core_core:4 < ModelComponent.onAddToEntity$spatialsdk_core_core:315 < Component.addToEntity$spatialsdk_core_core:2 < Entity$ComponentSet.a:14 < Entity$ComponentSet.set:4 < ZoomedLandscape.attach:495 < ZoomedLandscape.prepare:279 < ZoomedLandscape$prepare$1.invokeSuspend:14 < BaseContinuationImpl.resumeWith:33 < ScopeCoroutine.afterResume:28 < AbstractCoroutine.resumeWith:100 < BaseContinuationImpl.resumeWith:46 < DispatchedTask.run:101 < AndroidUiDispatcher.performTrampolineDispatch:79 < AndroidUiDispatcher.access$performTrampolineDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:68 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:17.598 I/OlympPerf( 4920): prepared 23 meshes in 841ms
+11-12 22:05:17.622 I/OlympPerf( 4920): stall 218ms after 'rise start' +16347ms
+11-12 22:05:18.128 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg 206 story dots +16853ms
+11-12 22:05:18.130 I/OlympPerf( 4920): carousel fps=19.5 tick mean 0.03ms worst 0.08ms 
+11-12 22:05:18.130 I/OlympPerf( 4920): carousel fps=19.4 tick mean 0.05ms worst 0.18ms 
+11-12 22:05:18.155 I/OlympPerf( 4920): main late 48% worst 321ms stalls=3 recomposed: map=1
+11-12 22:05:18.597 I/OlympPerf( 4920): sample +192ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:18.603 I/OlympPerf( 4920): stall 198ms after 'landscape matterhorn-hoernliweg 206 story dots' +17328ms
+11-12 22:05:18.758 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=21.5 tick mean 1.81ms worst 8.50ms 
+11-12 22:05:18.984 I/OlympPerf( 4920): mark rise end +17710ms
+11-12 22:05:19.334 I/OlympPerf( 4920): carousel fps=20.1 tick mean 0.05ms worst 0.11ms 
+11-12 22:05:19.609 I/OlympPerf( 4920): sample +200ms: SlotTable.getGroups:98 < SlotReader.<init>:818 < SlotTable.openReader:193 < ComposerImpl.startRoot:488 < ComposerImpl.doCompose-aFTiNEg:2634 < ComposerImpl.recompose-aFTiNEg$runtime:2583 < CompositionImpl.recompose:1080 < Recomposer.performRecompose:1406 < Recomposer.access$performRecompose:159 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:638 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:19.711 I/OlympPerf( 4920): sample +308ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:19.713 I/OlympPerf( 4920): stall 310ms after 'rise end' +18438ms
+11-12 22:05:20.157 I/OlympPerf( 4920): main late 30% worst 310ms stalls=2 recomposed: 
+11-12 22:05:20.173 I/OlympPerf( 4920): carousel fps=23.0 tick mean 0.04ms worst 0.55ms 
+11-12 22:05:20.174 I/OlympPerf( 4920): carousel fps=23.0 tick mean 0.02ms worst 0.06ms 
+11-12 22:05:20.629 I/OlympPerf( 4920): sample +210ms: SpatialSessionController.nativeBeginFrame:-2 < SpatialSessionController.beginFrame:161 < SpaceChoreographerImpl.beginSpatialFrame:172 < Choreographer.doFrame:1313 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:20.754 I/OlympPerf( 4920): sample +347ms: Intrinsics.checkNotNullParameter:130 < WindowMetrics.<init>:2 < WindowMetricsCompatHelperApi34Impl.currentWindowMetrics:192 < WindowMetricsCalculatorCompat.computeCurrentWindowMetrics:38 < AndroidWindowInfo_androidKt.calculateWindowSize:91 < AndroidComposeView$onAttachedToWindow$1.invoke:2247 < AndroidComposeView$onAttachedToWindow$1.invoke:2247 < LazyWindowInfo.getContainerSize-YbymL2g:69 < SpatialPopupKt.SpatialPopup-o_5onhM:92 < TimelinePinsKt.EventCard:192 < TimelinePinsKt.EventCard$lambda$32:14 < TimelinePinsKt.$r8$lambda$vZsnGoqSXwwjV0yHuWQxVDlTwYI:0 < TimelinePinsKt$$ExternalSyntheticLambda0.invoke:0 < RecomposeScopeImpl.compose:201 < ComposerImpl.recomposeToGroupEnd:1690 < ComposerImpl.skipCurrentGroup:2026 < ComposerImpl.doCompose-aFTiNEg:2659 < ComposerImpl.recompose-aFTiNEg$runtime:2583 < CompositionImpl.recompose:1080 < Recomposer.performRecompose:1406 < Recomposer.access$performRecompose:159 < Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2:638 < Recomposer$runRecomposeAndApplyChanges$2.$r8$lambda$sdKIQuFT6MpOW8QdHT9yWSawFoM:0 < Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke:0 < AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame:39 < AndroidUiDispatcher.performFrameDispatch:108 < AndroidUiDispatcher.access$performFrameDispatch:41 < AndroidUiDispatcher$dispatchCallback$1.doFrame:69 < Choreographer$CallbackRecord.run:1922 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1355 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621
+11-12 22:05:20.847 I/OlympPerf( 4920): stall 442ms after 'rise end' +19573ms
+11-12 22:05:20.856 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=17.2 tick mean 0.76ms worst 3.76ms 
+11-12 22:05:21.358 I/OlympPerf( 4920): carousel fps=20.3 tick mean 0.05ms worst 0.11ms 
+11-12 22:05:21.559 I/OlympPerf( 4920): sample +158ms: SpatialSessionController.nativeEndFrame:-2 < SpatialSessionController.endFrame:179 < SpaceChoreographerImpl.endSpatialFrame:212 < Choreographer.doFrame:1389 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:21.572 I/OlympPerf( 4920): stall 172ms after 'rise end' +20298ms
+11-12 22:05:22.157 I/OlympPerf( 4920): main late 35% worst 442ms stalls=2 recomposed: 
+11-12 22:05:22.192 I/OlympPerf( 4920): carousel fps=19.8 tick mean 0.04ms worst 0.16ms 
+11-12 22:05:22.209 I/OlympPerf( 4920): carousel fps=20.1 tick mean 0.03ms worst 0.20ms 
+11-12 22:05:22.552 I/OlympPerf( 4920): stall 147ms after 'rise end' +21277ms
+11-12 22:05:22.903 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=26.9 tick mean 0.29ms worst 1.03ms 
+11-12 22:05:23.358 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.09ms worst 1.71ms 
+11-12 22:05:23.557 I/OlympPerf( 4920): stall 155ms after 'rise end' +22283ms
+11-12 22:05:24.160 I/OlympPerf( 4920): main late 20% worst 155ms stalls=2 recomposed: 
+11-12 22:05:24.212 I/OlympPerf( 4920): carousel fps=24.5 tick mean 0.02ms worst 0.06ms 
+11-12 22:05:24.220 I/OlympPerf( 4920): carousel fps=25.1 tick mean 0.02ms worst 0.05ms 
+11-12 22:05:24.947 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=25.9 tick mean 0.28ms worst 0.88ms 
+11-12 22:05:25.407 I/OlympPerf( 4920): carousel fps=25.4 tick mean 0.04ms worst 0.24ms 
+11-12 22:05:26.163 I/OlympPerf( 4920): main late 8% worst 27ms stalls=0 recomposed: 
+11-12 22:05:26.228 I/OlympPerf( 4920): carousel fps=26.3 tick mean 0.04ms worst 0.60ms 
+11-12 22:05:26.228 I/OlympPerf( 4920): carousel fps=26.4 tick mean 0.02ms worst 0.07ms 
+11-12 22:05:26.507 I/OlympPerf( 4920): stall 106ms after 'rise end' +25233ms
+11-12 22:05:26.990 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.5 tick mean 0.44ms worst 1.24ms 
+11-12 22:05:27.410 I/OlympPerf( 4920): carousel fps=22.5 tick mean 0.05ms worst 0.37ms 
+11-12 22:05:28.166 I/OlympPerf( 4920): main late 13% worst 106ms stalls=1 recomposed: 
+11-12 22:05:28.266 I/OlympPerf( 4920): carousel fps=22.5 tick mean 0.06ms worst 0.36ms 
+11-12 22:05:28.266 I/OlympPerf( 4920): carousel fps=23.6 tick mean 0.05ms worst 0.19ms 
+11-12 22:05:29.021 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=26.1 tick mean 0.32ms worst 1.26ms 
+11-12 22:05:29.422 I/OlympPerf( 4920): carousel fps=26.3 tick mean 0.06ms worst 0.16ms 
+11-12 22:05:30.168 I/OlympPerf( 4920): main late 6% worst 14ms stalls=0 recomposed: 
+11-12 22:05:30.267 I/OlympPerf( 4920): carousel fps=26.0 tick mean 0.03ms worst 0.05ms 
+11-12 22:05:30.268 I/OlympPerf( 4920): carousel fps=26.0 tick mean 0.02ms worst 0.06ms 
+11-12 22:05:31.068 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=26.4 tick mean 0.26ms worst 0.86ms 
+11-12 22:05:31.429 I/OlympPerf( 4920): carousel fps=26.9 tick mean 0.07ms worst 0.26ms 
+11-12 22:05:32.171 I/OlympPerf( 4920): main late 6% worst 15ms stalls=0 recomposed: 
+11-12 22:05:32.271 I/OlympPerf( 4920): carousel fps=25.5 tick mean 0.03ms worst 0.22ms 
+11-12 22:05:32.271 I/OlympPerf( 4920): carousel fps=25.5 tick mean 0.02ms worst 0.06ms 
+11-12 22:05:32.472 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg weather +31197ms
+11-12 22:05:33.074 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.9 tick mean 0.66ms worst 9.30ms 
+11-12 22:05:33.432 I/OlympPerf( 4920): carousel fps=24.0 tick mean 0.11ms worst 1.33ms 
+11-12 22:05:34.175 I/OlympPerf( 4920): main late 8% worst 23ms stalls=0 recomposed: 
+11-12 22:05:34.275 I/OlympPerf( 4920): carousel fps=25.4 tick mean 0.02ms worst 0.07ms 
+11-12 22:05:34.275 I/OlympPerf( 4920): carousel fps=25.4 tick mean 0.02ms worst 0.09ms 
+11-12 22:05:34.483 I/OlympPerf( 4920): mark landscape matterhorn-hoernliweg sky +33209ms
+11-12 22:05:35.124 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=25.4 tick mean 0.39ms worst 1.19ms 
+11-12 22:05:35.442 I/OlympPerf( 4920): carousel fps=25.4 tick mean 0.06ms worst 0.24ms 
+11-12 22:05:36.176 I/OlympPerf( 4920): main late 7% worst 37ms stalls=0 recomposed: 
+11-12 22:05:36.279 I/OlympPerf( 4920): carousel fps=25.0 tick mean 0.03ms worst 0.23ms 
+11-12 22:05:36.279 I/OlympPerf( 4920): carousel fps=25.0 tick mean 0.03ms worst 0.20ms 
+11-12 22:05:36.931 I/OlympPerf( 4920): mark script SelectTab(tab=Trail) +35656ms
+11-12 22:05:37.182 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=25.3 tick mean 1.45ms worst 32.05ms buildCoarse=1x mean 91.6ms worst 91.6ms uploadCoarse=2x mean 15.6ms worst 29.2ms
+11-12 22:05:37.615 I/OlympPerf( 4920): sample +211ms: HardwareRenderer.nSyncAndDrawFrame:-2 < HardwareRenderer.syncAndDrawFrame:515 < ThreadedRenderer.draw:845 < ViewRootImpl.draw:6072 < ViewRootImpl.performDraw:5675 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:37.689 I/OlympPerf( 4920): stall 285ms after 'script SelectTab(tab=Trail)' +36414ms
+11-12 22:05:37.690 I/OlympPerf( 4920): carousel fps=21.8 tick mean 0.06ms worst 0.17ms 
+11-12 22:05:38.178 I/OlympPerf( 4920): main late 21% worst 285ms stalls=1 recomposed: screen=1
+11-12 22:05:38.307 I/OlympPerf( 4920): carousel fps=24.2 tick mean 0.02ms worst 0.08ms 
+11-12 22:05:38.308 I/OlympPerf( 4920): carousel fps=24.2 tick mean 0.02ms worst 0.04ms 
+11-12 22:05:38.937 I/OlympPerf( 4920): mark script RotateMap(deltaDeg=90.0) +37662ms
+11-12 22:05:39.222 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=24.0 tick mean 0.79ms worst 2.65ms 
+11-12 22:05:39.707 I/OlympPerf( 4920): carousel fps=29.7 tick mean 0.03ms worst 0.14ms 
+11-12 22:05:40.182 I/OlympPerf( 4920): main late 14% worst 47ms stalls=0 recomposed: screen=1
+11-12 22:05:40.355 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.02ms worst 0.12ms 
+11-12 22:05:40.355 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.02ms worst 0.16ms 
+11-12 22:05:40.485 I/OlympPerf( 4920): stall 66ms after 'script RotateMap(deltaDeg=90.0)' +39211ms
+11-12 22:05:40.938 I/OlympPerf( 4920): mark script ZoomMap(factor=1.4) +39663ms
+11-12 22:05:41.284 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=18.9 tick mean 11.65ms worst 36.21ms build=1x mean 453.4ms worst 453.4ms upload=19x mean 13.8ms worst 30.6ms buildCoarse=2x mean 23.9ms worst 25.4ms uploadCoarse=4x mean 10.1ms worst 20.1ms
+11-12 22:05:41.452 I/OlympPerf( 4920): stall 50ms after 'script ZoomMap(factor=1.4)' +40177ms
+11-12 22:05:41.748 I/OlympPerf( 4920): carousel fps=17.6 tick mean 0.03ms worst 0.11ms 
+11-12 22:05:42.185 I/OlympPerf( 4920): main late 25% worst 66ms stalls=2 recomposed: screen=1
+11-12 22:05:42.445 I/OlympPerf( 4920): carousel fps=17.7 tick mean 0.02ms worst 0.03ms 
+11-12 22:05:42.446 I/OlympPerf( 4920): carousel fps=17.7 tick mean 0.02ms worst 0.04ms 
+11-12 22:05:42.454 I/OlympPerf( 4920): stall 50ms after 'script ZoomMap(factor=1.4)' +41180ms
+11-12 22:05:42.455 I/OlympPerf( 4920): mark script ZoomMap(factor=1.4) +41180ms
+11-12 22:05:43.350 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=19.8 tick mean 9.61ms worst 33.15ms buildCoarse=9x mean 30.0ms worst 36.7ms uploadCoarse=18x mean 9.4ms worst 27.3ms
+11-12 22:05:43.554 I/OlympPerf( 4920): sample +152ms: HardwareRenderer.nDestroy:-2 < HardwareRenderer.destroy:252 < ThreadedRenderer.destroy:365 < ViewRootImpl.destroyHardwareResources:2008 < ViewRootImpl.performTraversals:3764 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:43.601 I/OlympPerf( 4920): stall 200ms after 'script ZoomMap(factor=1.4)' +42327ms
+11-12 22:05:43.764 I/OlympPerf( 4920): carousel fps=20.3 tick mean 0.03ms worst 0.10ms 
+11-12 22:05:43.956 I/OlympPerf( 4920): mark script ZoomMap(factor=1.5) +42681ms
+11-12 22:05:44.188 I/OlympPerf( 4920): main late 27% worst 200ms stalls=2 recomposed: screen=1
+11-12 22:05:44.461 I/OlympPerf( 4920): carousel fps=20.3 tick mean 0.02ms worst 0.14ms 
+11-12 22:05:44.461 I/OlympPerf( 4920): carousel fps=20.3 tick mean 0.02ms worst 0.08ms 
+11-12 22:05:44.488 I/OlympPerf( 4920): stall 87ms after 'script ZoomMap(factor=1.5)' +43214ms
+11-12 22:05:45.389 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=20.1 tick mean 8.03ms worst 27.72ms buildCoarse=9x mean 31.1ms worst 42.8ms uploadCoarse=18x mean 8.9ms worst 21.5ms
+11-12 22:05:45.805 I/OlympPerf( 4920): carousel fps=21.1 tick mean 0.04ms worst 0.10ms 
+11-12 22:05:46.190 I/OlympPerf( 4920): main late 20% worst 87ms stalls=1 recomposed: screen=1
+11-12 22:05:46.458 I/OlympPerf( 4920): mark script RotateMap(deltaDeg=120.0) +45183ms
+11-12 22:05:46.471 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.02ms worst 0.05ms 
+11-12 22:05:46.472 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.02ms worst 0.07ms 
+11-12 22:05:47.315 I/OlympPerf( 4920): stall 106ms after 'script RotateMap(deltaDeg=120.0)' +46040ms
+11-12 22:05:47.559 I/OlympPerf( 4920): stall 155ms after 'script RotateMap(deltaDeg=120.0)' +46284ms
+11-12 22:05:47.618 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=18.8 tick mean 11.34ms worst 92.34ms build=1x mean 453.6ms worst 453.6ms upload=11x mean 24.0ms worst 82.2ms buildCoarse=3x mean 30.7ms worst 37.8ms uploadCoarse=6x mean 10.8ms worst 26.9ms
+11-12 22:05:47.633 I/OlympPerf( 4920): stall 70ms after 'script RotateMap(deltaDeg=120.0)' +46359ms
+11-12 22:05:47.824 I/OlympPerf( 4920): carousel fps=18.3 tick mean 0.05ms worst 0.30ms 
+11-12 22:05:48.191 I/OlympPerf( 4920): main late 36% worst 155ms stalls=3 recomposed: screen=1
+11-12 22:05:48.478 I/OlympPerf( 4920): carousel fps=18.9 tick mean 0.02ms worst 0.06ms 
+11-12 22:05:48.479 I/OlympPerf( 4920): carousel fps=18.9 tick mean 0.02ms worst 0.04ms 
+11-12 22:05:48.959 I/OlympPerf( 4920): mark script ResetMapZoom +47684ms
+11-12 22:05:49.600 I/OlympPerf( 4920): sample +182ms: HardwareRenderer.nSetStopped:-2 < HardwareRenderer.setStopped:556 < ViewRootImpl.performDraw:5721 < ViewRootImpl.performTraversals:4615 < ViewRootImpl.doTraversal:3179 < ViewRootImpl$TraversalRunnable.run:11042 < Choreographer$CallbackRecord.run:1924 < Choreographer$CallbackRecord.run:1933 < Choreographer.doCallbacks:1471 < Choreographer.doFrame:1363 < Choreographer$FrameDisplayEventReceiver.run:1900 < Handler.handleCallback:995 < Handler.dispatchMessage:103 < Looper.loopOnce:284 < Looper.loop:384 < ActivityThread.main:10342 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:621 < ZygoteInit.main:946
+11-12 22:05:49.633 I/OlympPerf( 4920): stall 228ms after 'script ResetMapZoom' +48358ms
+11-12 22:05:49.644 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=19.3 tick mean 6.98ms worst 41.13ms upload=8x mean 14.3ms worst 38.9ms buildCoarse=2x mean 41.5ms worst 42.6ms uploadCoarse=4x mean 10.4ms worst 19.4ms
+11-12 22:05:49.831 I/OlympPerf( 4920): carousel fps=20.9 tick mean 0.04ms worst 0.14ms 
+11-12 22:05:50.193 I/OlympPerf( 4920): main late 25% worst 228ms stalls=1 recomposed: screen=1
+11-12 22:05:50.480 I/OlympPerf( 4920): carousel fps=19.5 tick mean 0.02ms worst 0.13ms 
+11-12 22:05:50.480 I/OlympPerf( 4920): carousel fps=19.5 tick mean 0.02ms worst 0.05ms 
+11-12 22:05:51.665 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=20.8 tick mean 12.05ms worst 45.73ms buildCoarse=9x mean 43.0ms worst 89.8ms uploadCoarse=18x mean 12.5ms worst 37.5ms
+11-12 22:05:51.874 I/OlympPerf( 4920): carousel fps=20.6 tick mean 0.13ms worst 1.96ms 
+11-12 22:05:52.196 I/OlympPerf( 4920): main late 23% worst 43ms stalls=0 recomposed: 
+11-12 22:05:52.467 I/OlympPerf( 4920): stall 60ms after 'script ResetMapZoom' +51192ms
+11-12 22:05:52.495 I/OlympPerf( 4920): carousel fps=19.9 tick mean 0.04ms worst 0.66ms 
+11-12 22:05:52.497 I/OlympPerf( 4920): carousel fps=19.8 tick mean 0.03ms worst 0.41ms 
+11-12 22:05:53.495 I/OlympPerf( 4920): stall 84ms after 'script ResetMapZoom' +52220ms
+11-12 22:05:53.691 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=17.8 tick mean 9.02ms worst 51.16ms build=1x mean 303.8ms worst 303.8ms upload=19x mean 13.9ms worst 49.5ms
+11-12 22:05:53.897 I/OlympPerf( 4920): carousel fps=18.3 tick mean 0.13ms worst 2.75ms 
+11-12 22:05:53.961 I/OlympPerf( 4920): mark script SelectWeather(kind=Rain) +52686ms
+11-12 22:05:54.198 I/OlympPerf( 4920): main late 30% worst 84ms stalls=2 recomposed: 
+11-12 22:05:54.467 I/OlympPerf( 4920): stall 67ms after 'script SelectWeather(kind=Rain)' +53193ms
+11-12 22:05:54.538 I/OlympPerf( 4920): carousel fps=16.2 tick mean 0.06ms worst 0.85ms 
+11-12 22:05:54.538 I/OlympPerf( 4920): carousel fps=16.2 tick mean 0.03ms worst 0.10ms 
+11-12 22:05:54.539 I/OlympPerf( 4920): stall 66ms after 'script SelectWeather(kind=Rain)' +53264ms
+11-12 22:05:54.614 I/OlympPerf( 4920): stall 65ms after 'script SelectWeather(kind=Rain)' +53340ms
+11-12 22:05:55.582 I/OlympPerf( 4920): stall 124ms after 'script SelectWeather(kind=Rain)' +54307ms
+11-12 22:05:55.753 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=13.6 tick mean 25.07ms worst 94.01ms 
+11-12 22:05:55.909 I/OlympPerf( 4920): carousel fps=12.9 tick mean 0.13ms worst 1.71ms 
+11-12 22:05:56.200 I/OlympPerf( 4920): main late 50% worst 124ms stalls=4 recomposed: screen=1
+11-12 22:05:56.596 I/OlympPerf( 4920): carousel fps=13.7 tick mean 0.02ms worst 0.08ms 
+11-12 22:05:56.597 I/OlympPerf( 4920): carousel fps=13.6 tick mean 0.04ms worst 0.51ms 
+11-12 22:05:56.598 I/OlympPerf( 4920): stall 90ms after 'script SelectWeather(kind=Rain)' +55323ms
+11-12 22:05:56.976 I/OlympPerf( 4920): stall 50ms after 'script SelectWeather(kind=Rain)' +55701ms
+11-12 22:05:57.520 I/OlympPerf( 4920): stall 99ms after 'script SelectWeather(kind=Rain)' +56245ms
+11-12 22:05:57.699 I/OlympPerf( 4920): stall 93ms after 'script SelectWeather(kind=Rain)' +56424ms
+11-12 22:05:57.770 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=12.4 tick mean 26.36ms worst 83.66ms 
+11-12 22:05:58.000 I/OlympPerf( 4920): carousel fps=13.4 tick mean 0.14ms worst 1.41ms 
+11-12 22:05:58.201 I/OlympPerf( 4920): main late 51% worst 99ms stalls=4 recomposed: 
+11-12 22:05:58.620 I/OlympPerf( 4920): carousel fps=15.3 tick mean 0.07ms worst 0.76ms 
+11-12 22:05:58.622 I/OlympPerf( 4920): carousel fps=15.2 tick mean 0.02ms worst 0.12ms 
+11-12 22:05:59.814 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=19.1 tick mean 11.04ms worst 41.24ms 
+11-12 22:06:00.053 I/OlympPerf( 4920): carousel fps=19.5 tick mean 0.05ms worst 0.19ms 
+11-12 22:06:00.201 I/OlympPerf( 4920): main late 21% worst 34ms stalls=0 recomposed: 
+11-12 22:06:00.657 I/OlympPerf( 4920): carousel fps=20.6 tick mean 0.02ms worst 0.14ms 
+11-12 22:06:00.657 I/OlympPerf( 4920): carousel fps=20.6 tick mean 0.02ms worst 0.12ms 
+11-12 22:06:01.822 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=18.9 tick mean 11.38ms worst 30.61ms 
+11-12 22:06:02.100 I/OlympPerf( 4920): carousel fps=20.0 tick mean 0.05ms worst 0.29ms 
+11-12 22:06:02.204 I/OlympPerf( 4920): main late 24% worst 28ms stalls=0 recomposed: 
+11-12 22:06:02.670 I/OlympPerf( 4920): carousel fps=21.4 tick mean 0.02ms worst 0.11ms 
+11-12 22:06:02.670 I/OlympPerf( 4920): carousel fps=21.4 tick mean 0.02ms worst 0.25ms 
+11-12 22:06:03.846 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.2 tick mean 4.36ms worst 6.42ms 
+11-12 22:06:04.120 I/OlympPerf( 4920): carousel fps=24.3 tick mean 0.03ms worst 0.27ms 
+11-12 22:06:04.209 I/OlympPerf( 4920): main late 9% worst 9ms stalls=0 recomposed: 
+11-12 22:06:04.678 I/OlympPerf( 4920): carousel fps=24.9 tick mean 0.03ms worst 0.60ms 
+11-12 22:06:04.678 I/OlympPerf( 4920): carousel fps=24.9 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:05.889 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.5 tick mean 4.33ms worst 9.35ms 
+11-12 22:06:06.166 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.03ms worst 0.14ms 
+11-12 22:06:06.209 I/OlympPerf( 4920): main late 9% worst 6ms stalls=0 recomposed: 
+11-12 22:06:06.724 I/OlympPerf( 4920): carousel fps=24.0 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:06.724 I/OlympPerf( 4920): carousel fps=24.0 tick mean 0.01ms worst 0.02ms 
+11-12 22:06:07.891 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.5 tick mean 4.30ms worst 10.25ms 
+11-12 22:06:08.212 I/OlympPerf( 4920): main late 9% worst 7ms stalls=0 recomposed: 
+11-12 22:06:08.217 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.03ms worst 0.06ms 
+11-12 22:06:08.727 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:08.727 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.02ms worst 0.07ms 
+11-12 22:06:09.918 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.7 tick mean 4.25ms worst 13.04ms 
+11-12 22:06:10.216 I/OlympPerf( 4920): main late 9% worst 14ms stalls=0 recomposed: 
+11-12 22:06:10.243 I/OlympPerf( 4920): carousel fps=23.7 tick mean 0.03ms worst 0.07ms 
+11-12 22:06:10.741 I/OlympPerf( 4920): carousel fps=23.8 tick mean 0.02ms worst 0.05ms 
+11-12 22:06:10.741 I/OlympPerf( 4920): carousel fps=23.8 tick mean 0.01ms worst 0.05ms 
+11-12 22:06:11.945 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.2 tick mean 4.32ms worst 8.82ms 
+11-12 22:06:12.217 I/OlympPerf( 4920): main late 10% worst 11ms stalls=0 recomposed: 
+11-12 22:06:12.270 I/OlympPerf( 4920): carousel fps=24.2 tick mean 0.03ms worst 0.09ms 
+11-12 22:06:12.783 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.02ms worst 0.05ms 
+11-12 22:06:12.783 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:13.952 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.4 tick mean 4.48ms worst 13.44ms 
+11-12 22:06:14.219 I/OlympPerf( 4920): main late 9% worst 11ms stalls=0 recomposed: 
+11-12 22:06:14.278 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.03ms worst 0.15ms 
+11-12 22:06:14.829 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.02ms worst 0.12ms 
+11-12 22:06:14.829 I/OlympPerf( 4920): carousel fps=24.0 tick mean 0.02ms worst 0.12ms 
+11-12 22:06:15.996 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.0 tick mean 3.88ms worst 10.06ms 
+11-12 22:06:16.223 I/OlympPerf( 4920): main late 8% worst 16ms stalls=0 recomposed: 
+11-12 22:06:16.327 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.03ms worst 0.10ms 
+11-12 22:06:16.841 I/OlympPerf( 4920): carousel fps=23.8 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:16.842 I/OlympPerf( 4920): carousel fps=23.8 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:18.022 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.7 tick mean 4.48ms worst 14.10ms 
+11-12 22:06:18.224 I/OlympPerf( 4920): main late 11% worst 38ms stalls=0 recomposed: 
+11-12 22:06:18.332 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.03ms worst 0.08ms 
+11-12 22:06:18.844 I/OlympPerf( 4920): carousel fps=23.0 tick mean 0.02ms worst 0.21ms 
+11-12 22:06:18.844 I/OlympPerf( 4920): carousel fps=23.0 tick mean 0.02ms worst 0.16ms 
+11-12 22:06:20.059 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.1 tick mean 5.45ms worst 36.95ms 
+11-12 22:06:20.228 I/OlympPerf( 4920): main late 11% worst 13ms stalls=0 recomposed: 
+11-12 22:06:20.339 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.03ms worst 0.09ms 
+11-12 22:06:20.861 I/OlympPerf( 4920): carousel fps=24.3 tick mean 0.01ms worst 0.02ms 
+11-12 22:06:20.862 I/OlympPerf( 4920): carousel fps=24.3 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:22.113 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.4 tick mean 4.96ms worst 21.79ms 
+11-12 22:06:22.229 I/OlympPerf( 4920): main late 11% worst 36ms stalls=0 recomposed: 
+11-12 22:06:22.390 I/OlympPerf( 4920): carousel fps=22.4 tick mean 0.03ms worst 0.08ms 
+11-12 22:06:22.890 I/OlympPerf( 4920): carousel fps=21.7 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:22.890 I/OlympPerf( 4920): carousel fps=21.7 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:24.122 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.9 tick mean 4.48ms worst 13.78ms 
+11-12 22:06:24.231 I/OlympPerf( 4920): main late 10% worst 12ms stalls=0 recomposed: 
+11-12 22:06:24.406 I/OlympPerf( 4920): carousel fps=23.8 tick mean 0.04ms worst 0.19ms 
+11-12 22:06:24.908 I/OlympPerf( 4920): carousel fps=24.8 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:24.909 I/OlympPerf( 4920): carousel fps=24.8 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:26.175 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.4 tick mean 4.64ms worst 13.05ms 
+11-12 22:06:26.232 I/OlympPerf( 4920): main late 11% worst 14ms stalls=0 recomposed: 
+11-12 22:06:26.411 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.03ms worst 0.08ms 
+11-12 22:06:26.911 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.02ms worst 0.07ms 
+11-12 22:06:26.912 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:28.219 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=24.0 tick mean 3.88ms worst 19.97ms 
+11-12 22:06:28.236 I/OlympPerf( 4920): main late 9% worst 15ms stalls=0 recomposed: 
+11-12 22:06:28.415 I/OlympPerf( 4920): carousel fps=25.4 tick mean 0.03ms worst 0.07ms 
+11-12 22:06:28.940 I/OlympPerf( 4920): carousel fps=24.6 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:28.941 I/OlympPerf( 4920): carousel fps=24.6 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:30.237 I/OlympPerf( 4920): main late 8% worst 8ms stalls=0 recomposed: 
+11-12 22:06:30.265 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.0 tick mean 3.85ms worst 7.66ms 
+11-12 22:06:30.418 I/OlympPerf( 4920): carousel fps=24.0 tick mean 0.03ms worst 0.06ms 
+11-12 22:06:30.947 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:30.948 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:32.238 I/OlympPerf( 4920): main late 9% worst 13ms stalls=0 recomposed: 
+11-12 22:06:32.275 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.4 tick mean 4.49ms worst 14.75ms 
+11-12 22:06:32.427 I/OlympPerf( 4920): carousel fps=23.9 tick mean 0.03ms worst 0.07ms 
+11-12 22:06:32.994 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:32.994 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.01ms worst 0.05ms 
+11-12 22:06:34.238 I/OlympPerf( 4920): main late 9% worst 16ms stalls=0 recomposed: 
+11-12 22:06:34.325 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.4 tick mean 3.84ms worst 7.02ms 
+11-12 22:06:34.437 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.03ms worst 0.09ms 
+11-12 22:06:35.005 I/OlympPerf( 4920): carousel fps=24.9 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:35.005 I/OlympPerf( 4920): carousel fps=24.9 tick mean 0.01ms worst 0.07ms 
+11-12 22:06:36.241 I/OlympPerf( 4920): main late 9% worst 8ms stalls=0 recomposed: 
+11-12 22:06:36.344 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.3 tick mean 4.15ms worst 7.91ms 
+11-12 22:06:36.454 I/OlympPerf( 4920): carousel fps=24.8 tick mean 0.03ms worst 0.10ms 
+11-12 22:06:37.010 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.02ms worst 0.10ms 
+11-12 22:06:37.011 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:38.246 I/OlympPerf( 4920): main late 11% worst 15ms stalls=0 recomposed: 
+11-12 22:06:38.398 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=21.9 tick mean 5.30ms worst 14.40ms 
+11-12 22:06:38.477 I/OlympPerf( 4920): carousel fps=22.3 tick mean 0.06ms worst 0.80ms 
+11-12 22:06:38.506 I/OlympPerf( 4920): stall 58ms after 'script SelectWeather(kind=Rain)' +97232ms
+11-12 22:06:38.904 I/OlympPerf( 4920): stall 74ms after 'script SelectWeather(kind=Rain)' +97628ms
+11-12 22:06:39.040 I/OlympPerf( 4920): carousel fps=20.7 tick mean 0.02ms worst 0.07ms 
+11-12 22:06:39.041 I/OlympPerf( 4920): carousel fps=20.7 tick mean 0.03ms worst 0.27ms 
+11-12 22:06:39.502 I/OlympPerf( 4920): stall 60ms after 'script SelectWeather(kind=Rain)' +98227ms
+11-12 22:06:40.005 I/OlympPerf( 4920): stall 60ms after 'script SelectWeather(kind=Rain)' +98730ms
+11-12 22:06:40.247 I/OlympPerf( 4920): main late 42% worst 74ms stalls=4 recomposed: 
+11-12 22:06:40.436 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=14.8 tick mean 20.34ms worst 72.76ms 
+11-12 22:06:40.494 I/OlympPerf( 4920): stall 88ms after 'script SelectWeather(kind=Rain)' +99219ms
+11-12 22:06:40.504 I/OlympPerf( 4920): carousel fps=14.8 tick mean 0.14ms worst 1.26ms 
+11-12 22:06:40.559 I/OlympPerf( 4920): stall 60ms after 'script SelectWeather(kind=Rain)' +99284ms
+11-12 22:06:40.780 I/OlympPerf( 4920): stall 52ms after 'script SelectWeather(kind=Rain)' +99505ms
+11-12 22:06:41.054 I/OlympPerf( 4920): carousel fps=14.4 tick mean 0.03ms worst 0.13ms 
+11-12 22:06:41.056 I/OlympPerf( 4920): carousel fps=14.4 tick mean 0.06ms worst 0.70ms 
+11-12 22:06:42.248 I/OlympPerf( 4920): main late 33% worst 88ms stalls=3 recomposed: 
+11-12 22:06:42.436 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=17.4 tick mean 11.01ms worst 49.94ms 
+11-12 22:06:42.508 I/OlympPerf( 4920): carousel fps=19.9 tick mean 0.12ms worst 1.11ms 
+11-12 22:06:43.075 I/OlympPerf( 4920): carousel fps=20.8 tick mean 0.02ms worst 0.13ms 
+11-12 22:06:43.076 I/OlympPerf( 4920): carousel fps=20.8 tick mean 0.02ms worst 0.18ms 
+11-12 22:06:44.248 I/OlympPerf( 4920): main late 13% worst 13ms stalls=0 recomposed: 
+11-12 22:06:44.437 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=20.5 tick mean 6.49ms worst 12.90ms 
+11-12 22:06:44.509 I/OlympPerf( 4920): carousel fps=22.0 tick mean 0.05ms worst 0.16ms 
+11-12 22:06:45.110 I/OlympPerf( 4920): carousel fps=22.1 tick mean 0.02ms worst 0.08ms 
+11-12 22:06:45.110 I/OlympPerf( 4920): carousel fps=22.1 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:46.250 I/OlympPerf( 4920): main late 11% worst 15ms stalls=0 recomposed: 
+11-12 22:06:46.440 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=21.5 tick mean 5.22ms worst 19.14ms 
+11-12 22:06:46.562 I/OlympPerf( 4920): carousel fps=22.4 tick mean 0.04ms worst 0.15ms 
+11-12 22:06:47.157 I/OlympPerf( 4920): carousel fps=22.5 tick mean 0.01ms worst 0.07ms 
+11-12 22:06:47.158 I/OlympPerf( 4920): carousel fps=22.5 tick mean 0.01ms worst 0.04ms 
+11-12 22:06:48.255 I/OlympPerf( 4920): main late 9% worst 10ms stalls=0 recomposed: 
+11-12 22:06:48.440 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.5 tick mean 4.58ms worst 12.12ms 
+11-12 22:06:48.563 I/OlympPerf( 4920): carousel fps=23.5 tick mean 0.04ms worst 0.18ms 
+11-12 22:06:49.165 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.01ms worst 0.05ms 
+11-12 22:06:49.166 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.01ms worst 0.10ms 
+11-12 22:06:50.256 I/OlympPerf( 4920): main late 11% worst 20ms stalls=0 recomposed: 
+11-12 22:06:50.453 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.3 tick mean 4.20ms worst 9.96ms 
+11-12 22:06:50.567 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.03ms worst 0.08ms 
+11-12 22:06:51.216 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.01ms worst 0.05ms 
+11-12 22:06:51.216 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:52.256 I/OlympPerf( 4920): main late 8% worst 6ms stalls=0 recomposed: 
+11-12 22:06:52.466 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=23.9 tick mean 3.75ms worst 12.05ms 
+11-12 22:06:52.617 I/OlympPerf( 4920): carousel fps=24.4 tick mean 0.03ms worst 0.10ms 
+11-12 22:06:53.272 I/OlympPerf( 4920): carousel fps=24.3 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:53.273 I/OlympPerf( 4920): carousel fps=24.3 tick mean 0.01ms worst 0.03ms 
+11-12 22:06:54.263 I/OlympPerf( 4920): main late 12% worst 16ms stalls=0 recomposed: 
+11-12 22:06:54.474 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.4 tick mean 5.13ms worst 15.74ms 
+11-12 22:06:54.630 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.04ms worst 0.21ms 
+11-12 22:06:55.294 I/OlympPerf( 4920): carousel fps=23.2 tick mean 0.01ms worst 0.06ms 
+11-12 22:06:55.295 I/OlympPerf( 4920): carousel fps=23.2 tick mean 0.01ms worst 0.05ms 
+11-12 22:06:56.265 I/OlympPerf( 4920): main late 12% worst 14ms stalls=0 recomposed: 
+11-12 22:06:56.485 I/OlympPerf( 4920): map-matterhorn-hoernliweg fps=22.9 tick mean 4.61ms worst 14.03ms 
+11-12 22:06:56.677 I/OlympPerf( 4920): carousel fps=23.4 tick mean 0.03ms worst 0.19ms 

@@ -1,0 +1,112 @@
+## before
+### carousel
+- catalogue loaded (ms after process start): 4822
+- first carousel frame shown (ms after start): 13309
+- carousel ready (ms after start): 12274
+- main busy % (mean of 2 s windows): 16.5
+- main worst gap ms: 450
+- stalls >= 50 ms: 59
+- stalls >= 200 ms: 11
+- carousel steps/s: 24.1
+- carousel tick mean ms: 0.28
+- carousel tick worst ms: 34.57
+- screen recompositions: 7
+- stage stalls (stall right after 'stage'): [118, 234, 191]
+- country switch (SelectCountry to shown, ms): 1526
+- country switch stalls: {'main busy % (mean of 2 s windows)': 13.5, 'main worst gap ms': 175, 'stalls >= 50 ms': 4, 'stalls >= 200 ms': 1}
+### stress
+- explore to rise start (ms): 17708
+- explore to landscape ready (ms): 16508
+- whole run: main busy % (mean of 2 s windows): 26.6
+- whole run: main worst gap ms: 679
+- whole run: stalls >= 50 ms: 80
+- whole run: stalls >= 200 ms: 17
+- turn+zoom: main busy % (mean of 2 s windows): 21.8
+- turn+zoom: main worst gap ms: 60
+- turn+zoom: stalls >= 50 ms: 3
+- turn+zoom: stalls >= 200 ms: 0
+- turn+zoom: map steps/s: 20.7
+- turn+zoom: map tick mean ms: 8.07
+- turn+zoom: map tick worst ms: 57.68
+- rain: main busy % (mean of 2 s windows): 25.7
+- rain: main worst gap ms: 459
+- rain: stalls >= 50 ms: 30
+- rain: stalls >= 200 ms: 6
+- rain: map steps/s: 18.8
+- rain: map tick mean ms: 12.07
+- rain: map tick worst ms: 459.6
+- prepared meshes: ['prepared 23 meshes in 979ms']
+### story
+- main busy % (mean of 2 s windows): 12.9
+- main worst gap ms: 348
+- stalls >= 50 ms: 21
+- stalls >= 200 ms: 5
+- map steps/s: 23.8
+- map tick mean ms: 2.54
+- map tick worst ms: 79.45
+- screen recompositions during chapters: 19
+- map recompositions during chapters: 0
+### place
+- open place stage (ms): 5930
+- place scene load: ['mark place scene loaded in 4982 ms +38980ms']
+- main busy % (mean of 2 s windows): 9.7
+- main worst gap ms: 102
+- stalls >= 50 ms: 3
+- stalls >= 200 ms: 0
+
+## after
+### carousel
+- catalogue loaded (ms after process start): 2072
+- first carousel frame shown (ms after start): 6785
+- carousel ready (ms after start): 5725
+- main busy % (mean of 2 s windows): 12.8
+- main worst gap ms: 285
+- stalls >= 50 ms: 36
+- stalls >= 200 ms: 4
+- carousel steps/s: 42.0
+- carousel tick mean ms: 0.05
+- carousel tick worst ms: 16.48
+- screen recompositions: 18
+- stage stalls (stall right after 'stage'): [73, 104, 142, 150, 159]
+- country switch (SelectCountry to shown, ms): 879
+- country switch stalls: {'main busy % (mean of 2 s windows)': 14.5, 'main worst gap ms': 220, 'stalls >= 50 ms': 3, 'stalls >= 200 ms': 1}
+### stress
+- explore to rise start (ms): 4442
+- explore to landscape ready (ms): 3242
+- whole run: main busy % (mean of 2 s windows): 20.9
+- whole run: main worst gap ms: 1137
+- whole run: stalls >= 50 ms: 53
+- whole run: stalls >= 200 ms: 14
+- turn+zoom: main busy % (mean of 2 s windows): 24.4
+- turn+zoom: main worst gap ms: 200
+- turn+zoom: stalls >= 50 ms: 8
+- turn+zoom: stalls >= 200 ms: 1
+- turn+zoom: map steps/s: 20.3
+- turn+zoom: map tick mean ms: 8.28
+- turn+zoom: map tick worst ms: 92.34
+- rain: main busy % (mean of 2 s windows): 15.6
+- rain: main worst gap ms: 124
+- rain: stalls >= 50 ms: 15
+- rain: stalls >= 200 ms: 0
+- rain: map steps/s: 21.4
+- rain: map tick mean ms: 7.05
+- rain: map tick worst ms: 94.01
+- prepared meshes: ['prepared 23 meshes in 841ms']
+### story
+- main busy % (mean of 2 s windows): 7.1
+- main worst gap ms: 173
+- stalls >= 50 ms: 8
+- stalls >= 200 ms: 0
+- map steps/s: 26.2
+- map tick mean ms: 0.75
+- map tick worst ms: 29.14
+- screen recompositions during chapters: 4
+- map recompositions during chapters: 0
+### place
+- open place stage (ms): 9925
+- place scene load: ['mark place scene loaded in 8738 ms +43526ms']
+- main busy % (mean of 2 s windows): 21.9
+- main worst gap ms: 512
+- stalls >= 50 ms: 9
+- stalls >= 200 ms: 2
+
