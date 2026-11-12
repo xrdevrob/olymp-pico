@@ -6,12 +6,16 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import com.ambientintent.olymp.BuildConfig
+import com.ambientintent.olymp.data.audio.MediaNarrationPlayer
 import com.ambientintent.olymp.data.repository.AssetCatalogueRepository
+import com.ambientintent.olymp.data.repository.AssetNarrationRepository
+import com.ambientintent.olymp.domain.usecase.NarrationUseCase
 import com.ambientintent.olymp.data.repository.NoWeatherRepository
 import com.ambientintent.olymp.data.repository.OpenMeteoWeatherRepository
 import com.ambientintent.olymp.data.repository.PreferencesPassportRepository
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.MapStyleId
+import com.ambientintent.olymp.domain.model.NarrationLanguage
 import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
@@ -66,6 +70,8 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
             startupEvents = lines.mapNotNull(::parseDebugEvent),
             // `weather-offline`: no live weather (demos that should show each hike's usual weather).
             weatherNow = if (lines.any { it.trim() == "weather-offline" }) NoWeatherRepository else OpenMeteoWeatherRepository(),
+            narration = NarrationUseCase(AssetNarrationRepository { folder -> runCatching { app.assets.list(folder) }.getOrNull() }),
+            narrator = MediaNarrationPlayer(app),
         ) as T
     }
 
@@ -78,7 +84,9 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `time <hours ahead>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `hide-place`,
          * `story`, `chapter <index>`, `story-exit`; `place-look` looks around each place scene;
          * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
-         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading.
+         * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading;
+         * `narrate` plays or pauses the narration, `narrate-stop` stops it, `narrate-auto on|off`
+         * turns auto-advance on or off, `narrate-lang en|zh` narrates in that language.
          */
         const val DEBUG_SCRIPT = "debug_launch"
 
@@ -108,6 +116,10 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "story" -> ExploreEvent.StartStory
                 "chapter" -> arg?.toIntOrNull()?.let { ExploreEvent.StoryGoTo(it) }
                 "story-exit" -> ExploreEvent.ExitStory
+                "narrate" -> ExploreEvent.ToggleNarration
+                "narrate-stop" -> ExploreEvent.StopNarration
+                "narrate-auto" -> ExploreEvent.SetNarrationAutoAdvance(arg != "off")
+                "narrate-lang" -> ExploreEvent.SetNarrationLanguage(NarrationLanguage.of(arg == "zh"))
                 "weather" -> if (arg == "now") ExploreEvent.SelectWeather(null)
                     else WeatherKind.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }?.let { ExploreEvent.SelectWeather(it) }
                 "style" -> MapStyleId.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }

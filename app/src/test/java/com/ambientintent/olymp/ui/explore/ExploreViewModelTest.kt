@@ -21,6 +21,11 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import com.ambientintent.olymp.data.audio.NarrationPlayer
+import com.ambientintent.olymp.data.repository.NarrationRepository
+import com.ambientintent.olymp.domain.model.NarrationLanguage
+import com.ambientintent.olymp.domain.usecase.NarrationUseCase
+import org.junit.Assert.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ExploreViewModelTest {
@@ -363,5 +368,148 @@ class ExploreViewModelTest {
         assertEquals(1, stamp.stamped)
         assertEquals(setOf("matterhorn"), passport.load())
         assertEquals(setOf("matterhorn"), vm.state.value.summited)
+    }
+
+    /** Records what it was asked to play; [finish] and [interrupt] end the clip playing. */
+    private class FakeNarrator : NarrationPlayer {
+        val played = mutableListOf<String>()
+        var stops = 0
+        private var finished: (() -> Unit)? = null
+        private var interrupted: (() -> Unit)? = null
+        override fun play(path: String, onFinished: () -> Unit, onInterrupted: () -> Unit) {
+            played += path
+            finished = onFinished
+            interrupted = onInterrupted
+        }
+        override fun stop() { stops++; finished = null; interrupted = null }
+        override fun release() = Unit
+        fun finish() = finished?.also { finished = null }?.invoke()
+        fun interrupt() = interrupted?.also { interrupted = null }?.invoke()
+    }
+
+    /** Every chapter narrated in English except [silent]; Chinese only for chapter 0. */
+    private class FakeClips(private val silent: Set<Int> = emptySet()) : NarrationRepository {
+        override fun clip(storyId: String, chapter: Int, language: NarrationLanguage): String? = when {
+            language == NarrationLanguage.Chinese -> if (chapter == 0) "zh/$storyId/$chapter" else null
+            chapter in silent -> null
+            else -> "en/$storyId/$chapter"
+        }
+    }
+
+    private fun narratedViewModel(narrator: FakeNarrator, clips: NarrationRepository = FakeClips()) =
+        ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), narration = NarrationUseCase(clips), narrator = narrator)
+
+    @Test
+    fun `narration plays the chapter shown and follows the chapters picked`() = runTest {
+        val narrator = FakeNarrator()
+        val vm = narratedViewModel(narrator)
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront) // the Matterhorn opens on its timeline
+        val id = vm.state.value.activeMountain?.hike?.story!!.id
+        assertEquals(true, vm.state.value.story?.narrated)
+
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        assertEquals(listOf("en/$id/0"), narrator.played)
+        assertEquals(true, vm.state.value.story?.narrating)
+
+        vm.onEvent(ExploreEvent.StoryGoTo(3))
+        assertEquals("en/$id/3", narrator.played.last())
+
+        vm.onEvent(ExploreEvent.ToggleNarration) // pause
+        assertEquals(false, vm.state.value.story?.narrating)
+        assertEquals(1, narrator.stops)
+        vm.onEvent(ExploreEvent.StoryGoTo(4)) // paused: picking a chapter doesn't speak
+        assertEquals(2, narrator.played.size)
+    }
+
+    @Test
+    fun `auto-advance narrates chapter after chapter, passing over silent ones, and stops at the end`() = runTest {
+        val narrator = FakeNarrator()
+        val vm = narratedViewModel(narrator, FakeClips(silent = setOf(1)))
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        val story = vm.state.value.activeMountain?.hike?.story!!
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        narrator.finish()
+        assertEquals(2, vm.state.value.story?.chapter) // chapter 1 has no clip
+        assertEquals(true, vm.state.value.story?.narrating)
+        assertEquals(1, narrator.played.size) // the party sets off first
+        advanceTimeBy(NarrationUseCase.NEXT_CLIP_PAUSE_MS + 1)
+        assertEquals("en/${story.id}/2", narrator.played.last())
+
+        vm.onEvent(ExploreEvent.StoryGoTo(story.chapters.lastIndex))
+        narrator.finish()
+        advanceUntilIdle()
+        assertEquals(false, vm.state.value.story?.narrating)
+        assertEquals(story.chapters.lastIndex, vm.state.value.story?.chapter)
+
+        // Without auto-advance a clip ends the narration on its chapter.
+        vm.onEvent(ExploreEvent.SetNarrationAutoAdvance(false))
+        vm.onEvent(ExploreEvent.StoryGoTo(2))
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        narrator.finish()
+        advanceUntilIdle()
+        assertEquals(2, vm.state.value.story?.chapter)
+        assertEquals(false, vm.state.value.story?.narrating)
+    }
+
+    @Test
+    fun `narration speaks the app's language, and the control hides for a chapter without a clip`() = runTest {
+        val narrator = FakeNarrator()
+        val vm = narratedViewModel(narrator)
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        val id = vm.state.value.activeMountain?.hike?.story!!.id
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        vm.onEvent(ExploreEvent.SetNarrationLanguage(NarrationLanguage.Chinese)) // restarts in Chinese
+        assertEquals(listOf("en/$id/0", "zh/$id/0"), narrator.played)
+
+        vm.onEvent(ExploreEvent.StoryGoTo(1)) // no Chinese clip: the narration ends, the control hides
+        assertEquals(false, vm.state.value.story?.narrated)
+        assertEquals(false, vm.state.value.story?.narrating)
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        assertEquals(2, narrator.played.size)
+
+        vm.onEvent(ExploreEvent.SetNarrationLanguage(NarrationLanguage.English))
+        assertEquals(true, vm.state.value.story?.narrated)
+    }
+
+    @Test
+    fun `narration stops leaving the history, the hike, or for the place Stage, and when the audio is taken`() = runTest {
+        val narrator = FakeNarrator()
+        val vm = narratedViewModel(narrator)
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        fun play() {
+            if (vm.state.value.story == null) vm.onEvent(ExploreEvent.SelectTab(HikeTab.History))
+            vm.onEvent(ExploreEvent.ToggleNarration)
+            assertEquals(true, vm.state.value.story?.narrating)
+        }
+
+        play()
+        vm.onEvent(ExploreEvent.SelectTab(HikeTab.Trail))
+        assertEquals(1, narrator.stops)
+
+        play()
+        vm.onEvent(ExploreEvent.ShowPlace(vm.state.value.activeMountain?.hike?.milestones!!.indexOfFirst { it.splat != null }))
+        assertEquals(2, narrator.stops)
+        assertEquals(false, vm.state.value.story?.narrating)
+
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        narrator.interrupt() // a call takes the audio
+        assertEquals(false, vm.state.value.story?.narrating)
+
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        vm.onEvent(ExploreEvent.StopNarration) // the app went to the background
+        assertEquals(false, vm.state.value.story?.narrating)
+
+        vm.onEvent(ExploreEvent.ToggleNarration)
+        val before = narrator.played.size
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        assertNull(vm.state.value.story)
+        narrator.finish() // a late callback from the stopped clip does nothing
+        advanceUntilIdle()
+        assertEquals(before, narrator.played.size)
+        assertTrue(narrator.stops >= 4)
     }
 }

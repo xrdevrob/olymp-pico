@@ -172,4 +172,7 @@
     <string name="tour_tabs_body">The tabs on the left switch the bar between the trail, the weather on the mountain and its history. On the right, choose terrain or satellite.</string>
     <string name="tour_settings_title">Language and this tour</string>
     <string name="tour_settings_body">The settings button in the bar below the mountains changes the language and replays this tour.</string>
+    <!-- Narration -->
+    <string name="narration_play">Play the narration</string>
+    <string name="narration_pause">Pause the narration</string>
 </resources>

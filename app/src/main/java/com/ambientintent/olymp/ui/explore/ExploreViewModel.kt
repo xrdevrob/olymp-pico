@@ -14,6 +14,9 @@ import com.ambientintent.olymp.data.repository.PassportRepository
 import com.ambientintent.olymp.data.repository.InMemoryPassportRepository
 import com.ambientintent.olymp.domain.usecase.LoadCatalogueUseCase
 import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
+import com.ambientintent.olymp.domain.usecase.NarrationUseCase
+import com.ambientintent.olymp.data.audio.NarrationPlayer
+import com.ambientintent.olymp.data.audio.NoNarrationPlayer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import com.ambientintent.olymp.ui.explore.components.AnimClock
@@ -42,6 +45,10 @@ class ExploreViewModel(
     /** Current weather at the trailheads; [NoWeatherRepository] keeps every hike in its usual weather. */
     private val weatherNow: WeatherRepository = NoWeatherRepository,
     private val clock: () -> Long = System::currentTimeMillis,
+    /** Which story chapters have a narration clip, and where narration goes after one. */
+    private val narration: NarrationUseCase = NarrationUseCase(),
+    /** Speaks the clips; [NoNarrationPlayer] stays silent. */
+    private val narrator: NarrationPlayer = NoNarrationPlayer,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ExploreUiState())
@@ -189,10 +196,14 @@ class ExploreViewModel(
                 moveAlongTrail(hike, hikeProgress.fractionOf(hike, milestone))
             }
 
-            is ExploreEvent.ShowPlace -> _state.update {
-                val milestone = it.activeMountain?.hike?.milestones?.getOrNull(event.index)
-                if (it.mode !is ExploreMode.Hike || milestone?.splat == null) it
-                else it.copy(revealedPlace = event.index, selectedWaypoint = null)
+            is ExploreEvent.ShowPlace -> {
+                _state.update {
+                    val milestone = it.activeMountain?.hike?.milestones?.getOrNull(event.index)
+                    if (it.mode !is ExploreMode.Hike || milestone?.splat == null) it
+                    else it.copy(revealedPlace = event.index, selectedWaypoint = null)
+                }
+                // The place Stage takes the viewer away from the map: the narration stops with it.
+                if (_state.value.revealedPlace != null) stopNarration()
             }
 
             ExploreEvent.HidePlace -> _state.update { it.copy(revealedPlace = null) }
@@ -230,7 +241,12 @@ class ExploreViewModel(
                         ?.let { top -> playback.followRotationDeg(ModelPoint(1f - top.x, top.y, 1f - top.z), hike.northX, hike.northZ, _state.value.mapRotationDeg) }
                     _state.update {
                         it.copy(
-                            story = StoryUiState(chapter = 0, fraction = at, position = storyPlayback.positionAt(story, at)),
+                            story = StoryUiState(
+                                chapter = 0,
+                                fraction = at,
+                                position = storyPlayback.positionAt(story, at),
+                                narrated = narration.clipFor(story, 0, it.narrationLanguage) != null,
+                            ),
                             selectedWaypoint = null,
                             mapRotationDeg = turn ?: it.mapRotationDeg,
                         )
@@ -238,9 +254,28 @@ class ExploreViewModel(
                 }
             }
 
-            is ExploreEvent.StoryGoTo -> goToChapter(event.chapter)
+            is ExploreEvent.StoryGoTo -> {
+                goToChapter(event.chapter)
+                // Narration follows the chapter shown.
+                if (_state.value.story?.narrating == true) startNarration()
+            }
 
             ExploreEvent.ExitStory -> Unit // handled with the other exits above
+
+            ExploreEvent.ToggleNarration -> if (_state.value.story?.narrating == true) stopNarration() else startNarration()
+
+            ExploreEvent.StopNarration -> stopNarration()
+
+            is ExploreEvent.SetNarrationAutoAdvance -> _state.update { it.copy(narrationAutoAdvance = event.on) }
+
+            is ExploreEvent.SetNarrationLanguage -> {
+                if (_state.value.narrationLanguage != event.language) {
+                    _state.update { it.copy(narrationLanguage = event.language) }
+                    refreshNarrated()
+                    // Switching language mid-clip starts the chapter again in the new one.
+                    if (_state.value.story?.narrating == true) startNarration()
+                }
+            }
         }
     }
 
@@ -297,7 +332,9 @@ class ExploreViewModel(
         val story = s.activeMountain?.hike?.story ?: return null
         val current = s.story ?: return null
         val target = chapter.coerceIn(story.chapters.indices)
-        _state.update { it.copy(story = it.story?.copy(chapter = target)) }
+        _state.update {
+            it.copy(story = it.story?.copy(chapter = target, narrated = narration.clipFor(story, target, it.narrationLanguage) != null))
+        }
         val from = current.fraction
         val to = story.chapters[target].at
         val durationMs = storyPlayback.travelMs(from, to)
@@ -336,7 +373,66 @@ class ExploreViewModel(
 
     private fun hike(s: ExploreUiState) = s.activeMountain?.hike
 
+    // Each clip started gets a new token; callbacks from an older clip (or after a stop) are ignored.
+    private var narrationToken = 0
+    private var nextClipJob: Job? = null
+
+    /** Speaks the chapter shown, in the narration language; a chapter without a clip ends the narration. */
+    private fun startNarration() {
+        val s = _state.value
+        val story = hike(s)?.story ?: return
+        val told = s.story ?: return
+        val path = narration.clipFor(story, told.chapter, s.narrationLanguage) ?: return stopNarration()
+        nextClipJob?.cancel()
+        val token = ++narrationToken
+        _state.update { it.copy(story = it.story?.copy(narrating = true)) }
+        narrator.play(path, onFinished = { onClipFinished(token) }, onInterrupted = { if (token == narrationToken) stopNarration() })
+    }
+
+    /** A clip played to its end: on to the next narrated chapter (auto-advance), or the narration ends. */
+    private fun onClipFinished(token: Int) {
+        if (token != narrationToken) return
+        val s = _state.value
+        val story = hike(s)?.story
+        val told = s.story
+        val next = if (story == null || told == null) null else narration.nextAfter(story, told.chapter, s.narrationLanguage, s.narrationAutoAdvance)
+        if (next == null) {
+            _state.update { it.copy(story = it.story?.copy(narrating = false)) }
+            return
+        }
+        goToChapter(next)
+        // The party sets off first; the next clip starts once it is under way.
+        nextClipJob = viewModelScope.launch {
+            delay((NarrationUseCase.NEXT_CLIP_PAUSE_MS * AnimClock.scale).toLong())
+            if (token == narrationToken) startNarration()
+        }
+    }
+
+    private fun stopNarration() {
+        narrationToken++
+        nextClipJob?.cancel()
+        nextClipJob = null
+        if (_state.value.story?.narrating == true) {
+            narrator.stop()
+            _state.update { it.copy(story = it.story?.copy(narrating = false)) }
+        }
+    }
+
+    /** Whether the chapter shown has a clip in the narration language (the control shows only then). */
+    private fun refreshNarrated() = _state.update { s ->
+        val story = hike(s)?.story
+        val told = s.story
+        if (story == null || told == null) s
+        else s.copy(story = told.copy(narrated = narration.clipFor(story, told.chapter, s.narrationLanguage) != null))
+    }
+
+    override fun onCleared() {
+        stopNarration()
+        narrator.release()
+    }
+
     private fun stopStory() {
+        stopNarration()
         storyTravelJob?.cancel()
         storyTravelJob = null
         if (_state.value.story != null) _state.update { it.copy(story = null, pictureOpen = false) }

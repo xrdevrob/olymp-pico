@@ -166,4 +166,7 @@
     <string name="tour_tabs_body">左侧的标签可让下方栏在路线、山上天气和历史之间切换；右侧可选择地形图或卫星图。</string>
     <string name="tour_settings_title">语言与导览</string>
     <string name="tour_settings_body">山峰下方栏中的设置按钮可切换语言，也可重新播放本导览。</string>
+    <!-- Narration -->
+    <string name="narration_play">播放旁白</string>
+    <string name="narration_pause">暂停旁白</string>
 </resources>

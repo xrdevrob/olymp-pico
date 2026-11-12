@@ -1,0 +1,1822 @@
+{
+ "en/asahidake-history/00.ogg": {
+  "hash": "a8c21999d27f0262",
+  "source": "say",
+  "bytes": 3781
+ },
+ "en/asahidake-history/01.ogg": {
+  "hash": "444b63f9eafe9955",
+  "source": "say",
+  "bytes": 3729
+ },
+ "en/asahidake-history/02.ogg": {
+  "hash": "1cde2f7323abdb0f",
+  "source": "say",
+  "bytes": 3303
+ },
+ "en/asahidake-history/03.ogg": {
+  "hash": "99f6398642fdd09c",
+  "source": "say",
+  "bytes": 4588
+ },
+ "en/asahidake-history/04.ogg": {
+  "hash": "1687d3778587b622",
+  "source": "say",
+  "bytes": 4245
+ },
+ "en/asahidake-history/05.ogg": {
+  "hash": "5fcdeed52a53a354",
+  "source": "say",
+  "bytes": 3258
+ },
+ "en/asahidake-history/06.ogg": {
+  "hash": "5c52509deed3f1e5",
+  "source": "say",
+  "bytes": 2525
+ },
+ "en/asahidake-history/07.ogg": {
+  "hash": "3be389172ead1828",
+  "source": "say",
+  "bytes": 5164
+ },
+ "en/asahidake-history/08.ogg": {
+  "hash": "890f4e687e742ded",
+  "source": "say",
+  "bytes": 4072
+ },
+ "en/asahidake-history/09.ogg": {
+  "hash": "ab78f9a6da2a9ffa",
+  "source": "say",
+  "bytes": 3090
+ },
+ "en/asahidake-history/10.ogg": {
+  "hash": "79048836868940d0",
+  "source": "say",
+  "bytes": 3540
+ },
+ "en/asahidake-history/11.ogg": {
+  "hash": "61c6843c531faa2e",
+  "source": "say",
+  "bytes": 4239
+ },
+ "en/eiger-history/00.ogg": {
+  "hash": "ab0d3687df932570",
+  "source": "say",
+  "bytes": 2684
+ },
+ "en/eiger-history/01.ogg": {
+  "hash": "c6d5e04af1ad406a",
+  "source": "say",
+  "bytes": 4251
+ },
+ "en/eiger-history/02.ogg": {
+  "hash": "a496c90af540ff58",
+  "source": "say",
+  "bytes": 3040
+ },
+ "en/eiger-history/03.ogg": {
+  "hash": "097bce259435afed",
+  "source": "say",
+  "bytes": 3432
+ },
+ "en/eiger-history/04.ogg": {
+  "hash": "91a9c8af9f5f5a70",
+  "source": "say",
+  "bytes": 2531
+ },
+ "en/eiger-history/05.ogg": {
+  "hash": "4f8d33e1f61f750e",
+  "source": "say",
+  "bytes": 2977
+ },
+ "en/eiger-history/06.ogg": {
+  "hash": "af87293699a09ca9",
+  "source": "say",
+  "bytes": 2778
+ },
+ "en/eiger-history/07.ogg": {
+  "hash": "6068701e092fcb88",
+  "source": "say",
+  "bytes": 2946
+ },
+ "en/eiger-history/08.ogg": {
+  "hash": "3ae1ebb7e84618d1",
+  "source": "say",
+  "bytes": 3079
+ },
+ "en/eiger-history/09.ogg": {
+  "hash": "1cdd224f0bd37411",
+  "source": "say",
+  "bytes": 3860
+ },
+ "en/eiger-history/10.ogg": {
+  "hash": "e14119ca4f951c3a",
+  "source": "say",
+  "bytes": 3131
+ },
+ "en/emeishan-history/00.ogg": {
+  "hash": "c37e0640e5b283ac",
+  "source": "say",
+  "bytes": 2929
+ },
+ "en/emeishan-history/01.ogg": {
+  "hash": "a31caadf4fb8bab5",
+  "source": "say",
+  "bytes": 3615
+ },
+ "en/emeishan-history/02.ogg": {
+  "hash": "e12cae9c5109c875",
+  "source": "say",
+  "bytes": 2662
+ },
+ "en/emeishan-history/03.ogg": {
+  "hash": "812b59854f48089e",
+  "source": "say",
+  "bytes": 2465
+ },
+ "en/emeishan-history/04.ogg": {
+  "hash": "610316ef18c81c85",
+  "source": "say",
+  "bytes": 3954
+ },
+ "en/emeishan-history/05.ogg": {
+  "hash": "40b2639cfd7ceca6",
+  "source": "say",
+  "bytes": 2879
+ },
+ "en/emeishan-history/06.ogg": {
+  "hash": "56acd58ee0bc1254",
+  "source": "say",
+  "bytes": 4723
+ },
+ "en/emeishan-history/07.ogg": {
+  "hash": "4de759b15094549e",
+  "source": "say",
+  "bytes": 3709
+ },
+ "en/emeishan-history/08.ogg": {
+  "hash": "185ce8c63640ef2c",
+  "source": "say",
+  "bytes": 2899
+ },
+ "en/emeishan-history/09.ogg": {
+  "hash": "55e6100e9cbfb23b",
+  "source": "say",
+  "bytes": 3123
+ },
+ "en/emeishan-history/10.ogg": {
+  "hash": "5900b77d69af7cf4",
+  "source": "say",
+  "bytes": 3229
+ },
+ "en/emeishan-history/11.ogg": {
+  "hash": "6d8a962f5c3ab6d6",
+  "source": "say",
+  "bytes": 3122
+ },
+ "en/emeishan-history/12.ogg": {
+  "hash": "b2d11443cf1957ec",
+  "source": "say",
+  "bytes": 3478
+ },
+ "en/emeishan-history/13.ogg": {
+  "hash": "c813f3cc1f6d0b96",
+  "source": "say",
+  "bytes": 3872
+ },
+ "en/fuji-history/00.ogg": {
+  "hash": "4edcf345005b3c08",
+  "source": "say",
+  "bytes": 3127
+ },
+ "en/fuji-history/01.ogg": {
+  "hash": "85bc1b1d9257a3ea",
+  "source": "say",
+  "bytes": 3264
+ },
+ "en/fuji-history/02.ogg": {
+  "hash": "d8bc3e8a6114d1cc",
+  "source": "say",
+  "bytes": 3525
+ },
+ "en/fuji-history/03.ogg": {
+  "hash": "aa1ef02c45530da6",
+  "source": "say",
+  "bytes": 2955
+ },
+ "en/fuji-history/04.ogg": {
+  "hash": "866dc4e9c182136d",
+  "source": "say",
+  "bytes": 4834
+ },
+ "en/fuji-history/05.ogg": {
+  "hash": "8904dd6fe2b7bc5c",
+  "source": "say",
+  "bytes": 3709
+ },
+ "en/fuji-history/06.ogg": {
+  "hash": "23584f4146a9d851",
+  "source": "say",
+  "bytes": 3467
+ },
+ "en/fuji-history/07.ogg": {
+  "hash": "fdc3c02f036f74dc",
+  "source": "say",
+  "bytes": 3029
+ },
+ "en/fuji-history/08.ogg": {
+  "hash": "d0ff3cda707528be",
+  "source": "say",
+  "bytes": 2268
+ },
+ "en/fuji-history/09.ogg": {
+  "hash": "a28ff76aab8d0613",
+  "source": "say",
+  "bytes": 3154
+ },
+ "en/fuji-history/10.ogg": {
+  "hash": "513c90110bd86de6",
+  "source": "say",
+  "bytes": 4536
+ },
+ "en/fuji-history/11.ogg": {
+  "hash": "6d8a962f5c3ab6d6",
+  "source": "say",
+  "bytes": 3122
+ },
+ "en/fuji-history/12.ogg": {
+  "hash": "51210d4487ffa028",
+  "source": "say",
+  "bytes": 3547
+ },
+ "en/huangshan-history/00.ogg": {
+  "hash": "77b18f52eb5a64fe",
+  "source": "say",
+  "bytes": 3029
+ },
+ "en/huangshan-history/01.ogg": {
+  "hash": "910c214310da7bdf",
+  "source": "say",
+  "bytes": 4287
+ },
+ "en/huangshan-history/02.ogg": {
+  "hash": "5d4c3cf30797972e",
+  "source": "say",
+  "bytes": 4009
+ },
+ "en/huangshan-history/03.ogg": {
+  "hash": "83563fcce988317e",
+  "source": "say",
+  "bytes": 2183
+ },
+ "en/huangshan-history/04.ogg": {
+  "hash": "f0143cf763ab1ae6",
+  "source": "say",
+  "bytes": 3317
+ },
+ "en/huangshan-history/05.ogg": {
+  "hash": "9dd57e809b432db6",
+  "source": "say",
+  "bytes": 2955
+ },
+ "en/huangshan-history/06.ogg": {
+  "hash": "5348ac946d0a2b1f",
+  "source": "say",
+  "bytes": 5936
+ },
+ "en/huangshan-history/07.ogg": {
+  "hash": "05b654edfddabfab",
+  "source": "say",
+  "bytes": 2972
+ },
+ "en/huangshan-history/08.ogg": {
+  "hash": "57bc83a81f97a880",
+  "source": "say",
+  "bytes": 3338
+ },
+ "en/huangshan-history/09.ogg": {
+  "hash": "6d8a962f5c3ab6d6",
+  "source": "say",
+  "bytes": 3122
+ },
+ "en/huangshan-history/10.ogg": {
+  "hash": "3c7399996a0489a3",
+  "source": "say",
+  "bytes": 4284
+ },
+ "en/huashan-history/00.ogg": {
+  "hash": "212fa276b9972bda",
+  "source": "say",
+  "bytes": 3849
+ },
+ "en/huashan-history/01.ogg": {
+  "hash": "b32fd5cfcf19705e",
+  "source": "say",
+  "bytes": 3527
+ },
+ "en/huashan-history/02.ogg": {
+  "hash": "17581cc080e1dac2",
+  "source": "say",
+  "bytes": 4621
+ },
+ "en/huashan-history/03.ogg": {
+  "hash": "31b2cafc275a27b7",
+  "source": "say",
+  "bytes": 4112
+ },
+ "en/huashan-history/04.ogg": {
+  "hash": "f1b8dae70aa7866d",
+  "source": "say",
+  "bytes": 3224
+ },
+ "en/huashan-history/05.ogg": {
+  "hash": "299b84efeb8e214a",
+  "source": "say",
+  "bytes": 2837
+ },
+ "en/huashan-history/06.ogg": {
+  "hash": "8b556d233e09ca48",
+  "source": "say",
+  "bytes": 3454
+ },
+ "en/huashan-history/07.ogg": {
+  "hash": "e938814af238aaf4",
+  "source": "say",
+  "bytes": 4727
+ },
+ "en/huashan-history/08.ogg": {
+  "hash": "43d4ed9102b4b091",
+  "source": "say",
+  "bytes": 4048
+ },
+ "en/huashan-history/09.ogg": {
+  "hash": "d846ab67bbefd17a",
+  "source": "say",
+  "bytes": 4582
+ },
+ "en/matterhorn-history/00.ogg": {
+  "hash": "14225295da6bf486",
+  "source": "say",
+  "bytes": 3812
+ },
+ "en/matterhorn-history/01.ogg": {
+  "hash": "8761368b94e2b9cf",
+  "source": "say",
+  "bytes": 4454
+ },
+ "en/matterhorn-history/02.ogg": {
+  "hash": "ab0d3687df932570",
+  "source": "say",
+  "bytes": 2684
+ },
+ "en/matterhorn-history/03.ogg": {
+  "hash": "b10cda7b14d346bd",
+  "source": "say",
+  "bytes": 1814
+ },
+ "en/matterhorn-history/04.ogg": {
+  "hash": "bfe0bdf1bebfe88c",
+  "source": "say",
+  "bytes": 5184
+ },
+ "en/matterhorn-history/05.ogg": {
+  "hash": "90b97c53a97e7ca1",
+  "source": "say",
+  "bytes": 4032
+ },
+ "en/matterhorn-history/06.ogg": {
+  "hash": "e1a4f243fd104bf0",
+  "source": "say",
+  "bytes": 2618
+ },
+ "en/matterhorn-history/07.ogg": {
+  "hash": "b7f86a8cb8c813e6",
+  "source": "say",
+  "bytes": 4180
+ },
+ "en/matterhorn-history/08.ogg": {
+  "hash": "dd9231e9184b9b1b",
+  "source": "say",
+  "bytes": 2900
+ },
+ "en/matterhorn-history/09.ogg": {
+  "hash": "497994e1e6d9da46",
+  "source": "say",
+  "bytes": 6873
+ },
+ "en/matterhorn-history/10.ogg": {
+  "hash": "6068701e092fcb88",
+  "source": "say",
+  "bytes": 2946
+ },
+ "en/matterhorn-history/11.ogg": {
+  "hash": "1f579655b782359b",
+  "source": "say",
+  "bytes": 4957
+ },
+ "en/matterhorn-history/12.ogg": {
+  "hash": "718178667d19a5f6",
+  "source": "say",
+  "bytes": 3636
+ },
+ "en/misen-history/00.ogg": {
+  "hash": "f03a04af44991bc7",
+  "source": "say",
+  "bytes": 3460
+ },
+ "en/misen-history/01.ogg": {
+  "hash": "cd3a00a3bf4cd579",
+  "source": "say",
+  "bytes": 3753
+ },
+ "en/misen-history/02.ogg": {
+  "hash": "9397823fa3e77f98",
+  "source": "say",
+  "bytes": 4461
+ },
+ "en/misen-history/03.ogg": {
+  "hash": "e2d3053c261409b5",
+  "source": "say",
+  "bytes": 4228
+ },
+ "en/misen-history/04.ogg": {
+  "hash": "e6e581f26ae300e5",
+  "source": "say",
+  "bytes": 3721
+ },
+ "en/misen-history/05.ogg": {
+  "hash": "501fc88dffd0b7d3",
+  "source": "say",
+  "bytes": 3691
+ },
+ "en/misen-history/06.ogg": {
+  "hash": "0c7f106683ef818b",
+  "source": "say",
+  "bytes": 3755
+ },
+ "en/misen-history/07.ogg": {
+  "hash": "79048836868940d0",
+  "source": "say",
+  "bytes": 3540
+ },
+ "en/misen-history/08.ogg": {
+  "hash": "3cd0a208c07adf61",
+  "source": "say",
+  "bytes": 3759
+ },
+ "en/misen-history/09.ogg": {
+  "hash": "6d8a962f5c3ab6d6",
+  "source": "say",
+  "bytes": 3122
+ },
+ "en/misen-history/10.ogg": {
+  "hash": "372c8fa6ea0b9d7f",
+  "source": "say",
+  "bytes": 3243
+ },
+ "en/misen-history/11.ogg": {
+  "hash": "f0fb36a059a589fa",
+  "source": "say",
+  "bytes": 3929
+ },
+ "en/misen-history/12.ogg": {
+  "hash": "99feddd407d9a662",
+  "source": "say",
+  "bytes": 3045
+ },
+ "en/pilatus-history/00.ogg": {
+  "hash": "fa261f2b493590cb",
+  "source": "say",
+  "bytes": 3311
+ },
+ "en/pilatus-history/01.ogg": {
+  "hash": "1d80c16d12ee8450",
+  "source": "say",
+  "bytes": 3202
+ },
+ "en/pilatus-history/02.ogg": {
+  "hash": "23565334bc5ae342",
+  "source": "say",
+  "bytes": 3616
+ },
+ "en/pilatus-history/03.ogg": {
+  "hash": "25b29b493489006d",
+  "source": "say",
+  "bytes": 3521
+ },
+ "en/pilatus-history/04.ogg": {
+  "hash": "aebe284c6fb66580",
+  "source": "say",
+  "bytes": 3074
+ },
+ "en/pilatus-history/05.ogg": {
+  "hash": "cafcd589c7a7e533",
+  "source": "say",
+  "bytes": 3257
+ },
+ "en/pilatus-history/06.ogg": {
+  "hash": "17042ac66432a0e3",
+  "source": "say",
+  "bytes": 2885
+ },
+ "en/pilatus-history/07.ogg": {
+  "hash": "10546fcc2db99e40",
+  "source": "say",
+  "bytes": 3800
+ },
+ "en/pilatus-history/08.ogg": {
+  "hash": "356f791eb61f9561",
+  "source": "say",
+  "bytes": 4276
+ },
+ "en/pilatus-history/09.ogg": {
+  "hash": "9abdd566fc001926",
+  "source": "say",
+  "bytes": 3754
+ },
+ "en/pilatus-history/10.ogg": {
+  "hash": "770d7fca110acbf1",
+  "source": "say",
+  "bytes": 3042
+ },
+ "en/pilatus-history/11.ogg": {
+  "hash": "04bc703d07dd2a98",
+  "source": "say",
+  "bytes": 4073
+ },
+ "en/rigi-history/00.ogg": {
+  "hash": "524851a8c6b5d57f",
+  "source": "say",
+  "bytes": 3552
+ },
+ "en/rigi-history/01.ogg": {
+  "hash": "f14428ed83a58c1f",
+  "source": "say",
+  "bytes": 2908
+ },
+ "en/rigi-history/02.ogg": {
+  "hash": "3f55deabca7750e5",
+  "source": "say",
+  "bytes": 3539
+ },
+ "en/rigi-history/03.ogg": {
+  "hash": "f0f3f9d5a2c8805f",
+  "source": "say",
+  "bytes": 3142
+ },
+ "en/rigi-history/04.ogg": {
+  "hash": "803f48625cee46e9",
+  "source": "say",
+  "bytes": 2876
+ },
+ "en/rigi-history/05.ogg": {
+  "hash": "287ec8f626e4b9eb",
+  "source": "say",
+  "bytes": 2641
+ },
+ "en/rigi-history/06.ogg": {
+  "hash": "f4514fe795aa5067",
+  "source": "say",
+  "bytes": 3706
+ },
+ "en/rigi-history/07.ogg": {
+  "hash": "10f192de0069c4ab",
+  "source": "say",
+  "bytes": 3963
+ },
+ "en/rigi-history/08.ogg": {
+  "hash": "db9440657bfb6612",
+  "source": "say",
+  "bytes": 3291
+ },
+ "en/rigi-history/09.ogg": {
+  "hash": "9371c778d984c512",
+  "source": "say",
+  "bytes": 4713
+ },
+ "en/rigi-history/10.ogg": {
+  "hash": "b90c93ca745683da",
+  "source": "say",
+  "bytes": 2079
+ },
+ "en/rigi-history/11.ogg": {
+  "hash": "557aa4a821efd0cd",
+  "source": "say",
+  "bytes": 3162
+ },
+ "en/rigi-history/12.ogg": {
+  "hash": "e594a477bbc1baa0",
+  "source": "say",
+  "bytes": 4127
+ },
+ "en/saentis-history/00.ogg": {
+  "hash": "7c866b6b93f2a746",
+  "source": "say",
+  "bytes": 3267
+ },
+ "en/saentis-history/01.ogg": {
+  "hash": "8e78d145acce1521",
+  "source": "say",
+  "bytes": 2921
+ },
+ "en/saentis-history/02.ogg": {
+  "hash": "01ad01aa07afbbf1",
+  "source": "say",
+  "bytes": 3384
+ },
+ "en/saentis-history/03.ogg": {
+  "hash": "5c0b7a9fb5907787",
+  "source": "say",
+  "bytes": 2518
+ },
+ "en/saentis-history/04.ogg": {
+  "hash": "05b654edfddabfab",
+  "source": "say",
+  "bytes": 2972
+ },
+ "en/saentis-history/05.ogg": {
+  "hash": "38ac41f241aee33d",
+  "source": "say",
+  "bytes": 3283
+ },
+ "en/saentis-history/06.ogg": {
+  "hash": "ed83d5ced84557ca",
+  "source": "say",
+  "bytes": 3149
+ },
+ "en/saentis-history/07.ogg": {
+  "hash": "b5da34922d1f5b8d",
+  "source": "say",
+  "bytes": 2853
+ },
+ "en/saentis-history/08.ogg": {
+  "hash": "03dfe356822a06fa",
+  "source": "say",
+  "bytes": 3323
+ },
+ "en/saentis-history/09.ogg": {
+  "hash": "ada893f8d2bbfbb2",
+  "source": "say",
+  "bytes": 6031
+ },
+ "en/saentis-history/10.ogg": {
+  "hash": "a11ae3264d2b805d",
+  "source": "say",
+  "bytes": 3678
+ },
+ "en/saentis-history/11.ogg": {
+  "hash": "da9e4e9296e0d286",
+  "source": "say",
+  "bytes": 4060
+ },
+ "en/taishan-history/00.ogg": {
+  "hash": "6363c259461622de",
+  "source": "say",
+  "bytes": 3189
+ },
+ "en/taishan-history/01.ogg": {
+  "hash": "ca2d03990bc56102",
+  "source": "say",
+  "bytes": 2937
+ },
+ "en/taishan-history/02.ogg": {
+  "hash": "1e365e85220300cf",
+  "source": "say",
+  "bytes": 4505
+ },
+ "en/taishan-history/03.ogg": {
+  "hash": "d386c4395820b594",
+  "source": "say",
+  "bytes": 3425
+ },
+ "en/taishan-history/04.ogg": {
+  "hash": "d870c845884c5da5",
+  "source": "say",
+  "bytes": 4361
+ },
+ "en/taishan-history/05.ogg": {
+  "hash": "0ea27316134e2d00",
+  "source": "say",
+  "bytes": 3156
+ },
+ "en/taishan-history/06.ogg": {
+  "hash": "5a07b147bd0b3e0e",
+  "source": "say",
+  "bytes": 1982
+ },
+ "en/taishan-history/07.ogg": {
+  "hash": "e32189d16c5feda8",
+  "source": "say",
+  "bytes": 3718
+ },
+ "en/taishan-history/08.ogg": {
+  "hash": "78eee9b54cefbc37",
+  "source": "say",
+  "bytes": 4582
+ },
+ "en/taishan-history/09.ogg": {
+  "hash": "049a6bc8d0f9c138",
+  "source": "say",
+  "bytes": 4033
+ },
+ "en/taishan-history/10.ogg": {
+  "hash": "6d8a962f5c3ab6d6",
+  "source": "say",
+  "bytes": 3122
+ },
+ "en/taishan-history/11.ogg": {
+  "hash": "10c905618328730a",
+  "source": "say",
+  "bytes": 3157
+ },
+ "en/takao-history/00.ogg": {
+  "hash": "581701ca0678cc41",
+  "source": "say",
+  "bytes": 4613
+ },
+ "en/takao-history/01.ogg": {
+  "hash": "5440e898363367ae",
+  "source": "say",
+  "bytes": 3395
+ },
+ "en/takao-history/02.ogg": {
+  "hash": "4e8e4ca1b9359671",
+  "source": "say",
+  "bytes": 4613
+ },
+ "en/takao-history/03.ogg": {
+  "hash": "acc6065c11975cea",
+  "source": "say",
+  "bytes": 4442
+ },
+ "en/takao-history/04.ogg": {
+  "hash": "4ba12f76bb160e7a",
+  "source": "say",
+  "bytes": 3471
+ },
+ "en/takao-history/05.ogg": {
+  "hash": "9bf8049f28cf1615",
+  "source": "say",
+  "bytes": 3883
+ },
+ "en/takao-history/06.ogg": {
+  "hash": "ce3cbcf538565707",
+  "source": "say",
+  "bytes": 4131
+ },
+ "en/takao-history/07.ogg": {
+  "hash": "2409ef72432693fa",
+  "source": "say",
+  "bytes": 3617
+ },
+ "en/takao-history/08.ogg": {
+  "hash": "83affa9e8b9f494c",
+  "source": "say",
+  "bytes": 4408
+ },
+ "en/takao-history/09.ogg": {
+  "hash": "8acec4675e5ea03e",
+  "source": "say",
+  "bytes": 3980
+ },
+ "en/takao-history/10.ogg": {
+  "hash": "e9e88d13a5f4d65d",
+  "source": "say",
+  "bytes": 3689
+ },
+ "en/takao-history/11.ogg": {
+  "hash": "724440c268599dcd",
+  "source": "say",
+  "bytes": 3230
+ },
+ "en/tateyama-history/00.ogg": {
+  "hash": "f205569d30043842",
+  "source": "say",
+  "bytes": 4102
+ },
+ "en/tateyama-history/01.ogg": {
+  "hash": "e2e2d64888f10db9",
+  "source": "say",
+  "bytes": 5134
+ },
+ "en/tateyama-history/02.ogg": {
+  "hash": "681478844355511a",
+  "source": "say",
+  "bytes": 4486
+ },
+ "en/tateyama-history/03.ogg": {
+  "hash": "5f33afdb9ef2a648",
+  "source": "say",
+  "bytes": 5203
+ },
+ "en/tateyama-history/04.ogg": {
+  "hash": "e0dd7132f0c4a3c2",
+  "source": "say",
+  "bytes": 4095
+ },
+ "en/tateyama-history/05.ogg": {
+  "hash": "53293f4dd2fff46e",
+  "source": "say",
+  "bytes": 3161
+ },
+ "en/tateyama-history/06.ogg": {
+  "hash": "8b1cf165a39c8c3e",
+  "source": "say",
+  "bytes": 3110
+ },
+ "en/tateyama-history/07.ogg": {
+  "hash": "ab78f9a6da2a9ffa",
+  "source": "say",
+  "bytes": 3090
+ },
+ "en/tateyama-history/08.ogg": {
+  "hash": "b7fd327cbf9926c6",
+  "source": "say",
+  "bytes": 3076
+ },
+ "en/tateyama-history/09.ogg": {
+  "hash": "dd1e1383b3ad5a48",
+  "source": "say",
+  "bytes": 3014
+ },
+ "en/tateyama-history/10.ogg": {
+  "hash": "e65f9ea71375644a",
+  "source": "say",
+  "bytes": 3767
+ },
+ "en/tateyama-history/11.ogg": {
+  "hash": "14ca3baf2487abfd",
+  "source": "say",
+  "bytes": 3328
+ },
+ "en/yulong-history/00.ogg": {
+  "hash": "8c6db2d1d66359a1",
+  "source": "say",
+  "bytes": 2492
+ },
+ "en/yulong-history/01.ogg": {
+  "hash": "97f07537983a279b",
+  "source": "say",
+  "bytes": 4003
+ },
+ "en/yulong-history/02.ogg": {
+  "hash": "4740c2db00470218",
+  "source": "say",
+  "bytes": 2815
+ },
+ "en/yulong-history/03.ogg": {
+  "hash": "5782f7bf4a500f59",
+  "source": "say",
+  "bytes": 3986
+ },
+ "en/yulong-history/04.ogg": {
+  "hash": "7e7a50d4e482d30f",
+  "source": "say",
+  "bytes": 5578
+ },
+ "en/yulong-history/05.ogg": {
+  "hash": "749ef3c79b75fc2e",
+  "source": "say",
+  "bytes": 3736
+ },
+ "en/yulong-history/06.ogg": {
+  "hash": "c516ef0dbdd8001a",
+  "source": "say",
+  "bytes": 2815
+ },
+ "en/yulong-history/07.ogg": {
+  "hash": "ad7431bd8a41b50a",
+  "source": "say",
+  "bytes": 4155
+ },
+ "en/yulong-history/08.ogg": {
+  "hash": "d829f9a8231628eb",
+  "source": "say",
+  "bytes": 3447
+ },
+ "en/yulong-history/09.ogg": {
+  "hash": "5ad7cbaa55c917ee",
+  "source": "say",
+  "bytes": 4181
+ },
+ "en/yulong-history/10.ogg": {
+  "hash": "eae3798bee5443c6",
+  "source": "say",
+  "bytes": 3403
+ },
+ "en/yulong-history/11.ogg": {
+  "hash": "c52aca9abe2acfc3",
+  "source": "say",
+  "bytes": 2571
+ },
+ "zh/asahidake-history/00.ogg": {
+  "hash": "5c5920804480f7ca",
+  "source": "say",
+  "bytes": 4026
+ },
+ "zh/asahidake-history/01.ogg": {
+  "hash": "7b31be4c246cab03",
+  "source": "say",
+  "bytes": 3953
+ },
+ "zh/asahidake-history/02.ogg": {
+  "hash": "2f1c5360ab044d37",
+  "source": "say",
+  "bytes": 4052
+ },
+ "zh/asahidake-history/03.ogg": {
+  "hash": "db9b82385ca211c3",
+  "source": "say",
+  "bytes": 5702
+ },
+ "zh/asahidake-history/04.ogg": {
+  "hash": "8e91c85b32936a5c",
+  "source": "say",
+  "bytes": 4780
+ },
+ "zh/asahidake-history/05.ogg": {
+  "hash": "6f1fddf4275bac20",
+  "source": "say",
+  "bytes": 2945
+ },
+ "zh/asahidake-history/06.ogg": {
+  "hash": "a2324c5dddc4b3af",
+  "source": "say",
+  "bytes": 3146
+ },
+ "zh/asahidake-history/07.ogg": {
+  "hash": "b7ba969a4963e796",
+  "source": "say",
+  "bytes": 4018
+ },
+ "zh/asahidake-history/08.ogg": {
+  "hash": "e2c406eae06b308d",
+  "source": "say",
+  "bytes": 4317
+ },
+ "zh/asahidake-history/09.ogg": {
+  "hash": "c335ea9c025c730d",
+  "source": "say",
+  "bytes": 2841
+ },
+ "zh/asahidake-history/10.ogg": {
+  "hash": "4210ebe8c7890a85",
+  "source": "say",
+  "bytes": 3056
+ },
+ "zh/asahidake-history/11.ogg": {
+  "hash": "225652fc740b0852",
+  "source": "say",
+  "bytes": 4241
+ },
+ "zh/eiger-history/00.ogg": {
+  "hash": "66c717758aed742a",
+  "source": "say",
+  "bytes": 3285
+ },
+ "zh/eiger-history/01.ogg": {
+  "hash": "1c92db157965a366",
+  "source": "say",
+  "bytes": 4543
+ },
+ "zh/eiger-history/02.ogg": {
+  "hash": "e2cdd4dcf9c64a93",
+  "source": "say",
+  "bytes": 3261
+ },
+ "zh/eiger-history/03.ogg": {
+  "hash": "8a3f6e21d6616a77",
+  "source": "say",
+  "bytes": 4311
+ },
+ "zh/eiger-history/04.ogg": {
+  "hash": "e5baf0a32c938cba",
+  "source": "say",
+  "bytes": 3341
+ },
+ "zh/eiger-history/05.ogg": {
+  "hash": "445cfda75616532f",
+  "source": "say",
+  "bytes": 2616
+ },
+ "zh/eiger-history/06.ogg": {
+  "hash": "eca75b821f07cd8d",
+  "source": "say",
+  "bytes": 3529
+ },
+ "zh/eiger-history/07.ogg": {
+  "hash": "a277a1b57f9dd045",
+  "source": "say",
+  "bytes": 1679
+ },
+ "zh/eiger-history/08.ogg": {
+  "hash": "e49f5db286374a95",
+  "source": "say",
+  "bytes": 2867
+ },
+ "zh/eiger-history/09.ogg": {
+  "hash": "4c9567c81ea2fa2a",
+  "source": "say",
+  "bytes": 2936
+ },
+ "zh/eiger-history/10.ogg": {
+  "hash": "33c37e41d3ee09f9",
+  "source": "say",
+  "bytes": 3831
+ },
+ "zh/emeishan-history/00.ogg": {
+  "hash": "727cea924e69d5d5",
+  "source": "say",
+  "bytes": 3211
+ },
+ "zh/emeishan-history/01.ogg": {
+  "hash": "be4b2a4e0553eb44",
+  "source": "say",
+  "bytes": 2544
+ },
+ "zh/emeishan-history/02.ogg": {
+  "hash": "5ba92d7776889707",
+  "source": "say",
+  "bytes": 2815
+ },
+ "zh/emeishan-history/03.ogg": {
+  "hash": "79236ebb44b4b5d6",
+  "source": "say",
+  "bytes": 2728
+ },
+ "zh/emeishan-history/04.ogg": {
+  "hash": "9f6f862da016496c",
+  "source": "say",
+  "bytes": 4041
+ },
+ "zh/emeishan-history/05.ogg": {
+  "hash": "ff6feaf3969146de",
+  "source": "say",
+  "bytes": 1788
+ },
+ "zh/emeishan-history/06.ogg": {
+  "hash": "870d2eeb88b519cf",
+  "source": "say",
+  "bytes": 3776
+ },
+ "zh/emeishan-history/07.ogg": {
+  "hash": "5b62323f8c6637c6",
+  "source": "say",
+  "bytes": 3273
+ },
+ "zh/emeishan-history/08.ogg": {
+  "hash": "a5d3ccfc83209102",
+  "source": "say",
+  "bytes": 3505
+ },
+ "zh/emeishan-history/09.ogg": {
+  "hash": "7d463472bc9878ea",
+  "source": "say",
+  "bytes": 2132
+ },
+ "zh/emeishan-history/10.ogg": {
+  "hash": "e8f3f5bee2b6ddce",
+  "source": "say",
+  "bytes": 2789
+ },
+ "zh/emeishan-history/11.ogg": {
+  "hash": "a0beada1a5c0cd03",
+  "source": "say",
+  "bytes": 2762
+ },
+ "zh/emeishan-history/12.ogg": {
+  "hash": "b6d78d7834e96e2e",
+  "source": "say",
+  "bytes": 4433
+ },
+ "zh/emeishan-history/13.ogg": {
+  "hash": "c90323e31fb06e01",
+  "source": "say",
+  "bytes": 3077
+ },
+ "zh/fuji-history/00.ogg": {
+  "hash": "66c717758aed742a",
+  "source": "say",
+  "bytes": 3285
+ },
+ "zh/fuji-history/01.ogg": {
+  "hash": "913ca4eda2e60aa7",
+  "source": "say",
+  "bytes": 3880
+ },
+ "zh/fuji-history/02.ogg": {
+  "hash": "87bce09eea24428e",
+  "source": "say",
+  "bytes": 3445
+ },
+ "zh/fuji-history/03.ogg": {
+  "hash": "713dd2ae8bcfaab1",
+  "source": "say",
+  "bytes": 3380
+ },
+ "zh/fuji-history/04.ogg": {
+  "hash": "76533df14e0db857",
+  "source": "say",
+  "bytes": 2253
+ },
+ "zh/fuji-history/05.ogg": {
+  "hash": "c73dffb9bacf305e",
+  "source": "say",
+  "bytes": 3737
+ },
+ "zh/fuji-history/06.ogg": {
+  "hash": "1eb9a8dfce8b2326",
+  "source": "say",
+  "bytes": 3000
+ },
+ "zh/fuji-history/07.ogg": {
+  "hash": "dcef8d29002c06c9",
+  "source": "say",
+  "bytes": 3132
+ },
+ "zh/fuji-history/08.ogg": {
+  "hash": "9b41e9e71c2fe946",
+  "source": "say",
+  "bytes": 4019
+ },
+ "zh/fuji-history/09.ogg": {
+  "hash": "1148b9adb4a67a2c",
+  "source": "say",
+  "bytes": 3743
+ },
+ "zh/fuji-history/10.ogg": {
+  "hash": "066498a63920f52b",
+  "source": "say",
+  "bytes": 4664
+ },
+ "zh/fuji-history/11.ogg": {
+  "hash": "a0beada1a5c0cd03",
+  "source": "say",
+  "bytes": 2762
+ },
+ "zh/fuji-history/12.ogg": {
+  "hash": "9a9f61f740105721",
+  "source": "say",
+  "bytes": 2954
+ },
+ "zh/huangshan-history/00.ogg": {
+  "hash": "443379442d40b8c1",
+  "source": "say",
+  "bytes": 3068
+ },
+ "zh/huangshan-history/01.ogg": {
+  "hash": "0ac085dc5a943fcc",
+  "source": "say",
+  "bytes": 3736
+ },
+ "zh/huangshan-history/02.ogg": {
+  "hash": "74a3e45710d3a073",
+  "source": "say",
+  "bytes": 3082
+ },
+ "zh/huangshan-history/03.ogg": {
+  "hash": "d29575d0518bcc35",
+  "source": "say",
+  "bytes": 2565
+ },
+ "zh/huangshan-history/04.ogg": {
+  "hash": "3e90ae77d9b48919",
+  "source": "say",
+  "bytes": 3222
+ },
+ "zh/huangshan-history/05.ogg": {
+  "hash": "0386982de476b6ea",
+  "source": "say",
+  "bytes": 2883
+ },
+ "zh/huangshan-history/06.ogg": {
+  "hash": "c244a7f519ec66ff",
+  "source": "say",
+  "bytes": 3728
+ },
+ "zh/huangshan-history/07.ogg": {
+  "hash": "d866ca8ce36a7c5a",
+  "source": "say",
+  "bytes": 2421
+ },
+ "zh/huangshan-history/08.ogg": {
+  "hash": "132b54c081d16b0a",
+  "source": "say",
+  "bytes": 3729
+ },
+ "zh/huangshan-history/09.ogg": {
+  "hash": "a0beada1a5c0cd03",
+  "source": "say",
+  "bytes": 2762
+ },
+ "zh/huangshan-history/10.ogg": {
+  "hash": "d8b48f7ed8e03872",
+  "source": "say",
+  "bytes": 2917
+ },
+ "zh/huashan-history/00.ogg": {
+  "hash": "7ab386606997cbe7",
+  "source": "say",
+  "bytes": 3745
+ },
+ "zh/huashan-history/01.ogg": {
+  "hash": "946cde9300b43adf",
+  "source": "say",
+  "bytes": 2799
+ },
+ "zh/huashan-history/02.ogg": {
+  "hash": "e0e7384e0dee54bb",
+  "source": "say",
+  "bytes": 3353
+ },
+ "zh/huashan-history/03.ogg": {
+  "hash": "19ee5ebfb6121e84",
+  "source": "say",
+  "bytes": 2818
+ },
+ "zh/huashan-history/04.ogg": {
+  "hash": "d384de74f0fd5a02",
+  "source": "say",
+  "bytes": 3551
+ },
+ "zh/huashan-history/05.ogg": {
+  "hash": "1260a1418996b74f",
+  "source": "say",
+  "bytes": 3237
+ },
+ "zh/huashan-history/06.ogg": {
+  "hash": "b6ee07803839a844",
+  "source": "say",
+  "bytes": 3104
+ },
+ "zh/huashan-history/07.ogg": {
+  "hash": "16c3e522bd85de56",
+  "source": "say",
+  "bytes": 4581
+ },
+ "zh/huashan-history/08.ogg": {
+  "hash": "f4c6b086bbe1dbf4",
+  "source": "say",
+  "bytes": 4314
+ },
+ "zh/huashan-history/09.ogg": {
+  "hash": "f8f1cc724e7629f0",
+  "source": "say",
+  "bytes": 4269
+ },
+ "zh/matterhorn-history/00.ogg": {
+  "hash": "aa5e35eb12921672",
+  "source": "say",
+  "bytes": 3930
+ },
+ "zh/matterhorn-history/01.ogg": {
+  "hash": "9de049e77fbae58d",
+  "source": "say",
+  "bytes": 5429
+ },
+ "zh/matterhorn-history/02.ogg": {
+  "hash": "66c717758aed742a",
+  "source": "say",
+  "bytes": 3285
+ },
+ "zh/matterhorn-history/03.ogg": {
+  "hash": "fc75f3861620a24d",
+  "source": "say",
+  "bytes": 1690
+ },
+ "zh/matterhorn-history/04.ogg": {
+  "hash": "4436c28af4a96ec2",
+  "source": "say",
+  "bytes": 6129
+ },
+ "zh/matterhorn-history/05.ogg": {
+  "hash": "aa2459be51e1f15d",
+  "source": "say",
+  "bytes": 4385
+ },
+ "zh/matterhorn-history/06.ogg": {
+  "hash": "37409233b176194e",
+  "source": "say",
+  "bytes": 3191
+ },
+ "zh/matterhorn-history/07.ogg": {
+  "hash": "8bb6da473b678262",
+  "source": "say",
+  "bytes": 4604
+ },
+ "zh/matterhorn-history/08.ogg": {
+  "hash": "ed7263b1b9fc0bf7",
+  "source": "say",
+  "bytes": 3864
+ },
+ "zh/matterhorn-history/09.ogg": {
+  "hash": "3ccf8a42afe26798",
+  "source": "say",
+  "bytes": 6014
+ },
+ "zh/matterhorn-history/10.ogg": {
+  "hash": "a277a1b57f9dd045",
+  "source": "say",
+  "bytes": 1679
+ },
+ "zh/matterhorn-history/11.ogg": {
+  "hash": "1af0d3bb0e133890",
+  "source": "say",
+  "bytes": 2895
+ },
+ "zh/matterhorn-history/12.ogg": {
+  "hash": "a7bab0872b72fca3",
+  "source": "say",
+  "bytes": 3413
+ },
+ "zh/misen-history/00.ogg": {
+  "hash": "3ec66c6ee98cc358",
+  "source": "say",
+  "bytes": 3094
+ },
+ "zh/misen-history/01.ogg": {
+  "hash": "936d6f6b8d9ea9a6",
+  "source": "say",
+  "bytes": 3267
+ },
+ "zh/misen-history/02.ogg": {
+  "hash": "a31979a94752a7b9",
+  "source": "say",
+  "bytes": 5559
+ },
+ "zh/misen-history/03.ogg": {
+  "hash": "61f2944d3747cbee",
+  "source": "say",
+  "bytes": 2648
+ },
+ "zh/misen-history/04.ogg": {
+  "hash": "4e31ff4d3ea41d32",
+  "source": "say",
+  "bytes": 3534
+ },
+ "zh/misen-history/05.ogg": {
+  "hash": "024ace23fd215fc3",
+  "source": "say",
+  "bytes": 4908
+ },
+ "zh/misen-history/06.ogg": {
+  "hash": "0074f07a1f53d998",
+  "source": "say",
+  "bytes": 4180
+ },
+ "zh/misen-history/07.ogg": {
+  "hash": "beb18db03199cb89",
+  "source": "say",
+  "bytes": 3152
+ },
+ "zh/misen-history/08.ogg": {
+  "hash": "4bfe5da6deb98386",
+  "source": "say",
+  "bytes": 4143
+ },
+ "zh/misen-history/09.ogg": {
+  "hash": "a0beada1a5c0cd03",
+  "source": "say",
+  "bytes": 2762
+ },
+ "zh/misen-history/10.ogg": {
+  "hash": "a04dd9d0c1b375e4",
+  "source": "say",
+  "bytes": 3535
+ },
+ "zh/misen-history/11.ogg": {
+  "hash": "7a6205e4fea453d2",
+  "source": "say",
+  "bytes": 4013
+ },
+ "zh/misen-history/12.ogg": {
+  "hash": "bd13b0bf8e37f792",
+  "source": "say",
+  "bytes": 3477
+ },
+ "zh/pilatus-history/00.ogg": {
+  "hash": "43237eb65094f692",
+  "source": "say",
+  "bytes": 1875
+ },
+ "zh/pilatus-history/01.ogg": {
+  "hash": "d62e9d46878a55fd",
+  "source": "say",
+  "bytes": 1971
+ },
+ "zh/pilatus-history/02.ogg": {
+  "hash": "c5801a7b23670662",
+  "source": "say",
+  "bytes": 3236
+ },
+ "zh/pilatus-history/03.ogg": {
+  "hash": "d20e0243b4e54bc3",
+  "source": "say",
+  "bytes": 3839
+ },
+ "zh/pilatus-history/04.ogg": {
+  "hash": "8dce60f845d25055",
+  "source": "say",
+  "bytes": 3346
+ },
+ "zh/pilatus-history/05.ogg": {
+  "hash": "84e7096674d9057c",
+  "source": "say",
+  "bytes": 3237
+ },
+ "zh/pilatus-history/06.ogg": {
+  "hash": "2dea371548d17609",
+  "source": "say",
+  "bytes": 3264
+ },
+ "zh/pilatus-history/07.ogg": {
+  "hash": "c29bf7ad80b31c8f",
+  "source": "say",
+  "bytes": 3119
+ },
+ "zh/pilatus-history/08.ogg": {
+  "hash": "7922b385d6666847",
+  "source": "say",
+  "bytes": 5244
+ },
+ "zh/pilatus-history/09.ogg": {
+  "hash": "79f69cd4f78a8134",
+  "source": "say",
+  "bytes": 5001
+ },
+ "zh/pilatus-history/10.ogg": {
+  "hash": "74d44b2ecde6f0e1",
+  "source": "say",
+  "bytes": 2790
+ },
+ "zh/pilatus-history/11.ogg": {
+  "hash": "eedf865af570cb4c",
+  "source": "say",
+  "bytes": 4498
+ },
+ "zh/rigi-history/00.ogg": {
+  "hash": "7b0e95b257062496",
+  "source": "say",
+  "bytes": 3125
+ },
+ "zh/rigi-history/01.ogg": {
+  "hash": "ed398a33e203254d",
+  "source": "say",
+  "bytes": 2947
+ },
+ "zh/rigi-history/02.ogg": {
+  "hash": "45599b0bb7345afd",
+  "source": "say",
+  "bytes": 3096
+ },
+ "zh/rigi-history/03.ogg": {
+  "hash": "550b1dcb06baf1ac",
+  "source": "say",
+  "bytes": 2701
+ },
+ "zh/rigi-history/04.ogg": {
+  "hash": "757ae8afe17a576d",
+  "source": "say",
+  "bytes": 2964
+ },
+ "zh/rigi-history/05.ogg": {
+  "hash": "f771ead535cfb6de",
+  "source": "say",
+  "bytes": 3721
+ },
+ "zh/rigi-history/06.ogg": {
+  "hash": "e2a0ee36f052f37d",
+  "source": "say",
+  "bytes": 4025
+ },
+ "zh/rigi-history/07.ogg": {
+  "hash": "a00fd1574d8af0f9",
+  "source": "say",
+  "bytes": 2975
+ },
+ "zh/rigi-history/08.ogg": {
+  "hash": "ab2198ed317619a4",
+  "source": "say",
+  "bytes": 3204
+ },
+ "zh/rigi-history/09.ogg": {
+  "hash": "232e4145016f6e6b",
+  "source": "say",
+  "bytes": 4474
+ },
+ "zh/rigi-history/10.ogg": {
+  "hash": "31f594f84ac27dc0",
+  "source": "say",
+  "bytes": 2451
+ },
+ "zh/rigi-history/11.ogg": {
+  "hash": "ff3fde03ce7ecfb0",
+  "source": "say",
+  "bytes": 3302
+ },
+ "zh/rigi-history/12.ogg": {
+  "hash": "00a294296a06d983",
+  "source": "say",
+  "bytes": 4415
+ },
+ "zh/saentis-history/00.ogg": {
+  "hash": "f79be4e418e9f942",
+  "source": "say",
+  "bytes": 3801
+ },
+ "zh/saentis-history/01.ogg": {
+  "hash": "77c00832b14839bf",
+  "source": "say",
+  "bytes": 2867
+ },
+ "zh/saentis-history/02.ogg": {
+  "hash": "8a6724182841342b",
+  "source": "say",
+  "bytes": 2403
+ },
+ "zh/saentis-history/03.ogg": {
+  "hash": "757ae8afe17a576d",
+  "source": "say",
+  "bytes": 2964
+ },
+ "zh/saentis-history/04.ogg": {
+  "hash": "d866ca8ce36a7c5a",
+  "source": "say",
+  "bytes": 2421
+ },
+ "zh/saentis-history/05.ogg": {
+  "hash": "1bcc0f635b3d3431",
+  "source": "say",
+  "bytes": 3854
+ },
+ "zh/saentis-history/06.ogg": {
+  "hash": "d1cbe4865c81b5be",
+  "source": "say",
+  "bytes": 3835
+ },
+ "zh/saentis-history/07.ogg": {
+  "hash": "73e548c375d54636",
+  "source": "say",
+  "bytes": 3240
+ },
+ "zh/saentis-history/08.ogg": {
+  "hash": "53319fb17beff7f3",
+  "source": "say",
+  "bytes": 3492
+ },
+ "zh/saentis-history/09.ogg": {
+  "hash": "dd82a2ef3bb6db31",
+  "source": "say",
+  "bytes": 4682
+ },
+ "zh/saentis-history/10.ogg": {
+  "hash": "9b0cd35a9c2f3383",
+  "source": "say",
+  "bytes": 3359
+ },
+ "zh/saentis-history/11.ogg": {
+  "hash": "caf7c4ed69358c27",
+  "source": "say",
+  "bytes": 5804
+ },
+ "zh/taishan-history/00.ogg": {
+  "hash": "636f9b553c51bdc4",
+  "source": "say",
+  "bytes": 1760
+ },
+ "zh/taishan-history/01.ogg": {
+  "hash": "7d457c9324a33cc5",
+  "source": "say",
+  "bytes": 2374
+ },
+ "zh/taishan-history/02.ogg": {
+  "hash": "03aad1b1bf6f06a9",
+  "source": "say",
+  "bytes": 2801
+ },
+ "zh/taishan-history/03.ogg": {
+  "hash": "8af6eb7752b0ef0f",
+  "source": "say",
+  "bytes": 2426
+ },
+ "zh/taishan-history/04.ogg": {
+  "hash": "881051389543b700",
+  "source": "say",
+  "bytes": 2890
+ },
+ "zh/taishan-history/05.ogg": {
+  "hash": "2836d4209acaaea7",
+  "source": "say",
+  "bytes": 4291
+ },
+ "zh/taishan-history/06.ogg": {
+  "hash": "dfb7cf0884559885",
+  "source": "say",
+  "bytes": 1760
+ },
+ "zh/taishan-history/07.ogg": {
+  "hash": "df9b70ec69e9dc34",
+  "source": "say",
+  "bytes": 3125
+ },
+ "zh/taishan-history/08.ogg": {
+  "hash": "e015195db72894ee",
+  "source": "say",
+  "bytes": 4622
+ },
+ "zh/taishan-history/09.ogg": {
+  "hash": "1a426cd1d947c27c",
+  "source": "say",
+  "bytes": 3560
+ },
+ "zh/taishan-history/10.ogg": {
+  "hash": "a0beada1a5c0cd03",
+  "source": "say",
+  "bytes": 2762
+ },
+ "zh/taishan-history/11.ogg": {
+  "hash": "c452a82aa4fc24c0",
+  "source": "say",
+  "bytes": 2706
+ },
+ "zh/takao-history/00.ogg": {
+  "hash": "43549088d0d42452",
+  "source": "say",
+  "bytes": 4977
+ },
+ "zh/takao-history/01.ogg": {
+  "hash": "c0ddef468b86a82e",
+  "source": "say",
+  "bytes": 2940
+ },
+ "zh/takao-history/02.ogg": {
+  "hash": "272d2554162cecf6",
+  "source": "say",
+  "bytes": 3800
+ },
+ "zh/takao-history/03.ogg": {
+  "hash": "26edc98d9cdcce15",
+  "source": "say",
+  "bytes": 2364
+ },
+ "zh/takao-history/04.ogg": {
+  "hash": "990495436f9a38c1",
+  "source": "say",
+  "bytes": 3554
+ },
+ "zh/takao-history/05.ogg": {
+  "hash": "ffe769f1da6d047b",
+  "source": "say",
+  "bytes": 2698
+ },
+ "zh/takao-history/06.ogg": {
+  "hash": "beb18db03199cb89",
+  "source": "say",
+  "bytes": 3152
+ },
+ "zh/takao-history/07.ogg": {
+  "hash": "2999e3b7d8c14c3d",
+  "source": "say",
+  "bytes": 4500
+ },
+ "zh/takao-history/08.ogg": {
+  "hash": "6e7495f0b85e1f51",
+  "source": "say",
+  "bytes": 3585
+ },
+ "zh/takao-history/09.ogg": {
+  "hash": "c0566da075752b63",
+  "source": "say",
+  "bytes": 3842
+ },
+ "zh/takao-history/10.ogg": {
+  "hash": "f6268a5d70e3a2e6",
+  "source": "say",
+  "bytes": 4455
+ },
+ "zh/takao-history/11.ogg": {
+  "hash": "2b7836ec01eda0b9",
+  "source": "say",
+  "bytes": 2991
+ },
+ "zh/tateyama-history/00.ogg": {
+  "hash": "852de5821d7343f2",
+  "source": "say",
+  "bytes": 2881
+ },
+ "zh/tateyama-history/01.ogg": {
+  "hash": "938df29749676d38",
+  "source": "say",
+  "bytes": 4243
+ },
+ "zh/tateyama-history/02.ogg": {
+  "hash": "31d4dc4d481db85a",
+  "source": "say",
+  "bytes": 4409
+ },
+ "zh/tateyama-history/03.ogg": {
+  "hash": "95281399976727c4",
+  "source": "say",
+  "bytes": 4848
+ },
+ "zh/tateyama-history/04.ogg": {
+  "hash": "8a45e0a241207cf4",
+  "source": "say",
+  "bytes": 4169
+ },
+ "zh/tateyama-history/05.ogg": {
+  "hash": "9abdf8c7ae3ddda6",
+  "source": "say",
+  "bytes": 3756
+ },
+ "zh/tateyama-history/06.ogg": {
+  "hash": "0dd07f3606c0f4a5",
+  "source": "say",
+  "bytes": 3363
+ },
+ "zh/tateyama-history/07.ogg": {
+  "hash": "c335ea9c025c730d",
+  "source": "say",
+  "bytes": 2841
+ },
+ "zh/tateyama-history/08.ogg": {
+  "hash": "17fdd7353bcb4b75",
+  "source": "say",
+  "bytes": 2895
+ },
+ "zh/tateyama-history/09.ogg": {
+  "hash": "eb75d585602ef513",
+  "source": "say",
+  "bytes": 3581
+ },
+ "zh/tateyama-history/10.ogg": {
+  "hash": "3df45f388bbc253c",
+  "source": "say",
+  "bytes": 4259
+ },
+ "zh/tateyama-history/11.ogg": {
+  "hash": "babf31538b6ed2f2",
+  "source": "say",
+  "bytes": 3356
+ },
+ "zh/yulong-history/00.ogg": {
+  "hash": "b1898deb28e47c1f",
+  "source": "say",
+  "bytes": 1514
+ },
+ "zh/yulong-history/01.ogg": {
+  "hash": "a18bde7bc0545327",
+  "source": "say",
+  "bytes": 3582
+ },
+ "zh/yulong-history/02.ogg": {
+  "hash": "f7041ad1723e8e94",
+  "source": "say",
+  "bytes": 2884
+ },
+ "zh/yulong-history/03.ogg": {
+  "hash": "687f9663b9e22348",
+  "source": "say",
+  "bytes": 4218
+ },
+ "zh/yulong-history/04.ogg": {
+  "hash": "db3cfdb4d3e35910",
+  "source": "say",
+  "bytes": 5465
+ },
+ "zh/yulong-history/05.ogg": {
+  "hash": "cff3593ae299580c",
+  "source": "say",
+  "bytes": 3431
+ },
+ "zh/yulong-history/06.ogg": {
+  "hash": "9bf43afdf791f67a",
+  "source": "say",
+  "bytes": 4330
+ },
+ "zh/yulong-history/07.ogg": {
+  "hash": "025835e245a95fce",
+  "source": "say",
+  "bytes": 3103
+ },
+ "zh/yulong-history/08.ogg": {
+  "hash": "5062b65cc7f53368",
+  "source": "say",
+  "bytes": 2675
+ },
+ "zh/yulong-history/09.ogg": {
+  "hash": "ba4c12f706c5da77",
+  "source": "say",
+  "bytes": 3939
+ },
+ "zh/yulong-history/10.ogg": {
+  "hash": "a3a55654ffa781e9",
+  "source": "say",
+  "bytes": 3266
+ },
+ "zh/yulong-history/11.ogg": {
+  "hash": "eceb1da1cc5663f3",
+  "source": "say",
+  "bytes": 2810
+ }
+}
