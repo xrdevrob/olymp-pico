@@ -142,8 +142,6 @@ private const val GLIDE_DECAY_S = 0.35f
 private const val GLIDE_MIN_DEG_S = 30f
 private const val GLIDE_MAX_DEG_S = 540f
 private const val GLIDE_STOP_DEG_S = 3f
-// A drag released after resting this long doesn't glide.
-private const val DRAG_REST_NS = 80_000_000L
 // How often the hand's turn and zoom are handed to the view model while the hand moves.
 private const val FLUSH_MS = 120L
 private const val ZOOM_EASE = 0.12f
@@ -225,11 +223,10 @@ private class LandscapeScene {
      */
     var pendingTurn = 0f
     var pendingZoom = 1f
-    var dragging = false
-    /** Turning speed of the hand (degrees a second), carried on as a glide after release. */
-    var turnRate = 0f
+    /** Decides which hand gestures are the map's, and what they turn and zoom (see [GestureTracker]). */
+    val gestures = GestureTracker()
+    /** Turning speed (degrees a second) a released flick glides on with. */
     var glide = 0f
-    var lastDragNs = 0L
     var lastPinchNs = 0L
     /** The side of the volume the viewer stands at ([ViewPoint.value]: 0 front, 1 right, 2 back, 3 left). */
     var viewSide = 0
@@ -266,6 +263,13 @@ private class LandscapeScene {
             e = e?.getParent()
         }
         return false
+    }
+
+    /** What a gesture's event was aimed at, for [gestures]: the map ([isMapEntity]), something else, or nothing reported. */
+    fun hitOf(entity: Entity?): Hit = when {
+        entity == null -> Hit.None
+        isMapEntity(entity) -> Hit.Own
+        else -> Hit.Foreign
     }
 
     /** The light at the trailhead now, tinting the terrain and the weather. */
@@ -398,6 +402,8 @@ internal fun TrailLandscape(
     // Pin panels draw nothing until shown: before the landscape has loaded they are not yet attached
     // to the map and would float, full size, at the view's default spot.
     var markersShown by remember(hike.id) { mutableStateOf(false) }
+    // The map is raised, so it takes hand gestures (a staged one must not catch the carousel's).
+    var handsOn by remember(hike.id) { mutableStateOf(false) }
     // Event cards wait for the rise to finish: pins grow in over its last part, and a card shown
     // then would ride up with its pin.
     var markersRisen by remember(hike.id) { mutableStateOf(false) }
@@ -412,44 +418,54 @@ internal fun TrailLandscape(
         modifier
             .fillMaxSize()
             .semantics { contentDescription = description }
-            // Drag sideways on the map to turn it (the compass follows the same rotation); tap it to
-            // close an open popover. 3D content only receives input through spatial gestures aimed at
-            // an interactable entity with a collision shape: the map's hit box, or a pin's panel (a
-            // drag or pinch may start on either; a tap on a pin is the pin's own).
-            .pointerInput(hike.id) {
+            // Drag sideways on the map to turn it (the compass follows the same rotation), pinch to
+            // zoom, tap it to close an open popover. 3D content only receives input through spatial
+            // gestures aimed at an interactable entity with a collision shape: the map's hit box, or a
+            // pin's panel (a drag or pinch may start on either; a tap on a pin is the pin's own).
+            // Drag and pinch are detected with no target filter: given one, the SDK checks it on every
+            // event until the system declares a drag, and one event reported on another entity loses
+            // the whole gesture. scene.gestures decides instead, from the first target reported.
+            // Only a raised map listens; a staged one must not take the carousel's gestures.
+            .pointerInput(hike.id, handsOn) {
+                if (!handsOn) return@pointerInput
                 detectSpatialDragGesture(
                     context,
-                    targetedToEntity = TargetEntity.any(scene::isMapEntity),
-                    onDragStart = { _, _ ->
-                        scene.dragging = true
-                        scene.glide = 0f
-                        scene.turnRate = 0f
-                        scene.lastDragNs = System.nanoTime()
-                    },
+                    targetedToEntity = null,
+                    onDragStart = { _, drag -> scene.gestures.dragStart(scene.hitOf(drag.targetEntity), System.nanoTime()) },
                     onDragEnd = {
-                        scene.dragging = false
                         // A flick carries on as a glide; a drag that came to rest doesn't.
-                        val still = System.nanoTime() - scene.lastDragNs > DRAG_REST_NS
-                        scene.glide = if (still || abs(scene.turnRate) < GLIDE_MIN_DEG_S) 0f else scene.turnRate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
+                        val rate = -scene.gestures.dragEnd(System.nanoTime()) * MAP_DRAG_DEG_PER_DP
+                        scene.glide = if (abs(rate) < GLIDE_MIN_DEG_S) 0f else rate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
                     },
+                    onDragCancel = { scene.gestures.dragCancel() },
                 ) { drag ->
                     // The map follows the hand.
-                    val now = System.nanoTime()
-                    val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide)
-                    val deg = -sideways.toDp().value * MAP_DRAG_DEG_PER_DP
-                    val dt = ((now - scene.lastDragNs) / 1e9f).coerceIn(0.004f, 0.1f)
-                    scene.turnRate = 0.6f * scene.turnRate + 0.4f * (deg / dt)
-                    scene.lastDragNs = now
-                    scene.pendingTurn += deg
+                    val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide).toDp().value
+                    val turn = scene.gestures.dragMove(sideways, scene.hitOf(drag.targetEntity), System.nanoTime())
+                    scene.pendingTurn -= turn * MAP_DRAG_DEG_PER_DP
                 }
             }
-            .pointerInput(hike.id) {
-                detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) { onDismissWaypoint() }
+            .pointerInput(hike.id, handsOn) {
+                if (!handsOn) return@pointerInput
+                detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) {
+                    if (scene.gestures.tapAllowed()) onDismissWaypoint()
+                }
             }
-            .pointerInput(hike.id) {
-                detectSpatialScaleGesture(context, targetedToEntity = TargetEntity.any(scene::isMapEntity)) { pinch ->
-                    scene.pendingZoom *= pinch.scaleValue
-                    scene.lastPinchNs = System.nanoTime()
+            .pointerInput(hike.id, handsOn) {
+                if (!handsOn) return@pointerInput
+                detectSpatialScaleGesture(
+                    context,
+                    targetedToEntity = null,
+                    onScaleStart = { pinch -> scene.gestures.pinchStart(scene.hitOf(pinch.targetEntity), System.nanoTime()) },
+                    onScaleEnd = { scene.gestures.pinchEnd(System.nanoTime()) },
+                    onScaleCancel = { scene.gestures.pinchEnd(System.nanoTime()) },
+                ) { pinch ->
+                    val now = System.nanoTime()
+                    val factor = scene.gestures.pinch(pinch.scaleValue, scene.hitOf(pinch.targetEntity), now)
+                    if (factor != 1f) {
+                        scene.pendingZoom *= factor
+                        scene.lastPinchNs = now
+                    }
                 }
             },
     ) {
@@ -730,12 +746,14 @@ internal fun TrailLandscape(
             val dt = ((now - last) / 1000f).coerceAtMost(0.05f)
             last = now
             // A released flick glides on, slowing.
-            if (!scene.dragging && scene.glide != 0f) {
+            // A hand on the map catches a glide.
+            if (scene.gestures.holding) scene.glide = 0f
+            if (scene.glide != 0f) {
                 scene.pendingTurn += scene.glide * dt
                 scene.glide *= exp(-dt / GLIDE_DECAY_S)
                 if (abs(scene.glide) < GLIDE_STOP_DEG_S) scene.glide = 0f
             }
-            val handOn = scene.dragging || scene.glide != 0f
+            val handOn = scene.gestures.holding || scene.glide != 0f
             // The hand's turn and zoom, not yet handed to the view model, are already shown.
             val zoomNow = currentZoom()
             scene.pendingZoom = (zoomNow * scene.pendingZoom).coerceIn(1f, MAX_ZOOM) / zoomNow
@@ -770,7 +788,9 @@ internal fun TrailLandscape(
             scene.storyAt = currentStoryAt()
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
-            scene.hitBox?.enabled = scene.entering && scene.appear > FLAT
+            val raised = scene.entering && scene.appear > FLAT
+            scene.hitBox?.enabled = raised
+            if (raised != handsOn) handsOn = raised
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen

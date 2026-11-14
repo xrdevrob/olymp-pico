@@ -1,6 +1,5 @@
 package com.ambientintent.olymp.ui.explore.components
 
-import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -229,6 +228,9 @@ internal fun MountainCarousel(
         }
     }
 
+    // The ring's gestures: as the map's, but its speed is smoothed as it always was and a hand that
+    // rested still flicks (the spring then settles on the nearest mountain).
+    val ringGestures = remember { GestureTracker(rateWeight = 0.3f, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE) }
     val hits: (Entity) -> Boolean = { e -> scene.items.any { it.item == e || it.puck == e } }
     val dragHits: (Entity) -> Boolean = { e -> e == scene.pad || hits(e) }
     // The side the viewer looks from, so a sideways hand spins the ring whichever side they stand at.
@@ -239,36 +241,51 @@ internal fun MountainCarousel(
             .semantics { contentDescription = description }
             .pointerInput(interactive) {
                 if (!interactive) return@pointerInput
-                var lastTime = 0L
-                var velocity = 0f // items per second
+                // No target filter (see GestureTracker): the first target reported decides whether the
+                // drag is the ring's, and no later event can lose it.
+                fun hitOf(e: Entity?) = when {
+                    e == null -> Hit.None
+                    dragHits(e) -> Hit.Own
+                    else -> Hit.Foreign
+                }
                 detectSpatialDragGesture(
                     context,
-                    targetedToEntity = TargetEntity.any(dragHits),
-                    onDragStart = { _, _ ->
-                        lastTime = SystemClock.uptimeMillis()
-                        velocity = 0f
-                        motion.dragging = true
+                    targetedToEntity = null,
+                    onDragStart = { _, drag ->
+                        ringGestures.dragStart(hitOf(drag.targetEntity), System.nanoTime())
                     },
                     onDragEnd = {
-                        motion.dragging = false
-                        motion.velocity = velocity // the spring carries the flick's momentum
-                        val target = (motion.position + velocity * FLING_SECONDS).roundToInt()
-                        if (target != currentRotation) currentOnRotate(target - currentRotation)
+                        val velocity = -ringGestures.dragEnd(System.nanoTime()) / DRAG_DP_PER_ITEM // items per second
+                        if (motion.dragging) {
+                            motion.dragging = false
+                            motion.velocity = velocity // the spring carries the flick's momentum
+                            val target = (motion.position + velocity * FLING_SECONDS).roundToInt()
+                            if (target != currentRotation) currentOnRotate(target - currentRotation)
+                        }
+                    },
+                    onDragCancel = {
+                        ringGestures.dragCancel()
+                        if (motion.dragging) {
+                            motion.dragging = false
+                            motion.velocity = 0f
+                            val target = motion.position.roundToInt()
+                            if (target != currentRotation) currentOnRotate(target - currentRotation)
+                        }
                     },
                 ) { drag ->
-                    val now = SystemClock.uptimeMillis()
-                    val items = -sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, viewSide).toDp().value / DRAG_DP_PER_ITEM
-                    val dt = (now - lastTime).coerceAtLeast(1) / 1000f
-                    velocity = 0.7f * velocity + 0.3f * (items / dt)
-                    lastTime = now
-                    motion.position += items
+                    val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, viewSide).toDp().value
+                    val items = -ringGestures.dragMove(sideways, hitOf(drag.targetEntity), System.nanoTime()) / DRAG_DP_PER_ITEM
+                    if (items != 0f) {
+                        motion.dragging = true
+                        motion.position += items
+                    }
                 }
             }
             .pointerInput(interactive) {
                 if (!interactive) return@pointerInput
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any(hits)) { tap ->
                     val index = scene.items.indexOfFirst { it.item == tap.targetEntity || it.puck == tap.targetEntity }
-                    if (index >= 0 && exploreNow() == 0f) currentOnTap(index)
+                    if (index >= 0 && exploreNow() == 0f && ringGestures.tapAllowed()) currentOnTap(index)
                 }
             },
     ) {
