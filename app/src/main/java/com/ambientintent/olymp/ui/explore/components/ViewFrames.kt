@@ -129,12 +129,17 @@ internal class PerfMeter(private val name: String) {
         if (!enabled) return block()
         val t0 = System.nanoTime()
         val r = block()
-        val ns = System.nanoTime() - t0
+        add(label, System.nanoTime() - t0)
+        return r
+    }
+
+    /** Counts [ns] of named work, such as work timed off the main thread (call on the main thread). */
+    fun add(label: String, ns: Long) {
+        if (!enabled) return
         val v = named.getOrPut(label) { LongArray(3) }
         v[0]++
         v[1] += ns
         v[2] = maxOf(v[2], ns)
-        return r
     }
 
     companion object {

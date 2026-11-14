@@ -11,8 +11,10 @@ import com.pico.spatial.core.ecs.resource.MeshResource
 import com.pico.spatial.core.math.Vector2
 import com.pico.spatial.core.math.Vector3
 import java.nio.ByteBuffer
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -34,10 +36,8 @@ import kotlin.math.sqrt
 internal const val SECTORS = 18
 // Frames a freshly uploaded layer waits before it is shown (its meshes reach the screen after its transform).
 private const val SWAP_FRAMES = 3
-// Main-thread time a frame may spend uploading a full layer's sectors (at least one is uploaded).
-private const val UPLOAD_BUDGET_NS = 3_000_000L
-private const val RINGS = 60
-private const val SEGMENTS = 180
+internal const val RINGS = 60
+internal const val SEGMENTS = 180
 internal const val MOVING_RINGS = 18
 internal const val MOVING_SEGMENTS = 54
 // The rim wall's strata texture (tools/strata.py): one repeat across, and its height from the base.
@@ -86,7 +86,11 @@ internal class TerrainHeights(private val grid: Int, val diameter: Float, privat
         private const val MAGIC = "OLHT"
 
         fun load(assets: AssetManager, path: String): TerrainHeights? = runCatching {
-            val bytes = assets.open(path).use { it.readBytes() }
+            parse(assets.open(path).use { it.readBytes() })
+        }.getOrNull()
+
+        /** Reads the `write_heights` format (little-endian: magic, grid, yMax, diameter, zSign, grid² u16). */
+        fun parse(bytes: ByteArray): TerrainHeights {
             val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
             val magic = ByteArray(4).also { buffer.get(it) }
             require(String(magic) == MAGIC)
@@ -95,8 +99,8 @@ internal class TerrainHeights(private val grid: Int, val diameter: Float, privat
             val diameter = buffer.float
             val zSign = buffer.float
             val heights = FloatArray(grid * grid) { (buffer.short.toInt() and 0xFFFF) / 65535f * yMax }
-            TerrainHeights(grid, diameter, zSign, heights)
-        }.getOrNull()
+            return TerrainHeights(grid, diameter, zSign, heights)
+        }
     }
 }
 
@@ -155,8 +159,15 @@ internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val flo
  * - A replaced mesh reaches the screen a frame or two after its transform does, so new meshes are
  *   uploaded into a hidden layer and shown [SWAP_FRAMES] frames later: two coarse one-piece layers take
  *   turns while the zoom moves, and a full layer of [SECTORS] sectors is used once it rests.
- * - Uploading is slow (about 2 ms a call plus 10 us a vertex in the emulator, on the main thread, where
- *   the SDK needs it): a coarse layer goes up in two calls, a full one a few sectors a frame.
+ * - Building and uploading are slow (a coarse layer about 30 ms to build and 10 ms a call to upload in
+ *   the emulator, a full one 300-450 ms and 19 calls), so both happen off the main thread: the
+ *   geometry is built on [Dispatchers.Default] ([zoomedMeshes], pure) and written into the hidden
+ *   layer's meshes on [Dispatchers.IO] ([rebuildOffMain]). `MeshResource.replaceWithMeshModel` hands its work to the
+ *   SDK's own scheduling thread and blocks the caller until it is done, from any thread, as
+ *   `createWithMeshModel` does in [prepare]; on the main thread that wait was the map loop's cost.
+ *   The main thread only enables, disables and moves layers (entity and component calls).
+ * - A rebuild the view has moved on from is dropped: [MeshUploads] stops it before its next mesh, and
+ *   its result is never shown. A layer is not rebuilt while a dropped rebuild still writes into it.
  */
 internal class ZoomedLandscape(private val heights: TerrainHeights, private val radius: Float) {
     private val bounds = BoundingBox(Vector3(-radius, -0.05f, -radius), Vector3(radius, MAX_RELIEF_M + heights.lowest + 0.05f, radius))
@@ -177,6 +188,8 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         val parts get() = surface + wall
         var view: ZoomView? = null
         var sun: Vector3? = null
+        /** A rebuild (current or dropped) is writing this layer's meshes off the main thread. */
+        var busy = false
 
         fun follow(to: ZoomView) {
             val built = view ?: return
@@ -190,15 +203,15 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
     private val full = Layer(SECTORS, coarse = false)
     private val layers = coarse + full
 
-    /** The layer on screen, if any; the one being uploaded, its parts still to go, and when it finished. */
+    /** The layer on screen, if any; the one uploaded and waiting to be shown, and the frame its upload finished. */
     private var shown: Layer? = null
     private var pending: Layer? = null
-    private val queue = ArrayDeque<Pair<Part, MeshModel>>()
     private var uploadedAt = 0
     private var frame = 0
-    private var building = false
-    private var buildingCoarse = false
-    private var generation = 0
+    /** The rebuild under way (built and uploaded off the main thread) and the layer it writes. */
+    private var job: Job? = null
+    private var jobLayer: Layer? = null
+    private val uploads = MeshUploads()
 
     /** The zoom's change per frame (smoothed natural log) and the frames a coarse rebuild takes to appear. */
     private var lastK = 0f
@@ -230,15 +243,15 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
      * vertex buffers until it is closed, and each hike's disc has 23 of them.
      */
     fun close() {
+        if (closed) return
         closed = true
-        queue.clear()
-        generation++
-        layers.forEach { layer ->
-            layer.parts.forEach { part ->
-                runCatching { part.mesh?.close() }
-                part.mesh = null
-            }
-        }
+        job?.cancel()
+        job = null
+        jobLayer = null
+        pending = null
+        val meshes = layers.flatMap { layer -> layer.parts.mapNotNull { part -> part.mesh.also { part.mesh = null } } }
+        // An upload still running off the main thread finishes its one call; the meshes go after it.
+        uploads.close { meshes.forEach { runCatching { it.close() } } }
     }
 
     /** Every mesh exists (see [prepare]); until then nothing is built. */
@@ -282,43 +295,31 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
     }
 
     /**
-     * One frame: uploads what is waiting, shows a layer once its meshes have had time to arrive, moves
-     * every layer to [view], and starts a rebuild when the layer shown is not right for it (another
-     * view or sun, or coarse once [settled]). [wantDisc] false puts the disc away. Returns whether a
-     * layer is on screen.
+     * One frame (main thread): shows an uploaded layer once its meshes have had time to arrive, moves
+     * the layer shown to [view], and starts a rebuild, built and uploaded off the main thread, when the
+     * layer shown is not right for it (another view or sun, or coarse once [settled]). [wantDisc] false
+     * puts the disc away. Returns whether a layer is on screen.
      */
     fun update(scope: CoroutineScope, view: ZoomView, settled: Boolean, sun: Vector3?, wantDisc: Boolean, perf: PerfMeter): Boolean {
         frame++
         if (lastK > 0f) zoomRate = 0.7f * zoomRate + 0.3f * ln(view.k / lastK)
         lastK = view.k
         if (!wantDisc) {
-            if (shown != null || pending != null || building) {
+            if (shown != null || pending != null || job != null) {
                 layers.forEach { it.group.enabled = false; it.view = null }
                 shown = null
                 pending = null
-                queue.clear()
-                generation++
-                building = false
+                drop()
             }
             return false
         }
         // The zoom moved on: a full rebuild still under way would hold up the coarse layers it needs.
-        if (!settled && (pending?.coarse == false || (building && !buildingCoarse))) {
-            pending = null
-            queue.clear()
-            generation++
-            building = false
+        if (!settled && (pending?.coarse == false || jobLayer?.coarse == false)) {
+            if (pending?.coarse == false) pending = null
+            drop()
         }
         pending?.let { layer ->
-            if (queue.isNotEmpty()) {
-                val start = System.nanoTime()
-                while (true) {
-                    val (part, model) = queue.removeFirstOrNull() ?: break
-                    perf.time(if (layer.coarse) "uploadCoarse" else "upload") { part.mesh?.replaceWithMeshModel(model, bounds) }
-                    if (!layer.coarse && System.nanoTime() - start > UPLOAD_BUDGET_NS) break
-                }
-                if (queue.isEmpty()) uploadedAt = frame
-            } else if (frame - uploadedAt >= SWAP_FRAMES) {
+            if (frame - uploadedAt >= SWAP_FRAMES) {
                 layer.follow(view)
                 layer.group.enabled = true
                 if (layer.coarse) cycleFrames = 0.8f * cycleFrames + 0.2f * (frame - askedAt)
@@ -332,111 +333,49 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         val current = shown
         val needs = current == null || current.view?.differsFrom(view) != false ||
             (settled && current.coarse) || !sameSun(current.sun, sun)
-        if (!needs || !prepared || building || pending != null) return shown != null
+        if (!needs || !prepared || job != null || pending != null) return shown != null
         val layer = if (settled) full else coarse.first { it !== shown }
+        // A dropped rebuild is still finishing its one upload call into this layer.
+        if (layer.busy) return shown != null
         val target = if (settled) view else view.ahead(heights, radius, zoomRate * cycleFrames * LEAD_CYCLES)
-        building = true
-        buildingCoarse = layer.coarse
         askedAt = frame
-        val gen = generation
-        scope.launch {
-            val models = withContext(Dispatchers.Default) {
-                perf.time(if (layer.coarse) "buildCoarse" else "build") {
-                    if (layer.coarse) build(layer, target, MOVING_RINGS, MOVING_SEGMENTS, sun) else build(layer, target, RINGS, SEGMENTS, sun)
+        val gen = uploads.generation
+        val writers = layer.parts.map { part ->
+            part.mesh?.let { mesh -> { model: MeshModel -> runCatching { mesh.replaceWithMeshModel(model, bounds) }; Unit } }
+        }
+        val (rings, segments) = if (layer.coarse) MOVING_RINGS to MOVING_SEGMENTS else RINGS to SEGMENTS
+        layer.busy = true
+        jobLayer = layer
+        job = scope.launch {
+            try {
+                val times = rebuildOffMain(uploads, gen, writers) { zoomedMeshes(heights, radius, target, rings, segments, layer.surface.size, sun) }
+                    ?: return@launch
+                // Off the main thread, so not in the map loop's tick: logged apart.
+                perf.add(if (layer.coarse) "buildCoarse" else "build", times.buildNs)
+                perf.add(if (layer.coarse) "uploadCoarse" else "upload", times.uploadNs)
+                if (!uploads.isCurrent(gen)) return@launch
+                layer.view = target
+                layer.sun = sun
+                pending = layer
+                uploadedAt = frame
+            } finally {
+                layer.busy = false
+                // Still the rebuild wanted (a dropped one was already let go by [drop]).
+                if (uploads.generation == gen) {
+                    job = null
+                    jobLayer = null
                 }
             }
-            if (gen != generation) return@launch
-            layer.view = target
-            layer.sun = sun
-            queue.clear()
-            queue.addAll(models)
-            pending = layer
-            building = false
         }
         return shown != null
     }
 
-    /** The surface sectors and wall of [layer] for [view], shaded by the sun at [toSun] if given; pure (off the main thread). */
-    private fun build(layer: Layer, view: ZoomView, rings: Int, segments: Int, toSun: Vector3?): List<Pair<Part, MeshModel>> {
-        val shade = toSun?.let { sun ->
-            SunShade(sun, { px, pz -> view.position(heights, view.cx + px / view.k, view.cz + pz / view.k).y }, MAX_RELIEF_M + heights.lowest, radius)
-        }
-        val sectors = layer.surface.size
-        val perSector = segments / sectors
-        val out = ArrayList<Pair<Part, MeshModel>>(sectors + 1)
-        for (sector in 0 until sectors) {
-            val first = sector * perSector
-            val columns = perSector + 1 // its own copy of the seam with the next sector
-            val n = rings * columns + 1
-            val positions = ArrayList<Vector3>(n)
-            val normals = ArrayList<Vector3>(n)
-            val uvs = ArrayList<Vector2>(n)
-            val colors = shade?.let { ArrayList<com.pico.spatial.core.math.Color4>(n) }
-            fun add(px: Float, pz: Float) {
-                // Output (px, pz) shows model point c + p / k.
-                val x = view.cx + px / view.k
-                val z = view.cz + pz / view.k
-                val p = view.position(heights, x, z)
-                positions += p
-                uvs += heights.uv(x, z)
-                if (shade != null) colors?.add(SunShade.tint(shade.darkness(px, p.y, pz)))
-                val e = NORMAL_STEP_M / view.k
-                val dx = (heights.at(x + e, z) - heights.at(x - e, z)) * view.kh / (2 * NORMAL_STEP_M)
-                val dz = (heights.at(x, z + e) - heights.at(x, z - e)) * view.kh / (2 * NORMAL_STEP_M)
-                val len = sqrt(dx * dx + 1 + dz * dz)
-                normals += Vector3(-dx / len, 1 / len, -dz / len)
-            }
-            add(0f, 0f)
-            for (ring in 1..rings) {
-                val r = radius * ring / rings
-                for (c in 0 until columns) {
-                    val a = (first + c) * 2 * PI.toFloat() / segments
-                    add(r * cos(a), r * sin(a))
-                }
-            }
-            fun at(ring: Int, c: Int) = 1 + (ring - 1) * columns + c
-            val indices = ArrayList<Int>(6 * rings * perSector)
-            for (c in 0 until perSector) indices += listOf(0, at(1, c + 1), at(1, c))
-            for (ring in 1 until rings) for (c in 0 until perSector) {
-                val a = at(ring, c)
-                val b = at(ring, c + 1)
-                val cc = at(ring + 1, c)
-                val d = at(ring + 1, c + 1)
-                indices += listOf(a, b, cc, b, d, cc)
-            }
-            out += layer.surface[sector] to MeshModel(positions, indices, normals, null, uvs, null, colors)
-        }
-        out += layer.wall to wallModel(view, segments)
-        return out
-    }
-
-    /** The wall from the disc's rim down to the base plate, strata mapped in metres like the model's. */
-    private fun wallModel(view: ZoomView, segments: Int): MeshModel {
-        val circumference = 2 * PI.toFloat() * radius
-        val repeats = maxOf(1, Math.round(circumference / STRATA_WIDTH_M))
-        val positions = ArrayList<Vector3>(2 * segments + 2)
-        val normals = ArrayList<Vector3>(2 * segments + 2)
-        val uvs = ArrayList<Vector2>(2 * segments + 2)
-        for (i in 0..segments) {
-            val a = i * 2 * PI.toFloat() / segments
-            val c = cos(a)
-            val sn = sin(a)
-            val top = view.position(heights, view.cx + radius * c / view.k, view.cz + radius * sn / view.k)
-            val outward = Vector3(c, 0f, sn)
-            val u = i.toFloat() / segments * repeats
-            positions += top
-            positions += Vector3(top.x, 0f, top.z)
-            normals += outward
-            normals += outward
-            uvs += Vector2(u, 1 - minOf(top.y, STRATA_HEIGHT_M) / STRATA_HEIGHT_M)
-            uvs += Vector2(u, 1f)
-        }
-        val indices = ArrayList<Int>(6 * segments)
-        for (i in 0 until segments) {
-            val t0 = 2 * i
-            indices += listOf(t0, t0 + 2, t0 + 1, t0 + 2, t0 + 3, t0 + 1)
-        }
-        return MeshModel(positions, indices, normals, null, uvs)
+    /** Lets the rebuild under way go: it stops before its next mesh, and its layer is not shown. */
+    private fun drop() {
+        uploads.invalidate()
+        job?.cancel()
+        job = null
+        jobLayer = null
     }
 
     companion object {
@@ -451,6 +390,168 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
 
         private fun sameSun(a: Vector3?, b: Vector3?) =
             (a == null) == (b == null) && (a == null || b == null || abs(a.x - b.x) + abs(a.y - b.y) + abs(a.z - b.z) <= 1e-5f)
+    }
+}
+
+/**
+ * The meshes of a zoomed layer for [view]: [sectors] surface sectors (rings from the centre to the
+ * rim, [segments] around, split evenly), then the rim wall; shaded by the sun at [toSun] if given.
+ * Pure (reads [heights] only), so it runs off the main thread.
+ */
+internal fun zoomedMeshes(heights: TerrainHeights, radius: Float, view: ZoomView, rings: Int, segments: Int, sectors: Int, toSun: Vector3?): List<MeshModel> {
+    val shade = toSun?.let { sun ->
+        SunShade(sun, { px, pz -> view.position(heights, view.cx + px / view.k, view.cz + pz / view.k).y }, MAX_RELIEF_M + heights.lowest, radius)
+    }
+    val perSector = segments / sectors
+    val out = ArrayList<MeshModel>(sectors + 1)
+    for (sector in 0 until sectors) {
+        val first = sector * perSector
+        val columns = perSector + 1 // its own copy of the seam with the next sector
+        val n = rings * columns + 1
+        val positions = ArrayList<Vector3>(n)
+        val normals = ArrayList<Vector3>(n)
+        val uvs = ArrayList<Vector2>(n)
+        val colors = shade?.let { ArrayList<com.pico.spatial.core.math.Color4>(n) }
+        fun add(px: Float, pz: Float) {
+            // Output (px, pz) shows model point c + p / k.
+            val x = view.cx + px / view.k
+            val z = view.cz + pz / view.k
+            val p = view.position(heights, x, z)
+            positions += p
+            uvs += heights.uv(x, z)
+            if (shade != null) colors?.add(SunShade.tint(shade.darkness(px, p.y, pz)))
+            val e = NORMAL_STEP_M / view.k
+            val dx = (heights.at(x + e, z) - heights.at(x - e, z)) * view.kh / (2 * NORMAL_STEP_M)
+            val dz = (heights.at(x, z + e) - heights.at(x, z - e)) * view.kh / (2 * NORMAL_STEP_M)
+            val len = sqrt(dx * dx + 1 + dz * dz)
+            normals += Vector3(-dx / len, 1 / len, -dz / len)
+        }
+        add(0f, 0f)
+        for (ring in 1..rings) {
+            val r = radius * ring / rings
+            for (c in 0 until columns) {
+                val a = (first + c) * 2 * PI.toFloat() / segments
+                add(r * cos(a), r * sin(a))
+            }
+        }
+        fun at(ring: Int, c: Int) = 1 + (ring - 1) * columns + c
+        val indices = ArrayList<Int>(6 * rings * perSector)
+        for (c in 0 until perSector) indices += listOf(0, at(1, c + 1), at(1, c))
+        for (ring in 1 until rings) for (c in 0 until perSector) {
+            val a = at(ring, c)
+            val b = at(ring, c + 1)
+            val cc = at(ring + 1, c)
+            val d = at(ring + 1, c + 1)
+            indices += listOf(a, b, cc, b, d, cc)
+        }
+        out += MeshModel(positions, indices, normals, null, uvs, null, colors)
+    }
+    out += wallModel(heights, radius, view, segments)
+    return out
+}
+
+/** The wall from the disc's rim down to the base plate, strata mapped in metres like the model's. */
+private fun wallModel(heights: TerrainHeights, radius: Float, view: ZoomView, segments: Int): MeshModel {
+    val circumference = 2 * PI.toFloat() * radius
+    val repeats = maxOf(1, Math.round(circumference / STRATA_WIDTH_M))
+    val positions = ArrayList<Vector3>(2 * segments + 2)
+    val normals = ArrayList<Vector3>(2 * segments + 2)
+    val uvs = ArrayList<Vector2>(2 * segments + 2)
+    for (i in 0..segments) {
+        val a = i * 2 * PI.toFloat() / segments
+        val c = cos(a)
+        val sn = sin(a)
+        val top = view.position(heights, view.cx + radius * c / view.k, view.cz + radius * sn / view.k)
+        val outward = Vector3(c, 0f, sn)
+        val u = i.toFloat() / segments * repeats
+        positions += top
+        positions += Vector3(top.x, 0f, top.z)
+        normals += outward
+        normals += outward
+        uvs += Vector2(u, 1 - minOf(top.y, STRATA_HEIGHT_M) / STRATA_HEIGHT_M)
+        uvs += Vector2(u, 1f)
+    }
+    val indices = ArrayList<Int>(6 * segments)
+    for (i in 0 until segments) {
+        val t0 = 2 * i
+        indices += listOf(t0, t0 + 2, t0 + 1, t0 + 2, t0 + 3, t0 + 1)
+    }
+    return MeshModel(positions, indices, normals, null, uvs)
+}
+
+/** Time a rebuild spent building and uploading, off the main thread. */
+internal class RebuildTimes(val buildNs: Long, val uploadNs: Long)
+
+/**
+ * A rebuild off the main thread: [build] on [buildOn], then each model handed to its writer (the
+ * mesh it replaces; null if that mesh is missing) on [uploadOn], one after another, so a dropped
+ * rebuild ([MeshUploads.invalidate]) stops before its next mesh rather than queueing all of them on
+ * the SDK's single scheduling thread ahead of the rebuild that replaced it. Null if it was dropped or
+ * a mesh is missing.
+ */
+internal suspend fun <M> rebuildOffMain(
+    uploads: MeshUploads,
+    gen: Int,
+    writers: List<((M) -> Unit)?>,
+    buildOn: CoroutineContext = Dispatchers.Default,
+    uploadOn: CoroutineContext = Dispatchers.IO,
+    build: () -> List<M>,
+): RebuildTimes? {
+    val t0 = System.nanoTime()
+    val models = withContext(buildOn) { build() }
+    val t1 = System.nanoTime()
+    if (!uploads.isCurrent(gen) || writers.size != models.size) return null
+    val written = withContext(uploadOn) {
+        writers.zip(models).all { (write, model) -> write != null && uploads.put(gen) { write(model) } }
+    }
+    return if (written) RebuildTimes(t1 - t0, System.nanoTime() - t1) else null
+}
+
+/**
+ * Generation guard for the zoomed landscape's off-main mesh uploads. The main thread [invalidate]s
+ * when the view moves on; an upload thread [put]s each mesh only while its generation is current,
+ * so a dropped rebuild stops before its next mesh. [close] releases the meshes at once if nothing is
+ * uploading, or right after the last call under way, never during one (and never blocks the caller).
+ */
+internal class MeshUploads {
+    private val lock = Any()
+    @Volatile var generation = 0
+        private set
+    private var inFlight = 0
+    private var closed = false
+    private var release: (() -> Unit)? = null
+
+    fun invalidate() = synchronized(lock) { generation++ }
+
+    fun isCurrent(gen: Int) = synchronized(lock) { !closed && gen == generation }
+
+    /** Runs [write] on the calling thread if [gen] is still current; returns whether it ran. */
+    fun put(gen: Int, write: () -> Unit): Boolean {
+        synchronized(lock) {
+            if (closed || gen != generation) return false
+            inFlight++
+        }
+        try {
+            write()
+        } finally {
+            val then = synchronized(lock) {
+                inFlight--
+                if (inFlight == 0) release.also { release = null } else null
+            }
+            then?.invoke()
+        }
+        return true
+    }
+
+    /** No more uploads; [releaseAll] runs now if none is under way, else after the last one. */
+    fun close(releaseAll: () -> Unit) {
+        val now = synchronized(lock) {
+            if (closed) return
+            closed = true
+            generation++
+            if (inFlight == 0) true else { release = releaseAll; false }
+        }
+        if (now) releaseAll()
     }
 }
 
