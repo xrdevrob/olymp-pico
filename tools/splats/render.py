@@ -86,6 +86,8 @@ def render(s: Splats, cam_pos, cam_rot: np.ndarray, focal_px: float, width: int,
         if not pix_l:
             continue
         pix = np.concatenate(pix_l)
+        if len(pix) == 0:  # every footprint in this chunk fell off-screen or below 1/255
+            continue
         gid = np.concatenate(gid_l)
         a = np.concatenate(a_l)
         o = np.lexsort((z[gid], pix))  # by pixel, then depth

@@ -1,0 +1,4 @@
+8192x4096 JPEG decode on this Mac (PIL / libjpeg-turbo), median of 7
+rigi-kulm-kaltbad-finish: old q86 134 ms (8.76 MB, baseline) | new 102 ms (4.95 MB, baseline)
+saentis-tierwis-finish: old q86 111 ms (6.45 MB, baseline) | new 89 ms (4.02 MB, baseline)
+pilatus-tomlishorn-start: old q86 69 ms (2.63 MB, baseline) | new 60 ms (1.67 MB, baseline)
