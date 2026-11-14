@@ -1,0 +1,204 @@
+package com.ambientintent.olymp.ui.explore.components
+
+import kotlin.math.abs
+import kotlin.math.ln
+
+/** What the runtime reported one event of a gesture as aimed at, from the surface's point of view. */
+internal enum class Hit {
+    /** Part of this surface (the map's hit box or a pin on it; a puck or the pad of the ring). */
+    Own,
+    /** Something else. */
+    Foreign,
+    /** No target reported. */
+    None,
+}
+
+/**
+ * Decides what a hand's gesture does to one surface (the map, or the carousel ring), with no Compose
+ * or SDK types so it can be replayed in unit tests.
+ *
+ * The SDK's spatial detectors, given a target filter, check it on every event until the system
+ * declares a drag (and on every pinch event): one event reported on another entity and the whole
+ * gesture turns nothing. So the detectors are installed unfiltered and this tracker owns the decision:
+ *
+ * - The first target reported in a gesture decides whether it is this surface's; every later event
+ *   is accepted whatever target it reports. A gesture that reports no target yet stays undecided
+ *   (nothing moves, nothing is lost) until one does.
+ * - A drag turns nothing until the hand has moved more than [slop] sideways (so a tap on a pin stays
+ *   the pin's); then the held movement is handed over at once and the rest follows 1:1.
+ * - A pinch zooms nothing until it has scaled by more than [pinchSlop] (as |ln scale|), the same way.
+ * - A second hand starting a pinch mid-drag takes over: the turn stops (no glide, no jump) while it
+ *   zooms, and the drag picks up again from where the hand is once the pinch ends.
+ * - Cancel, a lost hand, or an end that never came (a start while a gesture is still open, or after
+ *   [staleNs] of silence) reset everything.
+ *
+ * Amounts are sideways movement in dp ([dragMove]) and scale factors ([pinch]); times in nanoseconds.
+ */
+internal class GestureTracker(
+    private val slop: Float = DRAG_SLOP_DP,
+    private val pinchSlop: Float = PINCH_SLOP,
+    /** A drag released after resting this long doesn't glide. */
+    private val restNs: Long = REST_NS,
+    private val staleNs: Long = STALE_NS,
+    /** Weight of the newest movement in the hand's speed (exponential smoothing). */
+    private val rateWeight: Float = 0.4f,
+    private val minDtS: Float = 0.004f,
+    private val maxDtS: Float = 0.1f,
+) {
+    private enum class Owner { Undecided, Mine, NotMine }
+
+    private var owner = Owner.Undecided
+    private var dragDown = false
+    private var pinchDown = false
+    /** This gesture has moved past a slop: it turns or zooms (and is no longer a tap). */
+    private var manipulated = false
+    private var turnStarted = false
+    private var zoomStarted = false
+    private var heldTurn = 0f
+    private var heldZoom = 1f
+    private var rate = 0f
+    private var lastMoveNs = 0L
+    private var lastEventNs = 0L
+
+    /** A hand holds this surface: a drag is down on it (or not yet known to be elsewhere). */
+    val holding get() = dragDown && owner != Owner.NotMine
+
+    /** A pinch is down on this surface. */
+    val pinching get() = pinchDown && owner == Owner.Mine
+
+    /** The gesture under way belongs to this surface and has turned or zoomed it. */
+    val manipulating get() = owner == Owner.Mine && manipulated && (dragDown || pinchDown)
+
+    /** Whether a tap the runtime reports now should act: not while a hand turns or zooms this surface. */
+    fun tapAllowed() = !manipulating
+
+    fun dragStart(hit: Hit, nowNs: Long) {
+        // A drag still open means its end never came: that gesture is over.
+        if (dragDown) dragDown = false
+        begin(nowNs)
+        dragDown = true
+        rate = 0f
+        lastMoveNs = nowNs
+        claim(hit)
+    }
+
+    /** One event of the drag: [sideways] dp to the viewer's right. Returns the dp to turn the surface by. */
+    fun dragMove(sideways: Float, hit: Hit, nowNs: Long): Float {
+        if (!dragDown || !sideways.isFinite()) return 0f
+        lastEventNs = nowNs
+        claim(hit)
+        if (owner == Owner.NotMine) return 0f
+        if (pinchDown) {
+            // The pinch has the hands: the turn waits, and picks up from here afterwards.
+            lastMoveNs = nowNs
+            rate = 0f
+            return 0f
+        }
+        val dt = ((nowNs - lastMoveNs) / 1e9f).coerceIn(minDtS, maxDtS)
+        rate = (1f - rateWeight) * rate + rateWeight * (sideways / dt)
+        lastMoveNs = nowNs
+        if (turnStarted) return sideways
+        heldTurn += sideways
+        if (owner == Owner.Mine && abs(heldTurn) > slop) {
+            turnStarted = true
+            manipulated = true
+            return heldTurn.also { heldTurn = 0f }
+        }
+        return 0f
+    }
+
+    /** The drag's hand let go. Returns the speed (dp/s) to glide on with; 0 when it should stop. */
+    fun dragEnd(nowNs: Long): Float {
+        if (!dragDown) return 0f
+        dragDown = false
+        val flick = owner == Owner.Mine && turnStarted && !pinchDown && nowNs - lastMoveNs <= restNs
+        val speed = if (flick) rate else 0f
+        if (!pinchDown) reset()
+        return speed
+    }
+
+    /** The drag was cancelled or its hand lost: it stops where it is. */
+    fun dragCancel() {
+        if (!dragDown) return
+        dragDown = false
+        if (!pinchDown) reset()
+    }
+
+    fun pinchStart(hit: Hit, nowNs: Long) {
+        if (pinchDown) pinchDown = false
+        begin(nowNs)
+        pinchDown = true
+        zoomStarted = false
+        heldZoom = 1f
+        // Hand-over: movement the drag held below its slop is dropped, and so is its speed.
+        heldTurn = 0f
+        rate = 0f
+        claim(hit)
+    }
+
+    /** One event of the pinch, scaling by [factor] since the last. Returns the factor to zoom the surface by. */
+    fun pinch(factor: Float, hit: Hit, nowNs: Long): Float {
+        if (!pinchDown || !factor.isFinite() || factor <= 0f) return 1f
+        lastEventNs = nowNs
+        claim(hit)
+        if (owner == Owner.NotMine) return 1f
+        if (zoomStarted) return factor
+        heldZoom *= factor
+        if (owner == Owner.Mine && abs(ln(heldZoom)) > pinchSlop) {
+            zoomStarted = true
+            manipulated = true
+            return heldZoom.also { heldZoom = 1f }
+        }
+        return 1f
+    }
+
+    /** The pinch ended (or was cancelled): a drag still down turns on from where its hand is now. */
+    fun pinchEnd(nowNs: Long) {
+        if (!pinchDown) return
+        pinchDown = false
+        zoomStarted = false
+        heldZoom = 1f
+        if (dragDown) {
+            lastMoveNs = nowNs
+            lastEventNs = nowNs
+            rate = 0f
+        } else {
+            reset()
+        }
+    }
+
+    /** Opens a new gesture unless one is under way (a second hand joins it); a stale one is dropped. */
+    private fun begin(nowNs: Long) {
+        val open = dragDown || pinchDown
+        if (!open || nowNs - lastEventNs > staleNs) reset()
+        lastEventNs = nowNs
+    }
+
+    private fun claim(hit: Hit) {
+        if (owner != Owner.Undecided) return
+        owner = when (hit) {
+            Hit.Own -> Owner.Mine
+            Hit.Foreign -> Owner.NotMine
+            Hit.None -> Owner.Undecided
+        }
+    }
+
+    private fun reset() {
+        owner = Owner.Undecided
+        dragDown = false
+        pinchDown = false
+        manipulated = false
+        turnStarted = false
+        zoomStarted = false
+        heldTurn = 0f
+        heldZoom = 1f
+        rate = 0f
+    }
+
+    companion object {
+        const val DRAG_SLOP_DP = 6f
+        const val PINCH_SLOP = 0.03f
+        const val REST_NS = 80_000_000L
+        const val STALE_NS = 1_500_000_000L
+    }
+}
