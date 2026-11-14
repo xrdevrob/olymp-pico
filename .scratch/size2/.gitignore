@@ -1,0 +1,4 @@
+# Full-size captures and APKs stay local; the .jpg sheets and text tables are the record.
+*.png
+*.apk
+*.log

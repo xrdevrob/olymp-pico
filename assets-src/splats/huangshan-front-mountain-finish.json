@@ -3,7 +3,7 @@
   "place": "Bright Summit (Guangmingding)",
   "asset": "models/huangshan-front-mountain-finish-pano.glb",
   "format": "panorama",
-  "bytes": 854688,
+  "bytes": 749132,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0
@@ -47,6 +47,17 @@
       ],
       "verticalFovDeg": 71.3,
       "horizontalFovDeg": 87.44
+    },
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 77,
+      "ssim": 0.99782,
+      "psnrY": 50.38,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.99758,
+        "psnrY": 49.99
+      }
     }
   },
   "credit": {

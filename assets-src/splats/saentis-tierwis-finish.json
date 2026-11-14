@@ -3,7 +3,7 @@
   "place": "Säntis summit",
   "asset": "models/saentis-tierwis-finish-pano.glb",
   "format": "panorama",
-  "bytes": 6711976,
+  "bytes": 4287412,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0
@@ -28,7 +28,18 @@
   "panorama": {
     "widthPx": 8192,
     "radiusM": 600.0,
-    "source": "world"
+    "source": "world",
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 65,
+      "ssim": 0.97881,
+      "psnrY": 39.86,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.97718,
+        "psnrY": 39.14
+      }
+    }
   },
   "credit": {
     "title": "File:Säntis panosphere 20210812.jpg",
