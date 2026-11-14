@@ -1,0 +1,33 @@
+loading-carousel|5|tour-off;language english
+loading-terrain|9|tour-off;language english;explore
+carousel|30|tour-off;language english
+settings|25|tour-off;language english;settings
+credits|35|tour-off;language english;credits
+tour1|25|tour-reset;language english;tour-step 1
+tour3|25|tour-reset;language english;tour-step 3
+tour6|25|tour-reset;language english;tour-step 6
+trail|50|tour-off;language english;explore;tab trail
+weather|50|tour-off;language english;explore;tab weather
+weather-later|50|tour-off;language english;explore;tab weather;time 9
+wind-matterhorn|50|tour-off;language english;explore;tab weather;weather wind
+wind-fuji|50|tour-off;language english;country japan;explore;tab weather;weather wind
+history|50|tour-off;language english;explore;tab history;narrate
+offline|50|tour-off;language english;weather-offline;explore;tab weather
+failed|30|tour-off;language english;explore;landscape-failed
+compact-carousel|30|tour-off;language english;compact
+compact-trail|50|tour-off;language english;compact;explore;tab trail
+place|50|tour-off;language english;explore;place 1
+zh-loading-terrain|9|tour-off;language chinese;explore
+zh-carousel|30|tour-off;language chinese
+zh-settings|25|tour-off;language chinese;settings
+zh-credits|35|tour-off;language chinese;credits
+zh-tour1|25|tour-reset;language chinese;tour-step 1
+zh-tour6|25|tour-reset;language chinese;tour-step 6
+zh-trail|50|tour-off;language chinese;explore;tab trail
+zh-weather|50|tour-off;language chinese;explore;tab weather
+zh-weather-later|50|tour-off;language chinese;explore;tab weather;time 9
+zh-history|50|tour-off;language chinese;explore;tab history;narrate
+zh-offline|50|tour-off;language chinese;weather-offline;explore;tab weather
+zh-failed|30|tour-off;language chinese;explore;landscape-failed
+zh-compact-trail|50|tour-off;language chinese;compact;explore;tab trail
+zh-place|50|tour-off;language chinese;explore;place 1

@@ -4,7 +4,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -58,7 +57,6 @@ import com.pico.spatial.ui.design.windows.SpatialPopup
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
 import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
-import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 
 private val CARD_WIDTH = 380.dp
 private val LARGE_CARD_WIDTH = 600.dp
@@ -120,9 +118,8 @@ internal fun TimelinePlaceMarker(
             Row(
                 Modifier
                     .clip(RoundedCornerShape(50))
-                    .spatialHoverEffect()
-                    // clickable reports hover on [source] too: the peek reads it, the effect stays the system's.
-                    .clickable(interactionSource = source, indication = null) {
+                    // The click reports hover on [source] too: the peek reads it, the effect stays the system's.
+                    .pressable(interactionSource = source, pressFeedback = false) {
                         if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
                     }
                     .semantics { contentDescription = label }
@@ -232,8 +229,7 @@ private fun EventCard(
                         Modifier
                             .size(THUMB_WIDTH_DP.dp, THUMB_HEIGHT_DP.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .spatialHoverEffect()
-                            .clickable { onPicture(true) }
+                            .pressable { onPicture(true) }
                             .semantics { contentDescription = open },
                     ) {
                         thumb?.let { Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
@@ -271,7 +267,7 @@ private fun LargePicture(event: StoryChapter, then: ImageBitmap?, now: ImageBitm
                 .fillMaxWidth()
                 .heightIn(max = PICTURE_MAX_HEIGHT)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(onClick = onSmaller)
+                .pressable(onClick = onSmaller)
                 .semantics { contentDescription = smaller },
             contentAlignment = Alignment.Center,
         ) {

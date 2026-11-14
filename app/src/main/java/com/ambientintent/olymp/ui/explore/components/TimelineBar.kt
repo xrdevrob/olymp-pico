@@ -1,8 +1,16 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -37,6 +45,9 @@ import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 
 private const val EVENT_DOT_DP = 10f
+private const val SCRUB_HEIGHT_DP = 56f
+private const val SCRUB_INSET_DP = 12f
+private const val CHAPTER_FADE_MS = 140
 
 /**
  * Where each event sits on the scrubber (0..1): half by its year, half by its order, so the decades
@@ -74,9 +85,8 @@ internal fun TimelineBar(
     narrating: Boolean = false,
     onToggleNarration: () -> Unit = {},
 ) {
-    val current = story.chapters[chapter]
     Column(
-        modifier.width(if (compact) 760.dp else 880.dp).padding(start = 8.dp, end = 24.dp, top = 12.dp, bottom = 16.dp),
+        modifier.width(if (compact) BAR_COMPACT_DP.dp else BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -86,25 +96,37 @@ internal fun TimelineBar(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = stringResource(R.string.story_heading, mountain.name.text(), story.title.text()),
-                    style = PicoTheme.typography.labelSmall,
+                    style = PicoTheme.typography.labelMedium,
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(current.time.text(), style = PicoTheme.typography.titleMedium, color = OlympColors.waypointPeach, maxLines = 1)
-                    Text(
-                        current.title.text(),
-                        style = PicoTheme.typography.titleMedium,
-                        color = PicoTheme.colorScheme.labelPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                // The event's date and title crossfade as the scrubber moves from one event to the next.
+                AnimatedContent(
+                    targetState = chapter,
+                    transitionSpec = { fadeIn(tween(CHAPTER_FADE_MS)) togetherWith fadeOut(tween(CHAPTER_FADE_MS)) using SizeTransform(clip = false) { _, _ -> snap() } },
+                    label = "timeline-event",
+                ) { shown ->
+                    val event = story.chapters[shown]
+                    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(event.time.text(), style = PicoTheme.typography.titleMedium, color = OlympColors.waypointPeach, maxLines = 1)
+                        Text(
+                            event.title.text(),
+                            style = PicoTheme.typography.titleMedium,
+                            color = PicoTheme.colorScheme.labelPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
-            if (narrated) NarrationButton(narrating, onToggleNarration)
+            // Only an event with a narration clip has the play control: it grows in and out rather than
+            // pushing the title across in one frame.
+            AnimatedVisibility(visible = narrated, enter = fadeIn(tween(CHAPTER_FADE_MS)) + expandHorizontally(tween(CHAPTER_FADE_MS)), exit = fadeOut(tween(CHAPTER_FADE_MS)) + shrinkHorizontally(tween(CHAPTER_FADE_MS))) {
+                NarrationButton(narrating, onToggleNarration)
+            }
         }
-        Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             TimelineScrubber(story = story, chapter = chapter, onGoTo = onGoTo)
             stamp?.let {
                 Text(
@@ -132,20 +154,21 @@ private fun TimelineScrubber(story: Story, chapter: Int, onGoTo: (Int) -> Unit) 
     val told = OlympColors.waypointPeach
     val ring = OlympColors.trailOutline
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        val insetPx = with(LocalDensity.current) { SCRUB_INSET_DP.dp.toPx() }
         Canvas(
             Modifier
                 .fillMaxWidth()
-                .height(32.dp)
+                // The SpatialUI hit-size floor; the line is drawn across its middle.
+                .height(SCRUB_HEIGHT_DP.dp)
                 .semantics { contentDescription = label }
-                .pointerInput(story.id) { detectTapGestures { onGoTo(nearestEvent(positions, (it.x / size.width).coerceIn(0f, 1f))) } }
-                .pointerInput(story.id) {
-                    detectHorizontalDragGestures { change, _ ->
-                        val i = nearestEvent(positions, (change.position.x / size.width).coerceIn(0f, 1f))
-                        if (i != chapter) onGoTo(i)
-                    }
+                // Tap or drag, with the hover highlight, press feedback and pulse of the other scrubbers. The
+                // touch maps onto the drawn line, which is inset from the ends.
+                .scrubSurface(story.id) { x, width ->
+                    val i = nearestEvent(positions, ((x - insetPx) / (width - 2 * insetPx)).coerceIn(0f, 1f))
+                    if (i != chapter) onGoTo(i)
                 },
         ) {
-            val inset = 8.dp.toPx()
+            val inset = insetPx
             val y = size.height / 2f
             fun x(p: Float) = inset + p * (size.width - 2 * inset)
             drawLine(line, Offset(x(0f), y), Offset(x(1f), y), strokeWidth = 2.dp.toPx())

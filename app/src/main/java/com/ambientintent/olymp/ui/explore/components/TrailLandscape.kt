@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInCubic
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,7 +57,6 @@ import com.pico.spatial.ui.design.windows.SpatialPopup
 import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
 import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
 import com.pico.spatial.ui.foundation.content.SpatialView
-import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.min
@@ -363,6 +361,8 @@ internal fun TrailLandscape(
     onDismissWaypoint: () -> Unit,
     onLoadFailed: () -> Unit,
     onRotateMap: (Float) -> Unit,
+    /** The landscape model is loaded and placed (it rises once shown). */
+    onReady: () -> Unit = {},
     /** Opens a milestone's place scene (immersive, see PlaceStage). */
     onShowPlace: (Int) -> Unit,
     /** The summit moment: the finish's popover celebrates and counts down to its scene. */
@@ -553,6 +553,7 @@ internal fun TrailLandscape(
                 applyTransform(scene)
                 readyAt = AnimClock.now()
                 ready = true
+                onReady()
                 PerfMarks.mark("landscape ${hike.id} ready")
             },
             attachments = {
@@ -1093,7 +1094,7 @@ private fun StoryPinMarker(name: String, loss: Boolean, tier: Int) {
 private fun WaypointMarker(badge: String, label: String, hasScene: Boolean, onClick: () -> Unit, popover: @Composable () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
-            Modifier.size(HIT_TARGET_DP.dp).spatialHoverEffect().clickable(onClick = onClick)
+            Modifier.size(HIT_TARGET_DP.dp).pressable(onClick = onClick)
                 .semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
         ) {

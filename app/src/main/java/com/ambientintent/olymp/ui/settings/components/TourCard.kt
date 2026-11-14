@@ -1,5 +1,12 @@
 package com.ambientintent.olymp.ui.settings.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +37,8 @@ import com.pico.spatial.ui.platform.ViewPoint
  */
 // spatial-ui: intentional-in-page-overlay The tour explains gestures on 3D content (the ring and
 // the terrain), which no Compose target exists for a CoachmarkBox to wrap; it is a paged card instead.
+private const val STEP_FADE_MS = 200
+
 @Composable
 internal fun TourCard(
     step: TourStep,
@@ -49,14 +58,24 @@ internal fun TourCard(
         enableMaterialBackground = true,
     ) {
         Column(Modifier.width(560.dp).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                text = stringResource(R.string.tour_progress, number, count),
-                style = PicoTheme.typography.labelMedium,
-                color = PicoTheme.colorScheme.labelSecondary,
-            )
-            Text(stringResource(step.title), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary)
-            // Two lines at least, so the card keeps its height and its buttons stay put from step to step.
-            Text(stringResource(step.body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary, minLines = 2)
+            // Next and Back crossfade the step's text; the buttons below stay put.
+            AnimatedContent(
+                targetState = step to number,
+                transitionSpec = { fadeIn(tween(STEP_FADE_MS, delayMillis = STEP_FADE_MS / 2)) togetherWith fadeOut(tween(STEP_FADE_MS / 2)) using SizeTransform(clip = false) { _, _ -> snap() } },
+                contentKey = { it.first },
+                label = "tour-step",
+            ) { (shown, shownNumber) ->
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = stringResource(R.string.tour_progress, shownNumber, count),
+                        style = PicoTheme.typography.labelMedium,
+                        color = PicoTheme.colorScheme.labelSecondary,
+                    )
+                    Text(stringResource(shown.title), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary)
+                    // Two lines at least, so the card keeps its height and its buttons stay put from step to step.
+                    Text(stringResource(shown.body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary, minLines = 2)
+                }
+            }
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!last) Button(colors = OlympButtons.colors(), onClick = onSkip) { Text(stringResource(R.string.tour_skip)) }
                 Spacer(Modifier.weight(1f))

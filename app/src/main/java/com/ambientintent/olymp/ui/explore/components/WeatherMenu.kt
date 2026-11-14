@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,8 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
+
+private const val WHEN_MIN_DP = 128f
 
 internal fun WeatherKind.icon() = when (this) {
     WeatherKind.Clear -> R.drawable.ic_weather_clear
@@ -101,9 +104,11 @@ internal fun WeatherStrip(
                 )
             }
             // The hour shown, large and quiet: the sky's icon, the temperature, the weather and when.
-            val kind = reading?.kind
-            val icon = if (kind == WeatherKind.Clear && dark) R.drawable.ic_weather_night else (kind ?: WeatherKind.Clouds).icon()
-            Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(30.dp), tint = PicoTheme.colorScheme.labelPrimary)
+            // Offline there is no reading: no sky icon either (a cloud read as cloudy weather).
+            reading?.kind?.let { kind ->
+                val icon = if (kind == WeatherKind.Clear && dark) R.drawable.ic_weather_night else kind.icon()
+                Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(30.dp), tint = PicoTheme.colorScheme.labelPrimary)
+            }
             reading?.let {
                 Text(
                     stringResource(R.string.weather_degrees, Math.round(it.temperatureC).toInt()),
@@ -111,7 +116,8 @@ internal fun WeatherStrip(
                     color = PicoTheme.colorScheme.labelPrimary,
                 )
             }
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            // Wide enough for "Sat 18:00 · Twilight", so scrubbing the hour does not shift the temperature.
+            Column(Modifier.widthIn(min = WHEN_MIN_DP.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     reading?.let { stringResource(it.kind.label()) } ?: stringResource(R.string.time_no_weather),
                     style = PicoTheme.typography.titleSmall,
@@ -138,24 +144,33 @@ internal fun WeatherStrip(
             onHours = { if (it != hoursAhead) onViewHours(it) },
             modifier = Modifier.padding(start = 8.dp),
         )
-        // One quiet line: the wind and the moon, what the weather means for the walk, and the source.
-        Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            val moon = MoonPositionUseCase()(hike.startLat, hike.startLon, time)
-            val parts = listOfNotNull(
-                reading?.let { stringResource(R.string.weather_wind_line, stringResource(R.string.weather_wind_speed, Math.round(it.windKmh).toInt()), stringResource(compassPoint(it.windFromDeg))) },
-                stringResource(R.string.weather_moon, Math.round(moon.illuminated * 100).toInt()),
-                reading?.let { conditionNote(hike, it.kind, dark) } ?: stringResource(R.string.weather_unavailable),
-            )
+        // What the weather means for the walk, on a line of its own so it is never cut; then, quieter,
+        // the wind and the moon, and the source.
+        Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                parts.joinToString("  ·  "),
+                reading?.let { conditionNote(hike, it.kind, dark) } ?: stringResource(R.string.weather_unavailable),
                 style = PicoTheme.typography.bodySmall,
-                color = PicoTheme.colorScheme.labelSecondary,
+                color = PicoTheme.colorScheme.labelPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
             )
-            if (reading != null) {
-                Text(stringResource(R.string.weather_source), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, maxLines = 1)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val moon = MoonPositionUseCase()(hike.startLat, hike.startLon, time)
+                val parts = listOfNotNull(
+                    reading?.let { stringResource(R.string.weather_wind_line, stringResource(R.string.weather_wind_speed, Math.round(it.windKmh).toInt()), stringResource(compassPoint(it.windFromDeg))) },
+                    stringResource(R.string.weather_moon, Math.round(moon.illuminated * 100).toInt()),
+                )
+                Text(
+                    parts.joinToString("  ·  "),
+                    style = PicoTheme.typography.bodySmall,
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                if (reading != null) {
+                    Text(stringResource(R.string.weather_source), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary, maxLines = 1)
+                }
             }
         }
     }
