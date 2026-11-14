@@ -3,7 +3,7 @@
   "place": "Golden Summit",
   "asset": "models/emeishan-golden-summit-finish-pano.glb",
   "format": "panorama",
-  "bytes": 843772,
+  "bytes": 765740,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0
@@ -47,6 +47,17 @@
       ],
       "verticalFovDeg": 55.08,
       "horizontalFovDeg": 76.11
+    },
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 74,
+      "ssim": 0.99832,
+      "psnrY": 50.5,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.9978,
+        "psnrY": 49.38
+      }
     }
   },
   "credit": {

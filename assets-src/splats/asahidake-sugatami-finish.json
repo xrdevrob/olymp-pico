@@ -3,7 +3,7 @@
   "place": "Asahidake summit",
   "asset": "models/asahidake-sugatami-finish-pano.glb",
   "format": "panorama",
-  "bytes": 1082796,
+  "bytes": 902872,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0
@@ -36,7 +36,18 @@
         "horizon": 0.28,
         "lonDeg": 0.0
       }
-    ]
+    ],
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 68,
+      "ssim": 0.99692,
+      "psnrY": 47.02,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.99652,
+        "psnrY": 46.37
+      }
+    }
   },
   "credit": {
     "title": "File:Panorama from Asahi's summit (46537562181).jpg",

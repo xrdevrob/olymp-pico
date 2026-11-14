@@ -3,7 +3,7 @@
   "place": "Pilatus Kulm",
   "asset": "models/pilatus-tomlishorn-start-pano.glb",
   "format": "panorama",
-  "bytes": 2895376,
+  "bytes": 1934012,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0
@@ -28,7 +28,19 @@
   "panorama": {
     "widthPx": 8192,
     "radiusM": 600.0,
-    "source": "world"
+    "source": "world",
+    "seamDeg": 5.0,
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 65,
+      "ssim": 0.99,
+      "psnrY": 43.68,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.98873,
+        "psnrY": 42.73
+      }
+    }
   },
   "credit": {
     "title": "File:Pilatus 360 Panorama.jpg",

@@ -3,7 +3,7 @@
   "place": "Tomlishorn",
   "asset": "models/pilatus-tomlishorn-finish-pano.glb",
   "format": "panorama",
-  "bytes": 597824,
+  "bytes": 547872,
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "transform": {
     "scale": 1.0
@@ -47,6 +47,17 @@
       ],
       "verticalFovDeg": 26.99,
       "horizontalFovDeg": 39.6
+    },
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 71,
+      "ssim": 0.99903,
+      "psnrY": 51.83,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.99892,
+        "psnrY": 51.09
+      }
     }
   },
   "credit": {
