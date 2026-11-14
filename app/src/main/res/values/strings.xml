@@ -39,6 +39,8 @@
     <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
 
     <!-- Landscape unavailable -->
+    <string name="carousel_loading">Loading the mountains…</string>
+    <string name="landscape_loading">Loading the landscape…</string>
     <string name="unavailable_title">Couldn\'t open this landscape</string>
     <string name="unavailable_body">The terrain for %1$s · %2$s didn\'t load. You\'ll be back at this mountain in the ring.</string>
     <string name="credits_title">Credits</string>

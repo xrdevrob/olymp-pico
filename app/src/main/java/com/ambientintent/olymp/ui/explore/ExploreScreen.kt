@@ -3,6 +3,8 @@ package com.ambientintent.olymp.ui.explore
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.animateFloat
@@ -41,6 +43,7 @@ import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.ui.explore.components.CarouselBar
 import com.ambientintent.olymp.ui.explore.components.ControlStrip
 import com.ambientintent.olymp.ui.explore.components.CreditsSheet
+import com.ambientintent.olymp.ui.explore.components.LandscapeLoading
 import com.ambientintent.olymp.ui.explore.components.LandscapePreloader
 import com.ambientintent.olymp.ui.explore.components.LandscapeUnavailable
 import com.ambientintent.olymp.ui.explore.components.MountainCarousel
@@ -94,6 +97,9 @@ private const val MODE_FADE_MS = 450
 private const val COUNTRY_OUT_MS = 180
 private const val COUNTRY_IN_MS = 320
 private const val EXPLORE_MORPH_MS = 1200
+// The bar's content swap (hike opened or closed, tab switched): out, then in; short, so taps land at once.
+private const val BAR_FADE_OUT_MS = 90
+private const val BAR_FADE_IN_MS = 160
 // Wait for the carousel to settle before preloading the front mountain's landscape.
 private const val PRELOAD_DELAY_MS = 350L
 // Time for a freshly added landscape to be drawn before it rises out of the plate.
@@ -173,7 +179,11 @@ internal fun ExploreContent(
                 // the front mountain's staged hike wait for it, so their models don't queue ahead of its.
                 var carouselReady by remember { mutableStateOf(false) }
                 CarouselState(state, live, { carouselShown.value }, active = inCarousel, preloader, onEvent, carouselReady) { carouselReady = true }
-                LandscapeLayer(state, live, preloader, onEvent, staging = carouselReady)
+                LandscapeLoading(loading = inCarousel && !carouselReady, label = R.string.carousel_loading)
+                // The hike whose landscape has loaded: until the explored one has, a note says it is loading.
+                var readyHike by remember { mutableStateOf<String?>(null) }
+                LandscapeLayer(state, live, preloader, onEvent, staging = carouselReady) { readyHike = it }
+                LandscapeLoading(loading = (state.mode as? ExploreMode.Hike)?.let { it.mountainId != readyHike } == true)
                 AnimatedContent(
                     targetState = state.mode,
                     transitionSpec = {
@@ -205,15 +215,30 @@ internal fun ExploreContent(
                 if (state.mode !is ExploreMode.Unavailable) MapStyleTabs(state, onEvent)
                 if (state.mode !is ExploreMode.Unavailable) {
                     VolumeBar {
-                        when (val mode = state.mode) {
-                            ExploreMode.Carousel -> CarouselBarContent(state, compact, onEvent, onOpenSettings)
-                            // One feature at a time, picked in the side tab bar.
-                            is ExploreMode.Hike -> when (state.shownTab) {
-                                HikeTab.Trail -> HikeStrip(state, mode, compact, onEvent)
-                                HikeTab.Weather -> WeatherStripHost(state, mode, compact, onEvent)
-                                HikeTab.History -> StoryStrip(state, mode, compact, onEvent)
+                        // Opening or leaving a hike and switching tabs change what the bar shows: the old
+                        // content fades out, then the new one fades in (the bar takes the new size at once,
+                        // so the system window resizes once, not on every frame). A leaving bar keeps the
+                        // state it was last shown with, so it fades out whole.
+                        AnimatedContent(
+                            targetState = state,
+                            transitionSpec = {
+                                fadeIn(tween(BAR_FADE_IN_MS, delayMillis = BAR_FADE_OUT_MS)) togetherWith
+                                    fadeOut(tween(BAR_FADE_OUT_MS)) using SizeTransform(clip = false) { _, _ -> snap() }
+                            },
+                            contentKey = { it.barContent() },
+                            contentAlignment = Alignment.TopCenter,
+                            label = "bar-content",
+                        ) { shown ->
+                            when (val mode = shown.mode) {
+                                ExploreMode.Carousel -> CarouselBarContent(shown, compact, onEvent, onOpenSettings)
+                                // One feature at a time, picked in the side tab bar.
+                                is ExploreMode.Hike -> when (shown.shownTab) {
+                                    HikeTab.Trail -> HikeStrip(shown, mode, compact, onEvent)
+                                    HikeTab.Weather -> WeatherStripHost(shown, mode, compact, onEvent)
+                                    HikeTab.History -> StoryStrip(shown, mode, compact, onEvent)
+                                }
+                                else -> Unit
                             }
-                            else -> Unit
                         }
                     }
                 }
@@ -454,6 +479,8 @@ private fun LandscapeLayer(
     onEvent: (ExploreEvent) -> Unit,
     /** The carousel is up, so the front mountain's hike may be staged under it. */
     staging: Boolean,
+    /** A mountain's landscape is loaded and placed. */
+    onReady: (mountainId: String) -> Unit = {},
 ) {
     val hikeMode = state.mode as? ExploreMode.Hike
     val front = state.mountains.takeIf { it.isNotEmpty() }?.let { it[Math.floorMod(state.rotation, it.size)] }
@@ -489,6 +516,7 @@ private fun LandscapeLayer(
             onSelectWaypoint = { onEvent(ExploreEvent.SelectWaypoint(it)) },
             onDismissWaypoint = { onEvent(ExploreEvent.DismissWaypoint) },
             onLoadFailed = { failed = true },
+            onReady = { onReady(mountain.id) },
             onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
             onShowPlace = { onEvent(ExploreEvent.ShowPlace(it)) },
             arrival = state.arrival.takeIf { visible },
@@ -576,6 +604,12 @@ private fun <T> OnLiveChange(read: () -> T, onChange: suspend CoroutineScope.(T)
             delay(LIVE_POLL_MS)
         }
     }
+}
+
+/** What the volume bar shows for [this] state: its content crossfades when this changes. */
+private fun ExploreUiState.barContent(): Any = when (val mode = mode) {
+    is ExploreMode.Hike -> mode.mountainId to shownTab
+    else -> mode::class
 }
 
 private object OnLiveChangeUnset
