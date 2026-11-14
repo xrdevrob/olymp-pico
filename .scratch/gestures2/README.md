@@ -22,5 +22,15 @@ wide for a 2160 px capture. The scroll wheel moves the emulator camera; it does 
   positional jump, which turns the map. Not reproduced with the cursor already in place.
 
 The screenshots of these runs were deleted by mistake (a bad cleanup command) before they were committed.
-The emulator then powered itself off three times (21:08–21:17, guest-initiated close) before they could be
-retaken.
+The emulator then powered itself off three times (21:08–21:17, guest-initiated close), and the emulator was
+then taken out of use, so they were not retaken.
+
+## Still needs an emulator or headset check
+
+- Pinch-to-zoom through the new tracker (the emulator cannot pinch).
+- A pinch joining a turn with a second hand, and the turn picking up after it.
+- How the 6 dp drag slop and 3% pinch slop feel with real hands (whether taps on pins stay taps).
+- Whether the PICO runtime reports mixed targets within one gesture (the change makes it harmless either way).
+- The carousel ring turning by drag on this build (its code path matches the map's but was not run).
+- Pin taps: they do not open on the emulator on main or on this branch (the hit box encloses the pins);
+  check on a headset whether they open there.
