@@ -291,7 +291,7 @@ private class LandscapeScene {
 
     /** The pins shown on the terrain (not the hiker, nor a pin outside the zoomed disc), where they meet it. */
     fun pinSpots(): List<PinSpot> = markers.mapNotNull { e ->
-        if (e === hiker || e in outside) return@mapNotNull null
+        if (e === hiker || slotOf[e]?.let(marks::isOutside) == true) return@mapNotNull null
         e.components[TransformComponent::class.java]?.position?.let { PinSpot(it.x, it.z, it.y) }
     }
 
@@ -304,7 +304,7 @@ private class LandscapeScene {
         val box = hitBox ?: return
         if (heights == null) return
         val v = view
-        if (v == hitView && outsideVersion == hitOutside) return
+        if (v == hitView && marks.outsideVersion == hitOutside) return
         if (v != hitPending) {
             hitPending = v
             hitPendingNs = nowNs
@@ -321,7 +321,7 @@ private class LandscapeScene {
         box.components.set(CollisionComponent(shapes, PhysicsMaterialResource()))
         box.components[TransformComponent::class.java]?.setPosition(Vector3.ZERO)
         hitView = v
-        hitOutside = outsideVersion
+        hitOutside = marks.outsideVersion
     }
 
     /** What a gesture's event was aimed at, for [gestures]: the map ([isMapEntity]), something else, or nothing reported. */
