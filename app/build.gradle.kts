@@ -28,8 +28,15 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
+                "pico-sdk-rules.pro"
             )
+            // These two AARs' rules keep the whole Kotlin stdlib; pico-sdk-rules.pro has the rest.
+            optimization {
+                keepRules {
+                    ignoreFrom("com.pico.spatial.core:core", "com.pico.spatial.foundation:foundation")
+                }
+            }
             buildConfigField("boolean", "LAUNCH_SCRIPTS", "false")
         }
         debug {
