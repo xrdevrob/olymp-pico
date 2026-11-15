@@ -8,7 +8,8 @@ wins over Olymp's (hike_data.hike_path). Styles:
   * aerial  - SWISSIMAGE orthophoto (Swiss hikes only):      <id>-landscape.glb, <id>-puck.glb
   * terrain - relief map baked from the DEM (all hikes):      <id>-landscape-terrain.glb, <id>-puck-terrain.glb
 Both styles share identical geometry, so app-side placement (manifest frame, catalogue model points)
-is style independent. Output goes to assets-src/models and the GLBs and heights are then copied to
+is style independent. Geometry is then meshopt-compressed, losslessly (tools/glb_meshopt.mjs).
+Output goes to assets-src/models and the GLBs and heights are then copied to
 app/src/main/assets/models (unless --no-install).
 
 Olymp conventions (read from the Olymp Swift/Metal sources):
@@ -35,6 +36,7 @@ import struct
 from pathlib import Path
 
 import shutil
+import subprocess
 
 import numpy as np
 
@@ -651,6 +653,13 @@ def main() -> None:
                 "puck": {k: round(v, 9) for k, v in puck.items() if k != "vertices"},
             },
         })
+
+    # Geometry as EXT_meshopt_compression (lossless; see tools/glb_meshopt.mjs). Needs `npm install`
+    # in tools/.
+    written = sorted(OUT / s[k] for e in manifest if not args.hikes or e["id"] in args.hikes
+                     for s in e["styles"] for k in ("landscapeFile", "puckFile"))
+    subprocess.run(["node", "glb_meshopt.mjs", *map(str, written)], cwd=ROOT / "tools", check=True,
+                   stdout=subprocess.DEVNULL)
 
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"wrote {OUT / 'manifest.json'}")
