@@ -231,3 +231,21 @@ internal class GestureTracker(
         const val TAP_GUARD_NS = 250_000_000L
     }
 }
+
+/**
+ * Turns a surface's [GestureTracker.manipulating] into one press when a grab or pinch takes hold (past
+ * its slop) and one release when it lets go, for the controller's pulse (a press interaction on the
+ * surface's haptic feedback): the hand feels the map catch, once, however many events the gesture has.
+ */
+internal class GrabEdge {
+    enum class Edge { Took, LetGo }
+
+    private var held = false
+
+    /** The tracker's state after an event; returns the edge it crossed, if any. */
+    fun update(manipulating: Boolean): Edge? {
+        if (manipulating == held) return null
+        held = manipulating
+        return if (manipulating) Edge.Took else Edge.LetGo
+    }
+}

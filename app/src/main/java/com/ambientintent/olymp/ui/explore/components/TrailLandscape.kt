@@ -61,6 +61,7 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.min
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import com.pico.spatial.ui.foundation.haptic.controllerHapticFeedback
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialScaleGesture
 import kotlinx.coroutines.Dispatchers
@@ -461,10 +462,13 @@ internal fun TrailLandscape(
     val timeline = hike.story?.takeIf { it.timeline }
     val places = remember(hike.id) { timeline?.let { StoryPlaybackUseCase().places(it) }.orEmpty() }
 
+    // A controller pulse when a grab or pinch takes hold of the map (see GrabEdge).
+    val grab = rememberGrabFeedback()
     Box(
         modifier
             .fillMaxSize()
             .semantics { contentDescription = description }
+            .controllerHapticFeedback(interactionSource = grab.source)
             // Drag sideways on the map to turn it (the compass follows the same rotation), pinch to
             // zoom, tap it to close an open popover. 3D content only receives input through spatial
             // gestures aimed at an interactable entity with a collision shape: the map's hit box, or a
@@ -482,14 +486,19 @@ internal fun TrailLandscape(
                     onDragEnd = {
                         // A flick carries on as a glide; a drag that came to rest doesn't.
                         val rate = -scene.gestures.dragEnd(System.nanoTime()) * MAP_DRAG_DEG_PER_DP
+                        grab.update(scene.gestures.manipulating)
                         scene.glide = if (abs(rate) < GLIDE_MIN_DEG_S) 0f else rate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
                     },
-                    onDragCancel = { scene.gestures.dragCancel() },
+                    onDragCancel = {
+                        scene.gestures.dragCancel()
+                        grab.update(scene.gestures.manipulating)
+                    },
                 ) { drag ->
                     // The map follows the hand.
                     val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide).toDp().value
                     val turn = scene.gestures.dragMove(sideways, scene.hitOf(drag.targetEntity), System.nanoTime())
                     scene.pendingTurn -= turn * MAP_DRAG_DEG_PER_DP
+                    grab.update(scene.gestures.manipulating)
                 }
             }
             .pointerInput(hike.id, handsOn) {
@@ -504,8 +513,14 @@ internal fun TrailLandscape(
                     context,
                     targetedToEntity = null,
                     onScaleStart = { pinch -> scene.gestures.pinchStart(scene.hitOf(pinch.targetEntity), System.nanoTime()) },
-                    onScaleEnd = { scene.gestures.pinchEnd(System.nanoTime()) },
-                    onScaleCancel = { scene.gestures.pinchEnd(System.nanoTime()) },
+                    onScaleEnd = {
+                        scene.gestures.pinchEnd(System.nanoTime())
+                        grab.update(scene.gestures.manipulating)
+                    },
+                    onScaleCancel = {
+                        scene.gestures.pinchEnd(System.nanoTime())
+                        grab.update(scene.gestures.manipulating)
+                    },
                 ) { pinch ->
                     val now = System.nanoTime()
                     val factor = scene.gestures.pinch(pinch.scaleValue, scene.hitOf(pinch.targetEntity), now)
@@ -513,6 +528,7 @@ internal fun TrailLandscape(
                         scene.pendingZoom *= factor
                         scene.lastPinchNs = now
                     }
+                    grab.update(scene.gestures.manipulating)
                 }
             },
     ) {

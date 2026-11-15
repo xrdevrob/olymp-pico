@@ -315,4 +315,38 @@ class GestureTrackerTest {
         map.pinchStart(Hit.Foreign)
         assertFalse(map.tracker.touching)
     }
+
+    @Test
+    fun `the controller pulses once when a turn takes hold, not for a tap or another surface`() {
+        val map = Surface()
+        val edge = GrabEdge()
+        val edges = mutableListOf<GrabEdge.Edge>()
+        fun watch() { edge.update(map.tracker.manipulating)?.let { edges += it } }
+        // A tap: under the slop, no pulse.
+        map.press(Hit.Own); watch()
+        map.move(2f); watch()
+        map.release(); watch()
+        assertTrue(edges.isEmpty())
+        // A turn: one pulse as it passes the slop, one release when it lets go, however many events.
+        map.press(Hit.Own); watch()
+        repeat(20) { map.move(3f); watch() }
+        map.release(); watch()
+        assertEquals(listOf(GrabEdge.Edge.Took, GrabEdge.Edge.LetGo), edges)
+        // A pinch joining the turn and leaving keeps one hold: no second pulse.
+        edges.clear()
+        map.press(Hit.Own); watch()
+        repeat(5) { map.move(3f); watch() }
+        map.pinchStart(Hit.Own); watch()
+        repeat(5) { map.pinch(1.05f); watch() }
+        map.pinchEnd(); watch()
+        repeat(5) { map.move(3f); watch() }
+        map.release(); watch()
+        assertEquals(listOf(GrabEdge.Edge.Took, GrabEdge.Edge.LetGo), edges)
+        // A gesture on something else.
+        edges.clear()
+        map.press(Hit.Foreign); watch()
+        repeat(10) { map.move(5f); watch() }
+        map.release(); watch()
+        assertTrue(edges.isEmpty())
+    }
 }

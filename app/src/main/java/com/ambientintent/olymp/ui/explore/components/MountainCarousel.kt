@@ -52,6 +52,7 @@ import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import com.pico.spatial.ui.foundation.haptic.controllerHapticFeedback
 import com.pico.spatial.ui.platform.LocalVolumeViewPointManager
 import com.pico.spatial.ui.foundation.layout.zOffset
 import kotlin.math.abs
@@ -237,10 +238,13 @@ internal fun MountainCarousel(
     val dragHits: (Entity) -> Boolean = { e -> e == scene.pad || hits(e) }
     // The side the viewer looks from, so a sideways hand spins the ring whichever side they stand at.
     val viewSide by rememberUpdatedState(LocalVolumeViewPointManager.current.viewpoint.value.value)
+    // A controller pulse when a grab takes hold of the ring (see GrabEdge).
+    val grab = rememberGrabFeedback()
     BoxWithConstraints(
         modifier
             .fillMaxSize()
             .semantics { contentDescription = description }
+            .controllerHapticFeedback(interactionSource = grab.source)
             .pointerInput(interactive) {
                 if (!interactive) return@pointerInput
                 // No target filter (see GestureTracker): the first target reported decides whether the
@@ -258,6 +262,7 @@ internal fun MountainCarousel(
                     },
                     onDragEnd = {
                         val velocity = -ringGestures.dragEnd(System.nanoTime()) / DRAG_DP_PER_ITEM // items per second
+                        grab.update(ringGestures.manipulating)
                         if (motion.dragging) {
                             motion.dragging = false
                             motion.velocity = velocity // the spring carries the flick's momentum
@@ -267,6 +272,7 @@ internal fun MountainCarousel(
                     },
                     onDragCancel = {
                         ringGestures.dragCancel()
+                        grab.update(ringGestures.manipulating)
                         if (motion.dragging) {
                             motion.dragging = false
                             motion.velocity = 0f
@@ -277,6 +283,7 @@ internal fun MountainCarousel(
                 ) { drag ->
                     val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, viewSide).toDp().value
                     val items = -ringGestures.dragMove(sideways, hitOf(drag.targetEntity), System.nanoTime()) / DRAG_DP_PER_ITEM
+                    grab.update(ringGestures.manipulating)
                     if (items != 0f) {
                         motion.dragging = true
                         motion.position += items

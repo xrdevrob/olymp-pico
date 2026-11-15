@@ -3,6 +3,8 @@ package com.ambientintent.olymp.ui.explore.components
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -56,3 +58,28 @@ internal fun Modifier.pressableArea(
 internal fun Modifier.hoverShape(group: SpatialHoverEffectGroup): Modifier = this
     .spatialHoverEffectGroup(group.behavior(SpatialHoverEffectGroup.Behavior.Responder))
     .spatialHoverEffect()
+
+/** A surface's grab, as press interactions for its `controllerHapticFeedback` ([GrabEdge]). */
+internal class GrabFeedback {
+    val source = MutableInteractionSource()
+    private val edge = GrabEdge()
+    private var press: PressInteraction.Press? = null
+
+    /** Call after each gesture event with the tracker's [GestureTracker.manipulating]. */
+    fun update(manipulating: Boolean) {
+        when (edge.update(manipulating)) {
+            GrabEdge.Edge.Took -> PressInteraction.Press(Offset.Zero).also {
+                press = it
+                source.tryEmit(it)
+            }
+            GrabEdge.Edge.LetGo -> press?.let {
+                press = null
+                source.tryEmit(PressInteraction.Release(it))
+            }
+            null -> Unit
+        }
+    }
+}
+
+@Composable
+internal fun rememberGrabFeedback(): GrabFeedback = remember { GrabFeedback() }
