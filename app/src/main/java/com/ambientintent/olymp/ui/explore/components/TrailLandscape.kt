@@ -296,8 +296,11 @@ private class LandscapeScene {
     fun groundAt(x: Float, z: Float): Float {
         val h = heights ?: return 0f
         val v = view
-        return if (v.k <= 1f) h.at(x, z) else v.position(h, v.cx + x / v.k, v.cz + z / v.k).y
+        return if (v.k <= 1f) h.at(x, z) else v.heightAt(h, v.cx + x / v.k, v.cz + z / v.k)
     }
+
+    /** [groundAt] for the weather and sky, made once (a bound reference each frame was two more objects). */
+    val ground = Ground { x, z -> groundAt(x, z) }
 
     /** The highest point of the terrain as shown, sampled again whenever the view changes. */
     fun shownPeak(): Float {
@@ -800,14 +803,14 @@ internal fun TrailLandscape(
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
             // Weather once the terrain has risen; it fades out as the map sinks.
             scene.daylight?.update(now, currentTime())
-            scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak(), scene.view)
+            scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene.ground, scene.shownPeak(), scene.view)
             // The terrain is shaded by the sun the sky stands in (rebuilt by the zoom update when it moves).
             scene.sunDir = scene.sky?.sunForShade
             scene.weather?.let { layer ->
                 val (wx, wz) = windToward(hike, currentWindFrom() ?: WEST_WIND_FROM_DEG)
                 layer.setWind(wx, wz)
             }
-            scene.weather?.update(this, now, dt, currentWeather(), scene.entering && scene.markersRisen, scene::groundAt, scene.shownPeak(), scene.view)
+            scene.weather?.update(this, now, dt, currentWeather(), scene.entering && scene.markersRisen, scene.ground, scene.shownPeak(), scene.view)
             }
         }
     }

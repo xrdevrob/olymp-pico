@@ -11,9 +11,9 @@ class WindFlowTest {
     private val radius = 0.25f
     private val disc = radius * 0.94f
     // A cone of a peak in the middle of the disc, 0.15 m high.
-    private val peak: (Float, Float) -> Float = { x, z -> 0.15f * exp(-(x * x + z * z) / (2f * 0.06f * 0.06f)) }
+    private val peak = Ground { x, z -> 0.15f * exp(-(x * x + z * z) / (2f * 0.06f * 0.06f)) }
 
-    private fun trace(x0: Float, z0: Float, ground: (Float, Float) -> Float, lift: Float = 0.01f): List<Triple<Float, Float, Float>> {
+    private fun trace(x0: Float, z0: Float, ground: Ground, lift: Float = 0.01f): List<Triple<Float, Float, Float>> {
         val xs = FloatArray(30)
         val ys = FloatArray(30)
         val zs = FloatArray(30)
@@ -48,7 +48,7 @@ class WindFlowTest {
     @Test
     fun `past a crest the air sinks back slowly`() {
         // A ridge across the wind at x = 0.
-        val ridge: (Float, Float) -> Float = { x, _ -> 0.08f * exp(-(x * x) / (2f * 0.02f * 0.02f)) }
+        val ridge = Ground { x, _ -> 0.08f * exp(-(x * x) / (2f * 0.02f * 0.02f)) }
         val path = trace(-0.2f, 0f, ridge)
         val lee = path.first { it.first > 0.06f }
         assertTrue("still well above the lee slope: y=${lee.second}", lee.second > ridge(lee.first, 0f) + 0.02f)
@@ -57,7 +57,7 @@ class WindFlowTest {
     @Test
     fun `air meeting a steep needle square on slips round it rather than climbing its face`() {
         // A Matterhorn-like needle: 0.18 m high, 0.025 m wide, straight ahead on the air's line.
-        val needle: (Float, Float) -> Float = { x, z -> 0.18f * exp(-(x * x + z * z) / (2f * 0.025f * 0.025f)) }
+        val needle = Ground { x, z -> 0.18f * exp(-(x * x + z * z) / (2f * 0.025f * 0.025f)) }
         val path = trace(-0.2f, 0f, needle)
         val highest = path.maxOf { it.second }
         assertTrue("stayed low on the flank: y=$highest", highest < 0.09f)
@@ -93,7 +93,7 @@ class WindFlowTest {
 
     @Test
     fun `the summit is the first crest`() {
-        val twoPeaks: (Float, Float) -> Float = { x, z ->
+        val twoPeaks = Ground { x, z ->
             peak(x - 0.03f, z + 0.02f) + 0.6f * peak(x + 0.12f, z - 0.1f)
         }
         val crests = WindFlow.crests(twoPeaks, radius, disc, 4)

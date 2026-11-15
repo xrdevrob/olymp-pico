@@ -90,7 +90,7 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
     }
 
     /** Places the sky for [time]; [visible] hides it all (a map not yet risen, or a timeline shown). */
-    fun update(scope: CoroutineScope, time: Instant, weather: WeatherKind, visible: Boolean, ground: (Float, Float) -> Float, peak: Float, view: Any) {
+    fun update(scope: CoroutineScope, time: Instant, weather: WeatherKind, visible: Boolean, ground: Ground, peak: Float, view: Any) {
         entity.enabled = visible
         if (!visible) {
             sunForShade = null

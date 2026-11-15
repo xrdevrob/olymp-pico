@@ -230,7 +230,7 @@ private class CloudBank(
         }
     }
 
-    fun update(dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float, peak: Float, ceiling: Float) {
+    fun update(dt: Float, windX: Float, windZ: Float, ground: Ground, peak: Float, ceiling: Float) {
         time += dt
         frame++
         var index = 0
@@ -327,6 +327,15 @@ private class CloudBank(
  * The geometry of wind over terrain, free of the scene so it can be tested: how air finds its way over
  * the ground, how gusts pulse through it, and how ribbons taper and turn.
  */
+/**
+ * The terrain's height as shown at model (x, z), in the map's frame. A plain interface on primitive
+ * floats: the weather calls it hundreds of times a frame, and a `(Float, Float) -> Float` boxed both
+ * arguments and the result on every call.
+ */
+internal fun interface Ground {
+    operator fun invoke(x: Float, z: Float): Float
+}
+
 internal object WindFlow {
     /**
      * Traces the path of air leaving (x0, z0) at [lift] above the ground, blowing along (windX, windZ),
@@ -338,7 +347,7 @@ internal object WindFlow {
      */
     fun trace(
         x0: Float, z0: Float, lift: Float, windX: Float, windZ: Float, step: Float, disc: Float, ceiling: Float,
-        ground: (Float, Float) -> Float, xs: FloatArray, ys: FloatArray, zs: FloatArray, along: FloatArray,
+        ground: Ground, xs: FloatArray, ys: FloatArray, zs: FloatArray, along: FloatArray,
         side: Float = 1f,
     ): Int {
         val h = step * 0.6f
@@ -455,7 +464,7 @@ internal object WindFlow {
      * The summit and the highest crests (points above their surroundings, within 70% of the summit's
      * height), up to [count], at least a sixth of [radius] apart, as (x, z) pairs, highest first; spindrift streams off them.
      */
-    fun crests(ground: (Float, Float) -> Float, radius: Float, disc: Float, count: Int): List<Pair<Float, Float>> {
+    fun crests(ground: Ground, radius: Float, disc: Float, count: Int): List<Pair<Float, Float>> {
         val grid = 13
         val near = radius * 0.08f
         val found = ArrayList<Triple<Float, Float, Float>>()
@@ -584,7 +593,7 @@ private class WindStreams(
      * Makes the next ribbon segment (a stream starts once it has all of them) or plume: one clone a
      * call, as the layer checks its per-frame budget between calls.
      */
-    fun grow(windX: Float, windZ: Float, ground: (Float, Float) -> Float) {
+    fun grow(windX: Float, windZ: Float, ground: Ground) {
         if (streams.size < STREAM_COUNT) {
             val i = building.size
             val e = clone(ribbon)
@@ -605,7 +614,7 @@ private class WindStreams(
         plumes += plume
     }
 
-    fun update(dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float, view: Any) {
+    fun update(dt: Float, windX: Float, windZ: Float, ground: Ground, view: Any) {
         time += dt
         frame++
         if (view != lastView) {
@@ -644,13 +653,13 @@ private class WindStreams(
         return e
     }
 
-    private fun refreshCrests(ground: (Float, Float) -> Float) {
+    private fun refreshCrests(ground: Ground) {
         crests = perf.time("crests") { WindFlow.crests(ground, radius, disc, SPRAY_CRESTS) }
         crestsStale = false
     }
 
     /** Starts [stream] again upwind, across the wind's path, and traces where its air goes. */
-    private fun renew(stream: Stream, windX: Float, windZ: Float, ground: (Float, Float) -> Float, first: Boolean) {
+    private fun renew(stream: Stream, windX: Float, windZ: Float, ground: Ground, first: Boolean) {
         val across = (random.nextFloat() * 2f - 1f) * disc * 0.9f
         val back = disc * (0.2f + 0.75f * random.nextFloat())
         var x = -windX * back - windZ * across
@@ -671,7 +680,7 @@ private class WindStreams(
         stream.s = if (first) random.nextFloat() * (stream.along[stream.points - 1] + stream.length) else 0f
     }
 
-    private fun trace(stream: Stream, windX: Float, windZ: Float, ground: (Float, Float) -> Float) {
+    private fun trace(stream: Stream, windX: Float, windZ: Float, ground: Ground) {
         stream.points = perf.time("trace") {
             WindFlow.trace(
             stream.x0, stream.z0, stream.lift, windX, windZ, radius * STREAM_STEP, disc * 0.96f, ceiling, ground,
@@ -680,7 +689,7 @@ private class WindStreams(
         }
     }
 
-    private fun step(stream: Stream, dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float) {
+    private fun step(stream: Stream, dt: Float, windX: Float, windZ: Float, ground: Ground) {
         val n = stream.points
         val end = stream.along[(n - 1).coerceAtLeast(0)]
         WindFlow.pointAt(stream.s.coerceAtMost(end), n, stream.xs, stream.ys, stream.zs, stream.along, at)
@@ -752,7 +761,7 @@ private class WindStreams(
     }
 
     /** Sends [plume] off a crest (the summit most often), pointed down the wind. */
-    private fun launch(plume: Plume, windX: Float, windZ: Float, ground: (Float, Float) -> Float, first: Boolean) {
+    private fun launch(plume: Plume, windX: Float, windZ: Float, ground: Ground, first: Boolean) {
         plume.steps = 0
         plume.sentLength = -1f
         val crest = crests.takeIf { it.isNotEmpty() }?.let { if (random.nextFloat() < 0.6f) it[0] else it[random.nextInt(it.size)] }
@@ -781,7 +790,7 @@ private class WindStreams(
         plume.entity.enabled = true
     }
 
-    private fun stepPlume(plume: Plume, dt: Float, windX: Float, windZ: Float, ground: (Float, Float) -> Float) {
+    private fun stepPlume(plume: Plume, dt: Float, windX: Float, windZ: Float, ground: Ground) {
         plume.age += dt
         if (plume.age >= plume.life) {
             launch(plume, windX, windZ, ground, first = false)
@@ -897,7 +906,7 @@ internal class WeatherLayer(
      * risen, or sinking). Switching condition fades the old one out before the new one fades in.
      * [view] identifies the terrain as shown (unused: clouds follow [ground] every frame).
      */
-    fun update(scope: CoroutineScope, nowMs: Long, dt: Float, kind: WeatherKind, visible: Boolean, ground: (Float, Float) -> Float, peak: Float, view: Any) {
+    fun update(scope: CoroutineScope, nowMs: Long, dt: Float, kind: WeatherKind, visible: Boolean, ground: Ground, peak: Float, view: Any) {
         val wanted = if (visible) kind else WeatherKind.Clear
         if (wanted != shown) {
             fade = (fade - dt / FADE_S).coerceAtLeast(0f)
@@ -932,7 +941,7 @@ internal class WeatherLayer(
         banksFor(shown).minOfOrNull { (peak * it.level).coerceIn(0.01f, ceiling - CEILING_MARGIN) }
             ?: minOf(peak + 0.06f, ceiling - CEILING_MARGIN - 0.03f)
 
-    private fun start(kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float) {
+    private fun start(kind: WeatherKind, ground: Ground, peak: Float) {
         // The last condition's models are hidden at once (one call) and destroyed over the next frames:
         // destroying a hundred and more in one frame stalled it.
         group.enabled = false
@@ -964,7 +973,7 @@ internal class WeatherLayer(
      * Makes what the condition still lacks, cloud heaps first, then the wind's streams or the falling rain or snow, within
      * [GROW_BUDGET_NS] a frame: cloning a few hundred entities at once stalled a frame for half a second.
      */
-    private fun grow(kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float) {
+    private fun grow(kind: WeatherKind, ground: Ground, peak: Float) {
         val start = System.nanoTime()
         while (System.nanoTime() - start < GROW_BUDGET_NS) {
             val bank = banks.firstOrNull { !it.grown }
@@ -1006,7 +1015,7 @@ internal class WeatherLayer(
         return Pair(d * cos(a), d * sin(a))
     }
 
-    private fun spawn(p: Particle, kind: WeatherKind, ground: (Float, Float) -> Float, peak: Float, first: Boolean) {
+    private fun spawn(p: Particle, kind: WeatherKind, ground: Ground, peak: Float, first: Boolean) {
         // Rain and snow fall from under the main bank's heaps, not out of clear sky.
         val under = if (kind == WeatherKind.Rain || kind == WeatherKind.Snow) banks.firstOrNull()?.pointUnder() else null
         val (x, z) = under ?: inDisc(disc)
@@ -1029,7 +1038,7 @@ internal class WeatherLayer(
         }
     }
 
-    private fun rain(dt: Float, ground: (Float, Float) -> Float, peak: Float) {
+    private fun rain(dt: Float, ground: Ground, peak: Float) {
         particles.forEach { p ->
             p.y -= RAIN_SPEED * p.size * dt
             if (p.y < ground(p.x, p.z)) spawn(p, WeatherKind.Rain, ground, peak, first = false)
@@ -1037,7 +1046,7 @@ internal class WeatherLayer(
         }
     }
 
-    private fun snow(dt: Float, ground: (Float, Float) -> Float, peak: Float) {
+    private fun snow(dt: Float, ground: Ground, peak: Float) {
         particles.forEach { p ->
             p.phase += dt * 1.6f
             p.y -= SNOW_SPEED * dt

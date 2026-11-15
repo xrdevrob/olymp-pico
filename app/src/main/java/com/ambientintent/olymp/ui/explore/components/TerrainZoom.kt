@@ -117,6 +117,9 @@ internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val flo
     fun positionOver(x: Float, z: Float, ground: Float): Vector3 =
         Vector3((x - cx) * k, base + (ground - floor) * kh, (z - cz) * k)
 
+    /** The y of [position], without making a vector (the weather samples it hundreds of times a frame). */
+    fun heightAt(heights: TerrainHeights, x: Float, z: Float): Float = base + (heights.at(x, z) - floor) * kh
+
     /** Whether model (x, z) is inside the disc of [radius] (model metres) once zoomed. */
     fun inside(x: Float, z: Float, radius: Float) = hypot((x - cx) * k, (z - cz) * k) <= radius
 

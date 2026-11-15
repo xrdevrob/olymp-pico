@@ -123,3 +123,21 @@ class MarkerPlacementTest {
         assertEquals(0.5f to 0.5f, rec.scale[i])
     }
 }
+
+/** The weather's height lookup, without a vector, gives what the vector's y gave. */
+class ZoomHeightTest {
+    private val heights = TerrainHeights.parse(File("src/main/assets/models/matterhorn-hoernliweg-heights.bin").readBytes())
+
+    @Test
+    fun heightAtIsThePositionsY() {
+        val r = Random(5)
+        repeat(50) {
+            val v = ZoomView.of(heights, 1f + r.nextFloat() * 4f, (r.nextFloat() - 0.5f) * 0.2f, (r.nextFloat() - 0.5f) * 0.2f, 0.25f, heights.lowest)
+            repeat(40) {
+                val x = (r.nextFloat() - 0.5f) * 0.5f
+                val z = (r.nextFloat() - 0.5f) * 0.5f
+                assertEquals(v.position(heights, x, z).y, v.heightAt(heights, x, z), 0f)
+            }
+        }
+    }
+}
