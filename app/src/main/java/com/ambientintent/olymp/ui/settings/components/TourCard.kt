@@ -32,12 +32,16 @@ import com.pico.spatial.ui.foundation.window.AugmentContentAlignment
 import com.pico.spatial.ui.platform.ViewPoint
 
 /**
- * One step of the first-run tour, on glass hanging from the volume's top front edge, so the
- * mountains below stay in view and can be tried while it is read.
+ * One step of the first-run tour, on glass hanging from the volume's top face a quarter of the way
+ * back from the front edge, so it sits behind the window's front plane and the mountains below
+ * stay in view and can be tried while it is read.
  */
 // spatial-ui: intentional-in-page-overlay The tour explains gestures on 3D content (the ring and
 // the terrain), which no Compose target exists for a CoachmarkBox to wrap; it is a paged card instead.
 private const val STEP_FADE_MS = 200
+
+/** Halfway from the top front edge to the top face's centre: a quarter of the volume's depth back. */
+private val TourAnchor = NormalizedPoint3D.TopFront.copy(z = (NormalizedPoint3D.TopFront.z + NormalizedPoint3D.Top.z) / 2f)
 
 @Composable
 internal fun TourCard(
@@ -50,7 +54,7 @@ internal fun TourCard(
     onSkip: () -> Unit,
 ) {
     Augment(
-        anchor = NormalizedPoint3D.TopFront,
+        anchor = TourAnchor,
         alignment = AugmentContentAlignment.TopCenter,
         offset = DpOffset3D(0.dp, 40.dp, 0.dp),
         followViewpoints = ViewPoint.All,

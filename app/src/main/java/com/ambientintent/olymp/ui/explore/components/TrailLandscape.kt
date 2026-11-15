@@ -60,6 +60,7 @@ import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
 import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
 import com.pico.spatial.ui.foundation.content.SpatialView
 import kotlin.math.abs
+import kotlin.math.pow
 import kotlin.math.atan2
 import kotlin.math.min
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
@@ -1081,8 +1082,8 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
         scene.zoomVelocity = 0f
     }
     var settled = scene.zoomShown == goal
-    at?.let { p ->
-        val m = modelPosition(p, scene.size)
+    val hikerModel = at?.let { modelPosition(it, scene.size) }
+    hikerModel?.let { m ->
         scene.centreX += (m.x - scene.centreX) * ZOOM_EASE
         scene.centreZ += (m.z - scene.centreZ) * ZOOM_EASE
         settled = settled && abs(m.x - scene.centreX) < 0.0004f && abs(m.z - scene.centreZ) < 0.0004f
@@ -1095,7 +1096,20 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
     // The rebuilt disc is shown when zoomed, and at 1x while the sun shades it (the model cannot be shaded).
     val sun = scene.sunDir
     val wantDisc = view.k > 1f || sun != null
-    val disc = zoomed.update(scope, view, settled, sun, wantDisc, scene.perf)
+    // Where the spring and the centre's ease will have taken the view [secs] from now: a moving layer
+    // is built for the view at the moment it will be on screen (see ZoomedLandscape.update).
+    val zoomNow = scene.zoomShown
+    val velocityNow = scene.zoomVelocity
+    val cxNow = scene.centreX
+    val czNow = scene.centreZ
+    val frameDt = dt.coerceAtLeast(1f / 120f)
+    val ahead = { secs: Float ->
+        val k = criticallyDamped(zoomNow, velocityNow, goal, stiffness, secs).first.coerceIn(1f, MAX_ZOOM)
+        val keep = (1f - ZOOM_EASE).pow(secs / frameDt)
+        val (cx, cz) = hikerModel?.let { m -> (m.x + (cxNow - m.x) * keep) to (m.z + (czNow - m.z) * keep) } ?: (cxNow to czNow)
+        if (k <= 1.001f) ZoomView.Unzoomed else ZoomView.of(heights, k, cx, cz, radius, heights.lowest)
+    }
+    val disc = zoomed.update(scope, view, settled, sun, wantDisc, scene.perf, frameDt, ahead)
     if (disc != scene.discShown) {
         scene.discShown = disc
         zoomed.entity.enabled = disc

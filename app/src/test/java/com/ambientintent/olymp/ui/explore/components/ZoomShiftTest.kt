@@ -36,4 +36,15 @@ class ZoomShiftTest {
         assertTrue(kept.sy >= 1f)
         assertTrue(rim(kept) <= radius * MAX_RIM_SCALE + 1e-5f)
     }
+
+    @Test
+    fun `a layer built inside the plate may stretch to the plate's limit`() {
+        val inner = radius * MOVING_INSET
+        val shift = ZoomShift(1.04f, 1.02f, 0f, 0f, 0f)
+        // Too far for a layer built to the plate, within reach for one built inside it.
+        assertTrue(shift.keptInside(radius) != shift)
+        assertSame(shift, shift.keptInside(radius, geometry = inner))
+        val kept = ZoomShift(1.2f, 1.1f, 0f, 0f, 0f).keptInside(radius, geometry = inner)
+        assertEquals(radius * MAX_RIM_SCALE, inner * kept.sx, 1e-5f)
+    }
 }
