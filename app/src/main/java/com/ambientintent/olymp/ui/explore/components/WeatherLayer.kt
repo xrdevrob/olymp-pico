@@ -189,9 +189,23 @@ private class CloudBank(
         var ground = Float.NaN
         var sentSize = -1f
         var on = true
+        /** Its place in its heap as last sent (NaN: never). */
+        var sentX = Float.NaN
+        var sentY = Float.NaN
+        var sentZ = Float.NaN
     }
 
-    private class Heap(var x: Float, var z: Float, val billows: MutableList<Billow>)
+    /**
+     * A heap's billows hang in its own entity, so its drift moves one entity a frame, not every billow:
+     * a billow is moved only when its place in the heap changes (riding up over ground as it breathes,
+     * the wind turning, or torn cloud shredding).
+     */
+    private inner class Heap(var x: Float, var z: Float, val billows: MutableList<Billow>) {
+        val entity = Entity().also { parent.addChild(it) }
+        val transform: TransformComponent? = entity.components[TransformComponent::class.java]
+        var sentX = Float.NaN
+        var sentZ = Float.NaN
+    }
 
     private val disc = radius * DISC_FILL
     private val heaps = mutableListOf<Heap>()
@@ -219,7 +233,7 @@ private class CloudBank(
         val templates = if (up < 0.3f) bases else crowns
         templates[random.nextInt(templates.size)].shareClone()?.let { e ->
             e.components.set(LookAtComponent().apply { setViewerAsTarget(); alignLocalUpToWorldUp = true })
-            parent.addChild(e)
+            heap.entity.addChild(e)
             val size = spec.size * radius * (1.15f - 0.45f * out - 0.3f * up) * (0.85f + 0.3f * random.nextFloat())
             // Stretched along the wind a little: heaps are longer than they are wide.
             billows += Billow(e, out * spread * cos(a) * 1.3f, up, out * spread * sin(a), size, random.nextFloat() * 6.28f, 0.75f + 0.25f * random.nextFloat())
@@ -248,6 +262,11 @@ private class CloudBank(
             }
             // Torn cloud comes apart as it goes: heaps downwind are strung out along the wind and thinner.
             val shred = if (spec.shred > 0f) spec.shred * smooth(((h.x * windX + h.z * windZ) / disc + 0.6f) / 1.4f) else 0f
+            if (h.x != h.sentX || h.z != h.sentZ) {
+                h.transform?.setPosition(Vector3(h.x, 0f, h.z))
+                h.sentX = h.x
+                h.sentZ = h.z
+            }
             h.billows.forEach { b ->
                 // Turn the heap's offsets with the wind, so heaps stretch along it.
                 val along = b.dx * (1f + 1.8f * shred)
@@ -287,7 +306,15 @@ private class CloudBank(
                     b.on = on
                 }
                 if (on) {
-                    b.transform?.setPosition(Vector3(x, y, z))
+                    // In the heap's frame: the heap's entity stands at (h.x, 0, h.z).
+                    val lx = along * windX - across * windZ
+                    val lz = along * windZ + across * windX
+                    if (lx != b.sentX || y != b.sentY || lz != b.sentZ) {
+                        b.transform?.setPosition(Vector3(lx, y, lz))
+                        b.sentX = lx
+                        b.sentY = y
+                        b.sentZ = lz
+                    }
                     // Breathing is slow: the scale is sent only when it has changed visibly.
                     if (abs(size - b.sentSize) > size * 0.004f) {
                         val wide = spec.stretch * (1f + 0.4f * shred)
@@ -308,8 +335,10 @@ private class CloudBank(
         return if (hypot(x, z) < disc * 0.92f) Pair(x, z) else null
     }
 
-    /** Every billow made, for destroying them (the layer spreads that over frames). */
-    fun entities(): List<Entity> = (heaps + listOfNotNull(building)).flatMap { h -> h.billows.map { it.entity } }
+    /** Every billow made, then the heaps they hang in, for destroying them (the layer spreads that over frames). */
+    fun entities(): List<Entity> = (heaps + listOfNotNull(building)).let { all ->
+        all.flatMap { h -> h.billows.map { it.entity } } + all.map { it.entity }
+    }
 
     private fun inDisc(r: Float): Pair<Float, Float> {
         val a = random.nextFloat() * 2f * PI.toFloat()
