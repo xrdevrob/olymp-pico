@@ -144,6 +144,13 @@ private const val GLIDE_STOP_DEG_S = 3f
 private const val FLUSH_MS = 120L
 private const val ZOOM_EASE = 0.12f
 private const val ZOOMED_HIT_HEIGHT_M = 0.33f
+// The map's hit volume follows the terrain shown (see hitColumns): this many columns across the disc,
+// cut down to the ground within PIN_CLEAR_M of a shown pin (a badge is 56 dp across), and rebuilt once
+// the view has held still this long after a zoom.
+private const val HIT_CELLS = 14
+private const val PIN_CLEAR_M = 0.03f
+private const val HIT_MIN_TOP_M = 0.008f
+private const val HIT_SETTLE_NS = 150_000_000L
 // Levels between the map's root and anything that can be hit in it (a pin's panel is a direct child).
 private const val MAP_ENTITY_DEPTH = 6
 
@@ -186,6 +193,11 @@ private class LandscapeScene {
     var turned = 0f
     var turnVelocity = 0f
     var hitBox: Entity? = null
+    /** The view and shown pins the hit volume was last shaped for, and the view waiting to settle. */
+    var hitView: ZoomView? = null
+    var hitOutside = -1
+    var hitPending: ZoomView? = null
+    var hitPendingNs = 0L
     val markers = mutableListOf<Entity>()
     val storyDots = mutableListOf<StoryDot>()
     /** Story mode: chapter told and the party's place on the story route; null in the trail view. */
@@ -261,6 +273,41 @@ private class LandscapeScene {
             e = e?.getParent()
         }
         return false
+    }
+
+    /** The pins shown on the terrain (not the hiker, nor a pin outside the zoomed disc), where they meet it. */
+    fun pinSpots(): List<PinSpot> = markers.mapNotNull { e ->
+        if (e === hiker || e in outside) return@mapNotNull null
+        e.components[TransformComponent::class.java]?.position?.let { PinSpot(it.x, it.z, it.y) }
+    }
+
+    /**
+     * Shapes the hit box to the terrain shown and its pins ([hitColumns]) once the view has held still
+     * for [HIT_SETTLE_NS] after a change (at once the first time). A pinch moves on with the old shape:
+     * the gesture is already the map's.
+     */
+    fun shapeHits(nowNs: Long) {
+        val box = hitBox ?: return
+        if (heights == null) return
+        val v = view
+        if (v == hitView && outsideVersion == hitOutside) return
+        if (v != hitPending) {
+            hitPending = v
+            hitPendingNs = nowNs
+            if (hitView != null) return
+        }
+        if (hitView != null && nowNs - hitPendingNs < HIT_SETTLE_NS) return
+        val columns = hitColumns(size.x / 2f, HIT_CELLS, ::groundAt, pinSpots(), PIN_CLEAR_M, HIT_MIN_TOP_M)
+        val shapes = runCatching {
+            columns.map { c ->
+                ShapeResource.createBox(Vector3(c.size, c.top, c.size)).offsetByTranslation(Vector3(c.x, c.top / 2f, c.z))
+            }
+        }.getOrNull() ?: return
+        if (shapes.isEmpty()) return
+        box.components.set(CollisionComponent(shapes, PhysicsMaterialResource()))
+        box.components[TransformComponent::class.java]?.setPosition(Vector3.ZERO)
+        hitView = v
+        hitOutside = outsideVersion
     }
 
     /** What a gesture's event was aimed at, for [gestures]: the map ([isMapEntity]), something else, or nothing reported. */
@@ -491,7 +538,8 @@ internal fun TrailLandscape(
                 // Hit box over the terrain, so drags and taps on the map reach the gestures above.
                 val hitBox = Entity().apply {
                     components.set(InteractableComponent())
-                    // Tall enough for the zoomed terrain too (its relief is capped, see TerrainZoom.kt).
+                    // Until the heights are loaded: tall enough for the zoomed terrain too (its relief is
+                    // capped, see TerrainZoom.kt). Then shaped to the terrain and its pins (shapeHits).
                     val box = Vector3(size.x, maxOf(size.y, ZOOMED_HIT_HEIGHT_M), size.z)
                     components.set(CollisionComponent(listOf(ShapeResource.createBox(box)), PhysicsMaterialResource()))
                     components[TransformComponent::class.java]?.setPosition(Vector3(0f, box.y / 2f, 0f))
@@ -791,6 +839,7 @@ internal fun TrailLandscape(
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             val raised = scene.entering && scene.appear > FLAT
             scene.hitBox?.enabled = raised
+            scene.shapeHits(System.nanoTime())
             if (raised != handsOn) handsOn = raised
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
