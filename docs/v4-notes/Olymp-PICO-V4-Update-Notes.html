@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8"><title>Olymp for PICO: V4 Update Notes</title><style>@page { size: A4; margin: 16mm 15mm; }
+body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; }
+h1 { font-size: 22pt; margin: 0 0 6pt; } h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 3pt; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6pt 0; break-inside: avoid; } th, td { border: 1px solid #d0d0d0; padding: 4pt 5pt; vertical-align: top; text-align: left; } th { background: #f2f2f4; }
+img { display:block; margin:0 auto; max-width:100%; max-height:62mm; border-radius: 6pt; } figcaption { text-align:center; } p:has(img) { break-inside: avoid; margin: 8pt 0 2pt; }
+figure { margin: 8pt 0; break-inside: avoid; } figcaption { font-size: 8.5pt; color: #555; margin-top: 2pt; }
+code { font-size: 9pt; background: #f2f2f4; padding: 0 2pt; border-radius: 2pt; } li { margin: 2pt 0; }
+</style><h1>Olymp for PICO: V4 Update Notes</h1>
+<p><strong>Platform:</strong> PICO Spatial SDK 6.1.9 (Kotlin, SpatialUI with PicoTheme), PICO OS 6.<br>
+<strong>Package:</strong> <code>olymp-pico-v4.apk</code> (release build, 112 MB), <code>olymp-pico-v4-demo.mp4</code> (2 min 11 s), these notes.<br>
+<strong>Code:</strong> https://github.com/xrdevrob/olymp-pico</p>
+<p>V4 answers PICO's review of V3, Yağız's screen recording and notes, and the asks made of every app in
+the program: better wind, a turn that never misses the pinch, spoken narration, Chinese with a
+language switch, and a first-run tour. Along the way the app got faster and its download smaller,
+although it now carries almost two hours of narration.</p>
+<figure><img src="img/01-tour.jpg" alt="The first-run tour, on a glass card above the mountains"><figcaption>The first-run tour, on a glass card above the mountains</figcaption></figure>
+<h2>On the V3 feedback</h2>
+<table>
+<thead>
+<tr>
+<th>Asked for</th>
+<th>In V4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wind as good as the other weather</td>
+<td>Wind now follows the mountain: soft ribbons that part round the summit and arc over ridges, gusts in waves, snow blown off the crests and torn cloud. It costs less per frame than V3's wind.</td>
+</tr>
+<tr>
+<td>Turning the terrain sometimes misses the pinch</td>
+<td>A turn or pinch now starts from anything on the map, follows the hand from whichever side of the volume you stand, and belongs to what it started on until the hand lets go.</td>
+</tr>
+<tr>
+<td>Audio narration (ElevenLabs)</td>
+<td>Every event of all 15 histories is spoken, in English and Mandarin: 364 clips, started from the History bar and carrying on along the timeline.</td>
+</tr>
+<tr>
+<td>Chinese, with a settings panel to switch language</td>
+<td>Full Simplified Chinese, read for a native speaker. Settings switches System, English or 中文 at once, in every window.</td>
+</tr>
+<tr>
+<td>An onboarding tour, replayable from settings</td>
+<td>A six-step tour on first launch; Settings replays it.</td>
+</tr>
+</tbody>
+</table>
+<h2>What's new</h2>
+<p><strong>Wind that follows the mountain.</strong> In V3, wind was straight dashes sliding over the map. Now 14 soft
+ribbons each trace the path air would take from upwind: they part round a peak, climb over what they
+can't get round and sink back past a crest. Gusts sweep downwind in waves, plumes of snow stream off
+the summit and the highest crests, and the cloud is torn into streamers. The direction is the hike's
+real wind.</p>
+<figure><img src="img/06-weather.jpg" alt="Weather over Taishan: cloud heaped round the summit, the sun on its dome"><figcaption>Weather over Taishan: cloud heaped round the summit, the sun on its dome</figcaption></figure>
+<p><strong>A turn that holds.</strong> I found three reasons a turn could miss. Gestures starting on a pin or label
+were dropped, because those hang in front of the map on their own panels. A viewer at the side of the
+volume turned nothing. And a gesture could be lost halfway if the runtime reported another target for
+one of its events. Now whatever a gesture starts on owns it until release, a second hand joining a turn
+becomes a pinch without a jump, and pin taps still reach the pins. The springs are computed exactly, so
+a flick reads the same at any frame rate. 16 tests replay these gesture sequences.</p>
+<p><strong>A smoother zoom.</strong> Zooming now moves the terrain on every frame, and the meshes rebuilt as it moves
+are aimed at where the zoom will be when they appear. In the same scripted zoom on the emulator, the
+terrain held still on 66 of about 500 frames, down from 249.</p>
+<figure><img src="img/03-history.jpg" alt="The Matterhorn's history, on the timeline bar"><figcaption>The Matterhorn's history, on the timeline bar</figcaption></figure>
+<p><strong>Narration.</strong> A play button in the History bar speaks the event shown, in the app's language. When a
+clip ends, the timeline moves on to the next event and the map moves with the voice. Each event has
+its own script, written for listening and keeping to the card's facts; the Chinese is written for a
+Mandarin voice, not translated line by line. Voices are ElevenLabs multilingual v2 (George in English,
+James Gao in Mandarin), 1 h 53 min in all, bundled so nothing is streamed. Narration stops on leaving
+the tab or the hike, fades rather than cutting mid-word, and gives way to notifications and calls.</p>
+<figure><img src="img/05-taishan-history.jpg" alt="Taishan in Chinese, with the narration playing"><figcaption>Taishan in Chinese, with the narration playing</figcaption></figure>
+<p><strong>Chinese and Settings.</strong> The gear at the left of the carousel bar opens Settings: the language
+(System, English or 中文), the tour again, and the credits. The language changes at once, without a
+restart: labels, mountain and region names, number formats and the narration. A native reading
+reworded the weather notes, the tour and Settings.</p>
+<p><strong>First-run tour.</strong> On first launch a glass card hangs above the volume, set back from its front edge,
+so the mountains stay in view and can be tried while it is read. In six steps it covers the countries,
+the ring, turning and zooming, the tabs and Settings.</p>
+<figure><img src="img/02-carousel.jpg" alt="The carousel, with the gear for Settings at the left of its bar"><figcaption>The carousel, with the gear for Settings at the left of its bar</figcaption></figure>
+<h2>Faster and smaller</h2>
+<p>Measured in PICO Emulator 6.1 with the same scripts as V3:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>V3</th>
+<th>V4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Launch to the first carousel frame</td>
+<td>13.3 s</td>
+<td>6.8 s</td>
+</tr>
+<tr>
+<td>Explore until the terrain starts to rise</td>
+<td>17.7 s</td>
+<td>4.4 s</td>
+</tr>
+<tr>
+<td>Worst frame while zooming</td>
+<td>450–870 ms</td>
+<td>20–47 ms</td>
+</tr>
+<tr>
+<td>Rain on the map, per step</td>
+<td>12.1 ms</td>
+<td>7.1 ms</td>
+</tr>
+<tr>
+<td>Release APK</td>
+<td>133.2 MB</td>
+<td>112.2 MB, with 13.5 MB of narration</td>
+</tr>
+</tbody>
+</table>
+<p>Models are loaded once and shared, the terrain rises before the weather is added, mesh work runs off
+the main thread, and only the pins that change are moved. A memory leak is gone, and a crash in V3's
+daylight tint after a map-style change is fixed. The download shrank through the asset pipeline:
+pictures sized to their cards as WebP, map textures as WebP with compressed geometry, re-encoded
+panoramas and less code. Before and after can't be told apart at full resolution.</p>
+<figure><img src="img/07-place.jpg" alt="Standing at Taishan's South Gate to Heaven"><figcaption>Standing at Taishan's South Gate to Heaven</figcaption></figure>
+<h2>The demo video</h2>
+<p>The video was recorded in the emulator from this build, close enough that the bars' text can be read.
+The emulator doesn't record app audio, so in the Taishan section the two Chinese narration clips the
+app played are laid in at the times its log gives; the rest of the video is silent. The place scene at
+the end pans by itself to show the view around.</p>
+<h2>Not yet checked on a headset</h2>
+<p>I don't have a PICO headset, so these are checked in the emulator only:</p>
+<ul>
+<li>How turning, the glide and pinch-to-zoom feel in the hand, and that pin taps win over the map.</li>
+<li>How smooth the zoom looks at the headset's frame rate.</li>
+<li>The tour card's depth and the wind ribbons in stereo.</li>
+<li>Frame rates and load times on PICO 4 Ultra.</li>
+</ul>
