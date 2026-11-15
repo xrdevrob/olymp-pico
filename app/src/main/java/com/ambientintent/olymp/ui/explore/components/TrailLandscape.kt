@@ -171,7 +171,7 @@ private data class MapPose(
 )
 
 /** A dot of the story's path: shown once the party has passed [at], or from [fromChapter] on. */
-private class StoryDot(val entity: Entity, val at: Float?, val fromChapter: Int)
+private class StoryDot(val slot: Int, val at: Float?, val fromChapter: Int)
 
 /** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
 private class LandscapeScene {
@@ -203,10 +203,18 @@ private class LandscapeScene {
     /** Half the view's height in metres: the base plate sits at y = -floorY. */
     var floorY = 0f
     var size: Vector3 = Vector3.ZERO
+        set(value) {
+            field = value
+            marks.radius = value.x / 2f
+        }
 
     // Zoom: the diorama keeps its size and shows less of the landscape, enlarged and cut at its edge
     // (see TerrainZoom.kt). Model points of the markers and dots, placed through the current view.
     var heights: TerrainHeights? = null
+        set(value) {
+            field = value
+            marks.heights = value
+        }
     var zoomed: ZoomedLandscape? = null
     var view = ZoomView.Unzoomed
     /** Zoom (and its spring's velocity) and centre (model metres) as shown, moving towards the requested zoom and the hiker. */
@@ -235,10 +243,10 @@ private class LandscapeScene {
     /** The view the landscape model was last moved to (it stands in for the disc until one is built). */
     var modelView: ZoomView? = null
     var modelShown: Entity? = null
-    val points = HashMap<Entity, ModelPoint>()
-    /** Markers whose place is outside the zoomed disc, and a count of its changes. */
-    val outside = HashSet<Entity>()
-    var outsideVersion = 0
+    /** The markers and dots, placed through the view and written only where something changed (see [MarkerPlacement]). */
+    val slots = EntitySlots(LANDSCAPE_TILT_DEG)
+    val marks = MarkerPlacement(slots)
+    val slotOf = HashMap<Entity, Int>()
     /** What [applyTransform] last placed, so a frame that changes nothing writes nothing. */
     val poseGate = ChangeGate<MapPose>()
     /** Some story dots show once the party has passed them (not only from a chapter on). */
@@ -313,24 +321,19 @@ private class LandscapeScene {
     /** Shows the terrain at [v] from now on: the markers move to it (the terrain follows in updateZoom). */
     fun showView(v: ZoomView) {
         view = v
-        points.forEach { (entity, p) -> place(entity, p) }
+        marks.show(v)
     }
 
     /** Places [entity] at model point [p] for the current zoom and remembers it, for later zooms. */
     fun pin(entity: Entity, p: ModelPoint): Entity {
-        points[entity] = p
-        place(entity, p)
-        return entity
-    }
-
-    fun place(entity: Entity, p: ModelPoint) {
         val m = modelPosition(p, size)
-        val h = heights
-        val inDisc = h == null || !isZoomed || view.inside(m.x, m.z, size.x / 2f)
-        if (if (inDisc) outside.remove(entity) else outside.add(entity)) outsideVersion++
-        entity.components[TransformComponent::class.java]?.setPosition(
-            if (h != null && isZoomed) view.position(h, m.x, m.z) else m,
-        )
+        val slot = slotOf[entity]
+        if (slot != null) marks.move(slot, m)
+        else {
+            slots.add(entity)
+            slotOf[entity] = marks.add(m)
+        }
+        return entity
     }
 }
 
@@ -676,7 +679,7 @@ internal fun TrailLandscape(
             holder.addChild(sphere)
             holder.enabled = false
             root.addChild(scene.pin(holder, p))
-            scene.storyDots += StoryDot(holder, at, fromChapter)
+            scene.storyDots += StoryDot(scene.slotOf.getValue(holder), at, fromChapter)
         }
         // A timeline has up to 200 dots: made a few a frame (all at once stalled the main thread for
         // up to 650 ms in the emulator, as the map rose).
@@ -882,7 +885,7 @@ private fun applyTransform(scene: LandscapeScene) {
     val story = scene.storyAt
     // A timeline's dots show by chapter: the party moving along within one changes nothing here.
     val storyKey = if (scene.dotsByFraction) story else story?.let { it.first to 0f }
-    if (!scene.poseGate.changed(MapPose(a, s, scene.yawDeg, scene.entering, storyKey, scene.outsideVersion, scene.markers.size, scene.storyDots.size))) return
+    if (!scene.poseGate.changed(MapPose(a, s, scene.yawDeg, scene.entering, storyKey, scene.marks.outsideVersion, scene.markers.size, scene.storyDots.size))) return
     val sy = s * a.coerceAtLeast(MIN_MARKER_SCALE)
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, sy, s))
@@ -899,18 +902,16 @@ private fun applyTransform(scene: LandscapeScene) {
     val markersOn = show > MIN_MARKER_SCALE && scene.root?.components?.get(OpacityControllerComponent::class.java)?.let { it.opacity > 0f } != false
     scene.markersOn = markersOn
     scene.markersRisen = markersOn && show >= 1f
-    scene.markers.forEach { marker ->
-        marker.enabled = markersOn && marker !in scene.outside
-        marker.components[TransformComponent::class.java]?.apply {
-            setScaleVector(Vector3(show / s, show / sy, show / s))
-            setEulerAngles(EulerAngles(-LANDSCAPE_TILT_DEG, -scene.yawDeg, 0f))
-        }
+    // Only what changed is written, and only for what is shown ([MarkerPlacement.apply]).
+    val marks = scene.marks
+    for (marker in scene.markers) {
+        val slot = scene.slotOf.getValue(marker)
+        marks.apply(slot, markersOn && !marks.isOutside(slot), show / s, show / sy, scene.yawDeg)
     }
     // Story dots: the path behind the party, and lines from their chapter on; none in the trail view.
-    scene.storyDots.forEach { dot ->
+    for (dot in scene.storyDots) {
         val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f } ?: (story.first >= dot.fromChapter))
-        dot.entity.enabled = markersOn && passed && dot.entity !in scene.outside
-        dot.entity.components[TransformComponent::class.java]?.setScaleVector(Vector3(show / s, show / sy, show / s))
+        marks.apply(dot.slot, markersOn && passed && !marks.isOutside(dot.slot), show / s, show / sy)
     }
 }
 

@@ -111,8 +111,11 @@ internal class TerrainHeights(private val grid: Int, val diameter: Float, privat
  * the landscape as built.
  */
 internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val floor: Float, val kh: Float, val base: Float) {
-    fun position(heights: TerrainHeights, x: Float, z: Float): Vector3 =
-        Vector3((x - cx) * k, base + (heights.at(x, z) - floor) * kh, (z - cz) * k)
+    fun position(heights: TerrainHeights, x: Float, z: Float): Vector3 = positionOver(x, z, heights.at(x, z))
+
+    /** [position] of model (x, z) whose terrain height is [ground] (`heights.at(x, z)`, looked up once by the caller). */
+    fun positionOver(x: Float, z: Float, ground: Float): Vector3 =
+        Vector3((x - cx) * k, base + (ground - floor) * kh, (z - cz) * k)
 
     /** Whether model (x, z) is inside the disc of [radius] (model metres) once zoomed. */
     fun inside(x: Float, z: Float, radius: Float) = hypot((x - cx) * k, (z - cz) * k) <= radius
