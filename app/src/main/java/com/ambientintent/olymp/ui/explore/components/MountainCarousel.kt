@@ -84,6 +84,7 @@ private const val DRAG_DP_PER_ITEM = 220f
 private const val PAD_HEIGHT_M = 0.02f
 // How far a flick carries: seconds of release velocity added to the drag.
 private const val FLING_SECONDS = 0.18f
+internal const val RING_RATE_TAU_S = 0.047f
 // Rotation spring (items, per second): Compose's StiffnessLow with a little overshoot.
 private const val SPRING_STIFFNESS = 200f
 private const val SPRING_DAMPING_RATIO = 0.82f
@@ -230,7 +231,8 @@ internal fun MountainCarousel(
 
     // The ring's gestures: as the map's, but its speed is smoothed as it always was and a hand that
     // rested still flicks (the spring then settles on the nearest mountain).
-    val ringGestures = remember { GestureTracker(rateWeight = 0.3f, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE) }
+    // (0.047 s weighs a 60 Hz event 0.3, the ring's old per-event weight.)
+    val ringGestures = remember { GestureTracker(rateTauS = RING_RATE_TAU_S, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE) }
     val hits: (Entity) -> Boolean = { e -> scene.items.any { it.item == e || it.puck == e } }
     val dragHits: (Entity) -> Boolean = { e -> e == scene.pad || hits(e) }
     // The side the viewer looks from, so a sideways hand spins the ring whichever side they stand at.

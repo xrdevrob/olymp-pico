@@ -233,7 +233,7 @@ class GestureTrackerTest {
 
     @Test
     fun `the ring's settings flick even after a rest, as the ring always did`() {
-        val ring = Surface(GestureTracker(rateWeight = 0.3f, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE))
+        val ring = Surface(GestureTracker(rateTauS = RING_RATE_TAU_S, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE))
         ring.press(Hit.Own)
         ring.moves(10, 5f)
         ring.release(afterMs = 200)

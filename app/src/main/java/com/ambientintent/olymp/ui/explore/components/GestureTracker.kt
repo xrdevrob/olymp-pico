@@ -40,8 +40,11 @@ internal class GestureTracker(
     /** A drag released after resting this long doesn't glide. */
     private val restNs: Long = REST_NS,
     private val staleNs: Long = STALE_NS,
-    /** Weight of the newest movement in the hand's speed (exponential smoothing). */
-    private val rateWeight: Float = 0.4f,
+    /**
+     * Time constant (seconds) of the smoothing of the hand's speed: each movement weighs by the time it
+     * covers, so a 90 Hz hand and a 60 Hz one flick the same (0.033 s weighs a 60 Hz event 0.4).
+     */
+    private val rateTauS: Float = RATE_TAU_S,
     private val minDtS: Float = 0.004f,
     private val maxDtS: Float = 0.1f,
 ) {
@@ -95,7 +98,8 @@ internal class GestureTracker(
             return 0f
         }
         val dt = ((nowNs - lastMoveNs) / 1e9f).coerceIn(minDtS, maxDtS)
-        rate = (1f - rateWeight) * rate + rateWeight * (sideways / dt)
+        val w = smoothingWeight(dt, rateTauS)
+        rate = (1f - w) * rate + w * (sideways / dt)
         lastMoveNs = nowNs
         if (turnStarted) return sideways
         heldTurn += sideways
@@ -200,5 +204,6 @@ internal class GestureTracker(
         const val PINCH_SLOP = 0.03f
         const val REST_NS = 80_000_000L
         const val STALE_NS = 1_500_000_000L
+        const val RATE_TAU_S = 0.033f
     }
 }

@@ -798,9 +798,9 @@ internal fun TrailLandscape(
             // A hand on the map catches a glide.
             if (scene.gestures.holding) scene.glide = 0f
             if (scene.glide != 0f) {
-                scene.pendingTurn += scene.glide * dt
-                scene.glide *= exp(-dt / GLIDE_DECAY_S)
-                if (abs(scene.glide) < GLIDE_STOP_DEG_S) scene.glide = 0f
+                val (carried, left) = glideStep(scene.glide, GLIDE_DECAY_S, dt)
+                scene.pendingTurn += carried
+                scene.glide = if (abs(left) < GLIDE_STOP_DEG_S) 0f else left
             }
             val handOn = scene.gestures.holding || scene.glide != 0f
             // The hand's turn and zoom, not yet handed to the view model, are already shown.
@@ -809,9 +809,9 @@ internal fun TrailLandscape(
             val target = currentRotation() + scene.pendingTurn
             // Close behind the hand while it turns the map (a light spring smooths the input), softer otherwise.
             val stiffness = if (handOn) HAND_TURN_STIFFNESS else TURN_STIFFNESS
-            val accel = -stiffness * (scene.turned - target) - 2f * sqrt(stiffness) * scene.turnVelocity
-            scene.turnVelocity += accel * dt
-            scene.turned += scene.turnVelocity * dt
+            val (turned, turnVelocity) = criticallyDamped(scene.turned, scene.turnVelocity, target, stiffness, dt)
+            scene.turned = turned
+            scene.turnVelocity = turnVelocity
             if (now - scene.lastFlushMs >= FLUSH_MS || !handOn) {
                 scene.lastFlushMs = now
                 if (scene.pendingTurn != 0f) {
@@ -1027,9 +1027,9 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
     val goal = target.coerceIn(1f, MAX_ZOOM)
     // Close behind the hands while they pinch; a gentle spring for the reset and scripted zooms.
     val stiffness = if (pinching) PINCH_ZOOM_STIFFNESS else ZOOM_STIFFNESS
-    val accel = stiffness * (goal - scene.zoomShown) - 2f * sqrt(stiffness) * scene.zoomVelocity
-    scene.zoomVelocity += accel * dt
-    scene.zoomShown = (scene.zoomShown + scene.zoomVelocity * dt).coerceIn(1f, MAX_ZOOM)
+    val (zoomShown, zoomVelocity) = criticallyDamped(scene.zoomShown, scene.zoomVelocity, goal, stiffness, dt)
+    scene.zoomVelocity = zoomVelocity
+    scene.zoomShown = zoomShown.coerceIn(1f, MAX_ZOOM)
     if (abs(scene.zoomShown - goal) < 0.002f && abs(scene.zoomVelocity) < 0.01f) {
         scene.zoomShown = goal
         scene.zoomVelocity = 0f
