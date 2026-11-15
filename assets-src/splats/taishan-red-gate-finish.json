@@ -5,7 +5,7 @@
   "sceneNameZh": "南天门",
   "asset": "splats/taishan-red-gate-finish.spz",
   "format": "spz",
-  "bytes": 27649475,
+  "bytes": 26986112,
   "gaussians": {
     "input": 5701078,
     "final": 1869405
