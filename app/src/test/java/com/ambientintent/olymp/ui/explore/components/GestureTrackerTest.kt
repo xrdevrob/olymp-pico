@@ -253,4 +253,49 @@ class GestureTrackerTest {
         assertEquals(15f, map.turned, 1e-3f)
         assertEquals(1f, map.zoom, 0f)
     }
+
+    @Test
+    fun `a turn that ends over a pin doesn't open it, a tap a moment later does`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.moves(10, 4f)
+        assertFalse("mid-turn", map.tracker.tapAllowed(now))
+        map.release()
+        // The runtime may report the release as a tap on the pin under the hand.
+        assertFalse("at release", map.tracker.tapAllowed(now))
+        assertFalse("just after", map.tracker.tapAllowed(now + 200 * ms))
+        assertTrue("a new tap", map.tracker.tapAllowed(now + 300 * ms))
+    }
+
+    @Test
+    fun `a pinch that ends over a pin doesn't open it either`() {
+        val map = Surface()
+        map.pinchStart(Hit.Own)
+        repeat(5) { map.pinch(1.05f) }
+        map.pinchEnd()
+        assertFalse(map.tracker.tapAllowed(now + 100 * ms))
+        assertTrue(map.tracker.tapAllowed(now + 300 * ms))
+    }
+
+    @Test
+    fun `a tap that moved under the slop, or a gesture elsewhere, leaves taps alone`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.move(2f)
+        map.release()
+        assertTrue("a tap is a tap", map.tracker.tapAllowed(now))
+        map.press(Hit.Foreign)
+        map.moves(10, 5f)
+        map.release()
+        assertTrue("another surface's turn", map.tracker.tapAllowed(now))
+    }
+
+    @Test
+    fun `a cancelled turn guards taps like a release`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.moves(10, 4f)
+        map.tracker.dragCancel(now)
+        assertFalse(map.tracker.tapAllowed(now + 50 * ms))
+    }
 }

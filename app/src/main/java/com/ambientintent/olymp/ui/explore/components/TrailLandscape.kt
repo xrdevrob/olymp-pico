@@ -621,7 +621,7 @@ internal fun TrailLandscape(
                         }
                         val waypointLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
                         val pinLabel = if (milestone.splat != null) stringResource(R.string.pin_has_scene, waypointLabel) else waypointLabel
-                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { onSelectWaypoint(index) }) {
+                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
@@ -664,6 +664,8 @@ internal fun TrailLandscape(
                                 onPicture = onPicture,
                                 onShowPlace = onShowPlace,
                                 onWalk = onExitStory,
+                                // A turn or pinch that ends over the pill is not a click on it.
+                                tapAllowed = { scene.gestures.tapAllowed() },
                             )
                         }
                     }

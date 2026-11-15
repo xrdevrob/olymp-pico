@@ -29,6 +29,8 @@ internal enum class Hit {
  * - A pinch zooms nothing until it has scaled by more than [pinchSlop] (as |ln scale|), the same way.
  * - A second hand starting a pinch mid-drag takes over: the turn stops (no glide, no jump) while it
  *   zooms, and the drag picks up again from where the hand is once the pinch ends.
+ * - A tap the runtime reports while a hand turns or zooms the surface, or within [tapGuardNs] after
+ *   it let go, is not a tap: a turn that ends over a pin must not open it ([tapAllowed]).
  * - Cancel, a lost hand, or an end that never came (a start while a gesture is still open, or after
  *   [staleNs] of silence) reset everything.
  *
@@ -40,6 +42,7 @@ internal class GestureTracker(
     /** A drag released after resting this long doesn't glide. */
     private val restNs: Long = REST_NS,
     private val staleNs: Long = STALE_NS,
+    private val tapGuardNs: Long = TAP_GUARD_NS,
     /**
      * Time constant (seconds) of the smoothing of the hand's speed: each movement weighs by the time it
      * covers, so a 90 Hz hand and a 60 Hz one flick the same (0.033 s weighs a 60 Hz event 0.4).
@@ -62,6 +65,8 @@ internal class GestureTracker(
     private var rate = 0f
     private var lastMoveNs = 0L
     private var lastEventNs = 0L
+    /** When the last gesture that turned or zoomed let go (null: none yet). */
+    private var manipulationEndNs: Long? = null
 
     /** A hand holds this surface: a drag is down on it (or not yet known to be elsewhere). */
     val holding get() = dragDown && owner != Owner.NotMine
@@ -72,8 +77,15 @@ internal class GestureTracker(
     /** The gesture under way belongs to this surface and has turned or zoomed it. */
     val manipulating get() = owner == Owner.Mine && manipulated && (dragDown || pinchDown)
 
-    /** Whether a tap the runtime reports now should act: not while a hand turns or zooms this surface. */
-    fun tapAllowed() = !manipulating
+    /**
+     * Whether a tap the runtime reports at [nowNs] should act: not while a hand turns or zooms this
+     * surface, nor just after one did (the runtime may report the release as a tap on what is under it).
+     */
+    fun tapAllowed(nowNs: Long = System.nanoTime()): Boolean {
+        if (manipulating) return false
+        val end = manipulationEndNs ?: return true
+        return nowNs - end > tapGuardNs
+    }
 
     fun dragStart(hit: Hit, nowNs: Long) {
         // A drag still open means its end never came: that gesture is over.
@@ -114,6 +126,7 @@ internal class GestureTracker(
     /** The drag's hand let go. Returns the speed (dp/s) to glide on with; 0 when it should stop. */
     fun dragEnd(nowNs: Long): Float {
         if (!dragDown) return 0f
+        noteRelease(nowNs)
         dragDown = false
         val flick = owner == Owner.Mine && turnStarted && !pinchDown && nowNs - lastMoveNs <= restNs
         val speed = if (flick) rate else 0f
@@ -122,8 +135,9 @@ internal class GestureTracker(
     }
 
     /** The drag was cancelled or its hand lost: it stops where it is. */
-    fun dragCancel() {
+    fun dragCancel(nowNs: Long = System.nanoTime()) {
         if (!dragDown) return
+        noteRelease(nowNs)
         dragDown = false
         if (!pinchDown) reset()
     }
@@ -159,6 +173,7 @@ internal class GestureTracker(
     /** The pinch ended (or was cancelled): a drag still down turns on from where its hand is now. */
     fun pinchEnd(nowNs: Long) {
         if (!pinchDown) return
+        noteRelease(nowNs)
         pinchDown = false
         zoomStarted = false
         heldZoom = 1f
@@ -176,6 +191,11 @@ internal class GestureTracker(
         val open = dragDown || pinchDown
         if (!open || nowNs - lastEventNs > staleNs) reset()
         lastEventNs = nowNs
+    }
+
+    /** A hand of a gesture that turned or zoomed this surface let go: taps wait [tapGuardNs]. */
+    private fun noteRelease(nowNs: Long) {
+        if (owner == Owner.Mine && manipulated) manipulationEndNs = nowNs
     }
 
     private fun claim(hit: Hit) {
@@ -205,5 +225,6 @@ internal class GestureTracker(
         const val REST_NS = 80_000_000L
         const val STALE_NS = 1_500_000_000L
         const val RATE_TAU_S = 0.033f
+        const val TAP_GUARD_NS = 250_000_000L
     }
 }

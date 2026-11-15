@@ -100,6 +100,8 @@ internal fun TimelinePlaceMarker(
     onPicture: (Boolean) -> Unit,
     onShowPlace: (Int) -> Unit,
     onWalk: () -> Unit,
+    /** False while (or just after) a hand turns or zooms the map: the click then is not the pill's. */
+    tapAllowed: () -> Boolean = { true },
 ) {
     val told = place.chapters.filter { it <= chapter }
     if (told.isEmpty()) return
@@ -125,6 +127,7 @@ internal fun TimelinePlaceMarker(
                 .heightIn(min = PIN_HIT_DP.dp)
                 .widthIn(min = PIN_HIT_DP.dp)
                 .pressableArea(hoverGroup, interactionSource = source) {
+                    if (!tapAllowed()) return@pressableArea
                     if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
                 }
                 .semantics(mergeDescendants = true) {
