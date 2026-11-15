@@ -1,0 +1,3 @@
+# APKs and scratch GLBs stay local; the text tables and scripts are the record.
+*.apk
+*.log

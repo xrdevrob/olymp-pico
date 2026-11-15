@@ -2,6 +2,11 @@
   "name": "olymp-pico-tools",
   "private": true,
   "type": "module",
-  "scripts": { "validate": "node validate_glb.mjs ../assets-src/models" },
-  "devDependencies": { "gltf-validator": "2.0.0-dev.3.10" }
+  "scripts": {
+    "validate": "node validate_glb.mjs ../assets-src/models"
+  },
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "0.22.0"
+  }
 }

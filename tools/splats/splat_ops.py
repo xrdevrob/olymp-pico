@@ -7,12 +7,20 @@ transforms and merges simple; they are converted back with an eigen-decompositio
 
 from __future__ import annotations
 
+import gzip
+import os
+import shutil
+import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 SH_C0 = 0.28209479177387814
+# SPZ (v3) is a gzip stream; zopfli writes the same bytes ~4% smaller than spz's own zlib.
+ZOPFLI = os.environ.get("ZOPFLI") or shutil.which("zopfli")  # brew install zopfli
+ZOPFLI_ITERATIONS = 15
 
 
 @dataclass
@@ -132,7 +140,24 @@ def save_spz(s: Splats, path: Path, version: int = 3) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     if not spz.save_spz(to_spz_cloud(s), opts, str(path)):
         raise RuntimeError(f"spz.save_spz failed for {path}")
+    regzip(path)
     return path.stat().st_size
+
+
+def regzip(path: Path) -> None:
+    """Re-deflate an SPZ's gzip stream with zopfli, in place. Lossless: the stream inflates to the
+    same bytes (checked), and any gzip reader decodes it."""
+    if not ZOPFLI:
+        raise SystemExit("zopfli not found (brew install zopfli, or set ZOPFLI)")
+    raw = gzip.decompress(path.read_bytes())
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "spz"
+        src.write_bytes(raw)
+        out = subprocess.run([ZOPFLI, f"--i{ZOPFLI_ITERATIONS}", "-c", str(src)], capture_output=True,
+                             check=True).stdout
+    if gzip.decompress(out) != raw:
+        raise RuntimeError(f"zopfli changed {path}")
+    path.write_bytes(out)
 
 
 def spz_bytes(s: Splats, version: int = 3) -> int:
