@@ -298,4 +298,21 @@ class GestureTrackerTest {
         map.tracker.dragCancel(now)
         assertFalse(map.tracker.tapAllowed(now + 50 * ms))
     }
+
+    @Test
+    fun `a pinch, like a grab, catches the map while it glides`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.moves(10, 6f)
+        map.release()
+        assertTrue("it glides", map.glide > 0f)
+        assertFalse(map.tracker.touching)
+        map.pinchStart(Hit.Own)
+        assertTrue("two hands on the map", map.tracker.touching)
+        map.pinchEnd()
+        assertFalse(map.tracker.touching)
+        // A pinch on something else doesn't.
+        map.pinchStart(Hit.Foreign)
+        assertFalse(map.tracker.touching)
+    }
 }

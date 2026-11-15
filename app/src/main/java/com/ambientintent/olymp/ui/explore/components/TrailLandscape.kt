@@ -797,8 +797,8 @@ internal fun TrailLandscape(
             val dt = ((now - last) / 1000f).coerceAtMost(0.05f)
             last = now
             // A released flick glides on, slowing.
-            // A hand on the map catches a glide.
-            if (scene.gestures.holding) scene.glide = 0f
+            // A hand on the map catches a glide, whether it grabs or pinches (no zooming a spinning map).
+            if (scene.gestures.touching) scene.glide = 0f
             if (scene.glide != 0f) {
                 val (carried, left) = glideStep(scene.glide, GLIDE_DECAY_S, dt)
                 scene.pendingTurn += carried

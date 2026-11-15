@@ -71,6 +71,9 @@ internal class GestureTracker(
     /** A hand holds this surface: a drag is down on it (or not yet known to be elsewhere). */
     val holding get() = dragDown && owner != Owner.NotMine
 
+    /** A hand is on this surface, dragging or pinching (or not yet known to be elsewhere): it catches a glide. */
+    val touching get() = (dragDown || pinchDown) && owner != Owner.NotMine
+
     /** A pinch is down on this surface. */
     val pinching get() = pinchDown && owner == Owner.Mine
 
