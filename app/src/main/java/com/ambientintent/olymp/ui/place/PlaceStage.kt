@@ -64,6 +64,7 @@ import com.pico.spatial.ui.platform.containers.restoreWindowContainer
 import com.pico.spatial.tracking.hmd.HMDPose
 import com.pico.spatial.tracking.hmd.HMDTrackingProvider
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -194,10 +195,21 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
         modifier = Modifier.fillMaxSize(),
         initial = { content, attachments ->
             val loadStart = SystemClock.uptimeMillis()
+            // The surround (dome or panorama) loads while the splat does, not after it: the model goes to
+            // the SDK's own async loader, the splat is read on an IO thread.
+            val surroundAsset = if (args.panorama) args.asset else args.dome
+            val surroundLoad = surroundAsset?.let { dome ->
+                scope.async {
+                    runCatching { Entity.loadSuspend(uriString = "asset://$dome") }
+                        .onFailure { Log.w(TAG, "surround failed to load: $dome", it) }
+                        .getOrNull()
+                }
+            }
             // A panorama scene is the surround alone: a high-resolution sphere around the viewer.
             val resource = if (args.panorama) null else runCatching {
                 withContext(Dispatchers.IO) { GaussianSplattingResource.load(args.asset, LoadType.FROM_ASSETS) }
             }.getOrElse {
+                surroundLoad?.let { load -> scope.launch { runCatching { load.await() }.getOrNull()?.destroy(true) } }
                 leave()
                 return@SpatialView
             }
@@ -212,10 +224,8 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
             content.addEntity(head)
             scene.look = look
             scene.eye = args.cameraPosition.let { Vector3(it[0], it[1], it[2]) }
-            (if (args.panorama) args.asset else args.dome)?.let { dome ->
-                runCatching { Entity.loadSuspend(uriString = "asset://$dome") }
-                    .onFailure { Log.w(TAG, "surround failed to load: $dome", it) }
-                    .getOrNull()?.let { surroundEntity ->
+            surroundLoad?.let { load ->
+                load.await()?.let { surroundEntity ->
                     surroundEntity.components.set(OpacityControllerComponent(0f))
                     // Domes and panoramas show the photo's colours, as the splat does (dome.py).
                     drawUnlit(surroundEntity)
