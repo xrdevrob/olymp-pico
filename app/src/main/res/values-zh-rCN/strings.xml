@@ -32,6 +32,10 @@
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">地形</string>
     <string name="style_aerial">卫星</string>
+    <string name="map_action_zoom_in">放大</string>
+    <string name="map_action_zoom_out">缩小</string>
+    <string name="map_action_turn_left">向左转动地图</string>
+    <string name="map_action_turn_right">向右转动地图</string>
     <string name="compass_accessibility">指南针。拖动以旋转地图，点按以朝向正北。</string>
     <string name="profile_accessibility">海拔剖面。点按或拖动以沿路线移动。</string>
 

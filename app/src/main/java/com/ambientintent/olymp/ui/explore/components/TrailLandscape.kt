@@ -26,7 +26,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -152,6 +154,9 @@ private const val HIT_CELLS = 14
 private const val PIN_CLEAR_M = 0.03f
 private const val HIT_MIN_TOP_M = 0.008f
 private const val HIT_SETTLE_NS = 150_000_000L
+// The map's accessibility actions: a zoom step, and a turn (clockwise seen from above for "right").
+private const val ACTION_ZOOM_STEP = 1.5f
+private const val ACTION_TURN_DEG = 45f
 // Levels between the map's root and anything that can be hit in it (a pin's panel is a direct child).
 private const val MAP_ENTITY_DEPTH = 6
 
@@ -438,6 +443,22 @@ internal fun TrailLandscape(
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
+    // Zooming takes two hands (and turning one): the same as actions, for one hand, one controller or
+    // an accessibility service.
+    val zoomInLabel = stringResource(R.string.map_action_zoom_in)
+    val zoomOutLabel = stringResource(R.string.map_action_zoom_out)
+    val turnLeftLabel = stringResource(R.string.map_action_turn_left)
+    val turnRightLabel = stringResource(R.string.map_action_turn_right)
+    val zoomBy by rememberUpdatedState(onZoomBy)
+    val rotateBy by rememberUpdatedState(onRotateMap)
+    val mapActions = remember(zoomInLabel, zoomOutLabel, turnLeftLabel, turnRightLabel) {
+        listOf(
+            CustomAccessibilityAction(zoomInLabel) { zoomBy(ACTION_ZOOM_STEP); true },
+            CustomAccessibilityAction(zoomOutLabel) { zoomBy(1f / ACTION_ZOOM_STEP); true },
+            CustomAccessibilityAction(turnLeftLabel) { rotateBy(-ACTION_TURN_DEG); true },
+            CustomAccessibilityAction(turnRightLabel) { rotateBy(ACTION_TURN_DEG); true },
+        )
+    }
     val context = LocalContext.current
     val scene = remember(hike.id) { LandscapeScene().also { it.perf = PerfMeter("map-${hike.id}") } }
     androidx.compose.runtime.SideEffect { PerfMarks.recomposed("map") }
@@ -467,7 +488,10 @@ internal fun TrailLandscape(
     Box(
         modifier
             .fillMaxSize()
-            .semantics { contentDescription = description }
+            .semantics {
+                contentDescription = description
+                customActions = mapActions
+            }
             .controllerHapticFeedback(interactionSource = grab.source)
             // Drag sideways on the map to turn it (the compass follows the same rotation), pinch to
             // zoom, tap it to close an open popover. 3D content only receives input through spatial
