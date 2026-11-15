@@ -38,8 +38,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
 import com.pico.spatial.ui.foundation.hover.SpatialHoverEffectGroup
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -130,10 +128,7 @@ internal fun TimelinePlaceMarker(
                     if (!tapAllowed()) return@pressableArea
                     if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
                 }
-                .semantics(mergeDescendants = true) {
-                    contentDescription = label
-                    role = Role.Button
-                },
+                .semantics(mergeDescendants = true) { contentDescription = label },
             // The pill sits on its stem; the rest of the target is above it.
             contentAlignment = Alignment.BottomCenter,
         ) {
