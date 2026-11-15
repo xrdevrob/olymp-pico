@@ -35,6 +35,10 @@
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">Terrain</string>
     <string name="style_aerial">Satellite</string>
+    <string name="map_action_zoom_in">Zoom in</string>
+    <string name="map_action_zoom_out">Zoom out</string>
+    <string name="map_action_turn_left">Turn the map left</string>
+    <string name="map_action_turn_right">Turn the map right</string>
     <string name="compass_accessibility">Compass. Drag to turn the map; tap to face north.</string>
     <string name="profile_accessibility">Elevation profile. Tap or drag to move along the trail.</string>
 

@@ -26,7 +26,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,6 +63,7 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.min
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import com.pico.spatial.ui.foundation.haptic.controllerHapticFeedback
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialScaleGesture
 import kotlinx.coroutines.Dispatchers
@@ -144,6 +147,16 @@ private const val GLIDE_STOP_DEG_S = 3f
 private const val FLUSH_MS = 120L
 private const val ZOOM_EASE = 0.12f
 private const val ZOOMED_HIT_HEIGHT_M = 0.33f
+// The map's hit volume follows the terrain shown (see hitColumns): this many columns across the disc,
+// cut down to the ground within PIN_CLEAR_M of a shown pin (a badge is 56 dp across), and rebuilt once
+// the view has held still this long after a zoom.
+private const val HIT_CELLS = 14
+private const val PIN_CLEAR_M = 0.03f
+private const val HIT_MIN_TOP_M = 0.008f
+private const val HIT_SETTLE_NS = 150_000_000L
+// The map's accessibility actions: a zoom step, and a turn (clockwise seen from above for "right").
+private const val ACTION_ZOOM_STEP = 1.5f
+private const val ACTION_TURN_DEG = 45f
 // Levels between the map's root and anything that can be hit in it (a pin's panel is a direct child).
 private const val MAP_ENTITY_DEPTH = 6
 
@@ -186,6 +199,11 @@ private class LandscapeScene {
     var turned = 0f
     var turnVelocity = 0f
     var hitBox: Entity? = null
+    /** The view and shown pins the hit volume was last shaped for, and the view waiting to settle. */
+    var hitView: ZoomView? = null
+    var hitOutside = -1
+    var hitPending: ZoomView? = null
+    var hitPendingNs = 0L
     val markers = mutableListOf<Entity>()
     val storyDots = mutableListOf<StoryDot>()
     /** Story mode: chapter told and the party's place on the story route; null in the trail view. */
@@ -269,6 +287,41 @@ private class LandscapeScene {
             e = e?.getParent()
         }
         return false
+    }
+
+    /** The pins shown on the terrain (not the hiker, nor a pin outside the zoomed disc), where they meet it. */
+    fun pinSpots(): List<PinSpot> = markers.mapNotNull { e ->
+        if (e === hiker || e in outside) return@mapNotNull null
+        e.components[TransformComponent::class.java]?.position?.let { PinSpot(it.x, it.z, it.y) }
+    }
+
+    /**
+     * Shapes the hit box to the terrain shown and its pins ([hitColumns]) once the view has held still
+     * for [HIT_SETTLE_NS] after a change (at once the first time). A pinch moves on with the old shape:
+     * the gesture is already the map's.
+     */
+    fun shapeHits(nowNs: Long) {
+        val box = hitBox ?: return
+        if (heights == null) return
+        val v = view
+        if (v == hitView && outsideVersion == hitOutside) return
+        if (v != hitPending) {
+            hitPending = v
+            hitPendingNs = nowNs
+            if (hitView != null) return
+        }
+        if (hitView != null && nowNs - hitPendingNs < HIT_SETTLE_NS) return
+        val columns = hitColumns(size.x / 2f, HIT_CELLS, ::groundAt, pinSpots(), PIN_CLEAR_M, HIT_MIN_TOP_M)
+        val shapes = runCatching {
+            columns.map { c ->
+                ShapeResource.createBox(Vector3(c.size, c.top, c.size)).offsetByTranslation(Vector3(c.x, c.top / 2f, c.z))
+            }
+        }.getOrNull() ?: return
+        if (shapes.isEmpty()) return
+        box.components.set(CollisionComponent(shapes, PhysicsMaterialResource()))
+        box.components[TransformComponent::class.java]?.setPosition(Vector3.ZERO)
+        hitView = v
+        hitOutside = outsideVersion
     }
 
     /** What a gesture's event was aimed at, for [gestures]: the map ([isMapEntity]), something else, or nothing reported. */
@@ -396,6 +449,22 @@ internal fun TrailLandscape(
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
+    // Zooming takes two hands (and turning one): the same as actions, for one hand, one controller or
+    // an accessibility service.
+    val zoomInLabel = stringResource(R.string.map_action_zoom_in)
+    val zoomOutLabel = stringResource(R.string.map_action_zoom_out)
+    val turnLeftLabel = stringResource(R.string.map_action_turn_left)
+    val turnRightLabel = stringResource(R.string.map_action_turn_right)
+    val zoomBy by rememberUpdatedState(onZoomBy)
+    val rotateBy by rememberUpdatedState(onRotateMap)
+    val mapActions = remember(zoomInLabel, zoomOutLabel, turnLeftLabel, turnRightLabel) {
+        listOf(
+            CustomAccessibilityAction(zoomInLabel) { zoomBy(ACTION_ZOOM_STEP); true },
+            CustomAccessibilityAction(zoomOutLabel) { zoomBy(1f / ACTION_ZOOM_STEP); true },
+            CustomAccessibilityAction(turnLeftLabel) { rotateBy(-ACTION_TURN_DEG); true },
+            CustomAccessibilityAction(turnRightLabel) { rotateBy(ACTION_TURN_DEG); true },
+        )
+    }
     val context = LocalContext.current
     val scene = remember(hike.id) { LandscapeScene().also { it.perf = PerfMeter("map-${hike.id}") } }
     androidx.compose.runtime.SideEffect { PerfMarks.recomposed("map") }
@@ -420,10 +489,16 @@ internal fun TrailLandscape(
     val timeline = hike.story?.takeIf { it.timeline }
     val places = remember(hike.id) { timeline?.let { StoryPlaybackUseCase().places(it) }.orEmpty() }
 
+    // A controller pulse when a grab or pinch takes hold of the map (see GrabEdge).
+    val grab = rememberGrabFeedback()
     Box(
         modifier
             .fillMaxSize()
-            .semantics { contentDescription = description }
+            .semantics {
+                contentDescription = description
+                customActions = mapActions
+            }
+            .controllerHapticFeedback(interactionSource = grab.source)
             // Drag sideways on the map to turn it (the compass follows the same rotation), pinch to
             // zoom, tap it to close an open popover. 3D content only receives input through spatial
             // gestures aimed at an interactable entity with a collision shape: the map's hit box, or a
@@ -441,14 +516,19 @@ internal fun TrailLandscape(
                     onDragEnd = {
                         // A flick carries on as a glide; a drag that came to rest doesn't.
                         val rate = -scene.gestures.dragEnd(System.nanoTime()) * MAP_DRAG_DEG_PER_DP
+                        grab.update(scene.gestures.manipulating)
                         scene.glide = if (abs(rate) < GLIDE_MIN_DEG_S) 0f else rate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
                     },
-                    onDragCancel = { scene.gestures.dragCancel() },
+                    onDragCancel = {
+                        scene.gestures.dragCancel()
+                        grab.update(scene.gestures.manipulating)
+                    },
                 ) { drag ->
                     // The map follows the hand.
                     val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide).toDp().value
                     val turn = scene.gestures.dragMove(sideways, scene.hitOf(drag.targetEntity), System.nanoTime())
                     scene.pendingTurn -= turn * MAP_DRAG_DEG_PER_DP
+                    grab.update(scene.gestures.manipulating)
                 }
             }
             .pointerInput(hike.id, handsOn) {
@@ -463,8 +543,14 @@ internal fun TrailLandscape(
                     context,
                     targetedToEntity = null,
                     onScaleStart = { pinch -> scene.gestures.pinchStart(scene.hitOf(pinch.targetEntity), System.nanoTime()) },
-                    onScaleEnd = { scene.gestures.pinchEnd(System.nanoTime()) },
-                    onScaleCancel = { scene.gestures.pinchEnd(System.nanoTime()) },
+                    onScaleEnd = {
+                        scene.gestures.pinchEnd(System.nanoTime())
+                        grab.update(scene.gestures.manipulating)
+                    },
+                    onScaleCancel = {
+                        scene.gestures.pinchEnd(System.nanoTime())
+                        grab.update(scene.gestures.manipulating)
+                    },
                 ) { pinch ->
                     val now = System.nanoTime()
                     val factor = scene.gestures.pinch(pinch.scaleValue, scene.hitOf(pinch.targetEntity), now)
@@ -472,6 +558,7 @@ internal fun TrailLandscape(
                         scene.pendingZoom *= factor
                         scene.lastPinchNs = now
                     }
+                    grab.update(scene.gestures.manipulating)
                 }
             },
     ) {
@@ -497,7 +584,8 @@ internal fun TrailLandscape(
                 // Hit box over the terrain, so drags and taps on the map reach the gestures above.
                 val hitBox = Entity().apply {
                     components.set(InteractableComponent())
-                    // Tall enough for the zoomed terrain too (its relief is capped, see TerrainZoom.kt).
+                    // Until the heights are loaded: tall enough for the zoomed terrain too (its relief is
+                    // capped, see TerrainZoom.kt). Then shaped to the terrain and its pins (shapeHits).
                     val box = Vector3(size.x, maxOf(size.y, ZOOMED_HIT_HEIGHT_M), size.z)
                     components.set(CollisionComponent(listOf(ShapeResource.createBox(box)), PhysicsMaterialResource()))
                     components[TransformComponent::class.java]?.setPosition(Vector3(0f, box.y / 2f, 0f))
@@ -579,7 +667,7 @@ internal fun TrailLandscape(
                         }
                         val waypointLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
                         val pinLabel = if (milestone.splat != null) stringResource(R.string.pin_has_scene, waypointLabel) else waypointLabel
-                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { onSelectWaypoint(index) }) {
+                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
@@ -622,6 +710,8 @@ internal fun TrailLandscape(
                                 onPicture = onPicture,
                                 onShowPlace = onShowPlace,
                                 onWalk = onExitStory,
+                                // A turn or pinch that ends over the pill is not a click on it.
+                                tapAllowed = { scene.gestures.tapAllowed() },
                             )
                         }
                     }
@@ -753,12 +843,12 @@ internal fun TrailLandscape(
             val dt = ((now - last) / 1000f).coerceAtMost(0.05f)
             last = now
             // A released flick glides on, slowing.
-            // A hand on the map catches a glide.
-            if (scene.gestures.holding) scene.glide = 0f
+            // A hand on the map catches a glide, whether it grabs or pinches (no zooming a spinning map).
+            if (scene.gestures.touching) scene.glide = 0f
             if (scene.glide != 0f) {
-                scene.pendingTurn += scene.glide * dt
-                scene.glide *= exp(-dt / GLIDE_DECAY_S)
-                if (abs(scene.glide) < GLIDE_STOP_DEG_S) scene.glide = 0f
+                val (carried, left) = glideStep(scene.glide, GLIDE_DECAY_S, dt)
+                scene.pendingTurn += carried
+                scene.glide = if (abs(left) < GLIDE_STOP_DEG_S) 0f else left
             }
             val handOn = scene.gestures.holding || scene.glide != 0f
             // The hand's turn and zoom, not yet handed to the view model, are already shown.
@@ -767,9 +857,9 @@ internal fun TrailLandscape(
             val target = currentRotation() + scene.pendingTurn
             // Close behind the hand while it turns the map (a light spring smooths the input), softer otherwise.
             val stiffness = if (handOn) HAND_TURN_STIFFNESS else TURN_STIFFNESS
-            val accel = -stiffness * (scene.turned - target) - 2f * sqrt(stiffness) * scene.turnVelocity
-            scene.turnVelocity += accel * dt
-            scene.turned += scene.turnVelocity * dt
+            val (turned, turnVelocity) = criticallyDamped(scene.turned, scene.turnVelocity, target, stiffness, dt)
+            scene.turned = turned
+            scene.turnVelocity = turnVelocity
             if (now - scene.lastFlushMs >= FLUSH_MS || !handOn) {
                 scene.lastFlushMs = now
                 if (scene.pendingTurn != 0f) {
@@ -797,6 +887,7 @@ internal fun TrailLandscape(
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             val raised = scene.entering && scene.appear > FLAT
             scene.hitBox?.enabled = raised
+            scene.shapeHits(System.nanoTime())
             if (raised != handsOn) handsOn = raised
             applyTransform(scene)
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
@@ -982,9 +1073,9 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
     val goal = target.coerceIn(1f, MAX_ZOOM)
     // Close behind the hands while they pinch; a gentle spring for the reset and scripted zooms.
     val stiffness = if (pinching) PINCH_ZOOM_STIFFNESS else ZOOM_STIFFNESS
-    val accel = stiffness * (goal - scene.zoomShown) - 2f * sqrt(stiffness) * scene.zoomVelocity
-    scene.zoomVelocity += accel * dt
-    scene.zoomShown = (scene.zoomShown + scene.zoomVelocity * dt).coerceIn(1f, MAX_ZOOM)
+    val (zoomShown, zoomVelocity) = criticallyDamped(scene.zoomShown, scene.zoomVelocity, goal, stiffness, dt)
+    scene.zoomVelocity = zoomVelocity
+    scene.zoomShown = zoomShown.coerceIn(1f, MAX_ZOOM)
     if (abs(scene.zoomShown - goal) < 0.002f && abs(scene.zoomVelocity) < 0.01f) {
         scene.zoomShown = goal
         scene.zoomVelocity = 0f

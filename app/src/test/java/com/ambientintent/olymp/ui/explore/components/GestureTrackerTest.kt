@@ -233,7 +233,7 @@ class GestureTrackerTest {
 
     @Test
     fun `the ring's settings flick even after a rest, as the ring always did`() {
-        val ring = Surface(GestureTracker(rateWeight = 0.3f, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE))
+        val ring = Surface(GestureTracker(rateTauS = RING_RATE_TAU_S, minDtS = 0.001f, maxDtS = Float.MAX_VALUE, restNs = Long.MAX_VALUE))
         ring.press(Hit.Own)
         ring.moves(10, 5f)
         ring.release(afterMs = 200)
@@ -252,5 +252,101 @@ class GestureTrackerTest {
         map.pinch(Float.POSITIVE_INFINITY)
         assertEquals(15f, map.turned, 1e-3f)
         assertEquals(1f, map.zoom, 0f)
+    }
+
+    @Test
+    fun `a turn that ends over a pin doesn't open it, a tap a moment later does`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.moves(10, 4f)
+        assertFalse("mid-turn", map.tracker.tapAllowed(now))
+        map.release()
+        // The runtime may report the release as a tap on the pin under the hand.
+        assertFalse("at release", map.tracker.tapAllowed(now))
+        assertFalse("just after", map.tracker.tapAllowed(now + 200 * ms))
+        assertTrue("a new tap", map.tracker.tapAllowed(now + 300 * ms))
+    }
+
+    @Test
+    fun `a pinch that ends over a pin doesn't open it either`() {
+        val map = Surface()
+        map.pinchStart(Hit.Own)
+        repeat(5) { map.pinch(1.05f) }
+        map.pinchEnd()
+        assertFalse(map.tracker.tapAllowed(now + 100 * ms))
+        assertTrue(map.tracker.tapAllowed(now + 300 * ms))
+    }
+
+    @Test
+    fun `a tap that moved under the slop, or a gesture elsewhere, leaves taps alone`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.move(2f)
+        map.release()
+        assertTrue("a tap is a tap", map.tracker.tapAllowed(now))
+        map.press(Hit.Foreign)
+        map.moves(10, 5f)
+        map.release()
+        assertTrue("another surface's turn", map.tracker.tapAllowed(now))
+    }
+
+    @Test
+    fun `a cancelled turn guards taps like a release`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.moves(10, 4f)
+        map.tracker.dragCancel(now)
+        assertFalse(map.tracker.tapAllowed(now + 50 * ms))
+    }
+
+    @Test
+    fun `a pinch, like a grab, catches the map while it glides`() {
+        val map = Surface()
+        map.press(Hit.Own)
+        map.moves(10, 6f)
+        map.release()
+        assertTrue("it glides", map.glide > 0f)
+        assertFalse(map.tracker.touching)
+        map.pinchStart(Hit.Own)
+        assertTrue("two hands on the map", map.tracker.touching)
+        map.pinchEnd()
+        assertFalse(map.tracker.touching)
+        // A pinch on something else doesn't.
+        map.pinchStart(Hit.Foreign)
+        assertFalse(map.tracker.touching)
+    }
+
+    @Test
+    fun `the controller pulses once when a turn takes hold, not for a tap or another surface`() {
+        val map = Surface()
+        val edge = GrabEdge()
+        val edges = mutableListOf<GrabEdge.Edge>()
+        fun watch() { edge.update(map.tracker.manipulating)?.let { edges += it } }
+        // A tap: under the slop, no pulse.
+        map.press(Hit.Own); watch()
+        map.move(2f); watch()
+        map.release(); watch()
+        assertTrue(edges.isEmpty())
+        // A turn: one pulse as it passes the slop, one release when it lets go, however many events.
+        map.press(Hit.Own); watch()
+        repeat(20) { map.move(3f); watch() }
+        map.release(); watch()
+        assertEquals(listOf(GrabEdge.Edge.Took, GrabEdge.Edge.LetGo), edges)
+        // A pinch joining the turn and leaving keeps one hold: no second pulse.
+        edges.clear()
+        map.press(Hit.Own); watch()
+        repeat(5) { map.move(3f); watch() }
+        map.pinchStart(Hit.Own); watch()
+        repeat(5) { map.pinch(1.05f); watch() }
+        map.pinchEnd(); watch()
+        repeat(5) { map.move(3f); watch() }
+        map.release(); watch()
+        assertEquals(listOf(GrabEdge.Edge.Took, GrabEdge.Edge.LetGo), edges)
+        // A gesture on something else.
+        edges.clear()
+        map.press(Hit.Foreign); watch()
+        repeat(10) { map.move(5f); watch() }
+        map.release(); watch()
+        assertTrue(edges.isEmpty())
     }
 }
