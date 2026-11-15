@@ -28,7 +28,8 @@ private const val DEG_PER_DP = 0.75f
  */
 @Composable
 internal fun Compass(
-    rotationDeg: Float,
+    /** Read as the needle is drawn, so a turn redraws it without recomposing anything. */
+    rotationDeg: () -> Float,
     onRotate: (Float) -> Unit,
     onResetNorth: () -> Unit,
     modifier: Modifier = Modifier,
@@ -49,7 +50,7 @@ internal fun Compass(
         Canvas(Modifier.size(26.dp)) {
             val r = size.minDimension / 2
             drawCircle(color = ink, radius = r - 1.dp.toPx(), style = Stroke(width = 1.5.dp.toPx()), alpha = 0.6f)
-            rotate(rotationDeg) {
+            rotate(rotationDeg()) {
                 val c = center
                 val w = r * 0.3f
                 val tip = r * 0.78f

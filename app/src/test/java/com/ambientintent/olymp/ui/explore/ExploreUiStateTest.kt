@@ -25,8 +25,18 @@ class ExploreUiStateTest {
     }
 
     @Test
-    fun `a state without a story is composed as it is`() {
-        val state = ExploreUiState(mapRotationDeg = 12f)
+    fun `a state without a story, unturned and unzoomed, is composed as it is`() {
+        val state = ExploreUiState(mode = ExploreMode.Carousel)
         assertSame(state, state.forComposition())
+    }
+
+    @Test
+    fun `turning and zooming the map compose to the same state`() {
+        val a = ExploreUiState(mapRotationDeg = 12f, mapZoom = 1.4f)
+        val b = a.copy(mapRotationDeg = 47f, mapZoom = 2.2f)
+        assertEquals(a.forComposition(), b.forComposition())
+        assertEquals(ExploreUiState(), a.forComposition())
+        val told = a.copy(story = StoryUiState(chapter = 1, fraction = 0.5f, position = ModelPoint(0f, 0f, 0f)))
+        assertEquals(StoryUiState(chapter = 1, fraction = 0f, position = null), told.forComposition().story)
     }
 }

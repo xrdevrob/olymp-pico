@@ -127,12 +127,19 @@ data class StoryUiState(
  * The state the screen is composed from: all of it but the story party's place along its route,
  * which moves every frame while a chapter's travel runs (60 updates a second) and is read only by
  * the 3D map, on its own frames. Without it, a chapter's travel would recompose the whole screen
- * every frame for nothing.
+ * every frame for nothing. The map's rotation and zoom are left out too: a hand turning or pinching
+ * the map hands them on every 120 ms, the map reads them on its frames, and the compass needle reads
+ * the rotation as it draws.
  */
 fun ExploreUiState.forComposition(): ExploreUiState {
-    val told = story ?: return this
-    if (told.fraction == 0f && told.position == null) return this
-    return copy(story = told.copy(fraction = 0f, position = null))
+    val told = story
+    val still = told == null || (told.fraction == 0f && told.position == null)
+    if (still && mapRotationDeg == 0f && mapZoom == 1f) return this
+    return copy(
+        story = if (still) told else told?.copy(fraction = 0f, position = null),
+        mapRotationDeg = 0f,
+        mapZoom = 1f,
+    )
 }
 
 /** The summit moment: the hiker has reached the finish milestone ([finish] is its index). */

@@ -38,7 +38,8 @@ internal fun ControlStrip(
     compact: Boolean,
     onBack: () -> Unit,
     onProgress: (Float) -> Unit,
-    mapRotationDeg: Float,
+    /** Read as the compass draws. */
+    mapRotationDeg: () -> Float,
     onRotateMap: (Float) -> Unit,
     onResetNorth: () -> Unit,
     modifier: Modifier = Modifier,

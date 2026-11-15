@@ -113,6 +113,9 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     // full state on their own frames through `live`.
     val composed = remember(vm) { vm.state.map { it.forComposition() }.distinctUntilChanged() }
     val state by composed.collectAsStateWithLifecycle(vm.state.value.forComposition())
+    // Read only where the compass needle is drawn (a turn redraws it, nothing is recomposed).
+    val mapRotation = remember(vm) { vm.state.map { it.mapRotationDeg }.distinctUntilChanged() }
+        .collectAsStateWithLifecycle(vm.state.value.mapRotationDeg)
     LaunchedEffect(Unit) {
         com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("explore screen composed")
         com.ambientintent.olymp.ui.explore.components.PerfMarks.watchMainThread()
@@ -130,6 +133,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
         onEvent = vm::onEvent,
         modifier = modifier,
         live = { vm.state.value },
+        mapRotationDeg = { mapRotation.value },
         onOpenSettings = { settingsVm.onEvent(SettingsEvent.OpenSettings) },
         overlay = { openCredits -> SettingsLayer(settings, settingsVm::onEvent, onOpenCredits = openCredits) },
     )
@@ -141,6 +145,8 @@ internal fun ExploreContent(
     onEvent: (ExploreEvent) -> Unit,
     modifier: Modifier = Modifier,
     live: () -> ExploreUiState = { state },
+    /** The map's rotation for the compass, read as it draws (it is not in [state], see forComposition). */
+    mapRotationDeg: () -> Float = { live().mapRotationDeg },
     onOpenSettings: () -> Unit = {},
     /** Settings and the tour, over the volume; given a way to open the credits. */
     overlay: @Composable (openCredits: () -> Unit) -> Unit = {},
@@ -233,7 +239,7 @@ internal fun ExploreContent(
                                 ExploreMode.Carousel -> CarouselBarContent(shown, compact, onEvent, onOpenSettings)
                                 // One feature at a time, picked in the side tab bar.
                                 is ExploreMode.Hike -> when (shown.shownTab) {
-                                    HikeTab.Trail -> HikeStrip(shown, mode, compact, onEvent)
+                                    HikeTab.Trail -> HikeStrip(shown, mode, compact, onEvent, mapRotationDeg)
                                     HikeTab.Weather -> WeatherStripHost(shown, mode, compact, onEvent)
                                     HikeTab.History -> StoryStrip(shown, mode, compact, onEvent)
                                 }
@@ -273,7 +279,7 @@ private fun CarouselBarContent(state: ExploreUiState, compact: Boolean, onEvent:
 }
 
 @Composable
-private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit) {
+private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Boolean, onEvent: (ExploreEvent) -> Unit, mapRotationDeg: () -> Float) {
     val mountain = state.mountains.firstOrNull { it.id == mode.mountainId } ?: return
     val hike = mountain.hike ?: return
     val progress = state.progress ?: return
@@ -285,7 +291,7 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         compact = compact,
         onBack = { onEvent(ExploreEvent.BackToCarousel) },
         onProgress = { onEvent(ExploreEvent.SetProgress(it)) },
-        mapRotationDeg = state.mapRotationDeg,
+        mapRotationDeg = mapRotationDeg,
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
         onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
     )
