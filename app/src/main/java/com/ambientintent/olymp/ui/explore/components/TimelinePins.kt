@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +38,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import com.pico.spatial.ui.foundation.hover.SpatialHoverEffectGroup
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -71,7 +75,10 @@ private const val CARD_FADE_MS = 150
 private const val THUMB_WIDTH_DP = 132
 private const val THUMB_HEIGHT_DP = 88
 private const val PIN_STEM_DP = 56f
-private const val PIN_TIER_DP = 44f
+// A pill is drawn about 32 dp tall; its target is the 56 dp hotspot, over it. A place stacked a
+// tier up stands a whole target higher, so neighbouring targets meet without overlapping.
+internal const val PIN_HIT_DP = 56f
+internal const val PIN_TIER_DP = PIN_HIT_DP
 private const val MAX_PIN_YEARS = 3
 
 /**
@@ -108,50 +115,72 @@ internal fun TimelinePlaceMarker(
     val hasScene = told.any { story.chapters[it].place != null }
     val placeLabel = stringResource(R.string.timeline_place, years, latest.title.text())
     val label = if (hasScene) stringResource(R.string.pin_has_scene, placeLabel) else placeLabel
-    val stem = PIN_STEM_DP + tier * PIN_TIER_DP
+    val stem = timelinePinStemDp(tier)
+    val hoverGroup = remember { SpatialHoverEffectGroup.obtain() }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(contentAlignment = Alignment.Center) {
-            // The current place's pill is peach; others are the dark map pill.
-            val pill = if (here) OlympColors.waypointPeach else PicoTheme.colorScheme.fillPrimary
-            val ink = if (here) OlympColors.waypointInk else PicoTheme.colorScheme.labelPrimaryLight
-            Canvas(Modifier.matchParentSize()) { drawRoundRect(color = pill, cornerRadius = CornerRadius(size.height / 2)) }
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(50))
-                    // The click reports hover on [source] too: the peek reads it, the effect stays the system's.
-                    .pressable(interactionSource = source, pressFeedback = false) {
-                        if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
-                    }
-                    .semantics { contentDescription = label }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (hasScene) Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
-                Text(years, style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
-                // Looking at a place names what happened there, without opening anything.
-                if (hovered && (!here || closed)) {
-                    Text(latest.title.text(), style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
+        // The target: the 56 dp hotspot over the pill, invisible; hovering it lights up the pill.
+        // The click reports hover on [source] too: the peek reads it.
+        Box(
+            Modifier
+                .heightIn(min = PIN_HIT_DP.dp)
+                .widthIn(min = PIN_HIT_DP.dp)
+                .pressableArea(hoverGroup, interactionSource = source) {
+                    if (here) closed = !closed else onGoTo(StoryPlaybackUseCase().nextAt(place, chapter))
                 }
-            }
-            if (here && !closed && cardShown) {
-                EventCard(
-                    event = latest,
-                    pictureOpen = pictureOpen,
-                    onClose = {
-                        closed = true
-                        onPicture(false)
-                    },
-                    onPicture = onPicture,
-                    onShowPlace = onShowPlace,
-                    onWalk = onWalk,
-                )
+                .semantics(mergeDescendants = true) {
+                    contentDescription = label
+                    role = Role.Button
+                },
+            // The pill sits on its stem; the rest of the target is above it.
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                // The current place's pill is peach; others are the dark map pill.
+                val pill = if (here) OlympColors.waypointPeach else PicoTheme.colorScheme.fillPrimary
+                val ink = if (here) OlympColors.waypointInk else PicoTheme.colorScheme.labelPrimaryLight
+                Canvas(Modifier.matchParentSize()) { drawRoundRect(color = pill, cornerRadius = CornerRadius(size.height / 2)) }
+                Row(
+                    Modifier
+                        .clip(RoundedCornerShape(50))
+                        .hoverShape(hoverGroup)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (hasScene) Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
+                    Text(years, style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
+                    // Looking at a place names what happened there, without opening anything.
+                    if (hovered && (!here || closed)) {
+                        Text(latest.title.text(), style = PicoTheme.typography.labelLarge, color = ink, maxLines = 1)
+                    }
+                }
+                if (here && !closed && cardShown) {
+                    EventCard(
+                        event = latest,
+                        pictureOpen = pictureOpen,
+                        onClose = {
+                            closed = true
+                            onPicture(false)
+                        },
+                        onPicture = onPicture,
+                        onShowPlace = onShowPlace,
+                        onWalk = onWalk,
+                    )
+                }
             }
         }
         Canvas(Modifier.size(width = 2.dp, height = stem.dp)) { drawRect(color = OlympColors.trailOutline, alpha = 0.85f) }
-        Spacer(Modifier.size(32.dp + stem.dp))
+        // As tall as the target and stem above, so the stem's foot is the panel's centre (on the terrain).
+        Spacer(Modifier.size(PIN_HIT_DP.dp + stem.dp))
     }
 }
+
+/** Stem under a timeline place's target, by its [tier] (places near each other stack up a tier each). */
+internal fun timelinePinStemDp(tier: Int) = PIN_STEM_DP + tier * PIN_TIER_DP
+
+/** The dp above the terrain point a timeline place's target spans, by its [tier]. */
+internal fun timelinePinHitBand(tier: Int): ClosedFloatingPointRange<Float> =
+    timelinePinStemDp(tier)..timelinePinStemDp(tier) + PIN_HIT_DP
 
 /** A year as a pin shows it: years before the common era as "219 BCE" (negative in the catalogue). */
 @Composable
