@@ -349,4 +349,65 @@ class GestureTrackerTest {
         map.release(); watch()
         assertTrue(edges.isEmpty())
     }
+
+    @Test
+    fun `a turn begun over a pin's panel turns the map, even with no target reported`() {
+        val t = GestureTracker()
+        t.dragStart(Hit.Own, now, MapSource.Pin)
+        var turned = 0f
+        repeat(20) { now += 10 * ms; turned += t.dragMove(3f, Hit.Own, now, MapSource.Pin) }
+        assertEquals(60f, turned, 1e-3f)
+        assertTrue(t.manipulating)
+        assertTrue("a flick glides", t.dragEnd(now, MapSource.Pin) > 0f)
+        assertFalse(t.manipulating)
+    }
+
+    @Test
+    fun `the same drag seen by the map and the pin counts once`() {
+        val t = GestureTracker()
+        t.dragStart(Hit.Own, now, MapSource.Pin)
+        t.dragStart(Hit.Own, now, MapSource.Map) // the map's detector hears the same hand
+        var turned = 0f
+        repeat(20) {
+            now += 10 * ms
+            turned += t.dragMove(3f, Hit.Own, now, MapSource.Pin)
+            turned += t.dragMove(3f, Hit.Own, now, MapSource.Map)
+        }
+        assertEquals(60f, turned, 1e-3f)
+        // The echo's end leaves the drag alone; the owner's ends it.
+        assertEquals(0f, t.dragEnd(now, MapSource.Map), 0f)
+        assertTrue(t.dragFrom(MapSource.Pin))
+        assertTrue(t.dragEnd(now, MapSource.Pin) > 0f)
+        assertFalse(t.holding)
+    }
+
+    @Test
+    fun `the same pinch seen twice zooms once`() {
+        val t = GestureTracker()
+        t.pinchStart(Hit.Own, now, MapSource.Map)
+        t.pinchStart(Hit.None, now, MapSource.Pin)
+        var zoom = 1f
+        repeat(10) {
+            now += 10 * ms
+            zoom *= t.pinch(1.05f, Hit.Own, now, MapSource.Map)
+            zoom *= t.pinch(1.05f, Hit.Own, now, MapSource.Pin)
+        }
+        assertEquals(Math.pow(1.05, 10.0).toFloat(), zoom, 1e-3f)
+        t.pinchEnd(now, MapSource.Pin)
+        assertTrue("the echo's end leaves the pinch", t.pinching)
+        t.pinchEnd(now, MapSource.Map)
+        assertFalse(t.pinching)
+    }
+
+    @Test
+    fun `a drag left open by one detector gives way to another after silence`() {
+        val t = GestureTracker()
+        t.dragStart(Hit.Own, now, MapSource.Map) // its end never comes
+        now += GestureTracker.STALE_NS + ms
+        t.dragStart(Hit.Own, now, MapSource.Pin)
+        assertTrue(t.dragFrom(MapSource.Pin))
+        var turned = 0f
+        repeat(5) { now += 10 * ms; turned += t.dragMove(3f, Hit.Own, now, MapSource.Pin) }
+        assertEquals(15f, turned, 1e-3f)
+    }
 }

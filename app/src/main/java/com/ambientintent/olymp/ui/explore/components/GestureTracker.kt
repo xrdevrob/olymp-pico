@@ -33,6 +33,10 @@ internal enum class Hit {
  *   it let go, is not a tap: a turn that ends over a pin must not open it ([tapAllowed]).
  * - Cancel, a lost hand, or an end that never came (a start while a gesture is still open, or after
  *   [staleNs] of silence) reset everything.
+ * - Events may come from more than one detector ([source]: the map's own, and one on each pin's panel,
+ *   which takes the hand's input while it points at the pin). A drag or pinch is the source's that
+ *   started it: the same gesture seen by another detector is ignored, start to end, so it never
+ *   counts twice; a start from another source after [staleNs] of silence takes over.
  *
  * Amounts are sideways movement in dp ([dragMove]) and scale factors ([pinch]); times in nanoseconds.
  */
@@ -65,6 +69,9 @@ internal class GestureTracker(
     private var rate = 0f
     private var lastMoveNs = 0L
     private var lastEventNs = 0L
+    /** The detector whose drag, and whose pinch, is open (see the class doc). */
+    private var dragSource = 0
+    private var pinchSource = 0
     /** When the last gesture that turned or zoomed let go (null: none yet). */
     private var manipulationEndNs: Long? = null
 
@@ -73,6 +80,9 @@ internal class GestureTracker(
 
     /** A hand is on this surface, dragging or pinching (or not yet known to be elsewhere): it catches a glide. */
     val touching get() = (dragDown || pinchDown) && owner != Owner.NotMine
+
+    /** A drag is open and [source]'s (its end, there, is the drag's end). */
+    fun dragFrom(source: Int): Boolean = dragDown && dragSource == source
 
     /** A pinch is down on this surface. */
     val pinching get() = pinchDown && owner == Owner.Mine
@@ -90,19 +100,22 @@ internal class GestureTracker(
         return nowNs - end > tapGuardNs
     }
 
-    fun dragStart(hit: Hit, nowNs: Long) {
+    fun dragStart(hit: Hit, nowNs: Long, source: Int = 0) {
+        // Another detector already has this drag: the same hand, seen twice.
+        if (dragDown && source != dragSource && nowNs - lastEventNs <= staleNs) return
         // A drag still open means its end never came: that gesture is over.
         if (dragDown) dragDown = false
         begin(nowNs)
         dragDown = true
+        dragSource = source
         rate = 0f
         lastMoveNs = nowNs
         claim(hit)
     }
 
     /** One event of the drag: [sideways] dp to the viewer's right. Returns the dp to turn the surface by. */
-    fun dragMove(sideways: Float, hit: Hit, nowNs: Long): Float {
-        if (!dragDown || !sideways.isFinite()) return 0f
+    fun dragMove(sideways: Float, hit: Hit, nowNs: Long, source: Int = 0): Float {
+        if (!dragDown || source != dragSource || !sideways.isFinite()) return 0f
         lastEventNs = nowNs
         claim(hit)
         if (owner == Owner.NotMine) return 0f
@@ -127,8 +140,8 @@ internal class GestureTracker(
     }
 
     /** The drag's hand let go. Returns the speed (dp/s) to glide on with; 0 when it should stop. */
-    fun dragEnd(nowNs: Long): Float {
-        if (!dragDown) return 0f
+    fun dragEnd(nowNs: Long, source: Int = 0): Float {
+        if (!dragDown || source != dragSource) return 0f
         noteRelease(nowNs)
         dragDown = false
         val flick = owner == Owner.Mine && turnStarted && !pinchDown && nowNs - lastMoveNs <= restNs
@@ -138,17 +151,19 @@ internal class GestureTracker(
     }
 
     /** The drag was cancelled or its hand lost: it stops where it is. */
-    fun dragCancel(nowNs: Long = System.nanoTime()) {
-        if (!dragDown) return
+    fun dragCancel(nowNs: Long = System.nanoTime(), source: Int = 0) {
+        if (!dragDown || source != dragSource) return
         noteRelease(nowNs)
         dragDown = false
         if (!pinchDown) reset()
     }
 
-    fun pinchStart(hit: Hit, nowNs: Long) {
+    fun pinchStart(hit: Hit, nowNs: Long, source: Int = 0) {
+        if (pinchDown && source != pinchSource && nowNs - lastEventNs <= staleNs) return
         if (pinchDown) pinchDown = false
         begin(nowNs)
         pinchDown = true
+        pinchSource = source
         zoomStarted = false
         heldZoom = 1f
         // Hand-over: movement the drag held below its slop is dropped, and so is its speed.
@@ -158,8 +173,8 @@ internal class GestureTracker(
     }
 
     /** One event of the pinch, scaling by [factor] since the last. Returns the factor to zoom the surface by. */
-    fun pinch(factor: Float, hit: Hit, nowNs: Long): Float {
-        if (!pinchDown || !factor.isFinite() || factor <= 0f) return 1f
+    fun pinch(factor: Float, hit: Hit, nowNs: Long, source: Int = 0): Float {
+        if (!pinchDown || source != pinchSource || !factor.isFinite() || factor <= 0f) return 1f
         lastEventNs = nowNs
         claim(hit)
         if (owner == Owner.NotMine) return 1f
@@ -174,8 +189,8 @@ internal class GestureTracker(
     }
 
     /** The pinch ended (or was cancelled): a drag still down turns on from where its hand is now. */
-    fun pinchEnd(nowNs: Long) {
-        if (!pinchDown) return
+    fun pinchEnd(nowNs: Long, source: Int = 0) {
+        if (!pinchDown || source != pinchSource) return
         noteRelease(nowNs)
         pinchDown = false
         zoomStarted = false

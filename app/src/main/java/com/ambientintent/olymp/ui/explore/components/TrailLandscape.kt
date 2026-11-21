@@ -492,6 +492,9 @@ internal fun TrailLandscape(
 
     // A controller pulse when a grab or pinch takes hold of the map (see GrabEdge).
     val grab = rememberGrabFeedback()
+    // A pin's panel keeps the hand's input from the map while it points at the pin, so a turn or
+    // pinch begun there is heard on the pin and turns or zooms the map all the same.
+    val pinHands = Modifier.mapHands(context, hike.id, handsOn, scene, grab, MapSource.Pin)
     Box(
         modifier
             .fillMaxSize()
@@ -503,65 +506,19 @@ internal fun TrailLandscape(
             // Drag sideways on the map to turn it (the compass follows the same rotation), pinch to
             // zoom, tap it to close an open popover. 3D content only receives input through spatial
             // gestures aimed at an interactable entity with a collision shape: the map's hit box, or a
-            // pin's panel (a drag or pinch may start on either; a tap on a pin is the pin's own).
+            // pin's panel (a drag or pinch may start on either; a tap on a pin is the pin's own). A pin's
+            // panel takes the hand's input while it points at the pin, so each pin listens too (mapHands).
             // Drag and pinch are detected with no target filter: given one, the SDK checks it on every
             // event until the system declares a drag, and one event reported on another entity loses
             // the whole gesture. scene.gestures decides instead, from the first target reported.
             // Only a raised map listens; a staged one must not take the carousel's gestures.
-            .pointerInput(hike.id, handsOn) {
-                if (!handsOn) return@pointerInput
-                detectSpatialDragGesture(
-                    context,
-                    targetedToEntity = null,
-                    onDragStart = { _, drag -> scene.gestures.dragStart(scene.hitOf(drag.targetEntity), System.nanoTime()) },
-                    onDragEnd = {
-                        // A flick carries on as a glide; a drag that came to rest doesn't.
-                        val rate = -scene.gestures.dragEnd(System.nanoTime()) * MAP_DRAG_DEG_PER_DP
-                        grab.update(scene.gestures.manipulating)
-                        scene.glide = if (abs(rate) < GLIDE_MIN_DEG_S) 0f else rate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
-                    },
-                    onDragCancel = {
-                        scene.gestures.dragCancel()
-                        grab.update(scene.gestures.manipulating)
-                    },
-                ) { drag ->
-                    // The map follows the hand.
-                    val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide).toDp().value
-                    val turn = scene.gestures.dragMove(sideways, scene.hitOf(drag.targetEntity), System.nanoTime())
-                    scene.pendingTurn -= turn * MAP_DRAG_DEG_PER_DP
-                    grab.update(scene.gestures.manipulating)
-                }
-            }
+            .mapHands(context, hike.id, handsOn, scene, grab, MapSource.Map)
             .pointerInput(hike.id, handsOn) {
                 if (!handsOn) return@pointerInput
                 detectSpatialTapGesture(context, targetedToEntity = TargetEntity.any { it == scene.hitBox }) {
                     if (scene.gestures.tapAllowed()) onDismissWaypoint()
                 }
             }
-            .pointerInput(hike.id, handsOn) {
-                if (!handsOn) return@pointerInput
-                detectSpatialScaleGesture(
-                    context,
-                    targetedToEntity = null,
-                    onScaleStart = { pinch -> scene.gestures.pinchStart(scene.hitOf(pinch.targetEntity), System.nanoTime()) },
-                    onScaleEnd = {
-                        scene.gestures.pinchEnd(System.nanoTime())
-                        grab.update(scene.gestures.manipulating)
-                    },
-                    onScaleCancel = {
-                        scene.gestures.pinchEnd(System.nanoTime())
-                        grab.update(scene.gestures.manipulating)
-                    },
-                ) { pinch ->
-                    val now = System.nanoTime()
-                    val factor = scene.gestures.pinch(pinch.scaleValue, scene.hitOf(pinch.targetEntity), now)
-                    if (factor != 1f) {
-                        scene.pendingZoom *= factor
-                        scene.lastPinchNs = now
-                    }
-                    grab.update(scene.gestures.manipulating)
-                }
-            },
     ) {
         // The view fills the whole volume, so its bottom face is the volume's base plate.
         SpatialView(
@@ -660,7 +617,7 @@ internal fun TrailLandscape(
                         MilestoneKind.Waypoint -> (++waypointNumber).toString()
                     }
                     val number = waypointNumber
-                    AttachmentPanel(id = waypointId(index)) {
+                    AttachmentPanel(id = waypointId(index)) { Box(pinHands) {
                         val kindLabel = when (milestone.kind) {
                             MilestoneKind.Start -> stringResource(R.string.waypoint_start)
                             MilestoneKind.Finish -> stringResource(R.string.waypoint_finish)
@@ -693,11 +650,11 @@ internal fun TrailLandscape(
                                 )
                             }
                         }
-                    }
+                    } }
                 }
                 val placeTiers = storyPinTiers(places.map { it.model })
                 if (timeline != null) places.forEachIndexed { index, place ->
-                    AttachmentPanel(id = timelinePlaceId(index)) {
+                    AttachmentPanel(id = timelinePlaceId(index)) { Box(pinHands) {
                         val chapter = storyChapter
                         if (markersShown && chapter != null) {
                             TimelinePlaceMarker(
@@ -715,16 +672,16 @@ internal fun TrailLandscape(
                                 tapAllowed = { scene.gestures.tapAllowed() },
                             )
                         }
-                    }
+                    } }
                 }
                 val pinTiers = hike.story?.pins?.let { storyPinTiers(it.map { p -> p.model }) }.orEmpty()
                 if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
-                    AttachmentPanel(id = storyPinId(index)) {
+                    AttachmentPanel(id = storyPinId(index)) { Box(pinHands) {
                         val chapter = storyChapter
                         if (markersShown && chapter != null && chapter >= pin.fromChapter) {
                             StoryPinMarker(name = pin.name.text(), loss = pin.kind == StoryPinKind.Loss, tier = pinTiers.getOrElse(index) { 0 })
                         }
-                    }
+                    } }
                 }
             },
         )
@@ -1306,6 +1263,85 @@ private fun WaypointPopover(
             }
         }
     }
+}
+
+/** Which detector a map gesture's events came from ([GestureTracker]'s source). */
+internal object MapSource {
+    /** The map's own detectors (its hit box, and anything the runtime reports through the volume). */
+    const val Map = 0
+    /** A pin's panel: it takes the hand's input while it points at the pin. */
+    const val Pin = 1
+}
+
+/**
+ * Drag sideways to turn the map, pinch to zoom it, through [scene]'s [GestureTracker]. On the map
+ * itself ([MapSource.Map]) the first target reported decides whether the gesture is the map's; on a
+ * pin's panel ([MapSource.Pin]) it is, whatever the runtime reports (often no entity at all), since
+ * the panel is hung in the map's frame. Without the pins listening, a turn begun with the hand over a
+ * milestone turned nothing: the panel kept the input from the map's detectors.
+ */
+private fun Modifier.mapHands(
+    context: android.content.Context,
+    key: Any,
+    handsOn: Boolean,
+    scene: LandscapeScene,
+    grab: GrabFeedback,
+    source: Int,
+): Modifier {
+    fun hit(entity: Entity?): Hit = if (source == MapSource.Pin) Hit.Own else scene.hitOf(entity)
+    return this
+        .pointerInput(key, handsOn, source) {
+            if (!handsOn) return@pointerInput
+            detectSpatialDragGesture(
+                context,
+                targetedToEntity = null,
+                onDragStart = { _, drag -> scene.gestures.dragStart(hit(drag.targetEntity), System.nanoTime(), source) },
+                onDragEnd = {
+                    // A flick carries on as a glide; a drag that came to rest doesn't. Another
+                    // detector's drag ends there, not here: this one must not stop its glide.
+                    val ends = scene.gestures.dragFrom(source)
+                    val rate = -scene.gestures.dragEnd(System.nanoTime(), source) * MAP_DRAG_DEG_PER_DP
+                    grab.update(scene.gestures.manipulating)
+                    if (ends) {
+                        scene.glide = if (abs(rate) < GLIDE_MIN_DEG_S) 0f else rate.coerceIn(-GLIDE_MAX_DEG_S, GLIDE_MAX_DEG_S)
+                    }
+                },
+                onDragCancel = {
+                    scene.gestures.dragCancel(source = source)
+                    grab.update(scene.gestures.manipulating)
+                },
+            ) { drag ->
+                // The map follows the hand. A pin faces the volume's front, as the map's own frame does.
+                val sideways = sidewaysDrag(drag.dragAmount.x, drag.dragAmount.z, scene.viewSide).toDp().value
+                val turn = scene.gestures.dragMove(sideways, hit(drag.targetEntity), System.nanoTime(), source)
+                scene.pendingTurn -= turn * MAP_DRAG_DEG_PER_DP
+                grab.update(scene.gestures.manipulating)
+            }
+        }
+        .pointerInput(key, handsOn, source) {
+            if (!handsOn) return@pointerInput
+            detectSpatialScaleGesture(
+                context,
+                targetedToEntity = null,
+                onScaleStart = { pinch -> scene.gestures.pinchStart(hit(pinch.targetEntity), System.nanoTime(), source) },
+                onScaleEnd = {
+                    scene.gestures.pinchEnd(System.nanoTime(), source)
+                    grab.update(scene.gestures.manipulating)
+                },
+                onScaleCancel = {
+                    scene.gestures.pinchEnd(System.nanoTime(), source)
+                    grab.update(scene.gestures.manipulating)
+                },
+            ) { pinch ->
+                val now = System.nanoTime()
+                val factor = scene.gestures.pinch(pinch.scaleValue, hit(pinch.targetEntity), now, source)
+                if (factor != 1f) {
+                    scene.pendingZoom *= factor
+                    scene.lastPinchNs = now
+                }
+                grab.update(scene.gestures.manipulating)
+            }
+        }
 }
 
 /**
