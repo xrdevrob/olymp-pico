@@ -25,9 +25,11 @@ from PIL import Image
 
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/assets/models"
 WHITE = np.array([1.0, 1.0, 1.0])
-WHITE_SHADE = np.array([0.72, 0.75, 0.82])  # thin vapour shows a little blue-grey
-GREY = np.array([0.6, 0.63, 0.69])
-GREY_SHADE = np.array([0.33, 0.35, 0.4])
+# Shades stay light: on a headset the room lights the volume dimly, so cloud drawn as grey as it would be
+# in a photograph read as dark grey whatever the weather (PICO feedback, V4).
+WHITE_SHADE = np.array([0.82, 0.85, 0.9])  # thin vapour shows a little blue-grey
+GREY = np.array([0.7, 0.72, 0.77])
+GREY_SHADE = np.array([0.45, 0.47, 0.52])
 SIZE = 512
 
 
@@ -77,7 +79,7 @@ def puff_texture(seed: int, light: np.ndarray, shade: np.ndarray) -> bytes:
     above = np.zeros_like(density)
     for k in range(1, 24):
         above += np.clip(np.roll(density, k * 3, axis=0), 0, None) * (np.arange(PUFF)[:, None] >= k * 3)
-    t = np.clip(1.15 - 0.09 * above - 0.25 * (y + 0.2), 0, 1) ** 1.2
+    t = np.clip(1.2 - 0.055 * above - 0.2 * (y + 0.2), 0, 1) ** 1.1
     t = t[..., None]
     rgb = shade * (1 - t) + light * t
     img = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
@@ -205,10 +207,10 @@ def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: b
 def main() -> None:
     # Crowns (white, lit) and bases (the heap's shaded underside), in white and in storm grey.
     for i, seed in enumerate([5, 9, 14]):
-        write_glb(OUT / f"weather-puff-{i}.glb", f"weather-puff-{i}", puff_texture(seed, WHITE, WHITE_SHADE * 0.92), 0.45, upright=True)
-        write_glb(OUT / f"weather-puff-low-{i}.glb", f"weather-puff-low-{i}", puff_texture(seed + 20, WHITE_SHADE * 1.08, WHITE_SHADE * 0.72), 0.3, upright=True)
-        write_glb(OUT / f"weather-puff-dark-{i}.glb", f"weather-puff-dark-{i}", puff_texture(seed + 40, GREY, GREY_SHADE), 0.25, upright=True)
-        write_glb(OUT / f"weather-puff-dark-low-{i}.glb", f"weather-puff-dark-low-{i}", puff_texture(seed + 60, GREY_SHADE * 1.25, GREY_SHADE * 0.8), 0.15, upright=True)
+        write_glb(OUT / f"weather-puff-{i}.glb", f"weather-puff-{i}", puff_texture(seed, WHITE, WHITE_SHADE * 0.95), 0.75, upright=True)
+        write_glb(OUT / f"weather-puff-low-{i}.glb", f"weather-puff-low-{i}", puff_texture(seed + 20, WHITE_SHADE * 1.08, WHITE_SHADE * 0.8), 0.6, upright=True)
+        write_glb(OUT / f"weather-puff-dark-{i}.glb", f"weather-puff-dark-{i}", puff_texture(seed + 40, GREY, GREY_SHADE), 0.5, upright=True)
+        write_glb(OUT / f"weather-puff-dark-low-{i}.glb", f"weather-puff-dark-low-{i}", puff_texture(seed + 60, GREY_SHADE * 1.25, GREY_SHADE * 0.85), 0.38, upright=True)
     # Wind: ribbon segments chained along the air's path over the terrain, and spindrift off the crests.
     write_glb(OUT / "weather-wind.glb", "weather-wind", ribbon_texture(), 0.7, mesh=ribbon_mesh(), clamp=True)
     write_glb(OUT / "weather-spray.glb", "weather-spray", spray_texture(), 0.6, mesh=ribbon_mesh(), clamp=True)

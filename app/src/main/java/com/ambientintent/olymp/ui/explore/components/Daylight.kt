@@ -91,8 +91,11 @@ internal class DaylightTint(private val hike: Hike) {
         /** A jump of the shown time bigger than this (the slider moved) updates the light at once. */
         private const val MOVED_MS = 10 * 60_000L
         private val DAY = Color4(1f, 1f, 1f, 1f)
-        /** Weather keeps this share of daylight in the dark (see [track]). */
-        const val WEATHER_LIFT = 0.35f
+        /**
+         * Weather keeps this share of daylight in the dark (see [track]): cloud catches the moon and the
+         * last of the light, and at 0.35 it read as dark grey whenever the trailhead was in twilight or night.
+         */
+        const val WEATHER_LIFT = 0.55f
 
         /** Tint by the sun's height (degrees), between these stops. */
         private val STOPS = listOf(
