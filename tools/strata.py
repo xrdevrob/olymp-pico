@@ -18,7 +18,7 @@ STRATA_HEIGHT_M = 0.30
 STRATA_PX = (512, 1280)          # (width, height)
 GRID_M = 0.03                    # survey grid spacing
 GRID_HALF_WIDTH_PX = 2.5         # soft line half-width (~0.6 mm): visible on a landscape, delicate on a puck
-GRID_STRENGTH = 0.13             # how much a line darkens the stone
+GRID_STRENGTH = 0.04             # how much a line darkens the stone
 SEED = 7
 
 # sRGB palette from cream to warm tan, with a hint of rose (like sandstone in daylight).

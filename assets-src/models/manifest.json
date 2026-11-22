@@ -15,7 +15,7 @@
         "landscapeFile": "matterhorn-hoernliweg-landscape.glb",
         "puckFile": "matterhorn-hoernliweg-puck.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       },
       {
@@ -23,13 +23,13 @@
         "landscapeFile": "matterhorn-hoernliweg-landscape-terrain.glb",
         "puckFile": "matterhorn-hoernliweg-puck-terrain.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.20244,
+      0.20172,
       0.5
     ],
     "puckSizeMeters": [
@@ -52,7 +52,7 @@
         "verticalScale": 7.6923e-05,
         "minElevation": 2036.262914869,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 2.4615e-05,
@@ -78,7 +78,7 @@
         "landscapeFile": "eiger-trail-landscape.glb",
         "puckFile": "eiger-trail-puck.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       },
       {
@@ -86,13 +86,13 @@
         "landscapeFile": "eiger-trail-landscape-terrain.glb",
         "puckFile": "eiger-trail-puck-terrain.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.31414,
+      0.31406,
       0.5
     ],
     "puckSizeMeters": [
@@ -115,7 +115,7 @@
         "verticalScale": 0.000120169,
         "minElevation": 1473.756263179,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 3.8454e-05,
@@ -141,7 +141,7 @@
         "landscapeFile": "pilatus-tomlishorn-landscape.glb",
         "puckFile": "pilatus-tomlishorn-puck.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       },
       {
@@ -149,13 +149,13 @@
         "landscapeFile": "pilatus-tomlishorn-landscape-terrain.glb",
         "puckFile": "pilatus-tomlishorn-puck-terrain.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.24202,
+      0.24178,
       0.5
     ],
     "puckSizeMeters": [
@@ -178,7 +178,7 @@
         "verticalScale": 0.000282934,
         "minElevation": 1325.018116353,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 9.0539e-05,
@@ -204,7 +204,7 @@
         "landscapeFile": "rigi-kulm-kaltbad-landscape.glb",
         "puckFile": "rigi-kulm-kaltbad-puck.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       },
       {
@@ -212,13 +212,13 @@
         "landscapeFile": "rigi-kulm-kaltbad-landscape-terrain.glb",
         "puckFile": "rigi-kulm-kaltbad-puck-terrain.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.14498,
+      0.14497,
       0.5
     ],
     "puckSizeMeters": [
@@ -241,7 +241,7 @@
         "verticalScale": 0.000166712,
         "minElevation": 1016.737101977,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 5.3348e-05,
@@ -267,7 +267,7 @@
         "landscapeFile": "saentis-tierwis-landscape.glb",
         "puckFile": "saentis-tierwis-puck.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       },
       {
@@ -275,7 +275,7 @@
         "landscapeFile": "saentis-tierwis-landscape-terrain.glb",
         "puckFile": "saentis-tierwis-puck-terrain.glb",
         "attribution": "© swisstopo",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
@@ -304,7 +304,7 @@
         "verticalScale": 0.000196374,
         "minElevation": 1303.436654794,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 6.284e-05,
@@ -330,7 +330,7 @@
         "landscapeFile": "huangshan-front-mountain-landscape-terrain.glb",
         "puckFile": "huangshan-front-mountain-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
@@ -359,7 +359,7 @@
         "verticalScale": 8.9286e-05,
         "minElevation": 524.106948847,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 2.8571e-05,
@@ -385,13 +385,13 @@
         "landscapeFile": "taishan-red-gate-landscape-terrain.glb",
         "puckFile": "taishan-red-gate-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.11197,
+      0.1119,
       0.5
     ],
     "puckSizeMeters": [
@@ -414,7 +414,7 @@
         "verticalScale": 7.1429e-05,
         "minElevation": 171.116798411,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 2.2857e-05,
@@ -440,13 +440,13 @@
         "landscapeFile": "huashan-north-to-west-peak-landscape-terrain.glb",
         "puckFile": "huashan-north-to-west-peak-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.13777,
+      0.13783,
       0.5
     ],
     "puckSizeMeters": [
@@ -469,7 +469,7 @@
         "verticalScale": 0.0001,
         "minElevation": 722.958266008,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 3.2e-05,
@@ -495,13 +495,13 @@
         "landscapeFile": "emeishan-golden-summit-landscape-terrain.glb",
         "puckFile": "emeishan-golden-summit-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.20582,
+      0.20608,
       0.5
     ],
     "puckSizeMeters": [
@@ -522,9 +522,9 @@
       "landscape": {
         "scale": 0.0001,
         "verticalScale": 0.0001,
-        "minElevation": 1184.4,
+        "minElevation": 1183.533333333,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 3.2e-05,
@@ -550,7 +550,7 @@
         "landscapeFile": "yulong-xueshan-spruce-meadow-landscape-terrain.glb",
         "puckFile": "yulong-xueshan-spruce-meadow-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
@@ -579,7 +579,7 @@
         "verticalScale": 6.25e-05,
         "minElevation": 2881.5,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 2e-05,
@@ -605,7 +605,7 @@
         "landscapeFile": "fuji-yoshida-trail-landscape-terrain.glb",
         "puckFile": "fuji-yoshida-trail-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
@@ -634,7 +634,7 @@
         "verticalScale": 5.5556e-05,
         "minElevation": 1474.993293064,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 1.7778e-05,
@@ -660,13 +660,13 @@
         "landscapeFile": "takao-trail-1-landscape-terrain.glb",
         "puckFile": "takao-trail-1-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.06597,
+      0.06606,
       0.5
     ],
     "puckSizeMeters": [
@@ -689,7 +689,7 @@
         "verticalScale": 0.000119048,
         "minElevation": 173.618505129,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 3.8095e-05,
@@ -715,13 +715,13 @@
         "landscapeFile": "tateyama-murodo-oyama-landscape-terrain.glb",
         "puckFile": "tateyama-murodo-oyama-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.12972,
+      0.12959,
       0.5
     ],
     "puckSizeMeters": [
@@ -744,7 +744,7 @@
         "verticalScale": 0.000119048,
         "minElevation": 2040.343807499,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 3.8095e-05,
@@ -770,13 +770,13 @@
         "landscapeFile": "misen-daishoin-route-landscape-terrain.glb",
         "puckFile": "misen-daishoin-route-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.08793,
+      0.08806,
       0.5
     ],
     "puckSizeMeters": [
@@ -799,7 +799,7 @@
         "verticalScale": 0.000138889,
         "minElevation": 0.0,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 4.4444e-05,
@@ -825,13 +825,13 @@
         "landscapeFile": "asahidake-sugatami-landscape-terrain.glb",
         "puckFile": "asahidake-sugatami-puck-terrain.glb",
         "attribution": "Copernicus DEM GLO-30 © DLR/Airbus, provided under COPERNICUS by the EU and ESA; trails © OpenStreetMap contributors",
-        "landscapeTriangles": 27320,
+        "landscapeTriangles": 59232,
         "puckTriangles": 15120
       }
     ],
     "landscapeSizeMeters": [
       0.5,
-      0.1295,
+      0.12963,
       0.5
     ],
     "puckSizeMeters": [
@@ -854,7 +854,7 @@
         "verticalScale": 0.000108696,
         "minElevation": 1232.306160285,
         "baseOffset": 0.015,
-        "vertices": 13149
+        "vertices": 29105
       },
       "puck": {
         "scale": 3.4783e-05,

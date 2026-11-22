@@ -42,7 +42,7 @@ import numpy as np
 
 from strata import STRATA_HEIGHT_M, STRATA_WIDTH_M, strata_jpeg
 import glb_compact as gc
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import Delaunay
 
@@ -73,11 +73,11 @@ HIKES = {
 
 LANDSCAPE_SIZE = 0.50      # m, larger horizontal side
 LANDSCAPE_BASE = 0.015     # m, flat bottom below the lowest terrain point
-LANDSCAPE_GRID = 129
+LANDSCAPE_GRID = 193         # ~34 m a vertex on the Matterhorn: arêtes keep their line (129 left saw teeth)
 LANDSCAPE_RIM_SEGMENTS = 512
 LANDSCAPE_TEX = 1536       # aerial
 TERRAIN_LANDSCAPE_TEX = 1536
-TERRAIN_PUCK_TEX = 512
+TERRAIN_PUCK_TEX = 1024      # 512 was soft up close in the carousel; about +25 KB a puck
 # WebP qualities (glb_compact.py): the lowest with SSIM at least that of the JPEGs they replaced
 # (aerial JPEG 84-85: WebP 80; relief JPEG 82: WebP 88, its flat tints and fine contours need more).
 AERIAL_WEBP_QUALITY = 80
@@ -96,6 +96,8 @@ WHITE = (255, 255, 255, 255)
 DARK = (28, 28, 30, 255)
 START_GREEN = (52, 199, 89, 255)
 FINISH_RED = (255, 59, 48, 255)
+ROUTE_HALO = (20.0, 28.0, 44.0)
+ROUTE_HALO_ALPHA = 0.45
 # The side wall is double-sided: PICO culls these walls from the outside otherwise (seen as a hollow shell).
 # It shows a cut through layered sandstone (tools/strata.py), mapped in metres so every model matches.
 
@@ -153,6 +155,14 @@ def draw_overlay(base: Image.Image, route: dict, crop: tuple[float, float, float
 
     path = [px(p) for p in route["points"]]
 
+    # A soft dark halo under the white casing, so the trail separates from snow and pale ground.
+    halo = Image.new("L", (size * ss, size * ss), 0)
+    ImageDraw.Draw(halo).line(path, fill=255, width=max(1, round(outline * 1.5 * ss)), joint="curve")
+    halo = halo.resize((size, size), Image.LANCZOS).filter(ImageFilter.GaussianBlur(outline * 0.35))
+    arr = np.asarray(base.convert("RGB")).astype(np.float64)
+    a = np.asarray(halo, np.float64)[..., None] / 255 * ROUTE_HALO_ALPHA
+    base = Image.fromarray((arr * (1 - a) + np.array(ROUTE_HALO) * a).astype(np.uint8))
+
     def stroke(width: float, color: tuple) -> None:
         w = max(1, round(width * ss))
         draw.line(path, fill=color, width=w, joint="curve")
@@ -190,12 +200,12 @@ def draw_overlay(base: Image.Image, route: dict, crop: tuple[float, float, float
 # vegetation and snow belts sit higher, e.g. Yunnan's Yulong Xueshan (snowline ~4,600 m).
 HYPSO_STOPS = [
     (0, (118, 166, 96)),
-    (700, (136, 180, 100)),
-    (1400, (166, 196, 114)),
-    (1900, (198, 204, 134)),
-    (2300, (214, 196, 148)),
-    (2700, (198, 180, 156)),
-    (3000, (188, 186, 184)),
+    (700, (132, 172, 98)),
+    (1400, (156, 182, 112)),    # less lime than a printed map: the headset's light saturates it further
+    (1900, (188, 190, 138)),
+    (2300, (208, 192, 150)),
+    (2700, (194, 178, 158)),
+    (3000, (182, 180, 180)),
     (3300, (232, 236, 242)),
     (4000, (250, 251, 253)),
 ]
@@ -210,6 +220,14 @@ LIGHTS = [(315, 45, 0.60), (270, 50, 0.20), (360, 50, 0.20)]
 # How far sunlit slopes brighten towards white. Kept low: the headset's lighting already lifts
 # them, and more washes the tint out (PICO's review, Oct 30).
 LIT_LIFT = 0.18
+# Share of the baked directional shading kept: the headset's light shades the geometry as well, and at
+# full strength slopes facing away were darkened twice (the dark smudges on Taishan's flanks).
+DIRECTIONAL_SHADE = 0.75
+# Valley shading: how far a pixel sits below its surroundings at two scales (m), darkening hollows up
+# to VALLEY_DARKEN, so valleys read deep from any side, independent of the light's direction.
+VALLEY_SCALES_M = (60.0, 250.0)
+VALLEY_DEPTH_M = 40.0
+VALLEY_DARKEN = 0.22
 
 
 def hypsometric(e: np.ndarray) -> np.ndarray:
@@ -252,15 +270,17 @@ def relief_image(h: dict, crop: tuple[float, float, float, float], size: int, co
     slope = np.degrees(np.arctan(np.hypot(dEx, dEz)))
 
     tint = hypsometric(Es - TINT_SHIFT_M.get(h["id"], 0))
-    rock = np.clip((slope - 32) / 18, 0, 1)[..., None] * 0.55
+    rock = np.clip((slope - 30) / 15, 0, 1)[..., None] * 0.55
     tint = tint * (1 - rock) + ROCK * rock
     # Printed-relief compositing (Swiss-style): shadows darken towards a cool blue-grey, lit slopes
     # brighten slightly towards white, flat ground keeps the hypsometric tint.
-    dark = np.clip(rel, 0, 1)[..., None]
+    dark = (1 - DIRECTIONAL_SHADE) + DIRECTIONAL_SHADE * np.clip(rel, 0, 1)[..., None]
     light = np.clip(rel - 1, 0, 0.6)[..., None]
-    shadow = np.array([0.50, 0.53, 0.61])
+    shadow = np.array([0.52, 0.55, 0.64])
     col = tint * (shadow + (1 - shadow) * dark)
     col = col + (255 - col) * light * LIT_LIFT
+    cavity = sum(0.5 * np.clip((Es - gaussian_filter(Es, sigma=m / px_x)) / VALLEY_DEPTH_M, -1, 1) for m in VALLEY_SCALES_M)
+    col = col * np.clip(1 + VALLEY_DARKEN * np.minimum(cavity, 0) + 0.06 * np.maximum(cavity, 0), 0.7, 1.08)[..., None]
 
     # Contours: anti-aliased lines of constant pixel width (distance to the level / gradient).
     if contour_interval:
@@ -369,7 +389,8 @@ def build_landscape(h: dict, zsign: float, style: str) -> tuple[dict, dict, byte
         diameter=LANDSCAPE_SIZE, exaggeration=1.0, base=LANDSCAPE_BASE,
         grid=LANDSCAPE_GRID, rim_segments=LANDSCAPE_RIM_SEGMENTS,
         aerial_tex=LANDSCAPE_TEX, aerial_quality=AERIAL_WEBP_QUALITY, terrain_tex=TERRAIN_LANDSCAPE_TEX,
-        overlay=(13 * k, 8 * k, 15 * k), all_markers=True, contours=(100, 500),
+        # Widened a third from the first tuning: the trail is the point of the map, and read thin.
+        overlay=(17.5 * k, 11 * k, 16.5 * k), all_markers=True, contours=(100, 500),
     )
 
 
@@ -381,6 +402,35 @@ def build_puck(h: dict, zsign: float, style: str) -> tuple[dict, dict, bytes, di
         aerial_tex=PUCK_TEX, aerial_quality=AERIAL_WEBP_QUALITY, terrain_tex=TERRAIN_PUCK_TEX,
         overlay=(9, 5.5, 11), all_markers=False, contours=(0, 0),
     )
+
+
+def ridge_diagonals(tris: np.ndarray, xy: np.ndarray, elev: np.ndarray) -> np.ndarray:
+    """Turns each grid cell's diagonal to the one with the smaller height jump, so triangles follow
+    ridges and gullies instead of cutting across them (Delaunay picks either for a square cell, and
+    the wrong one leaves saw teeth along an arête). Only cells whose two diagonals are equally long
+    (the regular grid's squares) are touched; the rim's triangles stay Delaunay."""
+    tris = tris.copy()
+    for _ in range(2):
+        edges: dict[tuple[int, int], list[int]] = {}
+        for ti, t in enumerate(tris):
+            for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+                edges.setdefault((min(a, b), max(a, b)), []).append(ti)
+        flipped: set[int] = set()
+        for (a, b), ts in edges.items():
+            if len(ts) != 2 or ts[0] in flipped or ts[1] in flipped:
+                continue
+            t0, t1 = tris[ts[0]], tris[ts[1]]
+            c = next(v for v in t0 if v != a and v != b)
+            d = next(v for v in t1 if v != a and v != b)
+            la = np.linalg.norm(xy[a] - xy[b])
+            lc = np.linalg.norm(xy[c] - xy[d])
+            if abs(la - lc) > 1e-6 * la:
+                continue
+            if abs(elev[c] - elev[d]) < abs(elev[a] - elev[b]) - 1e-9:
+                tris[ts[0]] = [a, c, d]
+                tris[ts[1]] = [b, d, c]
+                flipped.update(ts)
+    return tris
 
 
 def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggeration: float, base: float,
@@ -419,6 +469,7 @@ def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggerati
     pos = np.stack([lx * scale, Y, zsign * lz * scale], 1)
 
     tris = Delaunay(np.stack([lx, lz], 1)).simplices.astype(np.int64)
+    tris = ridge_diagonals(tris, np.stack([lx, lz], 1), E)
     tris = orient(pos, tris, np.array([0.0, 1.0, 0.0]))
     normals = area_weighted_normals(pos, tris)
 
@@ -452,7 +503,10 @@ def build_disc(h: dict, zsign: float, style: str, *, diameter: float, exaggerati
     c = (size - 1) / 2
     outside = np.hypot(xx - c, yy - c) > size / 2 * 1.03
     arr = np.asarray(tex).copy()
-    arr[outside] = (48, 50, 53)
+    # Filled with the rim's own mean colour, not dark grey: the small mip levels the carousel samples
+    # blend across the edge, and grey bled in as a dark line round the puck.
+    ring = (np.hypot(xx - c, yy - c) > size / 2 * 0.96) & ~outside
+    arr[outside] = arr[ring].mean(axis=0).astype(np.uint8)
     info = {"scale": scale, "verticalScale": vscale, "minElevation": min_elev, "baseOffset": base,
             "vertices": len(pos)}
     return terrain, skirt, gc.webp_bytes(Image.fromarray(arr), quality), info

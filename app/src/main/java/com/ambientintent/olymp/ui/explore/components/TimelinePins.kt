@@ -256,7 +256,7 @@ private fun EventCard(
             Row(Modifier.padding(top = 4.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 event.image?.takeIf { !large }?.let { picture ->
                     // A thumbnail; the picture itself opens, large, in this card.
-                    val thumb by rememberAssetImage(picture.asset, sampleSize = 4)
+                    val thumb by rememberAssetImage(picture.asset, sampleSize = 2)
                     val open = stringResource(R.string.timeline_open_picture)
                     // A quiet tile holds the place while the picture decodes; the picture fades in over it.
                     val tile = PicoTheme.colorScheme.fillSecondary

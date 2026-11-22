@@ -32,9 +32,9 @@ USER_AGENT = "OlympForPICO-asset-pipeline/0.1 (offline image build)"
 # One of the standard thumbnail widths Commons asks clients to use (https://w.wiki/GHai).
 WIDTH = 1920
 # The largest the app draws a picture, in panel pixels: the large event card's picture box
-# (TimelinePins.kt: LARGE_CARD_WIDTH 600 dp less 32 dp of padding, PICTURE_MAX_HEIGHT 400 dp) at
+# (TimelinePins.kt: LARGE_CARD_WIDTH 600 dp less 32 dp of padding, PICTURE_MAX_HEIGHT 320 dp) at
 # PICO's 2 px per dp. More pixels than this are only scaled away when drawn.
-MAX_W, MAX_H = 1136, 800
+MAX_W, MAX_H = 1136, 640
 # The lowest WebP quality whose SSIM matched the JPEG q82 these replaced (docs/v4-notes/apk-size.md).
 WEBP_QUALITY = 85
 

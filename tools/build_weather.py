@@ -52,10 +52,14 @@ def smoothstep(e0: float, e1: float, x: np.ndarray) -> np.ndarray:
     return t * t * (3 - 2 * t)
 
 
-PUFF = 256
+# A billow is drawn over the full square at PUFF px, then cropped to where it has any cloud (about the
+# middle 80% x 50%): the quad the app draws is cut to the same box, so a billow looks the same but
+# blends about 60% fewer empty fragments (it covered only ~18% of its square), and the same file
+# carries about twice the texels across the cloud.
+PUFF = 384
 
 
-def puff_texture(seed: int, light: np.ndarray, shade: np.ndarray) -> bytes:
+def puff_texture(seed: int, light: np.ndarray, shade: np.ndarray) -> np.ndarray:
     """One billow of cumulus, seen from the side: a few soft lobes eroded by noise, lit from above (white
     crowns, a blue-grey underside flattened like a cloud base), so a bank of them reads as a volume."""
     rng = np.random.default_rng(seed)
@@ -82,10 +86,34 @@ def puff_texture(seed: int, light: np.ndarray, shade: np.ndarray) -> bytes:
     t = np.clip(1.2 - 0.055 * above - 0.2 * (y + 0.2), 0, 1) ** 1.1
     t = t[..., None]
     rgb = shade * (1 - t) + light * t
-    img = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
+    return np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
+
+
+def cloud_box(images: list[np.ndarray], margin: int = 3) -> tuple[int, int, int, int]:
+    """The smallest box (x0, y0, x1, y1, pixels) holding every texel with any cloud in all [images]."""
+    alpha = np.max([(im[..., 3] * 255).astype(np.uint8) for im in images], axis=0)
+    ys, xs = np.nonzero(alpha)
+    n = alpha.shape[0]
+    return max(0, xs.min() - margin), max(0, ys.min() - margin), min(n, xs.max() + 1 + margin), min(n, ys.max() + 1 + margin)
+
+
+def cropped_puff(img: np.ndarray, box: tuple[int, int, int, int]) -> tuple[bytes, tuple]:
+    """[img] cut to [box] as PNG, and the upright quad (positions in the full square's -0.5..0.5) and
+    UVs that show it where it stood in the square."""
+    x0, y0, x1, y1 = box
+    n = img.shape[0]
+    full = (img * 255).astype(np.uint8)
+    outside = full[..., 3].copy()
+    outside[y0:y1, x0:x1] = 0
+    assert not outside.any(), "the box cuts off cloud"
     buf = io.BytesIO()
-    Image.fromarray((img * 255).astype(np.uint8), "RGBA").save(buf, "PNG", optimize=True)
-    return buf.getvalue()
+    Image.fromarray(full[y0:y1, x0:x1], "RGBA").save(buf, "PNG", optimize=True)
+    l, r_, t, b = x0 / n - 0.5, x1 / n - 0.5, 0.5 - y0 / n, 0.5 - y1 / n
+    p = np.array([[l, t, 0], [r_, t, 0], [r_, b, 0], [l, b, 0]], np.float32)
+    nrm = np.tile([0, 0, 1], (4, 1)).astype(np.float32)
+    uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], np.float32)
+    idx = np.array([0, 3, 2, 0, 2, 1], np.uint32)
+    return buf.getvalue(), (p, nrm, uv, idx)
 
 
 def png(rgb: np.ndarray, alpha: np.ndarray) -> bytes:
@@ -206,11 +234,18 @@ def write_glb(path: Path, name: str, texture: bytes, emissive: float, upright: b
 
 def main() -> None:
     # Crowns (white, lit) and bases (the heap's shaded underside), in white and in storm grey.
+    puffs = {}
     for i, seed in enumerate([5, 9, 14]):
-        write_glb(OUT / f"weather-puff-{i}.glb", f"weather-puff-{i}", puff_texture(seed, WHITE, WHITE_SHADE * 0.95), 0.75, upright=True)
-        write_glb(OUT / f"weather-puff-low-{i}.glb", f"weather-puff-low-{i}", puff_texture(seed + 20, WHITE_SHADE * 1.08, WHITE_SHADE * 0.8), 0.6, upright=True)
-        write_glb(OUT / f"weather-puff-dark-{i}.glb", f"weather-puff-dark-{i}", puff_texture(seed + 40, GREY, GREY_SHADE), 0.5, upright=True)
-        write_glb(OUT / f"weather-puff-dark-low-{i}.glb", f"weather-puff-dark-low-{i}", puff_texture(seed + 60, GREY_SHADE * 1.25, GREY_SHADE * 0.85), 0.38, upright=True)
+        puffs[f"weather-puff-{i}"] = (puff_texture(seed, WHITE, WHITE_SHADE * 0.95), 0.75)
+        puffs[f"weather-puff-low-{i}"] = (puff_texture(seed + 20, WHITE_SHADE * 1.08, WHITE_SHADE * 0.8), 0.6)
+        puffs[f"weather-puff-dark-{i}"] = (puff_texture(seed + 40, GREY, GREY_SHADE), 0.5)
+        puffs[f"weather-puff-dark-low-{i}"] = (puff_texture(seed + 60, GREY_SHADE * 1.25, GREY_SHADE * 0.85), 0.38)
+    # One box for all, so every billow keeps the same quad (and the same place in its heap).
+    box = cloud_box([img for img, _ in puffs.values()])
+    print(f"billow box {box} of {PUFF} px: {(box[2] - box[0]) * (box[3] - box[1]) / PUFF ** 2:.0%} of the square")
+    for name, (img, emissive) in puffs.items():
+        texture, mesh = cropped_puff(img, box)
+        write_glb(OUT / f"{name}.glb", name, texture, emissive, mesh=mesh, clamp=True)
     # Wind: ribbon segments chained along the air's path over the terrain, and spindrift off the crests.
     write_glb(OUT / "weather-wind.glb", "weather-wind", ribbon_texture(), 0.7, mesh=ribbon_mesh(), clamp=True)
     write_glb(OUT / "weather-spray.glb", "weather-spray", spray_texture(), 0.6, mesh=ribbon_mesh(), clamp=True)

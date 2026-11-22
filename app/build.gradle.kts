@@ -65,6 +65,13 @@ android {
         compose = true
         buildConfig = true
     }
+    // classes.dex compressed in the APK (4.2 -> 1.8 MB of download): the store ships one APK, so the
+    // download is what counts; the system unpacks it once at install.
+    packaging {
+        dex {
+            useLegacyPackaging = true
+        }
+    }
 }
 
 dependencies {
