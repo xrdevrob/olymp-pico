@@ -58,27 +58,19 @@ internal fun ControlStrip(
             IconButton(colors = OlympButtons.iconColors(), onClick = onBack) {
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = backLabel)
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = stringResource(R.string.strip_hike_name, mountain.name.text(), hike.name.text()),
-                    style = PicoTheme.typography.titleMedium,
-                    color = PicoTheme.colorScheme.labelPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = mountain.region.text(),
-                    style = PicoTheme.typography.labelSmall,
-                    color = PicoTheme.colorScheme.labelSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            // One line: the hike, then its length, walking time and climb (the region is on the carousel).
+            Text(
+                text = stringResource(R.string.strip_hike_name, mountain.name.text(), hike.name.text()),
+                style = PicoTheme.typography.titleMedium,
+                color = PicoTheme.colorScheme.labelPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else STAT_GAP_DP.dp)) {
-                StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)
-                StripStat(R.drawable.ic_clock, duration(progress.totalMinutes), R.string.strip_stat_time_caption, compact)
-                StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact)
-                StripStat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption, compact)
+                StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)
+                StripStat(R.drawable.ic_clock, duration(progress.totalMinutes), R.string.strip_stat_time_caption)
+                StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -115,29 +107,20 @@ internal fun ControlStrip(
     }
 }
 
-/** A value over its caption, in the hike strip and the carousel bar; [icon] may be left out (difficulty). */
+/**
+ * A value after its icon, in the hike strip and the carousel bar. No caption under it: the icon says
+ * what it is, and [caption] is its spoken name.
+ */
 @Composable
-internal fun StripStat(icon: Int?, value: String, caption: Int, compact: Boolean) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (icon != null) {
-                Icon(
-                    painter = painterResource(icon),
-                    contentDescription = if (compact) stringResource(caption) else null,
-                    modifier = Modifier.size(STAT_ICON_DP.dp),
-                    tint = PicoTheme.colorScheme.labelSecondary,
-                )
-            }
-            Text(value, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
-        }
-        if (!compact) {
-            Text(
-                stringResource(caption),
-                style = PicoTheme.typography.labelSmall,
-                color = PicoTheme.colorScheme.labelTertiary,
-                maxLines = 1,
-            )
-        }
+internal fun StripStat(icon: Int, value: String, caption: Int) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Icon(
+            painter = painterResource(icon),
+            contentDescription = stringResource(caption),
+            modifier = Modifier.size(STAT_ICON_DP.dp),
+            tint = PicoTheme.colorScheme.labelSecondary,
+        )
+        Text(value, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
     }
 }
 

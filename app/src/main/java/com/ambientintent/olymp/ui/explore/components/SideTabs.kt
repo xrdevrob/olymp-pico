@@ -31,7 +31,7 @@ import com.pico.spatial.ui.platform.ViewPoint
 internal class SideTab(val icon: Int, val label: Int, val selected: Boolean, val onClick: () -> Unit)
 
 /** A button under the tabs of [SideTabs] (zoom in, zoom out): an action, not a tab. */
-internal class SideAction(val icon: Int, val label: Int, val enabled: Boolean, val onClick: () -> Unit)
+internal class SideAction(val icon: Int, val label: Int, val enabled: Boolean = true, val filled: Boolean = false, val onClick: () -> Unit)
 
 /**
  * A vertical tab rail beside the terrain, at the volume's lower left or, with [right], its lower
@@ -40,7 +40,7 @@ internal class SideAction(val icon: Int, val label: Int, val enabled: Boolean, v
  * filled; the others are glass.
  */
 @Composable
-internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false, actions: List<SideAction> = emptyList()) {
+internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false, actions: List<List<SideAction>> = emptyList()) {
     Augment(
         anchor = if (right) NormalizedPoint3D.BottomRightFront else NormalizedPoint3D.BottomLeftFront,
         alignment = if (right) AugmentContentAlignment.BottomLeft else AugmentContentAlignment.BottomRight,
@@ -74,12 +74,23 @@ internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false, actions: List
                     Icon(painter = painterResource(tab.icon), contentDescription = stringResource(tab.label))
                 }
             }
-            if (actions.isNotEmpty()) {
-                // Set apart from the tabs: a thin rule, then the actions.
-                val rule = PicoTheme.colorScheme.dividerLine
-                Canvas(Modifier.width(24.dp).height(1.dp)) { drawRect(rule) }
-                actions.forEach { action ->
-                    IconButton(colors = OlympButtons.iconColors(), enabled = action.enabled, onClick = action.onClick) {
+            // Groups of actions, set apart from the tabs and from each other by a thin rule.
+            val rule = PicoTheme.colorScheme.dividerLine
+            actions.filter { it.isNotEmpty() }.forEachIndexed { i, group ->
+                if (i > 0 || tabs.isNotEmpty()) Canvas(Modifier.width(24.dp).height(1.dp)) { drawRect(rule) }
+                group.forEach { action ->
+                    IconButton(
+                        colors = if (action.filled) {
+                            IconButtonDefaults.iconButtonColors(
+                                containerColor = PicoTheme.colorScheme.fillPrimary,
+                                contentColor = PicoTheme.colorScheme.labelPrimaryLight,
+                            )
+                        } else {
+                            OlympButtons.iconColors()
+                        },
+                        enabled = action.enabled,
+                        onClick = action.onClick,
+                    ) {
                         Icon(painter = painterResource(action.icon), contentDescription = stringResource(action.label))
                     }
                 }

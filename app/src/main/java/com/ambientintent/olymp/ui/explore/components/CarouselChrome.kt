@@ -7,7 +7,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -135,10 +140,10 @@ internal fun CarouselBar(
                 // The carousel previews the hike (its length, climb and grade); the hike strip has the rest.
                 if (hike != null) {
                     if (!compact) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(STAT_GAP_DP.dp)) {
-                            StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact = false)
-                            StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact = false)
-                            hike.facts?.let { StripStat(null, it.difficulty, R.string.plan_grade, compact = false) }
+                        Row(horizontalArrangement = Arrangement.spacedBy(STAT_GAP_DP.dp), verticalAlignment = Alignment.CenterVertically) {
+                            StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)
+                            StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)
+                            hike.facts?.let { GradeChip(it.difficulty) }
                         }
                     }
                 } else {
@@ -151,6 +156,21 @@ internal fun CarouselBar(
                 }
             }
         }
+    }
+}
+
+/** The hike's grade (SAC scale, "T1" to "T6") as a small outlined chip, read out as "Grade T4". */
+@Composable
+private fun GradeChip(grade: String) {
+    val outline = PicoTheme.colorScheme.labelTertiary
+    val spoken = stringResource(R.string.grade_spoken, grade)
+    Box(
+        Modifier
+            .semantics(mergeDescendants = true) { contentDescription = spoken }
+            .border(1.dp, outline, RoundedCornerShape(6.dp))
+            .padding(horizontal = 6.dp, vertical = 1.dp),
+    ) {
+        Text(grade, style = PicoTheme.typography.labelMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
     }
 }
 

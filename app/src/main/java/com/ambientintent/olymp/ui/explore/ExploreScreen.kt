@@ -354,23 +354,27 @@ private fun HikeTabs(state: ExploreUiState, mode: ExploreMode.Hike, onEvent: (Ex
 @Composable
 private fun MapStyleTabs(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit) {
     if (state.catalogues.none { c -> c.mountains.any { (it.hike?.styles?.size ?: 0) > 1 } }) return
-    val selected = state.mapStyle ?: MapStyleId.Terrain
+    // One button for the style: it shows the style on now and switches to the other.
+    val aerial = state.mapStyle == MapStyleId.Aerial
+    val style = SideAction(
+        icon = if (aerial) R.drawable.ic_map_satellite else R.drawable.ic_map_terrain,
+        label = if (aerial) R.string.style_show_terrain else R.string.style_show_aerial,
+        filled = true,
+    ) { onEvent(ExploreEvent.SelectMapStyle(if (aerial) MapStyleId.Terrain else MapStyleId.Aerial)) }
     SideTabs(
-        listOf(
-            Triple(MapStyleId.Terrain, R.drawable.ic_map_terrain, R.string.style_terrain),
-            Triple(MapStyleId.Aerial, R.drawable.ic_map_satellite, R.string.style_aerial),
-        ).map { (id, icon, label) ->
-            SideTab(icon = icon, label = label, selected = selected == id, onClick = { onEvent(ExploreEvent.SelectMapStyle(id)) })
-        },
+        tabs = emptyList(),
         right = true,
-        // On a hike, zoom in and out under the style tabs (pinching with both hands does the same).
-        actions = if (state.mode !is ExploreMode.Hike) emptyList() else listOf(
-            SideAction(R.drawable.ic_plus, R.string.map_action_zoom_in, enabled = state.mapZoom < MAP_ZOOM_MAX) {
-                onEvent(ExploreEvent.ZoomMap(ZOOM_BUTTON_STEP))
-            },
-            SideAction(R.drawable.ic_minus, R.string.map_action_zoom_out, enabled = state.mapZoom > 1f) {
-                onEvent(ExploreEvent.ZoomMap(1f / ZOOM_BUTTON_STEP))
-            },
+        // On a hike, zoom in and out under it (pinching with both hands does the same).
+        actions = listOf(
+            listOf(style),
+            if (state.mode !is ExploreMode.Hike) emptyList() else listOf(
+                SideAction(R.drawable.ic_plus, R.string.map_action_zoom_in, enabled = state.mapZoom < MAP_ZOOM_MAX) {
+                    onEvent(ExploreEvent.ZoomMap(ZOOM_BUTTON_STEP))
+                },
+                SideAction(R.drawable.ic_minus, R.string.map_action_zoom_out, enabled = state.mapZoom > 1f) {
+                    onEvent(ExploreEvent.ZoomMap(1f / ZOOM_BUTTON_STEP))
+                },
+            ),
         ),
     )
 }

@@ -186,4 +186,7 @@
     <string name="settings_passport_body">A stamp for each hike walked to its finish.</string>
     <string name="settings_passport_total">%1$d of %2$d summits</string>
     <string name="settings_passport_country">%1$s %2$d of %3$d</string>
+    <string name="grade_spoken">Grade %1$s</string>
+    <string name="style_show_aerial">Terrain map shown. Switch to satellite imagery</string>
+    <string name="style_show_terrain">Satellite imagery shown. Switch to the terrain map</string>
 </resources>
