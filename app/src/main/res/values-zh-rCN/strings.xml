@@ -181,6 +181,4 @@
     <string name="settings_passport_total">已登顶 %1$d / %2$d</string>
     <string name="settings_passport_country">%1$s %2$d / %3$d</string>
     <string name="grade_spoken">难度 %1$s</string>
-    <string name="style_show_aerial">当前为地形图，切换到卫星图</string>
-    <string name="style_show_terrain">当前为卫星图，切换到地形图</string>
 </resources>

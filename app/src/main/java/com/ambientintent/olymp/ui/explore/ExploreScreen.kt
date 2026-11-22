@@ -85,6 +85,7 @@ import com.ambientintent.olymp.ui.explore.components.SunClock
 import com.ambientintent.olymp.ui.explore.components.WeatherStrip
 import com.ambientintent.olymp.ui.explore.components.SideAction
 import com.ambientintent.olymp.ui.explore.components.SideTab
+import com.ambientintent.olymp.ui.explore.components.SideToggle
 import com.ambientintent.olymp.ui.explore.components.SideTabs
 import com.pico.spatial.ui.design.Icon
 import androidx.compose.ui.res.painterResource
@@ -354,19 +355,18 @@ private fun HikeTabs(state: ExploreUiState, mode: ExploreMode.Hike, onEvent: (Ex
 @Composable
 private fun MapStyleTabs(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit) {
     if (state.catalogues.none { c -> c.mountains.any { (it.hike?.styles?.size ?: 0) > 1 } }) return
-    // One button for the style: it shows the style on now and switches to the other.
-    val aerial = state.mapStyle == MapStyleId.Aerial
-    val style = SideAction(
-        icon = if (aerial) R.drawable.ic_map_satellite else R.drawable.ic_map_terrain,
-        label = if (aerial) R.string.style_show_terrain else R.string.style_show_aerial,
-        filled = true,
-    ) { onEvent(ExploreEvent.SelectMapStyle(if (aerial) MapStyleId.Terrain else MapStyleId.Aerial)) }
+    // Terrain | satellite as one two-position switch, the style on filled.
+    val styles = listOf(MapStyleId.Terrain, MapStyleId.Aerial)
+    val toggle = SideToggle(
+        options = listOf(R.drawable.ic_map_terrain to R.string.style_terrain, R.drawable.ic_map_satellite to R.string.style_aerial),
+        selected = styles.indexOf(state.mapStyle ?: MapStyleId.Terrain).coerceAtLeast(0),
+    ) { onEvent(ExploreEvent.SelectMapStyle(styles[it])) }
     SideTabs(
         tabs = emptyList(),
         right = true,
+        toggle = toggle,
         // On a hike, zoom in and out under it (pinching with both hands does the same).
         actions = listOf(
-            listOf(style),
             if (state.mode !is ExploreMode.Hike) emptyList() else listOf(
                 SideAction(R.drawable.ic_plus, R.string.map_action_zoom_in, enabled = state.mapZoom < MAP_ZOOM_MAX) {
                     onEvent(ExploreEvent.ZoomMap(ZOOM_BUTTON_STEP))
