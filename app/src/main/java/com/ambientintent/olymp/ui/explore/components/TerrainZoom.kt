@@ -32,10 +32,15 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 // The zoomed disc: rings from the centre to the rim, each with the same number of segments, in SECTORS
-// sectors once the zoom rests (uploaded a few a frame), and far fewer, in one piece, while it moves.
-internal const val SECTORS = 18
+// sectors once the zoom rests, and far fewer, in one piece, while it moves. Each sector is a draw call
+// whenever the disc shows (zoomed, or at 1x under a shading sun); with uploads off the main thread,
+// three are enough to keep a dropped rebuild's last call short (about 3.7k vertices each).
+internal const val SECTORS = 3
 // Frames a freshly uploaded layer waits before it is shown (its meshes reach the screen after its transform).
 private const val SWAP_FRAMES = 3
+// The 24 directions ZoomView.of samples the window's relief along, worked out once.
+private val SAMPLE_COS = FloatArray(24) { cos(it * 2 * PI.toFloat() / 24) }
+private val SAMPLE_SIN = FloatArray(24) { sin(it * 2 * PI.toFloat() / 24) }
 internal const val RINGS = 60
 internal const val SEGMENTS = 180
 internal const val MOVING_RINGS = 18
@@ -146,8 +151,7 @@ internal data class ZoomView(val k: Float, val cx: Float, val cz: Float, val flo
             var hi = -Float.MAX_VALUE
             val r = radius / k
             for (ring in 0..8) for (seg in 0 until 24) {
-                val a = seg * 2 * PI.toFloat() / 24
-                val h = heights.at(x0 + r * ring / 8 * cos(a), z0 + r * ring / 8 * sin(a))
+                val h = heights.at(x0 + r * ring / 8 * SAMPLE_COS[seg], z0 + r * ring / 8 * SAMPLE_SIN[seg])
                 if (h < lo) lo = h
                 if (h > hi) hi = h
             }
@@ -205,8 +209,15 @@ internal class ZoomedLandscape(private val heights: TerrainHeights, private val 
         /** A rebuild (current or dropped) is writing this layer's meshes off the main thread. */
         var busy = false
 
+        /** The view this layer was last stretched to; a frame that changes neither writes nothing. */
+        private var followed: ZoomView? = null
+        private var followedBuilt: ZoomView? = null
+
         fun follow(to: ZoomView) {
             val built = view ?: return
+            if (to == followed && built == followedBuilt) return
+            followed = to
+            followedBuilt = built
             val t = built.toward(to).keptInside(radius, geometry = builtRadius)
             transform?.setScaleVector(Vector3(t.sx, t.sy, t.sx))
             transform?.setPosition(Vector3(t.tx, t.ty, t.tz))
@@ -460,20 +471,35 @@ internal fun zoomedMeshes(heights: TerrainHeights, radius: Float, view: ZoomView
                 add(r * cos(a), r * sin(a))
             }
         }
-        fun at(ring: Int, c: Int) = 1 + (ring - 1) * columns + c
-        val indices = ArrayList<Int>(6 * rings * perSector)
-        for (c in 0 until perSector) indices += listOf(0, at(1, c + 1), at(1, c))
-        for (ring in 1 until rings) for (c in 0 until perSector) {
-            val a = at(ring, c)
-            val b = at(ring, c + 1)
-            val cc = at(ring + 1, c)
-            val d = at(ring + 1, c + 1)
-            indices += listOf(a, b, cc, b, d, cc)
-        }
-        out += MeshModel(positions, indices, normals, null, uvs, null, colors)
+        out += MeshModel(positions, sectorIndices(rings, perSector), normals, null, uvs, null, colors)
     }
     out += wallModel(heights, radius, view, segments)
     return out
+}
+
+/**
+ * A sector's triangles (local to the sector, so the same for every sector and every rebuild of a
+ * shape): made once per shape and shared, rather than ~65k boxed indices and ~11k small lists a build.
+ */
+private val indexCache = java.util.concurrent.ConcurrentHashMap<Long, List<Int>>()
+
+internal fun sectorIndices(rings: Int, perSector: Int): List<Int> = indexCache.getOrPut((rings.toLong() shl 32) or perSector.toLong()) {
+    val columns = perSector + 1
+    fun at(ring: Int, c: Int) = 1 + (ring - 1) * columns + c
+    val indices = IntArray(3 * perSector + 6 * (rings - 1) * perSector)
+    var i = 0
+    for (c in 0 until perSector) {
+        indices[i++] = 0; indices[i++] = at(1, c + 1); indices[i++] = at(1, c)
+    }
+    for (ring in 1 until rings) for (c in 0 until perSector) {
+        val a = at(ring, c)
+        val b = at(ring, c + 1)
+        val cc = at(ring + 1, c)
+        val d = at(ring + 1, c + 1)
+        indices[i++] = a; indices[i++] = b; indices[i++] = cc
+        indices[i++] = b; indices[i++] = d; indices[i++] = cc
+    }
+    indices.asList()
 }
 
 /** The wall from the disc's rim down to the base plate, strata mapped in metres like the model's. */

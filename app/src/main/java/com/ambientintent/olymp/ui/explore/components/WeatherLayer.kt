@@ -935,6 +935,9 @@ internal class WeatherLayer(
      * risen, or sinking). Switching condition fades the old one out before the new one fades in.
      * [view] identifies the terrain as shown (unused: clouds follow [ground] every frame).
      */
+    private var sentOpacity = Float.NaN
+    private var sentEnabled: Boolean? = null
+
     fun update(scope: CoroutineScope, nowMs: Long, dt: Float, kind: WeatherKind, visible: Boolean, ground: Ground, peak: Float, view: Any) {
         val wanted = if (visible) kind else WeatherKind.Clear
         if (wanted != shown) {
@@ -944,9 +947,12 @@ internal class WeatherLayer(
             fade = (fade + dt / FADE_S).coerceAtMost(1f)
         }
         if (retiring.isNotEmpty()) perf.time("retire") { retire() }
-        opacity.opacity = fade * fade * (3f - 2f * fade)
-        entity.enabled = shown != WeatherKind.Clear && fade > 0f
-        if (!entity.enabled) return
+        // Written only when they change: in clear weather, or once faded in, nothing is sent.
+        val o = fade * fade * (3f - 2f * fade)
+        if (o != sentOpacity) { sentOpacity = o; opacity.opacity = o }
+        val on = shown != WeatherKind.Clear && fade > 0f
+        if (on != sentEnabled) { sentEnabled = on; entity.enabled = on }
+        if (!on) return
         perf.frame {
             perf.time("grow") { grow(shown, ground, peak) }
             perf.time("move") {

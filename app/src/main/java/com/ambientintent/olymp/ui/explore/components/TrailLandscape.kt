@@ -201,6 +201,10 @@ private class LandscapeScene {
     var turned = 0f
     var turnVelocity = 0f
     var hitBox: Entity? = null
+    /** What was last written to the hit box's and the model's enabled (so a still frame writes neither). */
+    var hitBoxOn: Boolean? = null
+    var modelOn: Boolean? = null
+    var modelOnFor: Entity? = null
     /** The view and shown pins the hit volume was last shaped for, and the view waiting to settle. */
     var hitView: ZoomView? = null
     var hitOutside = -1
@@ -845,7 +849,7 @@ internal fun TrailLandscape(
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             val raised = scene.entering && scene.appear > FLAT
-            scene.hitBox?.enabled = raised
+            if (raised != scene.hitBoxOn) { scene.hitBoxOn = raised; scene.hitBox?.enabled = raised }
             scene.shapeHits(System.nanoTime())
             if (raised != handsOn) handsOn = raised
             applyTransform(scene)
@@ -1074,7 +1078,12 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
     }
     val model = scene.model
     if (model != null) {
-        model.enabled = !disc
+        // A model swapped in (another map style) starts enabled: it is written whatever was sent before.
+        if (scene.modelOn != !disc || model !== scene.modelOnFor) {
+            scene.modelOn = !disc
+            scene.modelOnFor = model
+            model.enabled = !disc
+        }
         if (!disc && (model !== scene.modelShown || view != scene.modelView)) {
             // The model is the landscape unzoomed: until a disc is up it is moved to the view instead.
             val t = ZoomView.Unzoomed.toward(view).keptInside(radius)

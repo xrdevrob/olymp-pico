@@ -99,7 +99,8 @@ internal class PerfMeter(private val name: String) {
     private var worstNs = 0L
     private val named = HashMap<String, LongArray>() // count, total ns, worst ns
 
-    fun <T> frame(block: () -> T): T {
+    // Inline, so a frame's timed blocks allocate no capturing lambdas (several a frame across the map).
+    inline fun <T> frame(block: () -> T): T {
         if (!enabled) return block()
         val t0 = System.nanoTime()
         val r = block()
@@ -125,7 +126,7 @@ internal class PerfMeter(private val name: String) {
         }
     }
 
-    fun <T> time(label: String, block: () -> T): T {
+    inline fun <T> time(label: String, block: () -> T): T {
         if (!enabled) return block()
         val t0 = System.nanoTime()
         val r = block()

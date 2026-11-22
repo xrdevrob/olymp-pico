@@ -11,6 +11,7 @@ import com.pico.spatial.core.math.Vector3
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -73,6 +74,11 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
     private var placedFor: Any? = null
     private var lastTime: Instant? = null
     private var pathDay: java.time.LocalDate? = null
+    /** What was last written to the three switches, so a frame that changes nothing writes nothing. */
+    private var shownVisible: Boolean? = null
+    private var shownBodies: Boolean? = null
+    private var shownGlow: Boolean? = null
+    private var lastWeather: WeatherKind? = null
 
     /** The way to the sun while it shades the terrain (see [update]); null at night or under overcast. */
     var sunForShade: Vector3? = null
@@ -91,14 +97,22 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
 
     /** Places the sky for [time]; [visible] hides it all (a map not yet risen, or a timeline shown). */
     fun update(scope: CoroutineScope, time: Instant, weather: WeatherKind, visible: Boolean, ground: Ground, peak: Float, view: Any) {
-        entity.enabled = visible
+        if (shownVisible != visible) { shownVisible = visible; entity.enabled = visible }
         if (!visible) {
             sunForShade = null
+            // Shown again, it is placed at once.
+            lastTime = null
             return
         }
         val overcast = weather == WeatherKind.Rain || weather == WeatherKind.Snow
-        bodies.enabled = !overcast
-        glow.enabled = weather == WeatherKind.Clear || weather == WeatherKind.Wind
+        if (shownBodies != !overcast) { shownBodies = !overcast; bodies.enabled = !overcast }
+        val glowing = weather == WeatherKind.Clear || weather == WeatherKind.Wind
+        if (shownGlow != glowing) { shownGlow = glowing; glow.enabled = glowing }
+        // Live time moves every frame, but the sun and moon cross a pixel in seconds: they are placed
+        // again once a second (at once when the time jumps, the view changes or the weather turns).
+        val last = lastTime
+        if (view == placedFor && weather == lastWeather && last != null && abs(java.time.Duration.between(last, time).toMillis()) < REPLACE_MS) return
+        lastWeather = weather
         if (view != placedFor) {
             placedFor = view
             // The dome's horizon: just above the highest ground around its rim.
@@ -179,5 +193,7 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
     private companion object {
         /** The dome's radius, as a share of the disc's, so the sun near the horizon stays over the diorama. */
         const val DOME = 0.9f
+        /** Live time within this of the last placing doesn't move the sky. */
+        const val REPLACE_MS = 1_000L
     }
 }
