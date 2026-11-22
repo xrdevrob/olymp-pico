@@ -26,6 +26,13 @@ object PlaceStageSession {
     var debugLookAround = false
 
     /**
+     * Debug launch scripts (`place-pan <degrees> <ms>`): instead of the short look around, one slow
+     * turn across [first] degrees over [second] ms, for promo footage.
+     */
+    @Volatile
+    var debugPan: Pair<Float, Int>? = null
+
+    /**
      * Debug launch scripts (`place-eyes <metres> [degrees]`): the head pose each scene stands at,
      * instead of the tracked one, to check placement for other heights and headings.
      */

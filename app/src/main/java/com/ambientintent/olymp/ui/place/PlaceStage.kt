@@ -395,6 +395,15 @@ private fun apply(scene: PlaceScene, surroundShown: Float, sceneShown: Float) {
 /** Debug: turns the scene about the viewer (head turning one way, then the other) while stepping a little to the side and back. */
 private suspend fun lookAround(scene: PlaceScene) {
     delay(LOOK_START_MS)
+    PlaceStageSession.debugPan?.let { (deg, ms) ->
+        animate(0f, 1f, animationSpec = tween(ms, easing = EaseInOutSine)) { t, _ ->
+            scene.look?.components[TransformComponent::class.java]?.apply {
+                setEulerAngles(EulerAngles(0f, deg * (t - 0.5f), 0f))
+                setPosition(Vector3(LOOK_SWAY_M * 0.5f * sin(PI * t).toFloat(), 0f, 0f))
+            }
+        }
+        return
+    }
     animate(0f, 1f, animationSpec = tween(LOOK_MS, easing = EaseInOutSine)) { t, _ ->
         scene.look?.components[TransformComponent::class.java]?.apply {
             setEulerAngles(EulerAngles(0f, LOOK_YAW_DEG * sin(2 * PI * t).toFloat(), 0f))

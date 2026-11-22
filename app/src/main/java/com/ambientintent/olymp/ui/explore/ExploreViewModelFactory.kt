@@ -55,7 +55,12 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
         val lines = script?.takeIf { it.exists() }?.readLines().orEmpty()
         // `timescale <n>`: slow every animation (and script waits) down n times, for demo recording.
         PlaceStageSession.debugPreferPanorama = lines.any { it.trim() == "place-panorama" }
-        PlaceStageSession.debugLookAround = lines.any { it.trim() == "place-look" }
+        PlaceStageSession.debugLookAround = lines.any { it.trim() == "place-look" || it.trim().startsWith("place-pan ") }
+        PlaceStageSession.debugPan = lines.firstNotNullOfOrNull { l ->
+            val parts = l.trim().split(Regex("\\s+"))
+            if (parts.firstOrNull() != "place-pan") null
+            else parts.getOrNull(1)?.toFloatOrNull()?.let { d -> d to (parts.getOrNull(2)?.toIntOrNull() ?: 30_000) }
+        }
         PlaceStageSession.debugEyes = lines.firstNotNullOfOrNull { l ->
             val parts = l.trim().split(Regex("\\s+"))
             if (parts.firstOrNull() != "place-eyes") null
