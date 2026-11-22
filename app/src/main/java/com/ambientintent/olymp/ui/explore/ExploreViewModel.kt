@@ -359,9 +359,12 @@ class ExploreViewModel(
         storyTravelJob?.cancel()
         return viewModelScope.launch {
             var elapsed = 0L
+            var tickNs = System.nanoTime()
             while (true) {
                 delay(FRAME_MS)
-                elapsed += FRAME_MS
+                val nowNs = System.nanoTime()
+                elapsed += tickMs(tickNs, nowNs)
+                tickNs = nowNs
                 val t = (elapsed / (durationMs * AnimClock.scale)).toFloat().coerceAtMost(1f)
                 val fraction = from + (to - from) * storyPlayback.ease(t)
                 val position = storyPlayback.positionAt(story, fraction)
@@ -404,9 +407,12 @@ class ExploreViewModel(
         _state.update { it.copy(walking = true) }
         walkJob = viewModelScope.launch {
             var fraction = start
+            var tickNs = System.nanoTime()
             while (fraction < 1f) {
                 delay(FRAME_MS)
-                fraction = (fraction + FRAME_MS / (WALK_MS * AnimClock.scale)).coerceAtMost(1f)
+                val nowNs = System.nanoTime()
+                fraction = (fraction + tickMs(tickNs, nowNs) / (WALK_MS * AnimClock.scale)).coerceAtMost(1f)
+                tickNs = nowNs
                 moveAlongTrail(hike, fraction)
             }
             walkJob = null
@@ -511,6 +517,15 @@ private fun ExploreEvent.changesCarousel() = when (this) {
     ExploreEvent.RequestExplore -> true
     else -> false
 }
+
+/**
+ * Time a timer tick moves an animation on: as long as the tick really took (a slow device, where a
+ * 16 ms delay often takes 30-60 ms, moves at the same speed), at least a frame (tests run on virtual
+ * time, where no real time passes), and at most [MAX_TICK_MS] (no leap after a pause).
+ */
+private fun tickMs(fromNs: Long, toNs: Long): Long = ((toNs - fromNs) / 1_000_000).coerceIn(FRAME_MS, MAX_TICK_MS)
+
+private const val MAX_TICK_MS = 100L
 
 /** The walk control takes the hiker over the whole trail in this time. */
 private const val WALK_MS = 40_000f
