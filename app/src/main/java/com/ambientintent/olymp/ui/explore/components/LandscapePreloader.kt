@@ -87,10 +87,10 @@ internal object SharedModels {
     suspend fun weather(): WeatherTemplates? = (weather ?: scope.async { WeatherTemplates.load() }.also { weather = it }).await()
         ?: null.also { weather = null }
 
-    /** A fresh set of sun, glow, moon and path dot for one SkyLayer, which adopts them as its children. */
+    /** A fresh set of sun, glow, moon and path dots for one SkyLayer, which adopts them as its children. */
     suspend fun sky(): SkyTemplates? {
         val t = (sky ?: scope.async { SkyTemplates.load() }.also { sky = it }).await() ?: return null.also { sky = null }
         fun copy(e: Entity) = e.clone(Entity.CloneOptions())
-        return SkyTemplates(copy(t.sun) ?: return null, copy(t.glow) ?: return null, copy(t.moon) ?: return null, copy(t.pathDot) ?: return null)
+        return SkyTemplates(copy(t.sun) ?: return null, copy(t.glow) ?: return null, copy(t.moon) ?: return null, copy(t.pathDot) ?: return null, copy(t.moonPathDot) ?: return null)
     }
 }

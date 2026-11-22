@@ -280,11 +280,13 @@ class ExploreViewModelTest {
     fun `view in 3D opens the place scene and closes the popover`() = runTest {
         val vm = viewModel()
         advanceUntilIdle()
+        vm.onEvent(ExploreEvent.BringToFront(2)) // Pilatus: its scene is at Pilatus Kulm, the start
         vm.onEvent(ExploreEvent.ExploreFront)
-        val finish = vm.state.value.activeMountain!!.hike!!.milestones.lastIndex
-        vm.onEvent(ExploreEvent.SelectWaypoint(finish))
-        vm.onEvent(ExploreEvent.ShowPlace(finish))
-        assertEquals(finish, vm.state.value.revealedPlace)
+        val place = vm.state.value.activeMountain!!.hike!!.milestones.indexOfFirst { it.splat != null }
+        assertEquals(0, place)
+        vm.onEvent(ExploreEvent.SelectWaypoint(place))
+        vm.onEvent(ExploreEvent.ShowPlace(place))
+        assertEquals(place, vm.state.value.revealedPlace)
         assertNull(vm.state.value.selectedWaypoint)
         vm.onEvent(ExploreEvent.HidePlace)
         assertNull(vm.state.value.revealedPlace)
@@ -519,6 +521,7 @@ class ExploreViewModelTest {
         val narrator = FakeNarrator()
         val vm = narratedViewModel(narrator)
         advanceUntilIdle()
+        vm.onEvent(ExploreEvent.BringToFront(2)) // Pilatus, which has a place scene
         vm.onEvent(ExploreEvent.ExploreFront)
         fun play() {
             if (vm.state.value.story == null) vm.onEvent(ExploreEvent.SelectTab(HikeTab.History))

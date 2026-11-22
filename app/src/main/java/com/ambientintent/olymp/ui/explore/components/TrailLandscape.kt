@@ -524,6 +524,8 @@ internal fun TrailLandscape(
     time: () -> java.time.Instant = { SunClock.now() },
     /** The miniature sun and moon are shown (the trail and weather views; not over a timeline). */
     showSky: () -> Boolean = { false },
+    /** The sun's and moon's day paths over the sky (the Weather tab). */
+    showSkyPaths: () -> Boolean = { false },
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.landscape_accessibility, mountain.name.text(), hike.name.text())
@@ -891,6 +893,7 @@ internal fun TrailLandscape(
     val currentWindFrom by rememberUpdatedState(windFromDeg)
     val currentTime by rememberUpdatedState(time)
     val currentShowSky by rememberUpdatedState(showSky)
+    val currentShowSkyPaths by rememberUpdatedState(showSkyPaths)
     val currentOnRotate by rememberUpdatedState(onRotateMap)
     val currentOnZoom by rememberUpdatedState(onZoomBy)
     LaunchedEffect(ready) {
@@ -961,7 +964,7 @@ internal fun TrailLandscape(
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
             // Weather once the terrain has risen; it fades out as the map sinks.
             scene.perf.time("daylight") { scene.daylight?.update(now, currentTime()) }
-            scene.perf.time("sky") { scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene.ground, scene.shownPeak(), scene.view) }
+            scene.perf.time("sky") { scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene.ground, scene.shownPeak(), scene.view, currentShowSkyPaths()) }
             // The terrain is shaded by the sun the sky stands in (rebuilt by the zoom update when it moves).
             scene.sunDir = scene.sky?.sunForShade
             scene.weather?.let { layer ->

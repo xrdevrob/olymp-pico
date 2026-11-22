@@ -250,7 +250,7 @@ def main() -> None:
               emissive=[c * 0.55 for c in snow])
 
     # The sky over the diorama (SkyLayer.kt): a cartoon sun with a soft glow, a crescent moon that turns its
-    # bulge to the sun, and the day's sun path as faint dots.
+    # bulge to the sun, and the day's sun and moon paths as faint dots (on the Weather tab).
     sun = [1.0, 0.72, 0.18]
     write_glb(OUT / "sky-sun.glb", "sky-sun", starburst(), alpha=1.0, roughness=1.0, color=sun, emissive=sun, blend=False)
     write_glb(OUT / "sky-sun-glow.glb", "sky-sun-glow", sphere(), alpha=0.2, roughness=1.0, color=[1.0, 0.82, 0.4],
@@ -260,6 +260,9 @@ def main() -> None:
               emissive=[c * 0.85 for c in moon], blend=False)
     write_glb(OUT / "sky-path.glb", "sky-path", sphere(), alpha=0.55, roughness=1.0, color=[1.0, 0.85, 0.5],
               emissive=[1.0, 0.85, 0.5])
+    # The moon's path: the same faint dots in the moon's pale colour.
+    write_glb(OUT / "sky-moon-path.glb", "sky-moon-path", sphere(), alpha=0.55, roughness=1.0, color=[0.86, 0.9, 1.0],
+              emissive=[0.86, 0.9, 1.0])
 
 if __name__ == "__main__":
     main()

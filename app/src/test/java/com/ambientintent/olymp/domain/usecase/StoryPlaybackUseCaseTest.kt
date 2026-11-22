@@ -3,6 +3,7 @@ package com.ambientintent.olymp.domain.usecase
 import com.ambientintent.olymp.bundledCatalogue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -26,9 +27,9 @@ class StoryPlaybackUseCaseTest {
         val fall = s.chapters.indexOfFirst { it.title.en == "The fall" }
         assertEquals(fall, s.lines.single { it.loss }.fromChapter)
         assertTrue(s.pins.filter { it.fromChapter == fall }.all { it.kind.name == "Loss" })
-        // It ends today, at the trail, with the hut's scene one stop before.
+        // It ends today, at the trail; the hut has no scene, so no event links to one.
         assertTrue(s.chapters.last().today)
-        assertEquals(1, s.chapters[s.chapters.lastIndex - 1].place)
+        assertTrue(s.chapters.all { it.place == null })
     }
 
     @Test
@@ -56,7 +57,7 @@ class StoryPlaybackUseCaseTest {
         assertTrue(s.lines.none { it.loss })
         val last = s.chapters.last()
         assertTrue(last.today)
-        assertEquals(3, last.place) // Alpiglen's scene: the north face from below
+        assertNull(last.place) // Alpiglen has no scene
         assertEquals(s.chapters.indices.toList(), playback.places(s).flatMap { it.chapters }.sorted())
     }
 

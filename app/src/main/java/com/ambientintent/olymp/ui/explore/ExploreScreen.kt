@@ -591,6 +591,7 @@ private fun LandscapeLayer(
             // Light for the time the slider shows (now, unless moved ahead).
             time = { live().viewTimeMs?.let(java.time.Instant::ofEpochMilli) ?: SunClock.now() },
             showSky = { live().let { it.mode is ExploreMode.Hike && it.story == null } },
+            showSkyPaths = { live().let { it.mode is ExploreMode.Hike && it.shownTab == HikeTab.Weather } },
             estimatedGrade = state.country != Country.Switzerland,
         )
     }

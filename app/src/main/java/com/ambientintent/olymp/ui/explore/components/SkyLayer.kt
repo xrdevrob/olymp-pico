@@ -35,9 +35,11 @@ private const val MOON_VISIBLE = 0.05
 /** The sun's path: a dot every this many minutes from sunrise to sunset. */
 private const val PATH_STEP_MIN = 30L
 private const val PATH_DOTS = 40
+/** The moon can be up longer than the sun (a winter full moon), so its path has more dots. */
+private const val MOON_PATH_DOTS = 48
 
 /** The sky's models (tools/build_stage.py), loaded once per map. */
-internal class SkyTemplates(val sun: Entity, val glow: Entity, val moon: Entity, val pathDot: Entity) {
+internal class SkyTemplates(val sun: Entity, val glow: Entity, val moon: Entity, val pathDot: Entity, val moonPathDot: Entity) {
     companion object {
         suspend fun load(): SkyTemplates? {
             suspend fun model(name: String) = runCatching { Entity.loadSuspend(uriString = "asset://models/$name.glb") }.getOrNull()
@@ -46,6 +48,7 @@ internal class SkyTemplates(val sun: Entity, val glow: Entity, val moon: Entity,
                 glow = model("sky-sun-glow") ?: return null,
                 moon = model("sky-moon") ?: return null,
                 pathDot = model("sky-path") ?: return null,
+                moonPathDot = model("sky-moon-path") ?: return null,
             )
         }
     }
@@ -54,8 +57,8 @@ internal class SkyTemplates(val sun: Entity, val glow: Entity, val moon: Entity,
 /**
  * The sun and moon over the diorama, where they stand in the trailhead's sky at the hour shown, and the
  * light they leave on it: a cartoon sun on a dome whose horizon is just above the highest ground at its
- * rim, in its real compass direction and height; the day's path as faint dots from where it rises to
- * where it sets; the way to the sun for the terrain's shade ([sunForShade], see [SunShade]); and a crescent moon turning its bulge
+ * rim, in its real compass direction and height; the day's sun and moon paths as faint dots from where
+ * each rises to where it sets (only on the Weather tab, see [update]); the way to the sun for the terrain's shade ([sunForShade], see [SunShade]); and a crescent moon turning its bulge
  * to the sun (hidden while too little of it is lit to see). Rain and snow cloud hide the sky and its
  * shadows; under cloud the sun loses its glow. A child of the map's root: it turns with the map.
  */
@@ -66,7 +69,10 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
     private val glow = templates.glow
     private val moon = Entity()
     private val moonTilt = Entity()
+    private val paths = Entity()
     private val path = (0 until PATH_DOTS).mapNotNull { templates.pathDot.clone(Entity.CloneOptions()) }
+    private val moonPath = Entity()
+    private val moonDots = (0 until MOON_PATH_DOTS).mapNotNull { templates.moonPathDot.clone(Entity.CloneOptions()) }
     private val sunPosition = SunPositionUseCase()
     private val moonPosition = MoonPositionUseCase()
     private val zone = runCatching { ZoneId.of(hike.timeZone) }.getOrDefault(ZoneId.of("UTC"))
@@ -78,6 +84,8 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
     private var shownVisible: Boolean? = null
     private var shownBodies: Boolean? = null
     private var shownGlow: Boolean? = null
+    private var shownPaths: Boolean? = null
+    private var shownMoonPath: Boolean? = null
     private var lastWeather: WeatherKind? = null
 
     /** The way to the sun while it shades the terrain (see [update]); null at night or under overcast. */
@@ -91,13 +99,20 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
         moon.addChild(moonTilt)
         bodies.addChild(sun)
         bodies.addChild(moon)
-        path.forEach { scale(it, PATH_DOT); bodies.addChild(it) }
+        path.forEach { scale(it, PATH_DOT); paths.addChild(it) }
+        moonDots.forEach { scale(it, PATH_DOT); moonPath.addChild(it) }
+        paths.addChild(moonPath)
+        bodies.addChild(paths)
         entity.addChild(bodies)
     }
 
-    /** Places the sky for [time]; [visible] hides it all (a map not yet risen, or a timeline shown). */
-    fun update(scope: CoroutineScope, time: Instant, weather: WeatherKind, visible: Boolean, ground: Ground, peak: Float, view: Any) {
+    /**
+     * Places the sky for [time]; [visible] hides it all (a map not yet risen, or a timeline shown), and
+     * [showPaths] shows the sun's and moon's paths (the Weather tab, where the hour can be moved).
+     */
+    fun update(scope: CoroutineScope, time: Instant, weather: WeatherKind, visible: Boolean, ground: Ground, peak: Float, view: Any, showPaths: Boolean = false) {
         if (shownVisible != visible) { shownVisible = visible; entity.enabled = visible }
+        if (shownPaths != showPaths) { shownPaths = showPaths; paths.enabled = showPaths }
         if (!visible) {
             sunForShade = null
             // Shown again, it is placed at once.
@@ -130,7 +145,9 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
         val m = moonPosition(hike.startLat, hike.startLon, time)
         val sunAt = place(sun, s.azimuthDeg, s.elevationDeg)
         val moonAt = place(moon, m.azimuthDeg, m.elevationDeg)
-        if (m.illuminated < MOON_VISIBLE) moon.enabled = false
+        val moonSeen = m.illuminated >= MOON_VISIBLE
+        if (!moonSeen) moon.enabled = false
+        if (shownMoonPath != moonSeen) { shownMoonPath = moonSeen; moonPath.enabled = moonSeen }
         // Turn the moon's bulge (+z) to the sun: +z pitched by p is (0, -sin p, cos p), then yawed by t (cos p sin t, -sin p, cos p cos t).
         val v = Triple(sunAt.x - moonAt.x, sunAt.y - moonAt.y, sunAt.z - moonAt.z)
         val len = sqrt(v.first * v.first + v.second * v.second + v.third * v.third).coerceAtLeast(1e-6f)
@@ -141,7 +158,7 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
         placePath(time)
     }
 
-    /** The day's sun path: dots from sunrise to sunset of the local day of [time]. */
+    /** The day's sun and moon paths: dots while each is up during the local day of [time]. */
     private fun placePath(time: Instant) {
         val day = ZonedDateTime.ofInstant(time, zone).toLocalDate()
         if (day == pathDay) return
@@ -151,6 +168,13 @@ internal class SkyLayer(templates: SkyTemplates, private val hike: Hike, private
             .map { sunPosition(hike.startLat, hike.startLon, it) }.filter { it.elevationDeg > 0 }
         path.forEachIndexed { i, dot ->
             val p = up.getOrNull(i)
+            dot.enabled = p != null
+            if (p != null) place(dot, p.azimuthDeg, p.elevationDeg, keepScale = true)
+        }
+        val moonUp = (0 until 24 * 60 / PATH_STEP_MIN.toInt()).map { start.plusSeconds(it * PATH_STEP_MIN * 60) }
+            .map { moonPosition(hike.startLat, hike.startLon, it) }.filter { it.elevationDeg > 0 }
+        moonDots.forEachIndexed { i, dot ->
+            val p = moonUp.getOrNull(i)
             dot.enabled = p != null
             if (p != null) place(dot, p.azimuthDeg, p.elevationDeg, keepScale = true)
         }

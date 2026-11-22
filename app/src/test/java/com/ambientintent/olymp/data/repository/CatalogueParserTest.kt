@@ -47,7 +47,8 @@ class CatalogueParserTest {
     @Test
     fun `every place scene ships its file, in a format the place view can show`() {
         val scenes = bundledCatalogue.flatMap { it.mountains }.flatMap { it.hike?.milestones.orEmpty() }.mapNotNull { it.splat }
-        assertTrue(scenes.size >= 9)
+        // Only scenes that fill the whole view ship: Taishan, Pilatus Kulm, Rigi Kaltbad and Säntis.
+        assertEquals(4, scenes.size)
         scenes.forEach { scene ->
             assertTrue("${scene.asset}: unknown format ${scene.format}", scene.format in setOf("spz", "panorama"))
             assertTrue("${scene.asset} is not in the app's assets", java.io.File("src/main/assets/${scene.asset}").isFile)
