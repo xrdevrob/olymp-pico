@@ -220,8 +220,11 @@ def main() -> None:
               roughness=0.25, color=SUMMIT_GOLD_LINEAR, emissive=[c * 0.18 for c in SUMMIT_GOLD_LINEAR])
     write_glb(OUT / "stage-ring.glb", "ring", annulus(0.5 * RING_INNER_RATIO, 0.5, RING_HEIGHT), alpha=0.42, roughness=0.5)
     blue = HIKER_BLUE_LINEAR
-    write_glb(OUT / "hiker-core.glb", "hiker-core", sphere(), alpha=1.0, roughness=0.22, color=blue,
-              emissive=[c * 0.25 for c in blue], blend=False)
+    # The hiker is a bright bead on the trail: a blue ball vanished on the blue route it walks (emulator
+    # captures, 22 Nov), so the core is near white and the halo it pulses with keeps the trail's blue.
+    bead = [0.93, 0.95, 1.0]
+    write_glb(OUT / "hiker-core.glb", "hiker-core", sphere(), alpha=1.0, roughness=0.22, color=bead,
+              emissive=[c * 0.3 for c in bead], blend=False)
     write_glb(OUT / "hiker-halo.glb", "hiker-halo", sphere(), alpha=0.6, roughness=0.6, color=blue,
               emissive=[c * 0.5 for c in blue])
     write_glb(OUT / "hiker-shadow.glb", "hiker-shadow", sphere(), alpha=0.32, roughness=1.0, color=[0.0, 0.0, 0.02])
