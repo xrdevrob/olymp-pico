@@ -173,6 +173,9 @@ private const val STORY_DOT_EVERY = 2
 private const val STORY_DOT_DIAMETER_M = 0.0045f
 private const val STORY_DOT_LIFT_M = 0.002f
 private const val DOTS_PER_FRAME = 24
+// The shaded disc fades over the model (or off it) this long when the sun's shading comes or goes at 1x.
+private const val DISC_FADE_S = 0.8f
+private const val DISC_FADE_LIFT_M = 0.0008f
 // A chapter's lines draw themselves: one more dot this often, from the chapter's start.
 private const val LINE_DOT_MS = 22L
 // Gap between pins coming in once the map has risen far enough to show them (see pinsRevealed).
@@ -216,6 +219,9 @@ private class LandscapeScene {
     var hitBoxOn: Boolean? = null
     var modelOn: Boolean? = null
     var modelOnFor: Entity? = null
+    /** The disc's opacity over the model at 1x (see updateZoom), the sun it was last shaded by, and what was last written. */
+    var discFade = 0f
+    var lastSun: Vector3? = null
     /** The view and shown pins the hit volume was last shaped for, and the view waiting to settle. */
     var hitView: ZoomView? = null
     var hitOutside = -1
@@ -1059,6 +1065,28 @@ private fun groundOf(h: TerrainHeights, v: ZoomView, x: Float, z: Float): Float 
 private fun columnShape(c: HitColumn): ShapeResource =
     ShapeResource.createBox(Vector3(c.size, c.top, c.size)).offsetByTranslation(Vector3(c.x, c.top / 2f, c.z))
 
+/**
+ * The disc's fade over the model: [opacity] while it fades (lifted a hair so it doesn't fight the
+ * model's surface), or whole and in place (null).
+ */
+private fun applyDiscFade(zoomed: ZoomedLandscape, opacity: Float?) {
+    val e = zoomed.entity
+    val fader = e.components[OpacityControllerComponent::class.java]
+    if (opacity == null) {
+        if (fader != null) {
+            e.components.remove(OpacityControllerComponent::class.java)
+            e.components[TransformComponent::class.java]?.setPosition(Vector3.ZERO)
+        }
+        return
+    }
+    if (fader == null) {
+        e.components.set(OpacityControllerComponent(opacity))
+        e.components[TransformComponent::class.java]?.setPosition(Vector3(0f, DISC_FADE_LIFT_M, 0f))
+    } else if (fader.opacity != opacity) {
+        fader.opacity = opacity
+    }
+}
+
 private fun northUpYawDeg(hike: Hike): Float =
     180f - Math.toDegrees(atan2(hike.northX.toDouble(), hike.northZ.toDouble())).toFloat()
 
@@ -1139,8 +1167,13 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
     if (view != scene.view) scene.showView(view)
 
     // The rebuilt disc is shown when zoomed, and at 1x while the sun shades it (the model cannot be shaded).
-    val sun = scene.sunDir
-    val wantDisc = view.k > 1f || sun != null
+    // At 1x the shading comes and goes with the sun (rain, snow, dusk): the disc fades over the model
+    // instead of swapping in one frame, and while it fades out it keeps the sun it was shaded by.
+    val sunNow = scene.sunDir
+    if (sunNow != null) scene.lastSun = sunNow
+    val wantNow = view.k > 1f || sunNow != null
+    val wantDisc = wantNow || (view.k <= 1f && scene.discFade > 0f)
+    val sun = sunNow ?: if (wantDisc && view.k <= 1f) scene.lastSun else null
     // Where the spring and the centre's ease will have taken the view [secs] from now: a moving layer
     // is built for the view at the moment it will be on screen (see ZoomedLandscape.update).
     val zoomNow = scene.zoomShown
@@ -1159,15 +1192,25 @@ private fun updateZoom(scope: CoroutineScope, scene: LandscapeScene, target: Flo
         scene.discShown = disc
         zoomed.entity.enabled = disc
     }
+    // The fade moves only once the disc is up (it is built off the main thread first); zoomed, it is whole.
+    scene.discFade = when {
+        view.k > 1f -> 1f
+        !disc -> 0f
+        wantNow -> (scene.discFade + dt / DISC_FADE_S).coerceAtMost(1f)
+        else -> (scene.discFade - dt / DISC_FADE_S).coerceAtLeast(0f)
+    }
+    val partial = disc && scene.discFade < 1f
+    applyDiscFade(zoomed, if (partial) scene.discFade else null)
+    val modelShownNow = !disc || partial
     val model = scene.model
     if (model != null) {
         // A model swapped in (another map style) starts enabled: it is written whatever was sent before.
-        if (scene.modelOn != !disc || model !== scene.modelOnFor) {
-            scene.modelOn = !disc
+        if (scene.modelOn != modelShownNow || model !== scene.modelOnFor) {
+            scene.modelOn = modelShownNow
             scene.modelOnFor = model
-            model.enabled = !disc
+            model.enabled = modelShownNow
         }
-        if (!disc && (model !== scene.modelShown || view != scene.modelView)) {
+        if (modelShownNow && (model !== scene.modelShown || view != scene.modelView)) {
             // The model is the landscape unzoomed: until a disc is up it is moved to the view instead.
             val t = ZoomView.Unzoomed.toward(view).keptInside(radius)
             model.components[TransformComponent::class.java]?.apply {
