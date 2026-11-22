@@ -4070,31 +4070,7 @@
          0.8726,
          0.1076,
          0.3068
-        ],
-        "splat": {
-         "asset": "splats/eiger-trail-finish.spz",
-         "format": "spz",
-         "camera": {
-          "position": [
-           0.068,
-           -0.4365,
-           1.3221
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 56.944,
-         "dome": "models/eiger-trail-dome.glb",
-         "credit": {
-          "title": "File:141008Jungfrau, Bern, Switzerland31.jpg",
-          "author": "최광모",
-          "license": "CC BY-SA 4.0",
-          "url": "https://commons.wikimedia.org/wiki/File:141008Jungfrau,_Bern,_Switzerland31.jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -5776,7 +5752,6 @@
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:Eiger_und_M%C3%B6nch_IMG_9989.jpg"
          },
-         "place": 3,
          "today": true
         }
        ],
@@ -7171,30 +7146,7 @@
          0.8529,
          0.9578,
          0.4984
-        ],
-        "splat": {
-         "asset": "models/pilatus-tomlishorn-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:Pilatus Tomlishorn.jpg",
-          "author": "Paradise Chronicle",
-          "license": "CC BY-SA 4.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -8924,7 +8876,6 @@
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:Pilatus_Tomlishorn.jpg"
          },
-         "place": 1,
          "today": true
         }
        ],
@@ -13818,30 +13769,7 @@
          0.4531,
          0.9971,
          0.2375
-        ],
-        "splat": {
-         "asset": "models/huangshan-front-mountain-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:光明顶风光 - panoramio.jpg",
-          "author": "江上清风1961",
-          "license": "CC BY 3.0",
-          "url": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E6%98%8E%E9%A1%B6%E9%A3%8E%E5%85%89_-_panoramio.jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -15544,7 +15472,6 @@
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:Huangshan,_September_2018_35_%E8%93%AE%E8%8A%B1%E5%B3%B0%E8%88%87%E7%8E%89%E5%B1%8F%E5%B3%B0.jpg"
          },
-         "place": 3,
          "today": true
         }
        ],
@@ -17825,30 +17752,7 @@
          0.4505,
          0.9327,
          0.5855
-        ],
-        "splat": {
-         "asset": "models/huashan-north-to-west-peak-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:West Peak seen from South Peak, Mount Hua.jpg",
-          "author": "H2v5o68z",
-          "license": "CC0",
-          "url": "https://commons.wikimedia.org/wiki/File:West_Peak_seen_from_South_Peak,_Mount_Hua.jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -19503,7 +19407,6 @@
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:1_mount_hua_shan_china_2011.jpg"
          },
-         "place": 4,
          "today": true
         }
        ],
@@ -19657,30 +19560,7 @@
          0.5975,
          0.9852,
          0.5764
-        ],
-        "splat": {
-         "asset": "models/emeishan-golden-summit-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:Golden Summit (Jinding) (17264931860).jpg",
-          "author": "Min Zhou",
-          "license": "CC BY 2.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -21457,7 +21337,6 @@
           "license": "CC0",
           "url": "https://commons.wikimedia.org/wiki/File:Mount_Emei_Macaque.jpg"
          },
-         "place": 3,
          "today": true
         }
        ],
@@ -23499,30 +23378,7 @@
          0.4996,
          0.9984,
          0.4984
-        ],
-        "splat": {
-         "asset": "models/fuji-yoshida-trail-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:Mount Fuji crater.jpg",
-          "author": "Sitao Xiang; Ririkuku",
-          "license": "CC BY-SA 4.0 / CC BY-SA 3.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_crater.jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -25233,7 +25089,6 @@
           "license": "CC BY-SA 3.0",
           "url": "https://commons.wikimedia.org/wiki/File:Crater_of_Mount_Fuji_%26_Kengamine.jpg"
          },
-         "place": 4,
          "today": true
         }
        ],
@@ -29833,30 +29688,7 @@
          0.5316,
          0.9994,
          0.6856
-        ],
-        "splat": {
-         "asset": "models/misen-daishoin-route-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:Panorama View from Miyajima.jpg",
-          "author": "Ningyou",
-          "license": "Public domain",
-          "url": "https://commons.wikimedia.org/wiki/File:Panorama_View_from_Miyajima.jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -31564,7 +31396,6 @@
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:MY_-_Summit_of_Mount_Misen_on_Miyajima,_Japan,_2015.jpg"
          },
-         "place": 2,
          "today": true
         }
        ],
@@ -31783,30 +31614,7 @@
          0.7527,
          0.9988,
          0.4637
-        ],
-        "splat": {
-         "asset": "models/asahidake-sugatami-finish-pano.glb",
-         "format": "panorama",
-         "camera": {
-          "position": [
-           0.0,
-           0.0,
-           0.0
-          ],
-          "forward": [
-           0.0,
-           0.0,
-           -1.0
-          ]
-         },
-         "metresPerUnit": 1.0,
-         "credit": {
-          "title": "File:Panorama from Asahi's summit (46537562181).jpg",
-          "author": "Raita Futo",
-          "license": "CC BY 2.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Panorama_from_Asahi%27s_summit_(46537562181).jpg"
-         }
-        }
+        ]
        }
       ],
       "startLatLon": [
@@ -33470,7 +33278,6 @@
           "license": "Public domain",
           "url": "https://commons.wikimedia.org/wiki/File:Ochotona_Hyperborea_yesoensis_Shikaoi_Hokkaido_Japan2.jpg"
          },
-         "place": 2,
          "today": true
         }
        ],
