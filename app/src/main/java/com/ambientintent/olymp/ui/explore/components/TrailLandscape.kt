@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -181,6 +182,7 @@ private const val LINE_DOT_MS = 22L
 // Gap between pins coming in once the map has risen far enough to show them (see pinsRevealed).
 private const val PIN_REVEAL_MS = 45L
 private const val PIN_HIDE_MS = 16L
+private const val PIN_FADE_MS = 220
 
 /** Everything [applyTransform] places the map's root, markers and dots from. */
 private data class MapPose(
@@ -687,8 +689,9 @@ internal fun TrailLandscape(
                         }
                         val waypointLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
                         val pinLabel = if (milestone.splat != null) stringResource(R.string.pin_has_scene, waypointLabel) else waypointLabel
-                        if (index < pinsRevealed && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
-                            if (selectedWaypoint == index) {
+                        val shown = index < pinsRevealed && storyChapter == null
+                        PinFade(shown) { WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (shown && scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
+                            if (shown && selectedWaypoint == index) {
                                 val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
                                     kindLabel = if (arrived != null) stringResource(R.string.arrival_label) else kindLabel,
@@ -711,7 +714,7 @@ internal fun TrailLandscape(
                                     },
                                 )
                             }
-                        }
+                        } }
                     } }
                 }
                 val placeTiers = storyPinTiers(places.map { it.model })
@@ -740,7 +743,7 @@ internal fun TrailLandscape(
                 if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
                     AttachmentPanel(id = storyPinId(index)) { Box(pinHands) {
                         val chapter = storyChapter
-                        if (index < pinsRevealed && chapter != null && chapter >= pin.fromChapter) {
+                        PinFade(index < pinsRevealed && chapter != null && chapter >= pin.fromChapter) {
                             StoryPinMarker(name = pin.name.text(), loss = pin.kind == StoryPinKind.Loss, tier = pinTiers.getOrElse(index) { 0 })
                         }
                     } }
@@ -1259,6 +1262,18 @@ private fun storyPinTiers(points: List<ModelPoint>): List<Int> {
         tiers[i] = generateSequence(0) { it + 1 }.first { it !in taken }
     }
     return tiers.toList()
+}
+
+/**
+ * A pin's content, always composed and shown or hidden by fading ([PIN_FADE_MS]) rather than added
+ * and removed: each pin is its own system window, and content coming and going resized it, a Binder
+ * round trip per pin (about ten in one frame, 18-34 ms, as a map was staged, rose or sank).
+ */
+@Composable
+private fun PinFade(shown: Boolean, content: @Composable () -> Unit) {
+    val alpha = remember { Animatable(if (shown) 1f else 0f) }
+    LaunchedEffect(shown) { alpha.tweenOnTimer(if (shown) 1f else 0f, PIN_FADE_MS) }
+    Box(Modifier.graphicsLayer { this.alpha = alpha.value }) { content() }
 }
 
 /**
