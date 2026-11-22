@@ -60,7 +60,8 @@ internal fun FinishFacts(hike: Hike) {
 @Composable
 private fun Fact(label: String, value: String) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(label, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
+        // A step stronger than tertiary: the headings were near invisible on the light glass.
+        Text(label, style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelSecondary)
         Text(value, style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelPrimary)
     }
 }

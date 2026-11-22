@@ -1238,8 +1238,9 @@ private fun WaypointPopover(
                 // On arrival the label is the moment's headline.
                 Text(
                     kindLabel,
-                    style = if (arrivalSummary != null) PicoTheme.typography.titleSmall else PicoTheme.typography.labelSmall,
-                    color = if (arrivalSummary != null) PicoTheme.colorScheme.labelPrimary else PicoTheme.colorScheme.labelTertiary,
+                    // The pin's kind leads the card in peach, as an event's date leads a history card.
+                    style = if (arrivalSummary != null) PicoTheme.typography.titleSmall else PicoTheme.typography.labelLarge,
+                    color = if (arrivalSummary != null) PicoTheme.colorScheme.labelPrimary else OlympColors.peachText,
                     modifier = Modifier.weight(1f),
                 )
                 SheetCloseButton(onClose = onDismiss)

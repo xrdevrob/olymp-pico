@@ -228,7 +228,7 @@ private fun EventCard(
         defaultMinHeight = Dp.Unspecified,
     ) {
         Column(
-            Modifier.width(if (large) LARGE_CARD_WIDTH else CARD_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
+            Modifier.width(if (large) largeCardWidth(then, now) else CARD_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -287,6 +287,17 @@ private fun EventCard(
 }
 
 /** The event's picture, large, with its caption and credit; tapping it makes the card small again. */
+/**
+ * The large card's width: as wide as its pictures need at [PICTURE_MAX_HEIGHT] (the wider of then and
+ * now, so switching them doesn't resize the card), between the card's own width and the large one. A
+ * portrait print no longer sits in a 600 dp card with wide empty bands beside it.
+ */
+private fun largeCardWidth(then: ImageBitmap?, now: ImageBitmap?): Dp {
+    val aspect = listOfNotNull(then, now).maxOfOrNull { it.width.toFloat() / it.height.coerceAtLeast(1) } ?: return LARGE_CARD_WIDTH
+    // The card's padding (16 + 8) and the picture column's end padding (8) around the picture.
+    return (PICTURE_MAX_HEIGHT * aspect + 32.dp).coerceIn(CARD_WIDTH, LARGE_CARD_WIDTH)
+}
+
 @Composable
 private fun LargePicture(event: StoryChapter, then: ImageBitmap?, now: ImageBitmap?, onSmaller: () -> Unit) {
     var showNow by rememberSaveable(event.title.en) { mutableStateOf(false) }
