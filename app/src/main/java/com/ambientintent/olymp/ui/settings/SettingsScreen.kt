@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ambientintent.olymp.domain.model.AppLanguage
+import com.ambientintent.olymp.ui.settings.components.PassportSummary
 import com.ambientintent.olymp.ui.settings.components.SettingsSheet
 import com.ambientintent.olymp.ui.settings.components.TourCard
 
@@ -59,7 +60,13 @@ internal fun LocalizedContent(language: AppLanguage, content: @Composable () -> 
  * sheet, which Settings links to.
  */
 @Composable
-fun SettingsLayer(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, onOpenCredits: () -> Unit) {
+fun SettingsLayer(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    onOpenCredits: () -> Unit,
+    /** The summit passport, shown at the top of Settings. */
+    passport: PassportSummary? = null,
+) {
     LaunchedEffect(Unit) {
         if (SettingsViewModelFactory.debugOpenCredits) {
             SettingsViewModelFactory.debugOpenCredits = false
@@ -79,6 +86,7 @@ fun SettingsLayer(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit, onOp
     }
     if (state.settingsOpen) {
         SettingsSheet(
+            passport = passport,
             language = state.language,
             onSelectLanguage = { onEvent(SettingsEvent.SelectLanguage(it)) },
             onReplayTour = { onEvent(SettingsEvent.ReplayTour) },

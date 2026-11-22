@@ -56,6 +56,12 @@ data class ExploreUiState(
     val pictureOpen: Boolean = false,
     /** Summit passport: mountains whose hike was walked to the finish (Play the hike). */
     val summited: Set<String> = emptySet(),
+    /** Mountains whose story has been heard to the end: they open on their trail, not their history. */
+    val storiesHeard: Set<String> = emptySet(),
+    /** A hike has been opened before; until then the carousel bar says how. */
+    val explored: Boolean = true,
+    /** The hiker is walking up the trail on its own (the strip's walk control). */
+    val walking: Boolean = false,
     /** Play the hike reached the finish: its popover celebrates, and counts down to its scene. */
     val arrival: Arrival? = null,
     /** Milestone index whose photoreal 3D place view is shown over the map. */
@@ -115,8 +121,8 @@ data class StoryUiState(
     /** The party's place along the story route (0..1); travels towards the chapter's `at`. */
     val fraction: Float,
     val position: ModelPoint?,
-    /** Set once the story has been followed to its last chapter, which stamps the summit passport. */
-    val stamp: Arrival? = null,
+    /** The story has been followed to its last chapter: the bar points on to the trail and its stamp. */
+    val ended: Boolean = false,
     /** The chapter shown has a narration clip in the narration language (the play control shows). */
     val narrated: Boolean = false,
     /** Narration is playing (or about to start the next chapter's clip). */
@@ -138,7 +144,12 @@ fun ExploreUiState.forComposition(): ExploreUiState {
     return copy(
         story = if (still) told else told?.copy(fraction = 0f, position = null),
         mapRotationDeg = 0f,
-        mapZoom = 1f,
+        // The map reads the exact zoom live; the zoom buttons only need whether it can go in or out.
+        mapZoom = when {
+            mapZoom <= 1f -> 1f
+            mapZoom >= MAP_ZOOM_MAX -> MAP_ZOOM_MAX
+            else -> (1f + MAP_ZOOM_MAX) / 2f
+        },
     )
 }
 
@@ -158,7 +169,6 @@ sealed interface ExploreEvent {
     /** Bring a tapped mountain to the front along the shortest path. */
     data class BringToFront(val index: Int) : ExploreEvent
     /** A tap on a carousel item: explores the front item, otherwise rotates to it. */
-    data class TapItem(val index: Int) : ExploreEvent
     data object ExploreFront : ExploreEvent
     /** Start the puck-to-map morph for the front mountain (Explore button, tap on the front puck). */
     data object RequestExplore : ExploreEvent
@@ -166,6 +176,8 @@ sealed interface ExploreEvent {
     data class Wait(val millis: Long) : ExploreEvent
     data object BackToCarousel : ExploreEvent
     data class SetProgress(val fraction: Float) : ExploreEvent
+    /** Walks the hiker up the trail on its own (from the start again once at the finish), or stops. */
+    data object ToggleWalk : ExploreEvent
     data class JumpToMilestone(val index: Int) : ExploreEvent
     data class SelectWaypoint(val index: Int) : ExploreEvent
     data object DismissWaypoint : ExploreEvent

@@ -1,7 +1,10 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,6 +30,9 @@ import com.pico.spatial.ui.platform.ViewPoint
 /** One tab of [SideTabs]: its icon and label, whether it is shown, and what picking it does. */
 internal class SideTab(val icon: Int, val label: Int, val selected: Boolean, val onClick: () -> Unit)
 
+/** A button under the tabs of [SideTabs] (zoom in, zoom out): an action, not a tab. */
+internal class SideAction(val icon: Int, val label: Int, val enabled: Boolean, val onClick: () -> Unit)
+
 /**
  * A vertical tab rail beside the terrain, at the volume's lower left or, with [right], its lower
  * right. On the left, the hike's tabs switch what the ornament below shows, one feature at a time;
@@ -34,7 +40,7 @@ internal class SideTab(val icon: Int, val label: Int, val selected: Boolean, val
  * filled; the others are glass.
  */
 @Composable
-internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false) {
+internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false, actions: List<SideAction> = emptyList()) {
     Augment(
         anchor = if (right) NormalizedPoint3D.BottomRightFront else NormalizedPoint3D.BottomLeftFront,
         alignment = if (right) AugmentContentAlignment.BottomLeft else AugmentContentAlignment.BottomRight,
@@ -66,6 +72,16 @@ internal fun SideTabs(tabs: List<SideTab>, right: Boolean = false) {
                     },
                 ) {
                     Icon(painter = painterResource(tab.icon), contentDescription = stringResource(tab.label))
+                }
+            }
+            if (actions.isNotEmpty()) {
+                // Set apart from the tabs: a thin rule, then the actions.
+                val rule = PicoTheme.colorScheme.dividerLine
+                Canvas(Modifier.width(24.dp).height(1.dp)) { drawRect(rule) }
+                actions.forEach { action ->
+                    IconButton(colors = OlympButtons.iconColors(), enabled = action.enabled, onClick = action.onClick) {
+                        Icon(painter = painterResource(action.icon), contentDescription = stringResource(action.label))
+                    }
                 }
             }
         }

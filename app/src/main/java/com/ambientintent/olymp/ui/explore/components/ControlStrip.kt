@@ -44,6 +44,9 @@ internal fun ControlStrip(
     mapRotationDeg: () -> Float,
     onRotateMap: (Float) -> Unit,
     onResetNorth: () -> Unit,
+    /** The hiker walks up the trail on its own; the control beside the compass starts and pauses it. */
+    walking: Boolean = false,
+    onToggleWalk: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -80,7 +83,13 @@ internal fun ControlStrip(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
-            // The profile is the progress control: tap or drag along it to move the hiker.
+            IconButton(colors = OlympButtons.iconColors(), onClick = onToggleWalk) {
+                Icon(
+                    painter = painterResource(if (walking) R.drawable.ic_player_pause else R.drawable.ic_player_play),
+                    contentDescription = stringResource(if (walking) R.string.walk_pause else R.string.walk_start),
+                )
+            }
+            // The profile is the progress control: tap or drag along it to move the hiker (or press play).
             ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress, modifier = Modifier.weight(1f))
             // The hiker's place, in a fixed-width column with tabular digits so the profile beside it
             // keeps its width while scrubbing; the map's data credit sits quietly under it.

@@ -159,9 +159,9 @@
     <string name="tour_carousel_title">选择一座山</string>
     <string name="tour_carousel_body">捏住圆环并拖动即可旋转。捏一下某座山，把它转到前方；再捏一次，即可探索它的步道。</string>
     <string name="tour_terrain_title">旋转与缩放</string>
-    <string name="tour_terrain_body">进入步道后，单手捏住地形并拖动即可旋转；双手捏住后向外拉开可放大，向内合拢可缩小。</string>
+    <string name="tour_terrain_body">进入步道后，单手捏住地形并拖动即可旋转；双手捏住后向外拉开可放大，向内合拢可缩小，也可以用右侧的 + 和 −。</string>
     <string name="tour_tabs_title">步道、天气与历史</string>
-    <string name="tour_tabs_body">进入步道后，左侧的标签页可让下方栏在步道、天气和山的历史之间切换；右侧可选择地形图或卫星图。</string>
+    <string name="tour_tabs_body">进入步道后，左侧的标签页可让下方栏在步道、天气和山的历史之间切换；在步道上按播放即可一路走到山顶。右侧可选择地形图或卫星图。</string>
     <string name="tour_settings_title">语言与导览</string>
     <string name="tour_settings_body">下方栏最左侧的齿轮按钮可打开设置：切换语言或重新播放本导览。</string>
 
@@ -172,4 +172,12 @@
     <!-- Narration -->
     <string name="narration_play">播放旁白</string>
     <string name="narration_pause">暂停旁白</string>
+    <string name="walk_start">沿步道行走</string>
+    <string name="walk_pause">暂停行走</string>
+    <string name="story_ended_walk">故事讲完了 · 沿步道走到山顶即可获得印章</string>
+    <string name="carousel_explore_hint">捏合前方的山，探索它的步道</string>
+    <string name="settings_passport">登顶护照</string>
+    <string name="settings_passport_body">每走完一条步道到终点，就盖一个印章。</string>
+    <string name="settings_passport_total">已登顶 %1$d / %2$d</string>
+    <string name="settings_passport_country">%1$s %2$d / %3$d</string>
 </resources>

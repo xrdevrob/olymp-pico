@@ -82,6 +82,13 @@ class ExploreViewModel(
             is ExploreEvent.RotateMap, ExploreEvent.ResetMapNorth -> followMap = false
             else -> Unit
         }
+        // Taking the hiker in hand, or leaving the trail, stops the walk.
+        when (event) {
+            is ExploreEvent.SetProgress, is ExploreEvent.JumpToMilestone, ExploreEvent.BackToCarousel,
+            ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.StartStory,
+            is ExploreEvent.ShowPlace, is ExploreEvent.SelectTab -> stopWalk()
+            else -> Unit
+        }
         // Leaving the hike view ends its story.
         when (event) {
             ExploreEvent.BackToCarousel, ExploreEvent.LandscapeFailed, is ExploreEvent.SelectCountry, ExploreEvent.ExitStory -> stopStory()
@@ -116,11 +123,6 @@ class ExploreViewModel(
                 else it.copy(rotation = CarouselLayoutUseCase.rotationToFront(it.rotation, event.index, count))
             }
 
-            is ExploreEvent.TapItem -> onEvent(
-                if (event.index == _state.value.frontIndex) ExploreEvent.ExploreFront
-                else ExploreEvent.BringToFront(event.index),
-            )
-
             ExploreEvent.RequestExplore -> _state.update {
                 if (it.mode == ExploreMode.Carousel && it.frontMountain?.hike != null) it.copy(exploreRequested = true) else it
             }
@@ -143,9 +145,16 @@ class ExploreViewModel(
                         hikeTab = HikeTab.Trail,
                     )
                 }
-                _state.value.activeMountain?.hike?.let(::fetchLiveWeather)
-                // A mountain with a timeline opens on its history; the trail is its last stop.
-                if (_state.value.activeMountain?.hike?.story?.timeline == true) onEvent(ExploreEvent.StartStory)
+                val opened = _state.value.activeMountain ?: return
+                if (_state.value.mode !is ExploreMode.Hike) return
+                opened.hike?.let(::fetchLiveWeather)
+                if (!_state.value.explored) {
+                    passport.markExplored()
+                    _state.update { it.copy(explored = true) }
+                }
+                // A mountain with a timeline opens on its history, the trail its last stop; once its
+                // story has been heard to the end, it opens on the trail.
+                if (opened.hike?.story?.timeline == true && opened.id !in _state.value.storiesHeard) onEvent(ExploreEvent.StartStory)
             }
 
             ExploreEvent.BackToCarousel -> _state.update {
@@ -189,6 +198,8 @@ class ExploreViewModel(
                 val hike = _state.value.activeMountain?.hike ?: return
                 moveAlongTrail(hike, event.fraction)
             }
+
+            ExploreEvent.ToggleWalk -> if (walkJob != null) stopWalk() else startWalk()
 
             is ExploreEvent.JumpToMilestone -> {
                 val hike = _state.value.activeMountain?.hike ?: return
@@ -368,16 +379,46 @@ class ExploreViewModel(
                 }
                 if (t >= 1f) break
             }
-            // Following the story to its end stamps the summit, as walking the hike does.
+            // Following the story to its end: the mountain opens on its trail from now on, and the bar
+            // points on to walking it (only the walk to the finish stamps the summit).
             val mode = _state.value.mode
-            if (target == story.chapters.lastIndex && mode is ExploreMode.Hike && _state.value.story?.stamp == null) {
-                val stamp = stampSummit(mode.mountainId, hike(s)?.milestones?.lastIndex ?: 0)
-                _state.update { it.copy(story = it.story?.copy(stamp = stamp)) }
+            if (target == story.chapters.lastIndex && mode is ExploreMode.Hike && _state.value.story?.ended == false) {
+                passport.markStoryHeard(mode.mountainId)
+                _state.update { it.copy(story = it.story?.copy(ended = true), storiesHeard = it.storiesHeard + mode.mountainId) }
             }
         }.also { storyTravelJob = it }
     }
 
     private fun hike(s: ExploreUiState) = s.activeMountain?.hike
+
+    private var walkJob: Job? = null
+
+    /**
+     * Walks the hiker from where it stands to the finish (from the start again if it is there), at
+     * a pace that takes [WALK_MS] for the whole trail, arriving as a drag to the finish does.
+     */
+    private fun startWalk() {
+        val hike = hike(_state.value) ?: return
+        if (_state.value.mode !is ExploreMode.Hike || _state.value.story != null) return
+        val start = _state.value.progress?.fraction?.takeIf { it < ARRIVAL_FRACTION } ?: 0f
+        _state.update { it.copy(walking = true) }
+        walkJob = viewModelScope.launch {
+            var fraction = start
+            while (fraction < 1f) {
+                delay(FRAME_MS)
+                fraction = (fraction + FRAME_MS / (WALK_MS * AnimClock.scale)).coerceAtMost(1f)
+                moveAlongTrail(hike, fraction)
+            }
+            walkJob = null
+            _state.update { it.copy(walking = false) }
+        }
+    }
+
+    private fun stopWalk() {
+        walkJob?.cancel()
+        walkJob = null
+        if (_state.value.walking) _state.update { it.copy(walking = false) }
+    }
 
     // Each clip started gets a new token; callbacks from an older clip (or after a stop) are ignored.
     private var narrationToken = 0
@@ -449,7 +490,15 @@ class ExploreViewModel(
         viewModelScope.launch {
             runCatching { loadCatalogue() }
                 .onSuccess { catalogues ->
-                    _state.update { it.copy(loading = false, catalogues = catalogues, summited = passport.load()) }
+                    _state.update {
+                        it.copy(
+                            loading = false,
+                            catalogues = catalogues,
+                            summited = passport.load(),
+                            storiesHeard = passport.storiesHeard(),
+                            explored = passport.explored(),
+                        )
+                    }
                     replay(startupEvents)
                 }
                 .onFailure { e -> _state.update { it.copy(loading = false, error = e.message ?: e.toString()) } }
@@ -459,9 +508,12 @@ class ExploreViewModel(
 
 private fun ExploreEvent.changesCarousel() = when (this) {
     is ExploreEvent.SelectCountry, is ExploreEvent.RotateBy, is ExploreEvent.BringToFront,
-    is ExploreEvent.TapItem, ExploreEvent.RequestExplore -> true
+    ExploreEvent.RequestExplore -> true
     else -> false
 }
+
+/** The walk control takes the hiker over the whole trail in this time. */
+private const val WALK_MS = 40_000f
 
 /** The hiker this close to the end of the trail (0..1) has reached the finish. */
 private const val ARRIVAL_FRACTION = 0.995f

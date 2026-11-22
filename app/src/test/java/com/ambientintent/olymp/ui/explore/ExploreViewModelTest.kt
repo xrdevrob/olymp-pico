@@ -349,25 +349,65 @@ class ExploreViewModelTest {
     }
 
     @Test
-    fun `following a story to its last chapter stamps the summit passport`() = runTest {
+    fun `following a story to its end opens the mountain on its trail next time, without a stamp`() = runTest {
         val passport = InMemoryPassportRepository()
         val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
         advanceUntilIdle()
-        vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn
-        vm.onEvent(ExploreEvent.StartStory)
+        vm.onEvent(ExploreEvent.ExploreFront) // Matterhorn: its story first
+        assertNotNull(vm.state.value.story)
         vm.onEvent(ExploreEvent.StoryGoTo(1))
         advanceTimeBy(10_000)
-        assertNull(vm.state.value.story?.stamp)
-        assertEquals(emptySet<String>(), passport.load())
+        assertEquals(false, vm.state.value.story?.ended)
 
         vm.onEvent(ExploreEvent.StoryGoTo(99))
         advanceTimeBy(10_000) // the party arrives
-        val stamp = vm.state.value.story?.stamp
-        assertNotNull(stamp)
-        assertEquals(true, stamp!!.newStamp)
-        assertEquals(1, stamp.stamped)
+        assertEquals(true, vm.state.value.story?.ended)
+        // Only walking to the finish stamps the summit.
+        assertEquals(emptySet<String>(), passport.load())
+        assertEquals(emptySet<String>(), vm.state.value.summited)
+        assertEquals(setOf("matterhorn"), passport.storiesHeard())
+
+        vm.onEvent(ExploreEvent.BackToCarousel)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertNull(vm.state.value.story) // on the trail this time
+    }
+
+    @Test
+    fun `the walk takes the hiker to the finish, which stamps the summit`() = runTest {
+        val passport = InMemoryPassportRepository()
+        val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
+        advanceUntilIdle()
+        vm.onEvent(ExploreEvent.ExploreFront)
+        vm.onEvent(ExploreEvent.ExitStory)
+        vm.onEvent(ExploreEvent.ToggleWalk)
+        assertEquals(true, vm.state.value.walking)
+        advanceTimeBy(10_000)
+        val partway = vm.state.value.progress!!.fraction
+        assertTrue(partway > 0f && partway < 1f)
+
+        // Dragging the hiker takes over from the walk.
+        vm.onEvent(ExploreEvent.SetProgress(0.5f))
+        assertEquals(false, vm.state.value.walking)
+        advanceTimeBy(5_000)
+        assertEquals(0.5f, vm.state.value.progress!!.fraction, 1e-4f)
+
+        vm.onEvent(ExploreEvent.ToggleWalk)
+        advanceTimeBy(60_000)
+        assertEquals(false, vm.state.value.walking)
+        assertEquals(1f, vm.state.value.progress!!.fraction, 1e-4f)
+        assertNotNull(vm.state.value.arrival)
         assertEquals(setOf("matterhorn"), passport.load())
-        assertEquals(setOf("matterhorn"), vm.state.value.summited)
+    }
+
+    @Test
+    fun `the explore hint shows until the first hike is opened`() = runTest {
+        val passport = InMemoryPassportRepository()
+        val vm = ExploreViewModel(LoadCatalogueUseCase(FakeCatalogueRepository()), HikeProgressUseCase(), passport = passport)
+        advanceUntilIdle()
+        assertEquals(false, vm.state.value.explored)
+        vm.onEvent(ExploreEvent.ExploreFront)
+        assertEquals(true, vm.state.value.explored)
+        assertEquals(true, passport.explored())
     }
 
     /** Records what it was asked to play; [finish] and [interrupt] end the clip playing. */

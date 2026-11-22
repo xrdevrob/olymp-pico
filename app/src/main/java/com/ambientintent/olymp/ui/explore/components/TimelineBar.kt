@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.Story
-import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Icon
@@ -74,7 +73,8 @@ internal fun TimelineBar(
     mountain: Mountain,
     story: Story,
     chapter: Int,
-    stamp: Arrival?,
+    /** The story has been followed to its end: the bar points on to walking the trail. */
+    ended: Boolean,
     compact: Boolean,
     /** Back to the mountains (the side tabs switch to the trail or weather). */
     onBack: () -> Unit,
@@ -132,9 +132,9 @@ internal fun TimelineBar(
         }
         Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             TimelineScrubber(story = story, chapter = chapter, onGoTo = onGoTo)
-            stamp?.let {
+            if (ended) {
                 Text(
-                    stringResource(if (it.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, it.stamped, it.total),
+                    stringResource(R.string.story_ended_walk),
                     style = PicoTheme.typography.labelMedium,
                     color = PicoTheme.colorScheme.labelPrimary,
                     maxLines = 1,

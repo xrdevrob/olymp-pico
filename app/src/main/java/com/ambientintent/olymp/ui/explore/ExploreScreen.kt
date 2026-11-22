@@ -39,6 +39,9 @@ import com.ambientintent.olymp.BuildConfig
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.MapStyleId
 import com.ambientintent.olymp.domain.model.Country
+import com.ambientintent.olymp.domain.model.CountryCatalogue
+import com.ambientintent.olymp.domain.usecase.PassportUseCase
+import com.ambientintent.olymp.ui.settings.components.PassportSummary
 import com.ambientintent.olymp.domain.model.style
 import com.ambientintent.olymp.domain.usecase.HikePlaybackUseCase
 import com.ambientintent.olymp.ui.explore.components.CarouselBar
@@ -80,6 +83,7 @@ import com.ambientintent.olymp.domain.model.Milestone
 import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.ui.explore.components.SunClock
 import com.ambientintent.olymp.ui.explore.components.WeatherStrip
+import com.ambientintent.olymp.ui.explore.components.SideAction
 import com.ambientintent.olymp.ui.explore.components.SideTab
 import com.ambientintent.olymp.ui.explore.components.SideTabs
 import com.pico.spatial.ui.design.Icon
@@ -103,6 +107,8 @@ private const val EXPLORE_OPEN_AT = 0.7f
 // The bar's content swap (hike opened or closed, tab switched): out, then in; short, so taps land at once.
 private const val BAR_FADE_OUT_MS = 90
 private const val BAR_FADE_IN_MS = 160
+// A zoom button's step: 1, 2, 4 (the most), and back.
+private const val ZOOM_BUTTON_STEP = 2f
 // Wait for the carousel to settle before preloading the front mountain's landscape.
 private const val PRELOAD_DELAY_MS = 350L
 // Time for a freshly added landscape to be drawn before it rises out of the plate.
@@ -138,7 +144,29 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
         live = { vm.state.value },
         mapRotationDeg = { mapRotation.value },
         onOpenSettings = { settingsVm.onEvent(SettingsEvent.OpenSettings) },
-        overlay = { openCredits -> SettingsLayer(settings, settingsVm::onEvent, onOpenCredits = openCredits) },
+        overlay = { openCredits ->
+            val passport = remember(state.catalogues, state.summited) { passportSummary(state.catalogues, state.summited) }
+            SettingsLayer(settings, settingsVm::onEvent, onOpenCredits = openCredits, passport = passport)
+        },
+    )
+}
+
+/** The passport for Settings: all stamps, then each country's, counting only walkable hikes. */
+private fun passportSummary(catalogues: List<CountryCatalogue>, summited: Set<String>): PassportSummary {
+    val tally = PassportUseCase()
+    val all = tally(catalogues, summited)
+    return PassportSummary(
+        stamped = all.stamped,
+        total = all.total,
+        countries = catalogues.map { c ->
+            val t = tally(listOf(c), summited)
+            val name = when (c.country) {
+                Country.Switzerland -> R.string.country_switzerland
+                Country.China -> R.string.country_china
+                Country.Japan -> R.string.country_japan
+            }
+            Triple(name, t.stamped, t.total)
+        },
     )
 }
 
@@ -277,6 +305,7 @@ private fun CarouselBarContent(state: ExploreUiState, compact: Boolean, onEvent:
         mountain = mountains[index],
         onOpenSettings = onOpenSettings,
         summited = mountains[index].id in state.summited,
+        explored = state.explored,
         compact = compact,
     )
 }
@@ -297,6 +326,8 @@ private fun HikeStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: Bo
         mapRotationDeg = mapRotationDeg,
         onRotateMap = { onEvent(ExploreEvent.RotateMap(it)) },
         onResetNorth = { onEvent(ExploreEvent.ResetMapNorth) },
+        walking = state.walking,
+        onToggleWalk = { onEvent(ExploreEvent.ToggleWalk) },
     )
 }
 
@@ -332,6 +363,15 @@ private fun MapStyleTabs(state: ExploreUiState, onEvent: (ExploreEvent) -> Unit)
             SideTab(icon = icon, label = label, selected = selected == id, onClick = { onEvent(ExploreEvent.SelectMapStyle(id)) })
         },
         right = true,
+        // On a hike, zoom in and out under the style tabs (pinching with both hands does the same).
+        actions = if (state.mode !is ExploreMode.Hike) emptyList() else listOf(
+            SideAction(R.drawable.ic_plus, R.string.map_action_zoom_in, enabled = state.mapZoom < MAP_ZOOM_MAX) {
+                onEvent(ExploreEvent.ZoomMap(ZOOM_BUTTON_STEP))
+            },
+            SideAction(R.drawable.ic_minus, R.string.map_action_zoom_out, enabled = state.mapZoom > 1f) {
+                onEvent(ExploreEvent.ZoomMap(1f / ZOOM_BUTTON_STEP))
+            },
+        ),
     )
 }
 
@@ -365,7 +405,7 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
             mountain = mountain,
             story = story,
             chapter = told.chapter,
-            stamp = told.stamp,
+            ended = told.ended,
             compact = compact,
             onBack = { onEvent(ExploreEvent.BackToCarousel) },
             onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },
@@ -379,7 +419,7 @@ private fun StoryStrip(state: ExploreUiState, mode: ExploreMode.Hike, compact: B
         mountain = mountain,
         story = story,
         chapter = told.chapter,
-        stamp = told.stamp,
+        ended = told.ended,
         compact = compact,
             onBack = { onEvent(ExploreEvent.BackToCarousel) },
         onGoTo = { onEvent(ExploreEvent.StoryGoTo(it)) },

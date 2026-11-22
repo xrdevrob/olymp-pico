@@ -19,9 +19,13 @@ import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.Sheet
 
-/** Settings: the app's language, the tour again, and the credits. */
+/** The summit passport as Settings shows it: all stamps, then each country's (its name, stamped, of). */
+class PassportSummary(val stamped: Int, val total: Int, val countries: List<Triple<Int, Int, Int>>)
+
+/** Settings: the summit passport, the app's language, the tour again, and the credits. */
 @Composable
 internal fun SettingsSheet(
+    passport: PassportSummary?,
     language: AppLanguage,
     onSelectLanguage: (AppLanguage) -> Unit,
     onReplayTour: () -> Unit,
@@ -35,6 +39,23 @@ internal fun SettingsSheet(
         title = { Text(stringResource(R.string.settings_title)) },
     ) {
         Column(Modifier.width(480.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            if (passport != null && passport.total > 0) {
+                Section(R.string.settings_passport, R.string.settings_passport_body) {
+                    Text(
+                        stringResource(R.string.settings_passport_total, passport.stamped, passport.total),
+                        style = PicoTheme.typography.titleSmall,
+                        color = PicoTheme.colorScheme.labelPrimary,
+                    )
+                    val countries = passport.countries.map { (name, stamped, of) ->
+                        stringResource(R.string.settings_passport_country, stringResource(name), stamped, of)
+                    }
+                    Text(
+                        countries.joinToString("  ·  "),
+                        style = PicoTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                        color = PicoTheme.colorScheme.labelSecondary,
+                    )
+                }
+            }
             Section(R.string.settings_language, R.string.settings_language_body) {
                 LanguageToggle(language, onSelectLanguage)
             }

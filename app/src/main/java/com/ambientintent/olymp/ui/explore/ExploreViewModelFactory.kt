@@ -98,7 +98,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
          * states can be captured without spatial input, e.g.
          * `adb shell run-as com.ambientintent.olymp sh -c 'printf "rotate 1\nexplore\n" > files/debug_launch'`.
          * Commands: `country switzerland|china|japan`, `rotate <steps>`, `front <index>`, `explore`,
-         * `progress <0..1>`, `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `time <hours ahead>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `hide-place`,
+         * `progress <0..1>`, `walk` (starts or pauses the walk), `waypoint <index>`, `style aerial|terrain`, `rotate-map <degrees>`, `time <hours ahead>`, `place <milestone>`, `tap-explore` (with the morph), `wait <ms>`, `back`, `hide-place`,
          * `story`, `chapter <index>`, `story-exit`; `place-look` looks around each place scene;
          * `zoom <factor>` zooms the diorama by that factor, `zoom-reset` back to the whole landscape;
          * `place-eyes <metres> [degrees]` stands each place scene at that head height and heading;
@@ -131,6 +131,7 @@ class ExploreViewModelFactory(private val context: Context) : ViewModelProvider.
                 "tab" -> HikeTab.entries.firstOrNull { it.name.equals(arg, ignoreCase = true) }?.let { ExploreEvent.SelectTab(it) }
                 "back" -> ExploreEvent.BackToCarousel
                 "progress" -> arg?.toFloatOrNull()?.let { ExploreEvent.SetProgress(it) }
+                "walk" -> ExploreEvent.ToggleWalk
                 "waypoint" -> arg?.toIntOrNull()?.let { ExploreEvent.SelectWaypoint(it) }
                 "rotate-map" -> arg?.toFloatOrNull()?.let { ExploreEvent.RotateMap(it) }
                 "picture" -> ExploreEvent.ShowPicture(true)

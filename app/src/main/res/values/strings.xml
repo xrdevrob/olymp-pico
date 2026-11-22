@@ -165,9 +165,9 @@
     <string name="tour_carousel_title">Choose a mountain</string>
     <string name="tour_carousel_body">Pinch and drag the ring to spin it. Pinch a mountain to bring it to the front, then pinch it again to explore its hike.</string>
     <string name="tour_terrain_title">Turn and zoom</string>
-    <string name="tour_terrain_body">On a hike, pinch the terrain with one hand and drag to turn it. Pinch with both hands and pull them apart to zoom in, or together to zoom out.</string>
+    <string name="tour_terrain_body">On a hike, pinch the terrain with one hand and drag to turn it. Pinch with both hands and pull them apart to zoom in, or together to zoom out, or use + and − on the right.</string>
     <string name="tour_tabs_title">Trail, weather and history</string>
-    <string name="tour_tabs_body">On a hike, the tabs on the left switch the bar between the trail, the weather and the mountain\'s history. The rail on the right picks terrain or satellite.</string>
+    <string name="tour_tabs_body">On a hike, the tabs on the left switch the bar between the trail, the weather and the mountain\'s history. On the trail, press play to walk it to the summit. The rail on the right picks terrain or satellite.</string>
     <string name="tour_settings_title">Language and this tour</string>
     <string name="tour_settings_body">The gear at the left of the bar opens Settings: change the language or replay this tour.</string>
 
@@ -178,4 +178,12 @@
     <!-- Narration -->
     <string name="narration_play">Play the narration</string>
     <string name="narration_pause">Pause the narration</string>
+    <string name="walk_start">Walk the trail</string>
+    <string name="walk_pause">Pause the walk</string>
+    <string name="story_ended_walk">Story told · walk the trail to the summit for its stamp</string>
+    <string name="carousel_explore_hint">Pinch the mountain in front to explore its hike</string>
+    <string name="settings_passport">Summit passport</string>
+    <string name="settings_passport_body">A stamp for each hike walked to its finish.</string>
+    <string name="settings_passport_total">%1$d of %2$d summits</string>
+    <string name="settings_passport_country">%1$s %2$d of %3$d</string>
 </resources>

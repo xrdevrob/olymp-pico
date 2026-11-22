@@ -71,6 +71,8 @@ internal fun CarouselBar(
     onOpenSettings: () -> Unit,
     /** Summit passport: this mountain's hike was walked to the finish. */
     summited: Boolean = false,
+    /** A hike has been opened before; until then the front mountain's line says how to open one. */
+    explored: Boolean = true,
     compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
@@ -115,14 +117,17 @@ internal fun CarouselBar(
                             )
                         }
                     }
+                    // Opening a hike is a pinch on the front mountain, with no button for it: until the
+                    // first hike is opened, this line says so.
+                    val hint = hike != null && !explored
                     Text(
-                        text = if (hike != null) {
-                            stringResource(R.string.carousel_hike_meta, hike.name.text(), shown.region.text(), meters(shown.summitM))
-                        } else {
-                            stringResource(R.string.carousel_mountain_meta, shown.region.text(), meters(shown.summitM))
+                        text = when {
+                            hint -> stringResource(R.string.carousel_explore_hint)
+                            hike != null -> stringResource(R.string.carousel_hike_meta, hike.name.text(), shown.region.text(), meters(shown.summitM))
+                            else -> stringResource(R.string.carousel_mountain_meta, shown.region.text(), meters(shown.summitM))
                         },
-                        style = PicoTheme.typography.labelSmall,
-                        color = PicoTheme.colorScheme.labelSecondary,
+                        style = if (hint) PicoTheme.typography.labelMedium else PicoTheme.typography.labelSmall,
+                        color = if (hint) OlympColors.peachText else PicoTheme.colorScheme.labelSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

@@ -35,7 +35,10 @@ class ExploreUiStateTest {
         val a = ExploreUiState(mapRotationDeg = 12f, mapZoom = 1.4f)
         val b = a.copy(mapRotationDeg = 47f, mapZoom = 2.2f)
         assertEquals(a.forComposition(), b.forComposition())
-        assertEquals(ExploreUiState(), a.forComposition())
+        // Composition keeps only whether the zoom can go in or out (for the zoom buttons).
+        assertEquals(ExploreUiState(mapZoom = (1f + MAP_ZOOM_MAX) / 2f), a.forComposition())
+        assertEquals(1f, a.copy(mapZoom = 1f).forComposition().mapZoom)
+        assertEquals(MAP_ZOOM_MAX, a.copy(mapZoom = MAP_ZOOM_MAX).forComposition().mapZoom)
         val told = a.copy(story = StoryUiState(chapter = 1, fraction = 0.5f, position = ModelPoint(0f, 0f, 0f)))
         assertEquals(StoryUiState(chapter = 1, fraction = 0f, position = null), told.forComposition().story)
     }

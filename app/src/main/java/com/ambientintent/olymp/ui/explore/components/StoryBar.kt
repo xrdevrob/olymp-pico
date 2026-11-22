@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.domain.model.Story
-import com.ambientintent.olymp.ui.explore.Arrival
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Icon
@@ -46,7 +45,8 @@ internal fun StoryBar(
     mountain: Mountain,
     story: Story,
     chapter: Int,
-    stamp: Arrival?,
+    /** The story has been followed to its end: the bar points on to walking the trail. */
+    ended: Boolean,
     compact: Boolean,
     /** Back to the mountains (the side tabs switch to the trail or weather). */
     onBack: () -> Unit,
@@ -94,9 +94,9 @@ internal fun StoryBar(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 story.chapters.indices.forEach { index -> ChapterDot(index, chapter, onGoTo) }
                 Box(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                    if (stamp != null) {
+                    if (ended) {
                         Text(
-                            stringResource(if (stamp.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, stamp.stamped, stamp.total),
+                            stringResource(R.string.story_ended_walk),
                             style = PicoTheme.typography.labelMedium,
                             color = PicoTheme.colorScheme.labelPrimary,
                             maxLines = 1,
