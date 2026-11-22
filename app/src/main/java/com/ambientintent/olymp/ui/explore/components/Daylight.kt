@@ -99,9 +99,11 @@ internal class DaylightTint(private val hike: Hike) {
 
         /** Tint by the sun's height (degrees), between these stops. */
         private val STOPS = listOf(
-            -12.0 to Color4(0.16f, 0.2f, 0.34f, 1f), // night
-            -6.0 to Color4(0.3f, 0.33f, 0.52f, 1f), // end of civil twilight
-            -2.0 to Color4(0.62f, 0.5f, 0.6f, 1f), // after sunset: rose and lilac
+            // Night reads as moonlit blue but stays legible: at 0.16-0.34 the diorama went near black in
+            // a lit room (emulator captures, 22 Nov), a dark blob rather than a mountain at night.
+            -12.0 to Color4(0.34f, 0.38f, 0.56f, 1f), // night
+            -6.0 to Color4(0.44f, 0.46f, 0.64f, 1f), // end of civil twilight
+            -2.0 to Color4(0.68f, 0.56f, 0.64f, 1f), // after sunset: rose and lilac
             1.0 to Color4(1f, 0.66f, 0.46f, 1f), // the sun on the horizon
             6.0 to Color4(1f, 0.84f, 0.66f, 1f), // golden hour
             20.0 to DAY,

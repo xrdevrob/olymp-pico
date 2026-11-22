@@ -14,7 +14,8 @@ class DaylightTintTest {
         val golden = DaylightTint.tintFor(4.0)
         assertTrue(golden.red > golden.green && golden.green > golden.blue)
         val night = DaylightTint.tintFor(-30.0)
-        assertTrue(night.blue > night.red && night.red < 0.25f)
+        // Blue and dark, but not near black: the mountain must still read at night.
+        assertTrue(night.blue > night.red && night.red < 0.45f && night.red > 0.25f)
         // Smooth: no jump across a stop.
         assertEquals(DaylightTint.tintFor(5.999).green, DaylightTint.tintFor(6.001).green, 0.01f)
     }

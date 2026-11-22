@@ -41,8 +41,8 @@ private const val SWAP_FRAMES = 3
 // The 24 directions ZoomView.of samples the window's relief along, worked out once.
 private val SAMPLE_COS = FloatArray(24) { cos(it * 2 * PI.toFloat() / 24) }
 private val SAMPLE_SIN = FloatArray(24) { sin(it * 2 * PI.toFloat() / 24) }
-internal const val RINGS = 60
-internal const val SEGMENTS = 180
+internal const val RINGS = 90
+internal const val SEGMENTS = 270
 internal const val MOVING_RINGS = 18
 internal const val MOVING_SEGMENTS = 54
 // The rim wall's strata texture (tools/strata.py): one repeat across, and its height from the base.
