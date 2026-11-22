@@ -82,7 +82,7 @@ internal fun WeatherStrip(
     val shown = whenLabel(time, zone, now = viewTimeMs == null)
     Column(
         modifier.width(if (compact) BAR_COMPACT_DP.dp else BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             IconButton(colors = OlympButtons.iconColors(), onClick = onBack) {
@@ -103,8 +103,10 @@ internal fun WeatherStrip(
                     maxLines = 1,
                 )
             }
-            // The hour shown, large and quiet: the sky's icon, the temperature, the weather and when.
-            // Offline there is no reading: no sky icon either (a cloud read as cloudy weather).
+            // The hour shown, large and quiet: the sky's icon, the temperature, the weather and when, held
+            // together as one group at the right. Offline there is no reading: no sky icon either (a cloud
+            // read as cloudy weather).
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             reading?.kind?.let { kind ->
                 val icon = if (kind == WeatherKind.Clear && dark) R.drawable.ic_weather_night else kind.icon()
                 Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(30.dp), tint = PicoTheme.colorScheme.labelPrimary)
@@ -117,7 +119,7 @@ internal fun WeatherStrip(
                 )
             }
             // Wide enough for "Sat 18:00 · Twilight", so scrubbing the hour does not shift the temperature.
-            Column(Modifier.widthIn(min = WHEN_MIN_DP.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.widthIn(min = WHEN_MIN_DP.dp), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     reading?.let { stringResource(it.kind.label()) } ?: stringResource(R.string.time_no_weather),
                     style = PicoTheme.typography.titleSmall,
@@ -131,6 +133,7 @@ internal fun WeatherStrip(
                     maxLines = 1,
                 )
             }
+            }
         }
         // The next two days: the sun's curve over the horizon, scrubbed to show another hour.
         val nowMs = System.currentTimeMillis()
@@ -142,11 +145,11 @@ internal fun WeatherStrip(
             label = stringResource(R.string.time_slider),
             shownLabel = shown,
             onHours = { if (it != hoursAhead) onViewHours(it) },
-            modifier = Modifier.padding(start = 8.dp),
+            modifier = Modifier.padding(horizontal = 8.dp),
         )
         // What the weather means for the walk, on a line of its own so it is never cut; then, quieter,
         // the wind and the moon, and the source.
-        Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 reading?.let { conditionNote(hike, it.kind, dark) } ?: stringResource(R.string.weather_unavailable),
                 style = PicoTheme.typography.bodySmall,

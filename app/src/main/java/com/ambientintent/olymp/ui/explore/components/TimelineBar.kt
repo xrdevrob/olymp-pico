@@ -94,8 +94,12 @@ internal fun TimelineBar(
                 Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back_to_mountains))
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                // The story's title, with the mountain's name only where the title doesn't already say it
+                // ("Matterhorn · The Matterhorn's story" read twice).
+                val mountainName = mountain.name.text()
+                val storyTitle = story.title.text()
                 Text(
-                    text = stringResource(R.string.story_heading, mountain.name.text(), story.title.text()),
+                    text = if (storyTitle.contains(mountainName, ignoreCase = true)) storyTitle else stringResource(R.string.story_heading, mountainName, storyTitle),
                     style = PicoTheme.typography.labelMedium,
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
@@ -109,7 +113,7 @@ internal fun TimelineBar(
                 ) { shown ->
                     val event = story.chapters[shown]
                     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(event.time.text(), style = PicoTheme.typography.titleMedium, color = OlympColors.waypointPeach, maxLines = 1)
+                        Text(event.time.text(), style = PicoTheme.typography.titleMedium, color = OlympColors.peachText, maxLines = 1)
                         Text(
                             event.title.text(),
                             style = PicoTheme.typography.titleMedium,
@@ -152,7 +156,7 @@ private fun TimelineScrubber(story: Story, chapter: Int, onGoTo: (Int) -> Unit) 
     val line = PicoTheme.colorScheme.dividerLine
     val untold = OlympColors.placeholderStone
     val told = OlympColors.waypointPeach
-    val ring = OlympColors.trailOutline
+    val ring = OlympColors.selectionRing
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val insetPx = with(LocalDensity.current) { SCRUB_INSET_DP.dp.toPx() }
         Canvas(
@@ -178,7 +182,8 @@ private fun TimelineScrubber(story: Story, chapter: Int, onGoTo: (Int) -> Unit) 
             }
             drawCircle(ring, radius = EVENT_DOT_DP.dp.toPx() / 2f + 4.dp.toPx(), center = Offset(x(positions[chapter]), y), style = Stroke(2.dp.toPx()))
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
+        // The end years start under the end dots, as the line itself is inset.
+        Row(Modifier.fillMaxWidth().padding(horizontal = (SCRUB_INSET_DP - EVENT_DOT_DP / 2f).dp)) {
             Text(story.chapters.first().time.text(), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)
             Box(Modifier.weight(1f))
             Text(story.chapters.last().time.text(), style = PicoTheme.typography.labelSmall, color = PicoTheme.colorScheme.labelTertiary)

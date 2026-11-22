@@ -87,7 +87,7 @@ internal fun DaylightCurve(
     ) {
         val pad = CURVE_PAD_DP.dp.toPx()
         val top = pad
-        val labels = 16.dp.toPx()
+        val labels = 18.dp.toPx()
         val bottom = size.height - labels
         // Day above the horizon and night below it are each scaled to their own depth, so the whole
         // curve stays smooth: the day gets more room than the night.
@@ -135,7 +135,11 @@ internal fun DaylightCurve(
             val h = (i - 1 + f) * SAMPLE_MIN / 60f
             val time = ZonedDateTime.ofInstant(Instant.ofEpochMilli(start + (h * 3_600_000).toLong()), zone).format(clock)
             val text = measurer.measure(time, small)
-            val tx = (x(h) - text.size.width / 2f).coerceIn(0f, size.width - text.size.width)
+            // Under the horizon on the side the curve leaves empty: after sunrise (rising to the right)
+            // and before sunset (falling to the right), so the label never sits on the night stroke.
+            val gap = 4.dp.toPx()
+            val rising = b > a
+            val tx = (if (rising) x(h) + gap else x(h) - gap - text.size.width).coerceIn(0f, size.width - text.size.width)
             drawText(text, topLeft = Offset(tx, horizon + 3.dp.toPx()))
             drawCircle(faint, radius = 2.dp.toPx(), center = Offset(x(h), horizon))
         }

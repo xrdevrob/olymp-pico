@@ -23,6 +23,10 @@ internal fun VolumeBar(content: @Composable () -> Unit) {
     )
 }
 
-/** The hike bars' width (Trail, Weather), and every bar's in a compact volume. */
-internal const val BAR_DP = 880f
+/**
+ * Every bar's width (the carousel's and the hike tabs'), so the glass keeps its size from one view to
+ * the next; inside the volume's default 960 dp, which cuts anything wider. In a compact volume, the
+ * compact width.
+ */
+internal const val BAR_DP = 920f
 internal const val BAR_COMPACT_DP = 760f

@@ -27,6 +27,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.draw.clip
 import com.pico.spatial.ui.foundation.haptic.controllerHapticFeedback
 import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
@@ -56,6 +58,9 @@ internal fun ElevationProfile(
     val total = hike.distanceKm.toFloat().coerceAtLeast(0.001f)
 
     val position = stringResource(R.string.profile_position, km(fraction.toDouble() * hike.distanceKm), km(hike.distanceKm))
+    // The ends are inset so the start dot and the hiker at the finish are drawn whole, not cut by the
+    // surface's rounded clip; a touch maps onto the same inset line.
+    val insetPx = with(LocalDensity.current) { PROFILE_INSET_DP.dp.toPx() }
     Canvas(
         modifier
             .fillMaxWidth()
@@ -64,12 +69,14 @@ internal fun ElevationProfile(
                 contentDescription = label
                 stateDescription = position
             }
-            .scrubSurface(hike.id) { x, width -> onScrub((x / width).coerceIn(0f, 1f)) },
+            .scrubSurface(hike.id) { x, width -> onScrub(((x - insetPx) / (width - 2 * insetPx)).coerceIn(0f, 1f)) },
     ) {
         val top = 6.dp.toPx()
         val bottom = size.height - 2.dp.toPx()
         val range = (maxElevation - minElevation).coerceAtLeast(1)
-        fun x(km: Double) = (km / total * size.width).toFloat()
+        val left = insetPx
+        val span = size.width - 2 * insetPx
+        fun x(km: Double) = left + (km / total * span).toFloat()
         fun y(m: Int) = bottom - (m - minElevation).toFloat() / range * (bottom - top)
         fun y(km: Double): Float {
             val p = hike.profile
@@ -81,7 +88,7 @@ internal fun ElevationProfile(
             return y(a.elevationM) + (y(b.elevationM) - y(a.elevationM)) * t.coerceIn(0f, 1f)
         }
 
-        drawLine(baseline, Offset(0f, bottom), Offset(size.width, bottom), strokeWidth = 1.dp.toPx())
+        drawLine(baseline, Offset(left, bottom), Offset(left + span, bottom), strokeWidth = 1.dp.toPx())
         // Filled area, one coloured slice per segment, then the line on top.
         segments.forEach { s ->
             val color = s.steepness.color()
@@ -92,7 +99,7 @@ internal fun ElevationProfile(
                 lineTo(x(s.toKm), bottom)
                 close()
             }
-            drawPath(area, color.copy(alpha = 0.28f))
+            drawPath(area, color.copy(alpha = 0.16f))
             drawLine(color, Offset(x(s.fromKm), y(s.fromKm)), Offset(x(s.toKm), y(s.toKm)), strokeWidth = 2.5.dp.toPx(), cap = StrokeCap.Round)
         }
         // Waypoints: small ticks above the line.
@@ -101,9 +108,11 @@ internal fun ElevationProfile(
             val my = y(m.distanceKm)
             val r = if (m.kind == MilestoneKind.Waypoint) 3.dp.toPx() else 4.dp.toPx()
             drawCircle(OlympColors.waypointPeach, radius = r, center = Offset(mx, my - 7.dp.toPx()))
+            // A thin darker rim, so the pale peach holds against the light glass.
+            drawCircle(OlympColors.peachText, radius = r, center = Offset(mx, my - 7.dp.toPx()), style = Stroke(1.dp.toPx()))
         }
         // Current position.
-        val px = fraction * size.width
+        val px = left + fraction * span
         val pkm = (fraction * total).toDouble()
         drawLine(marker.copy(alpha = 0.5f), Offset(px, top), Offset(px, bottom), strokeWidth = 1.dp.toPx())
         drawCircle(OlympColors.trailOutline, radius = 6.dp.toPx(), center = Offset(px, y(pkm)))
@@ -140,6 +149,8 @@ internal fun Modifier.scrubSurface(key: Any, onPosition: (x: Float, width: Float
             detectHorizontalDragGestures { change, _ -> currentOnPosition(change.position.x, size.width.toFloat()) }
         }
 }
+
+private const val PROFILE_INSET_DP = 10f
 
 private fun Steepness.color(): Color = when (this) {
     Steepness.Gentle -> OlympColors.gradeGentle

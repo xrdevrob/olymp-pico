@@ -24,7 +24,6 @@
     <string name="waypoint_distance">距起点 %1$s</string>
     <string name="back_to_mountains">返回山峰列表</string>
     <string name="strip_hike_name">%1$s · %2$s</string>
-    <string name="strip_region_attribution">%1$s · %2$s</string>
     <string name="strip_stat_distance_caption">距离</string>
     <string name="strip_stat_time_caption">预计用时</string>
     <string name="strip_stat_ascent_caption">爬升</string>

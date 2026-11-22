@@ -27,7 +27,6 @@
     <string name="waypoint_distance">%1$s from start</string>
     <string name="back_to_mountains">Back to mountains</string>
     <string name="strip_hike_name">%1$s · %2$s</string>
-    <string name="strip_region_attribution">%1$s · %2$s</string>
     <string name="strip_stat_distance_caption">Distance</string>
     <string name="strip_stat_time_caption">Walking time</string>
     <string name="strip_stat_ascent_caption">Ascent</string>
@@ -88,10 +87,10 @@
     <string name="place_mode_3d">3D</string>
     <string name="place_mode_panorama">Panorama</string>
     <string name="arrival_label">You made it</string>
-    <string name="arrival_summary">%1$s · ↑ %2$s · %3$s walking</string>
+    <string name="arrival_summary">%1$s · ↑ %2$s · %3$s</string>
     <string name="passport_stamped">Summited</string>
     <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
-    <string name="arrival_old_stamp">Already in your passport · %1$d of %2$d</string>
+    <string name="arrival_old_stamp">In your passport · %1$d of %2$d</string>
     <string name="timeline_see_today">See it today</string>
     <string name="pin_has_scene">%1$s, a place you can stand in</string>
     <string name="timeline_walk_it">Walk the trail</string>

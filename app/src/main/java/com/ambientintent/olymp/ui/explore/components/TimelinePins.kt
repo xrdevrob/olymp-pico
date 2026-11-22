@@ -1,6 +1,10 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -62,7 +66,8 @@ import com.pico.spatial.ui.design.windows.rememberSpatialPopupPositionProvider
 
 private val CARD_WIDTH = 380.dp
 private val LARGE_CARD_WIDTH = 600.dp
-private val PICTURE_MAX_HEIGHT = 400.dp
+// Low enough that a large card with its picture stays inside the volume above the map.
+private val PICTURE_MAX_HEIGHT = 320.dp
 private const val CARD_BODY_LINES = 6
 // A new card waits for its pin to settle on the terrain (the pin's panel is placed a few frames
 // after it appears), then appears where it belongs, its text fading in with the popup's glass,
@@ -72,6 +77,7 @@ private const val CARD_SETTLE_MS = 300L
 private const val CARD_FADE_MS = 150
 private const val THUMB_WIDTH_DP = 132
 private const val THUMB_HEIGHT_DP = 88
+private const val THUMB_FADE_MS = 150
 private const val PIN_STEM_DP = 56f
 // A pill is drawn about 32 dp tall; its target is the 56 dp hotspot, over it. A place stacked a
 // tier up stands a whole target higher, so neighbouring targets meet without overlapping.
@@ -229,7 +235,7 @@ private fun EventCard(
                 Text(
                     event.time.text(),
                     style = PicoTheme.typography.labelLarge,
-                    color = OlympColors.waypointPeach,
+                    color = OlympColors.peachText,
                     modifier = Modifier.weight(1f),
                 )
                 SheetCloseButton(onClose = onClose)
@@ -252,14 +258,19 @@ private fun EventCard(
                     // A thumbnail; the picture itself opens, large, in this card.
                     val thumb by rememberAssetImage(picture.asset, sampleSize = 4)
                     val open = stringResource(R.string.timeline_open_picture)
+                    // A quiet tile holds the place while the picture decodes; the picture fades in over it.
+                    val tile = PicoTheme.colorScheme.fillSecondary
                     Box(
                         Modifier
                             .size(THUMB_WIDTH_DP.dp, THUMB_HEIGHT_DP.dp)
                             .clip(RoundedCornerShape(10.dp))
+                            .drawBehind { drawRect(tile) }
                             .pressable { onPicture(true) }
                             .semantics { contentDescription = open },
                     ) {
-                        thumb?.let { Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
+                        androidx.compose.animation.AnimatedVisibility(visible = thumb != null, enter = fadeIn(tween(THUMB_FADE_MS)), exit = ExitTransition.None) {
+                            thumb?.let { Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                        }
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

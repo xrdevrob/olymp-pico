@@ -72,10 +72,11 @@ internal fun TourCard(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         text = stringResource(R.string.tour_progress, shownNumber, count),
-                        style = PicoTheme.typography.labelMedium,
-                        color = PicoTheme.colorScheme.labelSecondary,
+                        style = PicoTheme.typography.labelSmall,
+                        color = PicoTheme.colorScheme.labelTertiary,
                     )
-                    Text(stringResource(shown.title), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary)
+                    // The step's title leads: clearly stronger than the counter above it and the body below.
+                    Text(stringResource(shown.title), style = PicoTheme.typography.titleLarge, color = PicoTheme.colorScheme.labelPrimary)
                     // Two lines at least, so the card keeps its height and its buttons stay put from step to step.
                     Text(stringResource(shown.body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary, minLines = 2)
                 }

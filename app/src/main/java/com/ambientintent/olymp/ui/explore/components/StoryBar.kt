@@ -60,7 +60,7 @@ internal fun StoryBar(
     val current = story.chapters[chapter]
     Column(
         modifier.width(if (compact) BAR_COMPACT_DP.dp else BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             IconButton(colors = OlympButtons.iconColors(), onClick = onBack) {
@@ -68,7 +68,7 @@ internal fun StoryBar(
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = stringResource(R.string.story_heading, mountain.name.text(), story.title.text()),
+                    text = story.title.text().let { title -> if (title.contains(mountain.name.text(), ignoreCase = true)) title else stringResource(R.string.story_heading, mountain.name.text(), title) },
                     style = PicoTheme.typography.titleMedium,
                     color = PicoTheme.colorScheme.labelPrimary,
                     maxLines = 1,
@@ -138,7 +138,7 @@ private fun ChapterDot(index: Int, current: Int, onGoTo: (Int) -> Unit) {
         val fill = if (told) OlympColors.waypointPeach else OlympColors.placeholderStone
         Canvas(Modifier.size(CHAPTER_DOT_DP.dp)) {
             drawCircle(color = fill)
-            if (index == current) drawCircle(color = OlympColors.trailOutline, radius = size.minDimension / 2f + 3.dp.toPx(), style = Stroke(1.5.dp.toPx()))
+            if (index == current) drawCircle(color = OlympColors.selectionRing, radius = size.minDimension / 2f + 3.dp.toPx(), style = Stroke(1.5.dp.toPx()))
         }
     }
 }

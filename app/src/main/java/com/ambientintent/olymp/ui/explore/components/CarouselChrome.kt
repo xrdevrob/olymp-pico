@@ -24,6 +24,7 @@ import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Country
 import com.ambientintent.olymp.domain.model.Mountain
 import com.ambientintent.olymp.ui.theme.OlympButtons
+import com.ambientintent.olymp.ui.theme.OlympColors
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
@@ -83,8 +84,8 @@ internal fun CarouselBar(
         IconButton(colors = OlympButtons.iconColors(), onClick = onOpenSettings) {
             Icon(painter = painterResource(R.drawable.ic_settings), contentDescription = settingsLabel)
         }
-        // "Switzerland" needs the full 300 dp; narrower, it wraps.
-        CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(300.dp))
+        // "Switzerland" needs the full 300 dp; narrower, it wraps. Two-character Chinese names need far less.
+        CountryToggle(country = country, onSelect = onSelectCountry, modifier = Modifier.width(if (isChinese()) 228.dp else 300.dp))
         // Turning the ring crossfades the front mountain's name, hike and stats.
         AnimatedContent(
             targetState = mountain to summited,
@@ -110,7 +111,7 @@ internal fun CarouselBar(
                                 painter = painterResource(R.drawable.ic_check_circle_fill),
                                 contentDescription = stringResource(R.string.passport_stamped),
                                 modifier = Modifier.size(STAT_ICON_DP.dp),
-                                tint = PicoTheme.colorScheme.passable,
+                                tint = OlympColors.summitGold,
                             )
                         }
                     }
@@ -129,7 +130,7 @@ internal fun CarouselBar(
                 // The carousel previews the hike (its length, climb and grade); the hike strip has the rest.
                 if (hike != null) {
                     if (!compact) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(STAT_GAP_DP.dp)) {
                             StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact = false)
                             StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact = false)
                             hike.facts?.let { StripStat(null, it.difficulty, R.string.plan_grade, compact = false) }
@@ -148,5 +149,5 @@ internal fun CarouselBar(
     }
 }
 
-/** The carousel bar's width: inside the volume's default 960 dp, which cuts anything wider. */
-internal const val CAROUSEL_BAR_DP = 940f
+/** The carousel bar's width: the same as the hike bars', so the glass doesn't jump on entering a hike. */
+internal const val CAROUSEL_BAR_DP = BAR_DP

@@ -125,8 +125,9 @@ private const val TICK_MS = 16L
 // Critically damped turn spring (per second squared), like Compose's StiffnessLow without bounce.
 private const val TURN_STIFFNESS = 200f
 // Fixed so the header row (kind label + close) can't stretch the popover across the volume.
-private val POPOVER_WIDTH = 260.dp
-private val POPOVER_FACTS_WIDTH = 340.dp
+// Popovers keep to the cards' widths: 320 (a pin), 380 (a pin with trail facts, a history card), 600 (a picture).
+private val POPOVER_WIDTH = 320.dp
+private val POPOVER_FACTS_WIDTH = 380.dp
 private const val STYLE_FADE_MS = 400
 
 private const val MAP_DRAG_DEG_PER_DP = 0.35f
@@ -1227,19 +1228,19 @@ private fun WaypointPopover(
             elevationM?.let {
                 Text(
                     stringResource(R.string.waypoint_elevation, meters(it)),
-                    style = PicoTheme.typography.bodyLarge,
+                    style = PicoTheme.typography.bodyMedium,
                     color = PicoTheme.colorScheme.labelSecondary,
                 )
             }
             if (arrivalSummary != null) {
-                Text(arrivalSummary, style = PicoTheme.typography.bodyLarge, color = PicoTheme.colorScheme.labelSecondary)
+                Text(arrivalSummary, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
                 arrivalStamp?.let {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             painter = painterResource(R.drawable.ic_check_circle_fill),
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
-                            tint = PicoTheme.colorScheme.passable,
+                            tint = OlympColors.summitGold,
                         )
                         Text(it, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
                     }
@@ -1247,7 +1248,7 @@ private fun WaypointPopover(
             } else {
                 Text(
                     stringResource(R.string.waypoint_distance, km(distanceKm)),
-                    style = PicoTheme.typography.bodyLarge,
+                    style = PicoTheme.typography.bodyMedium,
                     color = PicoTheme.colorScheme.labelSecondary,
                 )
             }

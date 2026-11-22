@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -54,7 +55,8 @@ import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Quat
 import com.pico.spatial.core.math.Vector3
-import com.pico.spatial.ui.design.Button
+import com.pico.spatial.ui.design.Icon
+import com.pico.spatial.ui.design.IconButton
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.content.SpatialView
@@ -447,12 +449,16 @@ private fun PlacePanelContent(
     alternative: Boolean?,
     onAlternative: (Boolean) -> Unit,
 ) {
+    // Laid out like the map's bars: the back arrow leading, the same padding, the title and its credit.
     Row(
-        Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
+        Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Column {
+        IconButton(colors = OlympButtons.iconColors(), onClick = onBack, enabled = enabled) {
+            Icon(painter = painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.place_back_to_map))
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(args.name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 stringResource(R.string.place_credit, args.creditAuthor, args.creditLicense),
@@ -467,7 +473,6 @@ private fun PlacePanelContent(
                 SegmentItem(selected = pano, onClick = { onAlternative(true) }, title = { Text(stringResource(R.string.place_mode_panorama)) })
             }
         }
-        Button(colors = OlympButtons.colors(), onClick = onBack, enabled = enabled) { Text(stringResource(R.string.place_back_to_map)) }
     }
 }
 

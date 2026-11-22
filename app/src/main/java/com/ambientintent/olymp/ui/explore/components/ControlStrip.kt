@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
@@ -46,7 +48,7 @@ internal fun ControlStrip(
 ) {
     Column(
         modifier.width(if (compact) BAR_COMPACT_DP.dp else BAR_DP.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             val backLabel = stringResource(R.string.back_to_mountains)
@@ -62,14 +64,14 @@ internal fun ControlStrip(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = stringResource(R.string.strip_region_attribution, mountain.region.text(), style.attribution),
+                    text = mountain.region.text(),
                     style = PicoTheme.typography.labelSmall,
                     color = PicoTheme.colorScheme.labelSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else STAT_GAP_DP.dp)) {
                 StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption, compact)
                 StripStat(R.drawable.ic_clock, duration(progress.totalMinutes), R.string.strip_stat_time_caption, compact)
                 StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption, compact)
@@ -80,12 +82,26 @@ internal fun ControlStrip(
             Compass(rotationDeg = mapRotationDeg, onRotate = onRotateMap, onResetNorth = onResetNorth)
             // The profile is the progress control: tap or drag along it to move the hiker.
             ElevationProfile(hike = hike, fraction = progress.fraction, onScrub = onProgress, modifier = Modifier.weight(1f))
-            Text(
-                text = stringResource(R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)),
-                style = PicoTheme.typography.labelLarge,
-                color = PicoTheme.colorScheme.labelSecondary,
-                maxLines = 1,
-            )
+            // The hiker's place, in a fixed-width column with tabular digits so the profile beside it
+            // keeps its width while scrubbing; the map's data credit sits quietly under it.
+            Column(Modifier.widthIn(min = POSITION_MIN_DP.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.strip_position, km(progress.distanceKm), meters(progress.elevationM)),
+                    style = PicoTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                    color = PicoTheme.colorScheme.labelSecondary,
+                    textAlign = TextAlign.End,
+                    maxLines = 1,
+                )
+                Text(
+                    text = style.attribution,
+                    style = PicoTheme.typography.labelSmall,
+                    color = PicoTheme.colorScheme.labelTertiary,
+                    textAlign = TextAlign.End,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = ATTRIBUTION_MAX_DP.dp),
+                )
+            }
         }
     }
 }
@@ -115,6 +131,11 @@ internal fun StripStat(icon: Int?, value: String, caption: Int, compact: Boolean
         }
     }
 }
+
+/** Gap between stat columns in both bars (carousel and hike strip). */
+internal const val STAT_GAP_DP = 16f
+private const val POSITION_MIN_DP = 132f
+private const val ATTRIBUTION_MAX_DP = 200f
 
 /** Stat icons in both bars (carousel and hike strip). */
 internal const val STAT_ICON_DP = 16f

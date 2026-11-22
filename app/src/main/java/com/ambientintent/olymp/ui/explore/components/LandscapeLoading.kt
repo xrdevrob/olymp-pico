@@ -49,7 +49,7 @@ internal fun LandscapeLoading(loading: Boolean, label: Int = R.string.landscape_
         anchor = NormalizedPoint3D.Bottom,
         alignment = AugmentContentAlignment.BottomCenter,
         offset = DpOffset3D(0.dp, (-48).dp, 0.dp),
-        cornerRadius = 28.dp,
+        cornerRadius = 32.dp,
         enableMaterialBackground = true,
     ) {
         Row(
