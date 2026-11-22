@@ -76,7 +76,12 @@ internal class TerrainHeights(private val grid: Int, val diameter: Float, privat
     /** The landscape's lowest point (its base above the bottom face). */
     val lowest: Float = heights.min()
 
-    /** Height (model metres) at model (x, z), the landscape centred on x/z. */
+    /**
+     * Height (model metres) at model (x, z), the landscape centred on x/z: Catmull-Rom between the grid
+     * points (it passes through them), so the zoomed disc's surface and its normals are smooth across
+     * cells instead of creasing along them as bilinear did; pins, the hiker and the weather read the
+     * same surface.
+     */
     fun at(x: Float, z: Float): Float {
         val u = (x / diameter + 0.5f).coerceIn(0f, 1f) * (grid - 1)
         val v = (z / zSign / diameter + 0.5f).coerceIn(0f, 1f) * (grid - 1)
@@ -84,10 +89,25 @@ internal class TerrainHeights(private val grid: Int, val diameter: Float, privat
         val r = floor(v).toInt().coerceAtMost(grid - 2)
         val fu = u - c
         val fv = v - r
-        val i = r * grid + c
-        val top = heights[i] * (1 - fu) + heights[i + 1] * fu
-        val bottom = heights[i + grid] * (1 - fu) + heights[i + grid + 1] * fu
-        return top * (1 - fv) + bottom * fv
+        return catmullRom(row(r - 1, c, fu), row(r, c, fu), row(r + 1, c, fu), row(r + 2, c, fu), fv)
+    }
+
+    /** Row [r] (clamped to the grid) interpolated across columns c-1..c+2 at [fu]. */
+    private fun row(r: Int, c: Int, fu: Float): Float {
+        val base = r.coerceIn(0, grid - 1) * grid
+        val last = grid - 1
+        return catmullRom(
+            heights[base + (c - 1).coerceIn(0, last)],
+            heights[base + c],
+            heights[base + c + 1],
+            heights[base + (c + 2).coerceIn(0, last)],
+            fu,
+        )
+    }
+
+    private fun catmullRom(p0: Float, p1: Float, p2: Float, p3: Float, t: Float): Float {
+        val t2 = t * t
+        return p1 + 0.5f * t * (p2 - p0) + t2 * (p0 - 2.5f * p1 + 2f * p2 - 0.5f * p3) + t2 * t * (1.5f * (p1 - p2) + 0.5f * (p3 - p0))
     }
 
     /** Texture coordinate of model (x, z): the texture covers the disc's bounding square. */
