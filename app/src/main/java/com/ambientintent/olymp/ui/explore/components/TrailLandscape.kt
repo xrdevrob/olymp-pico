@@ -893,6 +893,8 @@ internal fun TrailLandscape(
             fadeIn.opacity = value
             fadeOut.opacity = 1f - value
         }
+        // Faded in: no controller left on it (as the root's, it is there only while fading).
+        next.components.remove(OpacityControllerComponent::class.java)
         root.removeChild(old)
         scene.daylight?.forget(old) // its materials close with it
         old.destroy(true)
@@ -949,8 +951,17 @@ private fun applyTransform(scene: LandscapeScene) {
         setEulerAngles(EulerAngles(LANDSCAPE_TILT_DEG, scene.yawDeg, 0f))
         setPosition(Vector3(0f, -scene.floorY + PLATE_CLEARANCE_M, 0f))
     }
-    root.components[OpacityControllerComponent::class.java]?.opacity =
-        if (scene.entering && a > 0f) 1f else (a / RISE_FADE_SHARE).coerceIn(0f, 1f)
+    // The opacity controller is on the root only while the map fades: an opaque map has no reason
+    // to carry one, which the renderer may treat as translucent content (sorted, not depth-tested).
+    val opacity = if (scene.entering && a > 0f) 1f else (a / RISE_FADE_SHARE).coerceIn(0f, 1f)
+    val fader = root.components[OpacityControllerComponent::class.java]
+    if (opacity >= 1f) {
+        if (fader != null) root.components.remove(OpacityControllerComponent::class.java)
+    } else if (fader != null) {
+        fader.opacity = opacity
+    } else {
+        root.components.set(OpacityControllerComponent(opacity))
+    }
     // Undo the parent's scale per axis so markers stay upright and unsquashed; attachment panels
     // don't follow the map's opacity, so they are scaled in and out instead.
     val show = ((a - MARKERS_FROM) / (1f - MARKERS_FROM)).coerceIn(0f, 1f).coerceAtLeast(MIN_MARKER_SCALE)
