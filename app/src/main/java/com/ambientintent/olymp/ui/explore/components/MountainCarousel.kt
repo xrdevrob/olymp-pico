@@ -18,7 +18,7 @@ import kotlinx.coroutines.async
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
@@ -391,7 +391,8 @@ internal fun MountainCarousel(
                     .align(Alignment.Center)
                     .offset(y = maxHeight / 2 - puck * 0.21f)
                     .zOffset { (maxWidth * PLATE_FILL / 2 - puck * PEDESTAL_FRACTION / 2).toPx() }
-                    .alpha(fade() * (1f - explore()))
+                    // Read at draw time, so the fade and the explore morph don't recompose it each frame.
+                    .graphicsLayer { alpha = fade() * (1f - explore()) }
                     .size(width = puck, height = puck * 0.42f),
             )
         }
