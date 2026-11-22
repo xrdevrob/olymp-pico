@@ -17,6 +17,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
@@ -430,6 +431,33 @@ private class LandscapeScene {
         marks.show(v)
     }
 
+    /**
+     * Pins (panel id and model point) not attached yet because their panel does not exist yet: a
+     * timeline's places are composed only once the story is first opened (see storyOpened), and are
+     * attached as soon as their panels appear ([attachPins], each frame until none is left).
+     */
+    val pendingPins = ArrayList<Pair<String, ModelPoint>>()
+    var pinPanel: ((String) -> Entity?)? = null
+    /** Pins attached to the map; a late pin draws nothing before, or it would show at the view's default spot. */
+    val attachedPins = mutableStateSetOf<String>()
+
+    /** Attaches the [pendingPins] whose panels exist now. */
+    fun attachPins() {
+        val find = pinPanel ?: return
+        val root = root ?: return
+        val pending = pendingPins.iterator()
+        while (pending.hasNext()) {
+            val (id, p) = pending.next()
+            val e = find(id) ?: continue
+            root.addChild(pin(e, p))
+            markers += e
+            attachedPins += id
+            pending.remove()
+            // The hit volume takes in the new pin's spot at its next rebuild.
+            hitView = null
+        }
+    }
+
     /** Places [entity] at model point [p] for the current zoom and remembers it, for later zooms. */
     fun pin(entity: Entity, p: ModelPoint): Entity {
         val m = modelPosition(p, size)
@@ -538,6 +566,9 @@ internal fun TrailLandscape(
     var readyAt by remember(hike.id) { mutableStateOf(0L) }
     // Chapter told in story mode (null: trail view), for the pins and waypoints shown.
     var storyChapter by remember(hike.id) { mutableStateOf<Int?>(null) }
+    // The story has been opened on this map: its timeline's place pins exist from then on.
+    var storyOpened by remember(hike.id) { mutableStateOf(false) }
+    LaunchedEffect(storyChapter) { if (storyChapter != null) storyOpened = true }
     // A timeline's places, each a pin with its events' years (in place of a story's named pins).
     val timeline = hike.story?.takeIf { it.timeline }
     val places = remember(hike.id) { timeline?.let { StoryPlaybackUseCase().places(it) }.orEmpty() }
@@ -643,12 +674,9 @@ internal fun TrailLandscape(
                         scene.markers += it
                     }
                 }
-                places.forEachIndexed { index, place ->
-                    attachments.entity(timelinePlaceId(index))?.let {
-                        root.addChild(scene.pin(it, place.model))
-                        scene.markers += it
-                    }
-                }
+                // A timeline's places only once their panels exist (the story opened, see storyOpened).
+                places.forEachIndexed { index, place -> scene.pendingPins += timelinePlaceId(index) to place.model }
+                scene.pinPanel = { id -> attachments.entity(id) }
                 if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
                     attachments.entity(storyPinId(index))?.let {
                         root.addChild(scene.pin(it, pin.model))
@@ -663,6 +691,7 @@ internal fun TrailLandscape(
                 scene.markers += hiker
                 scene.hiker = hiker
                 scene.root = root
+                scene.attachPins()
                 scene.model = model
                 scene.modelAsset = landscapeAsset
                 scene.fit = fit
@@ -723,10 +752,12 @@ internal fun TrailLandscape(
                     } }
                 }
                 val placeTiers = storyPinTiers(places.map { it.model })
-                if (timeline != null) places.forEachIndexed { index, place ->
+                // Each pin is its own system window (slow to add, and resized as the map rises and sinks):
+                // a timeline's places, 4-10 a hike and shown only in the story, are made once it opens.
+                if (timeline != null && storyOpened) places.forEachIndexed { index, place ->
                     AttachmentPanel(id = timelinePlaceId(index)) { Box(pinHands) {
                         val chapter = storyChapter
-                        if (index < pinsRevealed && chapter != null) {
+                        if (index < pinsRevealed && chapter != null && timelinePlaceId(index) in scene.attachedPins) {
                             TimelinePlaceMarker(
                                 story = timeline,
                                 place = place,
@@ -924,6 +955,7 @@ internal fun TrailLandscape(
             if (raised != scene.hitBoxOn) { scene.hitBoxOn = raised; scene.hitBox?.enabled = raised }
             scene.perf.time("hits") { scene.shapeHits(System.nanoTime(), this) }
             if (raised != handsOn) handsOn = raised
+            if (storyOpened && scene.pendingPins.isNotEmpty()) scene.attachPins()
             scene.perf.time("place") { applyTransform(scene) }
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
