@@ -173,6 +173,8 @@ private const val STORY_DOT_EVERY = 2
 private const val STORY_DOT_DIAMETER_M = 0.0045f
 private const val STORY_DOT_LIFT_M = 0.002f
 private const val DOTS_PER_FRAME = 24
+// A chapter's lines draw themselves: one more dot this often, from the chapter's start.
+private const val LINE_DOT_MS = 22L
 // Gap between pins coming in once the map has risen far enough to show them (see pinsRevealed).
 private const val PIN_REVEAL_MS = 45L
 private const val PIN_HIDE_MS = 16L
@@ -187,10 +189,15 @@ private data class MapPose(
     val outsideVersion: Int,
     val markers: Int,
     val dots: Int,
+    /** While a chapter's lines draw themselves: how many of their dots are due (-1 once drawn). */
+    val drawn: Int,
 )
 
-/** A dot of the story's path: shown once the party has passed [at], or from [fromChapter] on. */
-private class StoryDot(val slot: Int, val at: Float?, val fromChapter: Int)
+/**
+ * A dot of the story's path: shown once the party has passed [at], or from [fromChapter] on; a line's
+ * dots come in along it, [order] after its first, as the chapter that brings it is reached.
+ */
+private class StoryDot(val slot: Int, val at: Float?, val fromChapter: Int, val order: Int = 0)
 
 /** Entities created in `SpatialView.initial`; kept so animations and progress can update them. */
 private class LandscapeScene {
@@ -216,6 +223,10 @@ private class LandscapeScene {
     var hitPendingNs = 0L
     val markers = mutableListOf<Entity>()
     val storyDots = mutableListOf<StoryDot>()
+    /** The last dot order of each chapter's lines, and the chapter last shown and when (for drawing them). */
+    val lineDotsMax = HashMap<Int, Int>()
+    var drawnChapter: Int? = null
+    var chapterShownAt = 0L
     /** Story mode: chapter told and the party's place on the story route; null in the trail view. */
     var storyAt: Pair<Int, Float>? = null
     var fit = 1f
@@ -764,7 +775,7 @@ internal fun TrailLandscape(
         val path = template("story-dot") ?: return@LaunchedEffect
         val loss = template("story-dot-loss") ?: path
         val climb = template("story-dot-route") ?: path
-        fun dot(model: Entity, p: ModelPoint, at: Float?, fromChapter: Int) {
+        fun dot(model: Entity, p: ModelPoint, at: Float?, fromChapter: Int, order: Int = 0) {
             val sphere = model.clone(Entity.CloneOptions()) ?: return
             val d = STORY_DOT_DIAMETER_M
             sphere.components[TransformComponent::class.java]?.apply {
@@ -775,7 +786,8 @@ internal fun TrailLandscape(
             holder.addChild(sphere)
             holder.enabled = false
             root.addChild(scene.pin(holder, p))
-            scene.storyDots += StoryDot(scene.slotOf.getValue(holder), at, fromChapter)
+            scene.storyDots += StoryDot(scene.slotOf.getValue(holder), at, fromChapter, order)
+            if (at == null) scene.lineDotsMax[fromChapter] = maxOf(scene.lineDotsMax[fromChapter] ?: 0, order)
         }
         // A timeline has up to 200 dots: made a few a frame (all at once stalled the main thread for
         // up to 650 ms in the emulator, as the map rose).
@@ -795,7 +807,7 @@ internal fun TrailLandscape(
             val template = if (line.loss) loss else climb
             line.model.forEachIndexed { i, p ->
                 if (i % STORY_DOT_EVERY == 0) {
-                    dot(template, p, null, line.fromChapter)
+                    dot(template, p, null, line.fromChapter, i / STORY_DOT_EVERY)
                     paced()
                 }
             }
@@ -886,6 +898,12 @@ internal fun TrailLandscape(
             scene.perf.time("zoom") { updateZoom(this, scene, currentZoom() * scene.pendingZoom, p ?: scene.hikerAt, dt, pinching) }
             animateHiker(scene, now)
             scene.storyAt = currentStoryAt()
+            scene.storyAt?.first.let { chapter ->
+                if (chapter != scene.drawnChapter) {
+                    scene.drawnChapter = chapter
+                    scene.chapterShownAt = now
+                }
+            }
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             val raised = scene.entering && scene.appear > FLAT
@@ -985,7 +1003,11 @@ private fun applyTransform(scene: LandscapeScene) {
     val story = scene.storyAt
     // A timeline's dots show by chapter: the party moving along within one changes nothing here.
     val storyKey = if (scene.dotsByFraction) story else story?.let { it.first to 0f }
-    if (!scene.poseGate.changed(MapPose(a, s, scene.yawDeg, scene.entering, storyKey, scene.marks.outsideVersion, scene.markers.size, scene.storyDots.size))) return
+    // A chapter just reached draws its lines dot by dot: placing runs each step until they are all in.
+    val chapterNow = story?.first
+    val due = ((AnimClock.now() - scene.chapterShownAt) / LINE_DOT_MS).toInt()
+    val drawing = chapterNow != null && due <= (scene.lineDotsMax[chapterNow] ?: -1)
+    if (!scene.poseGate.changed(MapPose(a, s, scene.yawDeg, scene.entering, storyKey, scene.marks.outsideVersion, scene.markers.size, scene.storyDots.size, if (drawing) due else -1))) return
     val sy = s * a.coerceAtLeast(MIN_MARKER_SCALE)
     root.components[TransformComponent::class.java]?.apply {
         setScaleVector(Vector3(s, sy, s))
@@ -1019,7 +1041,8 @@ private fun applyTransform(scene: LandscapeScene) {
     }
     // Story dots: the path behind the party, and lines from their chapter on; none in the trail view.
     for (dot in scene.storyDots) {
-        val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f } ?: (story.first >= dot.fromChapter))
+        val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f }
+            ?: (story.first > dot.fromChapter || (story.first == dot.fromChapter && dot.order <= due)))
         marks.apply(dot.slot, markersOn && passed && !marks.isOutside(dot.slot), show / s, show / sy)
     }
 }
