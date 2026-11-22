@@ -51,7 +51,8 @@ internal fun SettingsSheet(
 @Composable
 private fun Section(heading: Int, body: Int, control: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
+        // A step above the body (titleSmall read barely heavier than it on the glass in captures).
+        Text(stringResource(heading), style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary)
         Text(stringResource(body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary)
         control()
     }
