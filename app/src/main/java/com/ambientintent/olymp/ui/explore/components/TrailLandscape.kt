@@ -1,7 +1,6 @@
 package com.ambientintent.olymp.ui.explore.components
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.EaseInCubic
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -117,8 +116,9 @@ private const val RISE_MS = 1600
 internal const val SINK_MS = 700
 // Height the terrain waits at, flat on the plate, before it rises.
 private const val FLAT = 0.01f
-// On exit, opacity goes over the last part of the sink.
-private const val RISE_FADE_SHARE = 0.08f
+// Shares of the rise over which the map fades in, and of the sink over which it fades out.
+private const val ENTER_FADE_SHARE = 0.05f
+private const val EXIT_FADE_SHARE = 0.4f
 // Markers grow in over the last part of the rise, once the terrain under them has risen.
 private const val MARKERS_FROM = 0.7f
 private const val MIN_MARKER_SCALE = 0.001f
@@ -990,7 +990,8 @@ private suspend fun riseOrSink(visible: Boolean, scene: LandscapeScene, appear: 
     appear.tweenOnTimer(
         target = if (visible) 1f else 0f,
         durationMs = if (visible) RISE_MS else SINK_MS,
-        easing = if (visible) EaseInOutCubic else EaseInCubic,
+        // The sink eases out too, so the terrain settles into the plate as it fades.
+        easing = EaseInOutCubic,
     ) { scene.appear = it }
     PerfMarks.mark(if (visible) "rise end" else "sink end")
 }
@@ -1022,7 +1023,9 @@ private fun applyTransform(scene: LandscapeScene) {
     }
     // The opacity controller is on the root only while the map fades: an opaque map has no reason
     // to carry one, which the renderer may treat as translucent content (sorted, not depth-tested).
-    val opacity = if (scene.entering && a > 0f) 1f else (a / RISE_FADE_SHARE).coerceIn(0f, 1f)
+    // Entering fades in over the rise's first moments (a flat disc popping in whole read as a jump);
+    // leaving fades out over the last part of the sink, not its final frame.
+    val opacity = (a / if (scene.entering) ENTER_FADE_SHARE else EXIT_FADE_SHARE).coerceIn(0f, 1f)
     val fader = root.components[OpacityControllerComponent::class.java]
     if (opacity >= 1f) {
         if (fader != null) root.components.remove(OpacityControllerComponent::class.java)
