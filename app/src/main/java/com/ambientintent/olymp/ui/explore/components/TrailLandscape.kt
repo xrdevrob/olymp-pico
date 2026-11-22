@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -172,6 +173,9 @@ private const val STORY_DOT_EVERY = 2
 private const val STORY_DOT_DIAMETER_M = 0.0045f
 private const val STORY_DOT_LIFT_M = 0.002f
 private const val DOTS_PER_FRAME = 24
+// Gap between pins coming in once the map has risen far enough to show them (see pinsRevealed).
+private const val PIN_REVEAL_MS = 45L
+private const val PIN_HIDE_MS = 16L
 
 /** Everything [applyTransform] places the map's root, markers and dots from. */
 private data class MapPose(
@@ -301,33 +305,50 @@ private class LandscapeScene {
         e.components[TransformComponent::class.java]?.position?.let { PinSpot(it.x, it.z, it.y) }
     }
 
+    /** The hit volume's rebuild under way, off the main thread (see [shapeHits]). */
+    private var hitJob: Job? = null
+
     /**
      * Shapes the hit box to the terrain shown and its pins ([hitColumns]) once the view has held still
      * for [HIT_SETTLE_NS] after a change (at once the first time). A pinch moves on with the old shape:
-     * the gesture is already the map's.
+     * the gesture is already the map's. The ~150 columns are worked out and their shapes made off the
+     * main thread (on it, that took 30-50 ms a rebuild in the emulator: a dropped frame each time a map
+     * was staged under the carousel and each time a zoom settled); only the swap happens here.
      */
-    fun shapeHits(nowNs: Long) {
+    fun shapeHits(nowNs: Long, scope: CoroutineScope) {
         val box = hitBox ?: return
-        if (heights == null) return
+        val h = heights ?: return
         val v = view
         if (v == hitView && marks.outsideVersion == hitOutside) return
+        if (hitJob != null) return
         if (v != hitPending) {
             hitPending = v
             hitPendingNs = nowNs
             if (hitView != null) return
         }
         if (hitView != null && nowNs - hitPendingNs < HIT_SETTLE_NS) return
-        val columns = hitColumns(size.x / 2f, HIT_CELLS, ::groundAt, pinSpots(), PIN_CLEAR_M, HIT_MIN_TOP_M)
-        val shapes = runCatching {
-            columns.map { c ->
-                ShapeResource.createBox(Vector3(c.size, c.top, c.size)).offsetByTranslation(Vector3(c.x, c.top / 2f, c.z))
+        // Read on the main thread (the pins are entities); the rest works on this snapshot.
+        val pins = pinSpots()
+        val outside = marks.outsideVersion
+        val radius = size.x / 2f
+        hitJob = scope.launch {
+            try {
+                val (columns, offMain) = withContext(Dispatchers.Default) {
+                    val columns = hitColumns(radius, HIT_CELLS, { x, z -> groundOf(h, v, x, z) }, pins, PIN_CLEAR_M, HIT_MIN_TOP_M)
+                    columns to runCatching { columns.map(::columnShape) }.getOrNull()
+                }
+                // Should a shape need the main thread after all, only their creation happens here.
+                val shapes = offMain ?: runCatching { columns.map(::columnShape) }.getOrNull() ?: return@launch
+                if (shapes.isEmpty()) return@launch
+                box.components.set(CollisionComponent(shapes, PhysicsMaterialResource()))
+                box.components[TransformComponent::class.java]?.setPosition(Vector3.ZERO)
+                hitView = v
+                hitOutside = outside
+                PerfMarks.mark("hit volume ${shapes.size} columns${if (offMain == null) " (made on main)" else ""}")
+            } finally {
+                hitJob = null
             }
-        }.getOrNull() ?: return
-        if (shapes.isEmpty()) return
-        box.components.set(CollisionComponent(shapes, PhysicsMaterialResource()))
-        box.components[TransformComponent::class.java]?.setPosition(Vector3.ZERO)
-        hitView = v
-        hitOutside = marks.outsideVersion
+        }
     }
 
     /** What a gesture's event was aimed at, for [gestures]: the map ([isMapEntity]), something else, or nothing reported. */
@@ -483,6 +504,9 @@ internal fun TrailLandscape(
     // Pin panels draw nothing until shown: before the landscape has loaded they are not yet attached
     // to the map and would float, full size, at the view's default spot.
     var markersShown by remember(hike.id) { mutableStateOf(false) }
+    // Once shown, the pins come in one after another (each is its own panel to compose): all at once
+    // was one 90-100 ms main-thread stall as the map rose (emulator), and a cascade reads as gradual.
+    var pinsRevealed by remember(hike.id) { mutableIntStateOf(0) }
     // The map is raised, so it takes hand gestures (a staged one must not catch the carousel's).
     var handsOn by remember(hike.id) { mutableStateOf(false) }
     // Event cards wait for the rise to finish: pins grow in over its last part, and a card shown
@@ -494,6 +518,22 @@ internal fun TrailLandscape(
     // A timeline's places, each a pin with its events' years (in place of a story's named pins).
     val timeline = hike.story?.takeIf { it.timeline }
     val places = remember(hike.id) { timeline?.let { StoryPlaybackUseCase().places(it) }.orEmpty() }
+    LaunchedEffect(markersShown) {
+        if (!markersShown) {
+            // Hidden (scaled to nothing, their entities off): their content goes a panel a frame too,
+            // not all in the frame the map starts to sink.
+            while (pinsRevealed > 0) {
+                pinsRevealed--
+                delay(PIN_HIDE_MS)
+            }
+            return@LaunchedEffect
+        }
+        val total = hike.milestones.size + places.size + (hike.story?.pins?.size ?: 0)
+        while (pinsRevealed < total) {
+            pinsRevealed++
+            delay(PIN_REVEAL_MS)
+        }
+    }
 
     // A controller pulse when a grab or pinch takes hold of the map (see GrabEdge).
     val grab = rememberGrabFeedback()
@@ -630,7 +670,7 @@ internal fun TrailLandscape(
                         }
                         val waypointLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
                         val pinLabel = if (milestone.splat != null) stringResource(R.string.pin_has_scene, waypointLabel) else waypointLabel
-                        if (markersShown && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
+                        if (index < pinsRevealed && storyChapter == null) WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
                             if (selectedWaypoint == index) {
                                 val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
@@ -661,7 +701,7 @@ internal fun TrailLandscape(
                 if (timeline != null) places.forEachIndexed { index, place ->
                     AttachmentPanel(id = timelinePlaceId(index)) { Box(pinHands) {
                         val chapter = storyChapter
-                        if (markersShown && chapter != null) {
+                        if (index < pinsRevealed && chapter != null) {
                             TimelinePlaceMarker(
                                 story = timeline,
                                 place = place,
@@ -683,7 +723,7 @@ internal fun TrailLandscape(
                 if (timeline == null) hike.story?.pins?.forEachIndexed { index, pin ->
                     AttachmentPanel(id = storyPinId(index)) { Box(pinHands) {
                         val chapter = storyChapter
-                        if (markersShown && chapter != null && chapter >= pin.fromChapter) {
+                        if (index < pinsRevealed && chapter != null && chapter >= pin.fromChapter) {
                             StoryPinMarker(name = pin.name.text(), loss = pin.kind == StoryPinKind.Loss, tier = pinTiers.getOrElse(index) { 0 })
                         }
                     } }
@@ -843,21 +883,21 @@ internal fun TrailLandscape(
                 scene.hiker?.let { scene.pin(it, p) }
             }
             val pinching = System.nanoTime() - scene.lastPinchNs < PINCH_ACTIVE_NS
-            updateZoom(this, scene, currentZoom() * scene.pendingZoom, p ?: scene.hikerAt, dt, pinching)
+            scene.perf.time("zoom") { updateZoom(this, scene, currentZoom() * scene.pendingZoom, p ?: scene.hikerAt, dt, pinching) }
             animateHiker(scene, now)
             scene.storyAt = currentStoryAt()
             if (scene.storyAt?.first != storyChapter) storyChapter = scene.storyAt?.first
             // Only a raised map takes drags and taps; a staged one must not catch the carousel's.
             val raised = scene.entering && scene.appear > FLAT
             if (raised != scene.hitBoxOn) { scene.hitBoxOn = raised; scene.hitBox?.enabled = raised }
-            scene.shapeHits(System.nanoTime())
+            scene.perf.time("hits") { scene.shapeHits(System.nanoTime(), this) }
             if (raised != handsOn) handsOn = raised
-            applyTransform(scene)
+            scene.perf.time("place") { applyTransform(scene) }
             if (scene.markersOn != markersShown) markersShown = scene.markersOn
             if (scene.markersRisen != markersRisen) markersRisen = scene.markersRisen
             // Weather once the terrain has risen; it fades out as the map sinks.
-            scene.daylight?.update(now, currentTime())
-            scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene.ground, scene.shownPeak(), scene.view)
+            scene.perf.time("daylight") { scene.daylight?.update(now, currentTime()) }
+            scene.perf.time("sky") { scene.sky?.update(this, currentTime(), currentWeather(), currentShowSky() && scene.entering && scene.markersRisen, scene.ground, scene.shownPeak(), scene.view) }
             // The terrain is shaded by the sun the sky stands in (rebuilt by the zoom update when it moves).
             scene.sunDir = scene.sky?.sunForShade
             scene.weather?.let { layer ->
@@ -903,8 +943,9 @@ internal fun TrailLandscape(
     DisposableEffect(scene) {
         onDispose {
             scene.frames.close()
-            scene.root?.destroy(true)
-            scene.zoomed?.close()
+            // Hidden now, destroyed over the next frames; the disc's meshes go once their entities have.
+            val zoomed = scene.zoomed
+            scene.root?.let { SceneJanitor.destroyGradually(it) { zoomed?.close() } } ?: zoomed?.close()
         }
     }
 }
@@ -987,6 +1028,14 @@ private fun applyTransform(scene: LandscapeScene) {
  * Yaw that turns the hike's north vector to point away from the viewer (-z). With a
  * right-handed rotation about +y, (x, z) maps to (x cos t + z sin t, -x sin t + z cos t).
  */
+/** Height of the terrain shown in [v] at (x, z) in the map's frame (as [LandscapeScene.groundAt], for a given view). */
+private fun groundOf(h: TerrainHeights, v: ZoomView, x: Float, z: Float): Float =
+    if (v.k <= 1f) h.at(x, z) else v.heightAt(h, v.cx + x / v.k, v.cz + z / v.k)
+
+/** One hit column as a collision shape: a box standing on the base, centred on its cell. */
+private fun columnShape(c: HitColumn): ShapeResource =
+    ShapeResource.createBox(Vector3(c.size, c.top, c.size)).offsetByTranslation(Vector3(c.x, c.top / 2f, c.z))
+
 private fun northUpYawDeg(hike: Hike): Float =
     180f - Math.toDegrees(atan2(hike.northX.toDouble(), hike.northZ.toDouble())).toFloat()
 

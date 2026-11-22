@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -97,6 +98,8 @@ private const val MODE_FADE_MS = 450
 private const val COUNTRY_OUT_MS = 180
 private const val COUNTRY_IN_MS = 320
 private const val EXPLORE_MORPH_MS = 1200
+// Share of the explore morph after which the hike opens and its terrain starts to rise.
+private const val EXPLORE_OPEN_AT = 0.7f
 // The bar's content swap (hike opened or closed, tab switched): out, then in; short, so taps land at once.
 private const val BAR_FADE_OUT_MS = 90
 private const val BAR_FADE_IN_MS = 160
@@ -436,12 +439,17 @@ private fun CarouselState(
         }
     }
 
-    // Explore: the mountains sink into the plate, then the hike view loads its landscape, which rises
-    // out of the same plate. Loading a landscape can stall drawing, so it waits until the sink is done.
+    // Explore: the mountains sink into the plate, and the hike's landscape (staged under the carousel,
+    // so already loaded) rises out of the same plate. The hike opens before the morph ends, so the
+    // terrain's slow start overlaps the ring closing: opening at the end left the plate looking empty
+    // for about half a second while the rise eased in (emulator recordings). The morph runs in its own
+    // scope, since opening the hike restarts this effect.
+    val morphScope = rememberCoroutineScope()
     LaunchedEffect(state.exploreRequested) {
         if (active && state.exploreRequested && front.hike != null && explore.value == 0f) {
             PerfMarks.mark("explore requested ${front.id}")
-            explore.tweenOnTimer(1f, EXPLORE_MORPH_MS)
+            morphScope.launch { explore.tweenOnTimer(1f, EXPLORE_MORPH_MS) }
+            animDelay((EXPLORE_MORPH_MS * EXPLORE_OPEN_AT).toLong())
             PerfMarks.mark("explore front ${front.id}")
             onEvent(ExploreEvent.ExploreFront)
         }
