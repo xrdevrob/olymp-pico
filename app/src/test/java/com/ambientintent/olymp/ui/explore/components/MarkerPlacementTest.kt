@@ -122,7 +122,37 @@ class MarkerPlacementTest {
         assertEquals(view.position(heights, m.x, m.z), rec.position[i])
         assertEquals(0.5f to 0.5f, rec.scale[i])
     }
+
+    @Test
+    fun aToggleBudgetSpreadsShowingAndHidingOverFrames() {
+        val rec = Recorder()
+        val marks = placement(rec)
+        points(10, 3).forEach { marks.add(it) }
+        for (i in 0 until marks.size) marks.apply(i, false, 1f, 1f)
+        fun frame(want: Boolean): Int {
+            marks.toggleBudget = 3
+            marks.deferred = false
+            for (i in 0 until marks.size) marks.apply(i, want, 1f, 1f)
+            marks.toggleBudget = Int.MAX_VALUE
+            return rec.enabled.values.count { it }
+        }
+        assertEquals(3, frame(true))
+        assertTrue(marks.deferred)
+        assertEquals(6, frame(true))
+        assertEquals(9, frame(true))
+        assertEquals(10, frame(true))
+        assertFalse(marks.deferred)
+        // Not yet hidden, a slot is still scaled and placed as shown.
+        assertEquals(7, frame(false))
+        assertTrue(marks.deferred)
+        assertEquals(10, rec.scale.size)
+        repeat(3) { frame(false) }
+        assertEquals(0, rec.enabled.values.count { it })
+        frame(false)
+        assertFalse(marks.deferred)
+    }
 }
+
 
 /** The weather's height lookup, without a vector, gives what the vector's y gave. */
 class ZoomHeightTest {

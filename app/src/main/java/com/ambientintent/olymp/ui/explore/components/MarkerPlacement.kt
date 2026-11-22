@@ -86,16 +86,31 @@ internal class MarkerPlacement(private val sink: Sink) {
     fun isOutside(i: Int) = outside[i]
 
     /**
+     * How many more slots [apply] may show or hide until it is reset (unlimited by default). A pin is
+     * its own window, and each one shown or hidden is a window change: a dozen in one frame, as the map
+     * sinks or rises, was one long main-thread stall. Past the budget a slot keeps its state (a shown
+     * one is still scaled and placed) and changes in a later frame.
+     */
+    var toggleBudget = Int.MAX_VALUE
+
+    /** A slot's change waited for a later frame since this was last cleared (place again then). */
+    var deferred = false
+
+    /**
      * Shows slot [i] if [want] (and hides it otherwise), with scale ([sx], [sy], [sx]) and, unless
      * [yawDeg] is NaN, facing the viewer of a map turned by [yawDeg]. Writes only what changed.
      */
     fun apply(i: Int, want: Boolean, sx: Float, sy: Float, yawDeg: Float = Float.NaN) {
         val state = if (want) ON else OFF
-        if (shown[i] != state) {
+        // A new slot is set at once: until then its entity has whatever state it was made with.
+        if (shown[i] != state && (toggleBudget > 0 || shown[i] == UNKNOWN)) {
+            if (toggleBudget != Int.MAX_VALUE && shown[i] != UNKNOWN) toggleBudget--
             shown[i] = state
             sink.enable(i, want)
+        } else if (shown[i] != state) {
+            deferred = true
         }
-        if (!want) return
+        if (shown[i] != ON) return
         if (stale[i]) write(i)
         if (sx != this.sx[i] || sy != this.sy[i]) {
             this.sx[i] = sx

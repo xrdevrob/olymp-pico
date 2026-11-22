@@ -182,6 +182,7 @@ private const val LINE_DOT_MS = 22L
 // Gap between pins coming in once the map has risen far enough to show them (see pinsRevealed).
 private const val PIN_REVEAL_MS = 45L
 private const val PIN_HIDE_MS = 16L
+private const val PIN_TOGGLES_PER_FRAME = 3
 private const val PIN_FADE_MS = 220
 
 /** Everything [applyTransform] places the map's root, markers and dots from. */
@@ -1047,10 +1048,16 @@ private fun applyTransform(scene: LandscapeScene) {
     scene.markersRisen = markersOn && show >= 1f
     // Only what changed is written, and only for what is shown ([MarkerPlacement.apply]).
     val marks = scene.marks
+    // Pins (each its own window) show and hide a few a frame, not a dozen at once (see toggleBudget).
+    marks.toggleBudget = PIN_TOGGLES_PER_FRAME
+    marks.deferred = false
     for (marker in scene.markers) {
         val slot = scene.slotOf.getValue(marker)
         marks.apply(slot, markersOn && !marks.isOutside(slot), show / s, show / sy, scene.yawDeg)
     }
+    marks.toggleBudget = Int.MAX_VALUE
+    // Pins still to show or hide: place again next frame, even if nothing else has changed.
+    if (marks.deferred) scene.poseGate.reset()
     // Story dots: the path behind the party, and lines from their chapter on; none in the trail view.
     for (dot in scene.storyDots) {
         val passed = story != null && (dot.at?.let { it <= story.second + 1e-4f }
