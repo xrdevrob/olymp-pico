@@ -28,15 +28,17 @@ import java.time.format.TextStyle
 internal fun StartFacts(hike: Hike, estimatedGrade: Boolean) {
     val facts = hike.facts ?: return
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Fact(
-            stringResource(R.string.plan_grade),
-            stringResource(
-                if (estimatedGrade) R.string.plan_grade_value_estimated else R.string.plan_grade_value,
-                facts.difficulty,
-                stringResource(gradeName(facts.difficulty)),
-            ),
+        // The grade and the season need no headings: "T4 · Alpine hike · Jul – Sep".
+        val grade = stringResource(
+            if (estimatedGrade) R.string.plan_grade_value_estimated else R.string.plan_grade_value,
+            facts.difficulty,
+            stringResource(gradeName(facts.difficulty)),
         )
-        Fact(stringResource(R.string.plan_season), months(facts.bestMonths))
+        Text(
+            "$grade · ${months(facts.bestMonths)}",
+            style = PicoTheme.typography.bodyMediumMultiline,
+            color = PicoTheme.colorScheme.labelPrimary,
+        )
         val zone = runCatching { ZoneId.of(hike.timeZone) }.getOrDefault(ZoneId.of("UTC"))
         if (ZonedDateTime.ofInstant(SunClock.now(), zone).monthValue !in facts.bestMonths) {
             Warning(stringResource(R.string.plan_out_of_season))

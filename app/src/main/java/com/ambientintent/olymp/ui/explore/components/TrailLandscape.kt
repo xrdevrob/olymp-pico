@@ -1423,12 +1423,14 @@ private fun WaypointPopover(
                 SheetCloseButton(onClose = onDismiss)
             }
             Text(name, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            elevationM?.let {
-                Text(
-                    stringResource(R.string.waypoint_elevation, meters(it)),
-                    style = PicoTheme.typography.bodyMedium,
-                    color = PicoTheme.colorScheme.labelSecondary,
-                )
+            // One line: its elevation and how far along the trail it is (not "0.0 km" at the start;
+            // the arrival card has the whole hike's summary instead).
+            val place = listOfNotNull(
+                elevationM?.let { meters(it) },
+                if (arrivalSummary == null && distanceKm >= 0.05) stringResource(R.string.waypoint_distance, km(distanceKm)) else null,
+            )
+            if (place.isNotEmpty()) {
+                Text(place.joinToString(" · "), style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
             }
             if (arrivalSummary != null) {
                 Text(arrivalSummary, style = PicoTheme.typography.bodyMedium, color = PicoTheme.colorScheme.labelSecondary)
@@ -1443,12 +1445,6 @@ private fun WaypointPopover(
                         Text(it, style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
                     }
                 }
-            } else {
-                Text(
-                    stringResource(R.string.waypoint_distance, km(distanceKm)),
-                    style = PicoTheme.typography.bodyMedium,
-                    color = PicoTheme.colorScheme.labelSecondary,
-                )
             }
             facts?.let {
                 Box(Modifier.padding(top = 6.dp, end = 8.dp)) { it() }
