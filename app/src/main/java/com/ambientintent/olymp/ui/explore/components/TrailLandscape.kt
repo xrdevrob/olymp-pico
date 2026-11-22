@@ -97,6 +97,9 @@ private const val STEM_DP = 40f
 // Story pins near each other: extra stem per tier, and how near counts (model fractions).
 private const val STORY_TIER_DP = 44f
 private const val STORY_PIN_NEAR = 0.08f
+// Waypoints near each other (a loop's start and finish, two pins by a summit): a badge is round and
+// wider than a story label is tall, so they count as near a little further apart.
+private const val WAYPOINT_PIN_NEAR = 0.1f
 // Hiker ball (world metres): diameter, gap between terrain and ball, bob and pulse.
 private const val HIKER_DIAMETER_M = 0.018f
 private const val HIKER_HOVER_M = 0.01f
@@ -675,6 +678,7 @@ internal fun TrailLandscape(
             },
             attachments = {
                 var waypointNumber = 0
+                val waypointTiers = storyPinTiers(hike.milestones.map { it.model }, WAYPOINT_PIN_NEAR)
                 hike.milestones.forEachIndexed { index, milestone ->
                     val badge = when (milestone.kind) {
                         MilestoneKind.Start -> "A"
@@ -691,7 +695,7 @@ internal fun TrailLandscape(
                         val waypointLabel = stringResource(R.string.waypoint_pin, kindLabel, milestone.name.text())
                         val pinLabel = if (milestone.splat != null) stringResource(R.string.pin_has_scene, waypointLabel) else waypointLabel
                         val shown = index < pinsRevealed && storyChapter == null
-                        PinFade(shown) { WaypointMarker(badge = badge, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (shown && scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
+                        PinFade(shown) { WaypointMarker(badge = badge, tier = waypointTiers.getOrElse(index) { 0 }, label = pinLabel, hasScene = milestone.splat != null, onClick = { if (shown && scene.gestures.tapAllowed()) onSelectWaypoint(index) }) {
                             if (shown && selectedWaypoint == index) {
                                 val arrived = arrival?.takeIf { it.finish == index }
                                 WaypointPopover(
@@ -1257,14 +1261,14 @@ private fun modelPosition(p: ModelPoint, size: Vector3) =
 
 
 /**
- * Stem tier per story pin: a pin within [STORY_PIN_NEAR] (model fractions, across the map) of a pin
- * on a lower tier goes one tier up, so labels of neighbouring places stack apart instead of overlapping.
+ * Stem tier per pin: a pin within [near] (model fractions, across the map) of a pin on a lower tier
+ * goes one tier up, so neighbouring pins stack apart instead of overlapping.
  */
-private fun storyPinTiers(points: List<ModelPoint>): List<Int> {
+private fun storyPinTiers(points: List<ModelPoint>, near: Float = STORY_PIN_NEAR): List<Int> {
     val tiers = IntArray(points.size)
     points.indices.sortedBy { points[it].y }.forEachIndexed { done, i ->
         val taken = points.indices.sortedBy { points[it].y }.take(done)
-            .filter { j -> hypot(points[i].x - points[j].x, points[i].z - points[j].z) < STORY_PIN_NEAR }
+            .filter { j -> hypot(points[i].x - points[j].x, points[i].z - points[j].z) < near }
             .map { tiers[it] }.toSet()
         tiers[i] = generateSequence(0) { it + 1 }.first { it !in taken }
     }
@@ -1318,7 +1322,7 @@ private fun StoryPinMarker(name: String, loss: Boolean, tier: Int) {
  * scene ([hasScene]) carries a small camera on the badge's shoulder.
  */
 @Composable
-private fun WaypointMarker(badge: String, label: String, hasScene: Boolean, onClick: () -> Unit, popover: @Composable () -> Unit) {
+private fun WaypointMarker(badge: String, tier: Int, label: String, hasScene: Boolean, onClick: () -> Unit, popover: @Composable () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.size(HIT_TARGET_DP.dp).pressable(onClick = onClick)
@@ -1341,10 +1345,11 @@ private fun WaypointMarker(badge: String, label: String, hasScene: Boolean, onCl
             }
             popover()
         }
-        Canvas(Modifier.size(width = 2.dp, height = STEM_DP.dp)) {
+        val stem = STEM_DP + tier * STORY_TIER_DP
+        Canvas(Modifier.size(width = 2.dp, height = stem.dp)) {
             drawRect(color = OlympColors.trailOutline, alpha = 0.85f)
         }
-        Spacer(Modifier.size(HIT_TARGET_DP.dp + STEM_DP.dp))
+        Spacer(Modifier.size(HIT_TARGET_DP.dp + stem.dp))
     }
 }
 
