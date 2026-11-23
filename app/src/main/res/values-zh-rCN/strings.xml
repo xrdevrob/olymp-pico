@@ -99,6 +99,8 @@
     <string name="timeline_place">%1$s · %2$s</string>
     <string name="timeline_open_picture">查看图片</string>
     <string name="timeline_close_picture">缩小图片</string>
+    <string name="timeline_show_picture">查看图片</string>
+    <string name="timeline_hide_picture">收起图片</string>
     <string name="timeline_year_bce">前%1$d</string>
     <string name="weather_title">步道起点天气</string>
     <string name="weather_clear">晴</string>

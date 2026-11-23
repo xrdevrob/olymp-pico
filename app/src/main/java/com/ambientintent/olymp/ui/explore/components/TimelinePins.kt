@@ -274,6 +274,12 @@ private fun EventCard(
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // The picture opens and closes with a button too, not only by tapping it.
+                    if (event.image != null) {
+                        Button(colors = OlympButtons.colors(), onClick = { onPicture(!large) }) {
+                            Text(stringResource(if (large) R.string.timeline_hide_picture else R.string.timeline_show_picture))
+                        }
+                    }
                     event.place?.let { place ->
                         Button(colors = OlympButtons.colors(), onClick = { onShowPlace(place) }) { Text(stringResource(R.string.timeline_see_today)) }
                     }

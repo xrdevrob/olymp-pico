@@ -103,6 +103,8 @@
     <string name="timeline_place">%1$s · %2$s</string>
     <string name="timeline_open_picture">Open the picture</string>
     <string name="timeline_close_picture">Show the picture smaller</string>
+    <string name="timeline_show_picture">Show picture</string>
+    <string name="timeline_hide_picture">Hide picture</string>
     <string name="timeline_year_bce">%1$d BCE</string>
     <string name="weather_title">Weather at the trailhead</string>
     <string name="weather_clear">Clear</string>
