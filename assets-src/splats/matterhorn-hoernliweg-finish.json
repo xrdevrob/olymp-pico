@@ -1,0 +1,52 @@
+{
+  "hike": "matterhorn-hoernliweg",
+  "place": "Gornergrat",
+  "asset": "models/matterhorn-hoernliweg-finish-pano.glb",
+  "format": "panorama",
+  "bytes": 6705908,
+  "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
+  "transform": {
+    "scale": 1.0
+  },
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "panorama": {
+    "widthPx": 8192,
+    "radiusM": 600.0,
+    "source": "world",
+    "jpeg": {
+      "encoder": "mozjpeg -baseline -tune-ssim",
+      "quality": 65,
+      "ssim": 0.96827,
+      "psnrY": 36.84,
+      "bar": {
+        "jpegQuality": 82,
+        "ssim": 0.94648,
+        "psnrY": 36.54
+      }
+    }
+  },
+  "credit": {
+    "title": "File:Gornergrat 360 Grad Panorama.jpg",
+    "author": "Daniel Reust",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gornergrat_360_Grad_Panorama.jpg"
+  },
+  "sceneName": "Gornergrat",
+  "sceneNameZh": "戈尔内格拉特"
+}

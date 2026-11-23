@@ -169,7 +169,7 @@
     <string name="tour_terrain_title">Turn and zoom</string>
     <string name="tour_terrain_body">On a hike, pinch the terrain with one hand and drag to turn it. Pinch with both hands and pull them apart to zoom in, or together to zoom out, or use + and − on the right.</string>
     <string name="tour_tabs_title">Trail, weather and history</string>
-    <string name="tour_tabs_body">On a hike, the tabs on the left switch the bar between the trail, the weather and the mountain\'s history. On the trail, press play to walk it to the summit. The rail on the right picks terrain or satellite.</string>
+    <string name="tour_tabs_body">On a hike, the tabs on the left switch the bar between the trail, the weather and the mountain\'s history. On the trail, press play to walk it to the summit. The rail on the right picks terrain or satellite. Where a pin\'s card shows Stand here, press it to stand in that place, life size, all around you.</string>
     <string name="tour_settings_title">Language and this tour</string>
     <string name="tour_settings_body">The gear at the left of the bar opens Settings: change the language or replay this tour.</string>
 

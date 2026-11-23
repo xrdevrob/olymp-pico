@@ -163,7 +163,7 @@
     <string name="tour_terrain_title">旋转与缩放</string>
     <string name="tour_terrain_body">进入步道后，单手捏住地形并拖动即可旋转；双手捏住后向外拉开可放大，向内合拢可缩小，也可以用右侧的 + 和 −。</string>
     <string name="tour_tabs_title">步道、天气与历史</string>
-    <string name="tour_tabs_body">进入步道后，左侧的标签页可让下方栏在步道、天气和山的历史之间切换；在步道上按播放即可一路走到山顶。右侧可选择地形图或卫星图。</string>
+    <string name="tour_tabs_body">进入步道后，左侧的标签页可让下方栏在步道、天气和山的历史之间切换；在步道上按播放即可一路走到山顶。右侧可选择地形图或卫星图。地标卡片上出现“身临其境”时，按下它即可以真实比例置身于那个地方。</string>
     <string name="tour_settings_title">语言与导览</string>
     <string name="tour_settings_body">下方栏最左侧的齿轮按钮可打开设置：切换语言或重新播放本导览。</string>
 

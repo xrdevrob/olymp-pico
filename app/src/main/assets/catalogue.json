@@ -70,7 +70,32 @@
          0.4696,
          0.5412,
          0.5046
-        ]
+        ],
+        "splat": {
+         "asset": "models/matterhorn-hoernliweg-finish-pano.glb",
+         "format": "panorama",
+         "camera": {
+          "position": [
+           0.0,
+           0.0,
+           0.0
+          ],
+          "forward": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "metresPerUnit": 1.0,
+         "credit": {
+          "title": "File:Gornergrat 360 Grad Panorama.jpg",
+          "author": "Daniel Reust",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Gornergrat_360_Grad_Panorama.jpg"
+         },
+         "name": "Gornergrat",
+         "nameZh": "戈尔内格拉特"
+        }
        }
       ],
       "startLatLon": [
@@ -1773,7 +1798,8 @@
           "author": "Alexis Courthoud",
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:Cervino_con_le_frecce_tricolori_per_il_150%C2%B0_anniversario_della_prima_ascesa.jpg"
-         }
+         },
+         "place": 1
         },
         {
          "at": 1.0,

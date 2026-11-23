@@ -27,9 +27,9 @@ class StoryPlaybackUseCaseTest {
         val fall = s.chapters.indexOfFirst { it.title.en == "The fall" }
         assertEquals(fall, s.lines.single { it.loss }.fromChapter)
         assertTrue(s.pins.filter { it.fromChapter == fall }.all { it.kind.name == "Loss" })
-        // It ends today, at the trail; the hut has no scene, so no event links to one.
+        // It ends today, at the trail; "150 years" opens the Gornergrat scene, the Matterhorn across the valley.
         assertTrue(s.chapters.last().today)
-        assertTrue(s.chapters.all { it.place == null })
+        assertEquals(listOf("150 years"), s.chapters.filter { it.place != null }.map { it.title.en })
     }
 
     @Test
