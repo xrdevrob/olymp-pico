@@ -267,7 +267,7 @@ TIMELINES = {
                 "now_image": ("eiger-mittellegi-now", "The Mittellegi ridge today", "今天的米特尔莱吉山脊"),
                 "bodyEn": "The long north-east ridge had only ever been climbed down, with ropes. The Japanese "
                           "climber Yuko Maki and the guides Fritz Amatter, Samuel Brawand and Fritz Steuri "
-                          "climb it up for the first time.",
+                          "make the first ascent.",
                 "bodyZh": "这条漫长的东北山脊此前只被人借助绳索下降过。日本登山家槙有恒与向导弗里茨·阿马特、"
                           "萨穆埃尔·布拉万德和弗里茨·施托伊里首次从下往上登了上去。",
                 "routes": ["mittellegi"],
@@ -288,7 +288,7 @@ TIMELINES = {
                 "titleEn": "The murderous wall", "titleZh": "杀人墙",
                 "image": ("eiger-nordwand-1919", "The north face from the air, 1919", "1919 年从空中俯瞰北壁"),
                 "bodyEn": "Max Sedlmayr and Karl Mehringer try the north face and are caught by a storm high on "
-                          "the wall. A pilot later spots one of them frozen at a ledge now called Death "
+                          "the wall. A pilot later spots one of them frozen on a ledge now called Death "
                           "Bivouac. Since then more than sixty climbers have died on the face.",
                 "bodyZh": "马克斯·塞德尔迈尔和卡尔·梅林格尝试攀登北壁，在高处遭遇风暴。后来一名飞行员发现其中"
                           "一人冻死在一处岩台上，那里如今被称为“死亡营地”。此后已有六十多名登山者丧生于北壁。",
@@ -882,8 +882,8 @@ TIMELINES = {
                 "dateEn": "726", "dateZh": "726 年",
                 "titleEn": "Words in the cliff", "titleZh": "刻在崖壁上的文字",
                 "bodyEn": "Emperor Xuanzong of Tang has his own account of the rites carved into the rock near "
-                          "the summit, in characters filling a cliff 12.3 m high.",
-                "bodyZh": "唐玄宗将自己撰写的《纪泰山铭》刻在峰顶附近的岩壁上，碑文高达 12.3 米。",
+                          "the summit, in characters filling a cliff 13.3 m high.",
+                "bodyZh": "唐玄宗将自己撰写的《纪泰山铭》刻在峰顶附近的岩壁上，碑文高达 13.3 米。",
                 "image": ("taishan-moya-1929", "Xuanzong's inscription, 1929", "1929 年的唐玄宗纪泰山铭"),
                 "now_image": ("taishan-moya-now", "The inscription today", "今天的纪泰山铭"),
             },
@@ -990,18 +990,18 @@ TIMELINES = {
                 "dateEn": "3rd–4th century", "dateZh": "3 至 4 世纪",
                 "titleEn": "A path up the gorge", "titleZh": "峪中开路",
                 "bodyEn": "The first trail is cut up the Huashan gorge, and widened above all in the Tang. "
-                          "For centuries it is the only way up: hence the saying, since ancient times, one road "
-                          "up Huashan.",
+                          "For centuries it is the only way up: hence the old saying, 'Since ancient times, one "
+                          "road up Huashan.'",
                 "bodyZh": "最早的登山路沿华山峪开凿，此后主要在唐代拓宽。数百年间这是唯一的上山之路，于是有了"
                           "“自古华山一条路”的说法。",
             },
             {
                 "year": 420, "place": "southpeak",
                 "dateEn": "5th century", "dateZh": "5 世纪",
-                "titleEn": "Revelations on the mountain", "titleZh": "山中受道",
-                "bodyEn": "Kou Qianzhi, founder of the Northern Celestial Masters, receives Daoist revelations on "
+                "titleEn": "A Daoist hermit", "titleZh": "山中修道",
+                "bodyEn": "Kou Qianzhi, later founder of the Northern Celestial Masters, trains as a hermit on "
                           "Huashan. The mountain becomes a home for hermits and Daoist temples.",
-                "bodyZh": "北天师道创立者寇谦之在华山受道。华山从此成为隐士与道观的栖居之所。",
+                "bodyZh": "后来创立北天师道的寇谦之曾在华山隐居修道。华山从此成为隐士与道观的栖居之所。",
             },
             {
                 "year": 720, "place": "southpeak",
@@ -1104,8 +1104,8 @@ TIMELINES = {
                 "year": 784, "place": "baisha",
                 "dateEn": "784", "dateZh": "784 年",
                 "titleEn": "The Northern Peak", "titleZh": "北岳",
-                "bodyEn": "The Nanzhao king Yimouxun builds the Beiyue Temple below the mountain and names it "
-                          "the Northern Peak. To the Naxi it is the embodiment of their protector god, Sanduo.",
+                "bodyEn": "The Nanzhao king Yimouxun builds the Beiyue Temple below the mountain and names the "
+                          "mountain the Northern Peak. To the Naxi it is the embodiment of their protector god, Sanduo.",
                 "bodyZh": "南诏王异牟寻在山下修建北岳庙，将玉龙雪山封为“北岳”。在纳西人心中，这座山是守护神"
                           "三朵的化身。",
                 "image": ("yulong-sanduo", "A statue of Sanduo at Black Dragon Pool", "黑龙潭的三朵神像"),
@@ -1313,7 +1313,7 @@ TIMELINES = {
                 "bodyEn": "A stairway of 1,564 steps is cut up the Celestial Capital Peak, one of the three main "
                           "peaks, rising beside the Welcoming-Guest Pine.",
                 "bodyZh": "天都峰上开凿出 1,564 级石阶。天都峰是黄山三大主峰之一，就耸立在迎客松旁。",
-                "image": ("huangshan-steps-heaven", "The steps up Tiandu Peak", "天都峰的石阶"),
+                "image": ("huangshan-steps-heaven", "The steps up the Celestial Capital Peak", "天都峰的石阶"),
                 "now_image": ("huangshan-pine", "The Welcoming-Guest Pine", "迎客松"),
             },
             {
@@ -1396,8 +1396,8 @@ TIMELINES = {
                 "image": ("emei-wannian", "Wannian Temple today", "今天的万年寺"),
             },
             {
-                "year": 722, "place": "leshan",
-                "dateEn": "722–803", "dateZh": "722–803 年",
+                "year": 713, "place": "leshan",
+                "dateEn": "713–803", "dateZh": "713–803 年",
                 "titleEn": "The Giant Buddha", "titleZh": "乐山大佛",
                 "bodyEn": "Below the mountain, the monk Hai Tong begins carving a Buddha 71 m tall into the "
                           "cliff where three rivers meet. His disciples finish it in 803.",
@@ -1458,7 +1458,7 @@ TIMELINES = {
                 "dateEn": "16th–17th century", "dateZh": "16–17 世纪",
                 "titleEn": "Monks who fight", "titleZh": "习武的僧人",
                 "bodyEn": "Writings from the 16th and 17th centuries mention martial arts practised in the "
-                          "monasteries of Mount Emei, one of the traditions of Chinese boxing.",
+                          "monasteries of Mount Emei; Emei boxing becomes one of the traditions of Chinese martial arts.",
                 "bodyZh": "16、17 世纪的文献提到峨眉山寺院中的僧人习武，这是中国武术的传统之一。",
                 "image": ("emei-steps-1935", "The ninety-nine bends of stone steps, 1935", "1935 年的九十九道拐石阶"),
             },
@@ -1654,8 +1654,8 @@ TIMELINES = {
                 "year": 2013, "place": "kitaguchi",
                 "dateEn": "June 2013", "dateZh": "2013 年 6 月",
                 "titleEn": "World Heritage", "titleZh": "世界遗产",
-                "bodyEn": "Fujisan is listed as World Heritage, 'sacred place and source of artistic "
-                          "inspiration', with its shrines, trails and lakes, such as the Kitaguchi Hongū shrine "
+                "bodyEn": "Mount Fuji is listed as a World Heritage site, 'Fujisan, sacred place and source of "
+                          "artistic inspiration', with its shrines, trails and lakes, such as the Kitaguchi Hongū shrine "
                           "where the Yoshida Trail begins.",
                 "bodyZh": "富士山以“信仰的对象与艺术的源泉”列入世界遗产，包括山麓的神社、登山道和湖泊，例如"
                           "吉田口登山道起点的北口本宫富士浅间神社。",
@@ -1717,7 +1717,7 @@ TIMELINES = {
                 "image": ("asahidake-daisetsuzan", "The Daisetsuzan peaks from Asahidake", "从旭岳眺望大雪山群峰"),
             },
             {
-                "year": 1739, "place": "vents",
+                "year": 1775, "place": "vents",
                 "dateEn": "About 250 years ago", "dateZh": "约 250 年前",
                 "titleEn": "The last eruption", "titleZh": "最近一次喷发",
                 "bodyEn": "Ash layers record a small steam-driven eruption, the most recent known. No one "
@@ -1892,8 +1892,8 @@ TIMELINES = {
                 "year": 1905, "place": "start",
                 "dateEn": "About 1905", "dateZh": "约 1905 年",
                 "titleEn": "Itō's view from the top", "titleZh": "伊藤博文赞山顶",
-                "bodyEn": "Itō Hirobumi, Japan's first prime minister, says the worth of this famous view lies "
-                          "at the summit. His gift pays to repair the trail up from Daishō-in.",
+                "bodyEn": "Itō Hirobumi, Japan's first prime minister, says the true worth of Miyajima, one of "
+                          "Japan's Three Views, lies in the view from its summit. His gift pays to repair the trail up from Daishō-in.",
                 "bodyZh": "日本首任首相伊藤博文称，这一名胜的真正价值在于山顶的眺望。他的捐款修缮了从大圣院上山"
                           "的登山道。",
                 "image": ("misen-daishoin", "Daishō-in temple", "大圣院"),
@@ -1931,7 +1931,7 @@ TIMELINES = {
                 "year": 1996, "place": "shrine",
                 "dateEn": "1996", "dateZh": "1996 年",
                 "titleEn": "World Heritage", "titleZh": "世界遗产",
-                "bodyEn": "Itsukushima Shrine is listed as World Heritage, with Misen's primeval forest; the "
+                "bodyEn": "Itsukushima Shrine is listed as a World Heritage site, with Misen's primeval forest; the "
                           "rest of the mountain is its buffer zone.",
                 "bodyZh": "严岛神社列入世界遗产，范围包括弥山原始林，山体其余部分为缓冲区。",
             },
@@ -1957,7 +1957,7 @@ TIMELINES = {
             {
                 "year": 2026, "place": "finish", "today": True, "now": True,
                 "dateEn": "Today", "dateZh": "今天",
-                "titleEn": "The Daishōin route", "titleZh": "大圣院路线",
+                "titleEn": "The Daishō-in route", "titleZh": "大圣院路线",
                 "bodyEn": "The trail climbs stone steps from the temple past Dainichidō to the granite summit, "
                           "90 to 120 minutes up. Deer and boulders line the way.",
                 "bodyZh": "步道从寺院出发，沿石阶经大日堂登上花岗岩山顶，上山约需 90 至 120 分钟。沿途可见"
@@ -2044,7 +2044,7 @@ TIMELINES = {
                 "year": 1872, "place": "ashikuraji",
                 "dateEn": "1872", "dateZh": "1872 年",
                 "titleEn": "Women may climb", "titleZh": "女性得以登山",
-                "bodyEn": "Barred from the mountain, women crossed a cloth-covered bridge at Ashikuraji in white, "
+                "bodyEn": "Barred from the mountain, women in white cross a cloth-covered bridge at Ashikuraji, "
                           "praying for paradise. The ban ends in 1872; the rite is revived in 1996.",
                 "bodyZh": "过去女性被禁止登山，只能在芦峅寺身着白衣走过布桥，祈求往生极乐。1872 年禁令解除，"
                           "布桥灌顶会于 1996 年复兴。",
@@ -2171,7 +2171,7 @@ TIMELINES = {
                 "dateEn": "1901", "dateZh": "1901 年",
                 "titleEn": "The Great Main Hall", "titleZh": "大本堂落成",
                 "bodyEn": "The temple's present main hall is built. Prints of the time already show Takao's "
-                          "maples as Tokyo's sight of November.",
+                          "maples as Tokyo's great November sight.",
                 "bodyZh": "寺院现在的大本堂建成。当时的版画已把高尾山的红叶描绘为东京十一月的胜景。",
                 "image": ("takao-maples-print", "November: maples on Mount Takao, Meiji-era print", "十一月高尾山红叶，明治时期版画"),
                 "now_image": ("takao-hondo", "The main hall today", "今天的大本堂"),

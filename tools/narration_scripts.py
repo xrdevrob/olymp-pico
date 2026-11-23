@@ -415,8 +415,8 @@ SCRIPTS = {
         },
         {
             "title": "Words in the cliff",
-            "en": "Sixty years on, in 726, Emperor Xuanzong of Tang leaves a more lasting mark. He has his own account of the rites carved into the rock near the summit, in characters that fill a cliff face 12.3 metres high. Look up, and his words are still there.",
-            "zh": "726年，唐玄宗来泰山封禅，并把自己撰写的《纪泰山铭》刻在峰顶附近的崖壁上。整篇碑文高达12.3米，字迹布满石壁。一千多年后的今天，抬头望去，这些文字依然留在山崖之上。",
+            "en": "Sixty years on, in 726, Emperor Xuanzong of Tang leaves a more lasting mark. He has his own account of the rites carved into the rock near the summit, in characters that fill a cliff face 13.3 metres high. Look up, and his words are still there.",
+            "zh": "726年，唐玄宗来泰山封禅，并把自己撰写的《纪泰山铭》刻在峰顶附近的崖壁上。整篇碑文高达13.3米，字迹布满石壁。一千多年后的今天，抬头望去，这些文字依然留在山崖之上。",
         },
         {
             "title": "The poet",
@@ -462,9 +462,9 @@ SCRIPTS = {
             "zh": "大约在公元3到4世纪，人们沿着华山峪开凿出第一条登山路，后来主要在唐代得到拓宽。此后数百年间，这都是上山的唯一道路，于是便有了那句流传至今的话：“自古华山一条路。”",
         },
         {
-            "title": "Revelations on the mountain",
-            "en": "In the fifth century, a Daoist named Kou Qianzhi, founder of the Northern Celestial Masters, receives revelations here on Huashan. From then on, hermits and Daoist temples find a place among its cliffs and valleys, and the mountain becomes a home for those who seek the Way.",
-            "zh": "公元5世纪，北天师道的创立者寇谦之在华山受道。从那时起，华山的峭壁与深谷间渐渐有了隐士的身影和道观的钟声，这座山也成为修道之人心中的栖居之所。",
+            "title": "A Daoist hermit",
+            "en": "In the fifth century, a Daoist named Kou Qianzhi, who later founds the Northern Celestial Masters, lives here on Huashan as a hermit. From then on, hermits and Daoist temples find a place among its cliffs and valleys, and the mountain becomes a home for those who seek the Way.",
+            "zh": "公元5世纪，后来创立北天师道的寇谦之曾在华山隐居修道。从那时起，华山的峭壁与深谷间渐渐有了隐士的身影和道观的钟声，这座山也成为修道之人心中的栖居之所。",
         },
         {
             "title": "The Tang emperors' mountain",
@@ -516,8 +516,8 @@ SCRIPTS = {
         },
         {
             "title": "The Giant Buddha",
-            "en": "Below the mountain, where three rivers meet, the monk Hai Tong begins in 722 to carve a Buddha into the cliff, 71 metres tall. The work is vast, and it is his disciples who finally complete it, in 803.",
-            "zh": "在峨眉山下，三江汇流之处，海通和尚从722年起开始在崖壁上开凿一尊大佛。这尊大佛高71米，工程浩大，直到803年才由他的弟子最终完成。这就是闻名天下的乐山大佛。",
+            "en": "Below the mountain, where three rivers meet, the monk Hai Tong begins in 713 to carve a Buddha into the cliff, 71 metres tall. The work is vast, and it is his disciples who finally complete it, in 803.",
+            "zh": "在峨眉山下，三江汇流之处，海通和尚从713年起开始在崖壁上开凿一尊大佛。这尊大佛高71米，工程浩大，直到803年才由他的弟子最终完成。这就是闻名天下的乐山大佛。",
         },
         {
             "title": "The Emei moon",
@@ -895,7 +895,7 @@ SCRIPTS = {
             "zh": "2026年5月20日，山顶附近供奉不灭之火的灵火堂被烧毁，这已是继2005年之后又一次遭遇火灾。所幸僧人们将不灭之火安全移出，火种得以延续，寺方也已计划重建。",
         },
         {
-            "title": "The Daishōin route",
+            "title": "The Daishō-in route",
             "en": "Today, the Daishōin route climbs stone steps from the temple, past the Dainichidō hall, to the granite summit. Allow between 90 and 120 minutes to reach the top. Along the way, deer wander among the great boulders.",
             "zh": "今天，大圣院路线从寺院出发，沿着石阶经过大日堂，一路登上花岗岩山顶。上山大约需要90到120分钟。沿途常能见到悠闲的鹿群，还有一块块巨大的岩石，静静守在路旁。",
         },

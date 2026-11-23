@@ -24,7 +24,7 @@ FACTS = {
         "accessZh": "从采尔马特乘马特洪峰快线缆车，经富里至黑湖站",
         "liftEn": "Gondola Schwarzsee → Furi → Zermatt for the return",
         "liftZh": "返程可从黑湖站乘缆车经富里回采尔马特",
-        "stopsEn": "Restaurant at Schwarzsee; Hörnlihütte at the end (summer only)",
+        "stopsEn": "Restaurant at Schwarzsee; Hörnli hut at the end (summer only)",
         "stopsZh": "起点黑湖有餐厅；终点霍恩利小屋（仅夏季营业）",
         "noteEn": "Exposed rock, chains and metal stairs; sure-footed hikers without vertigo only",
         "noteZh": "有暴露岩段、铁链和金属阶梯，需脚步稳健、不恐高",
@@ -209,7 +209,7 @@ FACTS = {
     "takao-trail-1": {
         "difficulty": "T1",
         "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "accessEn": "Keio line from Shinjuku to Takaosanguchi, about 50 min",
+        "accessEn": "Keiō line from Shinjuku to Takaosanguchi, about 50 min",
         "accessZh": "从新宿乘京王线至高尾山口站，约50分钟",
         "liftEn": "Cable car or chairlift from Kiyotaki to the middle of the mountain",
         "liftZh": "可从清泷乘缆车或吊椅至半山",

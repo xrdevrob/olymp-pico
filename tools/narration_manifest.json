@@ -125,9 +125,9 @@
   "bytes": 33184
  },
  "en/emeishan-history/02.ogg": {
-  "hash": "952980eb8857afff",
+  "hash": "22db5f7d47f4d5cb",
   "source": "elevenlabs",
-  "bytes": 32222
+  "bytes": 30995
  },
  "en/emeishan-history/03.ogg": {
   "hash": "1fcaa683ccf17a15",
@@ -315,9 +315,9 @@
   "bytes": 33704
  },
  "en/huashan-history/02.ogg": {
-  "hash": "b6155ead3e56d793",
+  "hash": "35c8facd48d8ba8b",
   "source": "elevenlabs",
-  "bytes": 34763
+  "bytes": 36098
  },
  "en/huashan-history/03.ogg": {
   "hash": "59b919dc5dbd8424",
@@ -695,9 +695,9 @@
   "bytes": 34534
  },
  "en/taishan-history/05.ogg": {
-  "hash": "e8c8022afe30a771",
+  "hash": "5f543889a57ab2ee",
   "source": "elevenlabs",
-  "bytes": 36204
+  "bytes": 35954
  },
  "en/taishan-history/06.ogg": {
   "hash": "ee263b66785f5938",
@@ -1035,9 +1035,9 @@
   "bytes": 42692
  },
  "zh/emeishan-history/02.ogg": {
-  "hash": "57323a95933b1052",
+  "hash": "723d5f24a6fff58d",
   "source": "elevenlabs",
-  "bytes": 45317
+  "bytes": 48615
  },
  "zh/emeishan-history/03.ogg": {
   "hash": "275800e8b5aae17f",
@@ -1225,9 +1225,9 @@
   "bytes": 41759
  },
  "zh/huashan-history/02.ogg": {
-  "hash": "7c735b706540b1e8",
+  "hash": "782dae30f2c5671c",
   "source": "elevenlabs",
-  "bytes": 41454
+  "bytes": 40652
  },
  "zh/huashan-history/03.ogg": {
   "hash": "620fe7b55c240201",
@@ -1605,9 +1605,9 @@
   "bytes": 44325
  },
  "zh/taishan-history/05.ogg": {
-  "hash": "d763f99cb28815e1",
+  "hash": "bd6bc414277d4ec6",
   "source": "elevenlabs",
-  "bytes": 45680
+  "bytes": 44272
  },
  "zh/taishan-history/06.ogg": {
   "hash": "ed0d943690647454",
