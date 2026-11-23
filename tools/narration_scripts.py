@@ -63,7 +63,7 @@ SCRIPTS = {
         {
             "title": "The north face",
             "en": "At the end of July 1931, the brothers Franz and Toni Schmid set out up the north face. It is 1,200 metres high, one of the great unsolved walls of the Alps, feared for its falling rock and its storms. They reached the summit the following day.",
-            "zh": "1931年7月31日，弗朗茨和托尼·施密德兄弟开始攀登马特洪峰的北壁。这面岩壁高达1200米，以落石和风暴闻名，是阿尔卑斯山最著名的未解难题之一。第二天，兄弟俩终于登上了峰顶。",
+            "zh": "1931年7月31日，弗朗茨和托尼·施密德兄弟开始攀登马特洪峰的北壁。这面岩壁高达1200米，以落石和风暴闻名，是当时阿尔卑斯山尚未被攻克的大岩壁之一。第二天，兄弟俩终于登上了峰顶。",
         },
         {
             "title": "150 years",
@@ -131,7 +131,7 @@ SCRIPTS = {
         {
             "title": "Walk under the wall",
             "en": "Today, the Eiger Trail runs from Eigergletscher to Alpiglen, right along the foot of the north face. As you walk it, look up. Everything in this story, the triumphs and the tragedies, happened on the wall above you.",
-            "zh": "今天，艾格步道从艾格冰川站出发，沿着北壁脚下一路通往阿尔匹格伦。走在这条路上，不妨抬头看看。这个故事里的一切，那些荣耀与悲剧，都发生在你头顶的这面岩壁上。",
+            "zh": "今天，艾格步道从艾格冰川站出发，沿着北壁脚下一路通往阿尔皮格伦。走在这条路上，不妨抬头看看。这个故事里的一切，那些荣耀与悲剧，都发生在你头顶的这面岩壁上。",
         },
     ],
     # Pilatus
@@ -285,7 +285,7 @@ SCRIPTS = {
         {
             "title": "An inn at the top",
             "en": "Since 1842, a wooden shack near the summit had been serving drinks to thirsty climbers. In 1846, it gave way to something more solid: a proper inn, built to stand up to the weather at the top of the Säntis.",
-            "zh": "早在1842年，峰顶附近就有一间木板小屋，为登山的人卖些饮料解渴。到了1846年，一座坚固的客栈取代了它，给登顶的人一个歇脚的地方，在山顶的风雨中稳稳地站住了脚。",
+            "zh": "早在1842年，峰顶附近就有一间木板小屋，为登山的人卖些饮料解渴。到了1846年，一座坚固的客栈取代了它，它经得起山顶的风雨，也给登顶的人一个歇脚的地方。",
         },
         {
             "title": "A weather station",
@@ -320,7 +320,7 @@ SCRIPTS = {
         {
             "title": "A year of records",
             "en": "Then came 1999, a year of records. In April, 8.16 metres of snow lay just below the summit, the deepest ever measured in Switzerland. And on the twenty-sixth of December, the storm Lothar tore across the mountain at 230 kilometres an hour.",
-            "zh": "1999年，是破纪录的一年。四月，峰顶下方测得8.16米的积雪，创下瑞士有记录以来的最深纪录。到了12月26日，风暴“洛塔尔”席卷而来，风速达到每小时230公里。",
+            "zh": "1999年，是破纪录的一年。四月，峰顶下方测得8.16米的积雪，是瑞士有记录以来最深的积雪。到了12月26日，风暴“洛塔尔”席卷而来，风速达到每小时230公里。",
         },
         {
             "title": "Walk up from Schwägalp",
@@ -479,7 +479,7 @@ SCRIPTS = {
         {
             "title": "The plank walk",
             "en": "In the thirteenth century, followers of the Daoist master He Zhizhen are believed to have built the plank walk: wooden boards pinned to a sheer cliff face on the South Peak. Then, in the 1230s, the Quanzhen school takes charge of every temple on the mountain.",
-            "zh": "13世纪，据信是道士贺志真的弟子们修建了长空栈道，把一块块木板钉在南峰的绝壁之上，悬于万丈深渊之上。到了13世纪30年代，全真派接管了华山上所有的道观，华山道教从此由全真一脉主持。",
+            "zh": "13世纪，据信是道士贺志真的弟子们修建了长空栈道，把一块块木板钉在南峰的绝壁上，悬于万丈深渊之上。到了13世纪30年代，全真派接管了华山上所有的道观，华山道教从此由全真一脉主持。",
         },
         {
             "title": "The painters' Huashan",
@@ -499,7 +499,7 @@ SCRIPTS = {
         {
             "title": "From the North Peak to the West",
             "en": "Today, the trail sets out from the North Peak and climbs along Green Dragon Ridge, through the Golden Lock Pass and over the South Peak, at 2,155 metres, before reaching the West Peak. Every stretch of the way is cut into steps in the rock.",
-            "zh": "今天，步道从北峰出发，沿着苍龙岭一路向上，穿过金锁关，翻过海拔2,155米的南峰，最后抵达西峰。脚下的每一步，都是在山石上一级一级凿出的台阶。",
+            "zh": "今天，步道从北峰出发，沿着苍龙岭一路向上，穿过金锁关，翻过海拔2155米的南峰，最后抵达西峰。脚下的每一步，都是在山石上一级一级凿出的台阶。",
         },
     ],
     # Emeishan
@@ -537,7 +537,7 @@ SCRIPTS = {
         {
             "title": "A temple on the Golden Summit",
             "en": "In 1377, Huazang Temple is built on the Golden Summit, 3,077 metres up. Here at the very top of the mountain, open to wind and weather, it burns and is rebuilt again and again over the centuries that follow.",
-            "zh": "1377年，华藏寺在海拔3,077米的金顶上建成。高山之巅，风急天寒，在此后的数百年间，这座寺庙多次毁于大火，又一次次被人们在原地重新建起，香火始终未断。",
+            "zh": "1377年，华藏寺在海拔3077米的金顶上建成。高山之巅，风急天寒，在此后的数百年间，这座寺庙多次毁于大火，又一次次被人们在原地重新建起，香火始终未断。",
         },
         {
             "title": "A hall without beams",
@@ -673,7 +673,7 @@ SCRIPTS = {
         {
             "title": "A woman on the summit",
             "en": "In the autumn of 1832, women were still barred from the upper mountain. Takayama Tatsu found a way. Dressed as a man, she climbed with a Fuji-kō group, and became the first woman on record to stand at the top.",
-            "zh": "1832年秋天，女性仍然被禁止登上富士山的上部。高山たつ却没有放弃，她女扮男装，跟随富士讲的队伍一路攀登，最终成为有记载的第一位登上山顶的女性。",
+            "zh": "1832年秋天，女性仍然不得登上富士山的上半段。高山辰却没有放弃，她女扮男装，跟随富士讲的队伍一路攀登，最终成为有记载的第一位登上山顶的女性。",
         },
         {
             "title": "The first foreigner",
@@ -761,7 +761,7 @@ SCRIPTS = {
         {
             "title": "A road under the mountain",
             "en": "In March 2012, the Ken-ō Expressway opened, running through two tunnels bored beneath the mountain itself, near the foot of the trail. Above, the hikers climb on. Below, the traffic passes by, unseen and unheard.",
-            "zh": "2012年3月，圈央道正式通车。这条高速公路从山体下方开凿的两条隧道中穿过，位置就在登山口附近。山上，人们照常沿着步道登山；山下，车流悄然穿行，彼此互不打扰。",
+            "zh": "2012年3月，圈央道正式通车。这条高速公路从山体下方开凿的两条隧道中穿过，位置就在登山口附近。山上，人们照常沿着步道登山；山腹之下，车流悄然穿行，彼此互不打扰。",
         },
         {
             "title": "Trail 1 today",
@@ -819,7 +819,7 @@ SCRIPTS = {
         {
             "title": "The Alpine Route",
             "en": "On 1 June 1971, the Tateyama Kurobe Alpine Route opened. Over its 37 kilometres, buses and ropeways carry visitors all the way to Murodō, at 2,450 metres. And from mid-April, the road runs between walls of snow up to 20 metres high.",
-            "zh": "1971年6月1日，立山黑部阿尔卑斯路线正式开通。这条路线全长37公里，巴士和索道把游客一路送到海拔2,450米的室堂。每年4月中旬起，道路两旁耸立着高达20米的雪墙。",
+            "zh": "1971年6月1日，立山黑部阿尔卑斯路线正式开通。这条路线全长37公里，巴士和索道把游客一路送到海拔2450米的室堂。每年4月中旬起，道路两旁耸立着高达20米的雪墙。",
         },
         {
             "title": "A glacier is named",
@@ -829,7 +829,7 @@ SCRIPTS = {
         {
             "title": "The climb to Oyama",
             "en": "Today, the climb to Oyama begins at Murodō. The trail passes the Haraidō shrine and rises to the Ichinokoshi saddle. From there, it scrambles up a rocky ridge to Oyama itself, and to its shrine at 3,003 metres.",
-            "zh": "今天，登顶雄山的旅程依然从室堂开始。步道先经过祓堂，再缓缓来到一之越鞍部。接下来，要沿着嶙峋的岩石山脊一路攀登，最终抵达海拔3,003米的雄山，以及守在山顶的神社。",
+            "zh": "今天，登顶雄山的旅程依然从室堂开始。步道先经过祓堂，再缓缓来到一之越鞍部。接下来，要沿着嶙峋的岩石山脊一路攀登，最终抵达海拔3003米的雄山，以及守在山顶的神社。",
         },
     ],
     # Misen
@@ -872,7 +872,7 @@ SCRIPTS = {
         {
             "title": "The ropeway opens",
             "en": "The year 1959 brought an easier way up. The Miyajima Ropeway opened, climbing from Momijidani to Shishiiwa. Step out at its top station, and the summit of Misen is only about 30 minutes away on foot.",
-            "zh": "1959年，上山多了一条轻松的路。宫岛缆车正式开通，从红叶谷一路攀升到狮子岩。走出山上站，沿着山路再步行大约30分钟，就能站上弥山的山顶，把四方的海景尽收眼底。",
+            "zh": "1959年，上山多了一条轻松的路。宫岛缆车正式开通，从红叶谷一路攀升到狮子岩。走出山顶站，沿着山路再步行大约30分钟，就能站上弥山的山顶，把四方的海景尽收眼底。",
         },
         {
             "title": "A flame for Hiroshima",
@@ -905,7 +905,7 @@ SCRIPTS = {
         {
             "title": "The mountain blows open",
             "en": "Asahidake is the highest peak in Hokkaido, and an active volcano. About 2,800 years ago, a great steam explosion tore open its west flank. It left behind the horseshoe-shaped Jigokudani crater, which still steams above the trail today.",
-            "zh": "旭岳是北海道最高峰，也是一座活火山。大约2,800年前，一次大规模的水蒸气爆发炸开了它的西侧山体，留下了马蹄形的地狱谷爆裂火口。直到今天，火口仍在登山道上方冒着蒸汽。",
+            "zh": "旭岳是北海道最高峰，也是一座活火山。大约2800年前，一次大规模的水蒸气爆发炸开了它的西侧山体，留下了马蹄形的地狱谷爆裂火口。直到今天，火口仍在登山道上方冒着蒸汽。",
         },
         {
             "title": "Playground of the gods",
@@ -930,7 +930,7 @@ SCRIPTS = {
         {
             "title": "Named Asahidake",
             "en": "For decades, the peak's name kept shifting. Then, in 1910, it was settled as Asahidake, the peak of the morning sun, and the name has stayed ever since. At 2,291 metres, it is the highest point in all of Hokkaido.",
-            "zh": "几十年来，这座山的名字几经变化。直到1910年，它才最终定名为旭岳，意思是“旭日之峰”。旭岳海拔2,291米，是整个北海道的最高点，站在这里，可以俯瞰大雪山连绵的群峰。",
+            "zh": "几十年来，这座山的名字几经变化。直到1910年，它才最终定名为旭岳，意思是“旭日之峰”。旭岳海拔2291米，是整个北海道的最高点，站在这里，可以俯瞰大雪山连绵的群峰。",
         },
         {
             "title": "A hot spring",
@@ -950,12 +950,12 @@ SCRIPTS = {
         {
             "title": "A national park",
             "en": "On 4 December 1934, Daisetsuzan became a national park, covering 2,268 square kilometres. In 1977, it was also made a Special Natural Monument for its alpine flora. And until 2024, it remained the largest national park in Japan.",
-            "zh": "1934年12月4日，大雪山被定为国家公园，面积达2,268平方公里。直到2024年，它一直是日本面积最大的国家公园。1977年，这里又因珍贵的高山植物，被定为特别天然纪念物。",
+            "zh": "1934年12月4日，大雪山被定为国家公园，面积达2268平方公里。直到2024年，它一直是日本面积最大的国家公园。1977年，这里又因珍贵的高山植物，被定为特别天然纪念物。",
         },
         {
             "title": "The ropeway opens",
             "en": "In 1967, a ropeway opened, lifting walkers from 1,100 metres to Sugatami station at 1,600 metres in about ten minutes, sparing them a long climb. In 2000, the line was renewed with new cabins, and it still carries hikers up today.",
-            "zh": "1967年，索道正式开通。只需大约十分钟，就能把游客从海拔1,100米送到1,600米的姿见站，省去了漫长的攀登。2000年，索道更换了新的车厢，继续承载着登山的人们。",
+            "zh": "1967年，索道正式开通。只需大约十分钟，就能把游客从海拔1100米送到1600米的姿见站，省去了漫长的攀登。2000年，索道更换了新的车厢，继续承载着登山的人们。",
         },
         {
             "title": "From Sugatami to the top",

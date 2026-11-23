@@ -910,9 +910,9 @@
   "bytes": 31961
  },
  "zh/asahidake-history/00.ogg": {
-  "hash": "1cd575fd0ff37e08",
+  "hash": "1ed675bb34a0f7ba",
   "source": "elevenlabs",
-  "bytes": 46725
+  "bytes": 44306
  },
  "zh/asahidake-history/01.ogg": {
   "hash": "a52ab44b14692bc2",
@@ -935,9 +935,9 @@
   "bytes": 44469
  },
  "zh/asahidake-history/05.ogg": {
-  "hash": "26e826158508d4ed",
+  "hash": "0473d97612af8315",
   "source": "elevenlabs",
-  "bytes": 43484
+  "bytes": 46970
  },
  "zh/asahidake-history/06.ogg": {
   "hash": "2da0922275bbc0c5",
@@ -955,14 +955,14 @@
   "bytes": 47956
  },
  "zh/asahidake-history/09.ogg": {
-  "hash": "8be5474187de7c36",
+  "hash": "8ba040e7d921f4da",
   "source": "elevenlabs",
-  "bytes": 45663
+  "bytes": 49680
  },
  "zh/asahidake-history/10.ogg": {
-  "hash": "09c0d4b6c0bc9ec6",
+  "hash": "51b30c17c88922d3",
   "source": "elevenlabs",
-  "bytes": 43447
+  "bytes": 45026
  },
  "zh/asahidake-history/11.ogg": {
   "hash": "387828ba3c4c6fbb",
@@ -1020,9 +1020,9 @@
   "bytes": 45902
  },
  "zh/eiger-history/10.ogg": {
-  "hash": "c9b10437ca1022be",
+  "hash": "befbf3344601fa70",
   "source": "elevenlabs",
-  "bytes": 38191
+  "bytes": 40681
  },
  "zh/emeishan-history/00.ogg": {
   "hash": "475d30ff3eca3375",
@@ -1055,9 +1055,9 @@
   "bytes": 43729
  },
  "zh/emeishan-history/06.ogg": {
-  "hash": "05f632052686f489",
+  "hash": "a098e0eca604ea15",
   "source": "elevenlabs",
-  "bytes": 41230
+  "bytes": 44370
  },
  "zh/emeishan-history/07.ogg": {
   "hash": "b688f2cae377db7c",
@@ -1125,9 +1125,9 @@
   "bytes": 45082
  },
  "zh/fuji-history/06.ogg": {
-  "hash": "eca6b4bb5cfeac79",
+  "hash": "5e12439ee3ede07c",
   "source": "elevenlabs",
-  "bytes": 40017
+  "bytes": 39280
  },
  "zh/fuji-history/07.ogg": {
   "hash": "a1e19db563edaa05",
@@ -1240,9 +1240,9 @@
   "bytes": 37931
  },
  "zh/huashan-history/05.ogg": {
-  "hash": "c377437f9c9a46a6",
+  "hash": "f4147f95d360723b",
   "source": "elevenlabs",
-  "bytes": 50904
+  "bytes": 51969
  },
  "zh/huashan-history/06.ogg": {
   "hash": "a90059c1ffd8446b",
@@ -1260,9 +1260,9 @@
   "bytes": 39163
  },
  "zh/huashan-history/09.ogg": {
-  "hash": "22bc060d419a1b6e",
+  "hash": "153590538a719f44",
   "source": "elevenlabs",
-  "bytes": 38333
+  "bytes": 39425
  },
  "zh/matterhorn-history/00.ogg": {
   "hash": "829cdbf26653ebd5",
@@ -1315,9 +1315,9 @@
   "bytes": 50726
  },
  "zh/matterhorn-history/10.ogg": {
-  "hash": "915fc09cbf44ca0b",
+  "hash": "5307c62841baebb5",
   "source": "elevenlabs",
-  "bytes": 47048
+  "bytes": 52226
  },
  "zh/matterhorn-history/11.ogg": {
   "hash": "aaa11e1076c5f715",
@@ -1365,9 +1365,9 @@
   "bytes": 40977
  },
  "zh/misen-history/07.ogg": {
-  "hash": "8aef0e3821f12503",
+  "hash": "57ac16ae569b07eb",
   "source": "elevenlabs",
-  "bytes": 46003
+  "bytes": 45929
  },
  "zh/misen-history/08.ogg": {
   "hash": "5f8612c7a48bc4d9",
@@ -1535,9 +1535,9 @@
   "bytes": 45778
  },
  "zh/saentis-history/03.ogg": {
-  "hash": "daa684d36e14070d",
+  "hash": "06ee183ed8dad6e1",
   "source": "elevenlabs",
-  "bytes": 43213
+  "bytes": 43364
  },
  "zh/saentis-history/04.ogg": {
   "hash": "ba10ab849099a789",
@@ -1570,9 +1570,9 @@
   "bytes": 48515
  },
  "zh/saentis-history/10.ogg": {
-  "hash": "f3d2e25e29193887",
+  "hash": "3f619a6bc8e6cbe3",
   "source": "elevenlabs",
-  "bytes": 41735
+  "bytes": 45189
  },
  "zh/saentis-history/11.ogg": {
   "hash": "78203c5ceba39713",
@@ -1690,9 +1690,9 @@
   "bytes": 45524
  },
  "zh/takao-history/10.ogg": {
-  "hash": "4999af9936a3c4f2",
+  "hash": "c2f6ec73d382331c",
   "source": "elevenlabs",
-  "bytes": 46399
+  "bytes": 44116
  },
  "zh/takao-history/11.ogg": {
   "hash": "29a3a18c31c90a07",
@@ -1745,9 +1745,9 @@
   "bytes": 46630
  },
  "zh/tateyama-history/09.ogg": {
-  "hash": "0ae64be1b51d6b82",
+  "hash": "68f304f8c80398ce",
   "source": "elevenlabs",
-  "bytes": 48979
+  "bytes": 46293
  },
  "zh/tateyama-history/10.ogg": {
   "hash": "41f036befa7d02b6",
@@ -1755,9 +1755,9 @@
   "bytes": 41361
  },
  "zh/tateyama-history/11.ogg": {
-  "hash": "d9cb868101d17af3",
+  "hash": "5bad9b2e3dcf13b9",
   "source": "elevenlabs",
-  "bytes": 43488
+  "bytes": 44368
  },
  "zh/yulong-history/00.ogg": {
   "hash": "68a530bae1aeea9e",
