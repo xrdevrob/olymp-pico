@@ -168,7 +168,7 @@ TIMELINES = {
                 "bodyEn": "Franz and Toni Schmid climb the 1,200 m north face, one of the great unsolved walls "
                           "of the Alps, known for falling rock and storms. They reach the summit the next "
                           "day.",
-                "bodyZh": "弗朗茨和托尼·施密德兄弟攀登了高 1,200 米的北壁，这是阿尔卑斯最著名的未解难题之一，"
+                "bodyZh": "弗朗茨和托尼·施密德兄弟攀登了高 1,200 米的北壁，这是当时阿尔卑斯尚未被攻克的大岩壁之一，"
                           "以落石和风暴闻名。第二天，他们登上了峰顶。",
                 "routes": ["north"],
             },
@@ -342,7 +342,7 @@ TIMELINES = {
                 "now_image": ("eiger-scheidegg-now", "The same view today", "今天的同一景色"),
                 "bodyEn": "The Eiger Trail runs from Eigergletscher to Alpiglen along the foot of the north "
                           "face. Look up: everything in this story happened above you.",
-                "bodyZh": "艾格步道从艾格冰川站沿北壁脚下通往阿尔匹格伦。抬头看：这个故事里的一切都发生在你的"
+                "bodyZh": "艾格步道从艾格冰川站沿北壁脚下通往阿尔皮格伦。抬头看：这个故事里的一切都发生在你的"
                           "头顶上方。",
             },
         ],
@@ -392,7 +392,7 @@ TIMELINES = {
                           "to bathe.",
                 "bodyZh": "卡尔特巴德（意为“冷浴”）的泉水据说能治病，最早的记载见于 1540 年。1585 年，"
                           "泉边建起了礼拜堂和隐修所，第一批访客前来沐浴。",
-                "image": ("rigi-felsenkapelle", "The rock chapel at Kaltbad today (built later, about 1779)", "今天卡尔特巴德的岩石礼拜堂（约 1779 年后建）"),
+                "image": ("rigi-felsenkapelle", "The rock chapel at Kaltbad today (built later, about 1779)", "今天卡尔特巴德的岩石礼拜堂（建于后来，约 1779 年）"),
             },
             {
                 "year": 1689, "place": "kloesterli",
@@ -562,7 +562,7 @@ TIMELINES = {
                           "with permission from Lucerne and an escort to keep them away from the lake.",
                 "bodyZh": "学者约阿希姆·瓦迪安和同伴们完成了有记载的最早几次登山之一，事先获得琉森的许可，并有人"
                           "护送，以免他们靠近那个湖。",
-                "image": ("pilatus-mittaggupfi", "The Mittaggüpfi above the Oberalp", "奥伯阿尔普上方的米塔格吕普菲峰"),
+                "image": ("pilatus-mittaggupfi", "The Mittaggüpfi above the Oberalp", "奥伯阿尔普上方的米塔格居普菲峰"),
             },
             {
                 "year": 1555, "place": "summit",
@@ -1057,7 +1057,7 @@ TIMELINES = {
             {
                 "year": 1982, "place": "start",
                 "dateEn": "1982", "dateZh": "1982 年",
-                "titleEn": "A national scenic area", "titleZh": "国家风景名勝区",
+                "titleEn": "A national scenic area", "titleZh": "国家风景名胜区",
                 "bodyEn": "Huashan is among the first national scenic areas of China. In the 1990s a cableway "
                           "reaches the North Peak, and in 1998 a new path opens around Green Dragon Ridge.",
                 "bodyZh": "华山入选第一批国家重点风景名胜区。20 世纪 90 年代，索道通到北峰；1998 年，绕过苍龙岭的"
@@ -1331,7 +1331,7 @@ TIMELINES = {
                 "titleEn": "Opened to the world", "titleZh": "向世界敞开",
                 "bodyEn": "Deng Xiaoping climbs Huangshan and calls it a fine place to develop tourism. Through "
                           "the 1980s visitors come in their millions.",
-                "bodyZh": "邓小平游览黄山，说“这里是发展旅游的好地方”。整个 80 年代，游客成百万地涌来。",
+                "bodyZh": "邓小平游览黄山，说“这里是发展旅游的好地方”。整个 80 年代，数以百万计的游客涌来。",
                 "image": ("huangshan-pine-1935", "Strange Pine in the Yellow Mountain, Zhang Shanzi, 1935", "张善子《黄山奇松图》，1935 年"),
             },
             {
@@ -1605,7 +1605,7 @@ TIMELINES = {
                 "titleEn": "A woman on the summit", "titleZh": "女性登顶",
                 "bodyEn": "Women are barred from the upper mountain. Takayama Tatsu, dressed as a man, climbs "
                           "with a Fuji-kō group and becomes the first woman on record at the top.",
-                "bodyZh": "那时女性被禁止登上山的上部。高山たつ女扮男装，随富士讲登山，成为有记载的第一位登顶"
+                "bodyZh": "那时女性不得登上富士山的上半段。高山辰女扮男装，随富士讲登山，成为有记载的第一位登顶"
                           "女性。",
             },
             {
@@ -1739,7 +1739,7 @@ TIMELINES = {
             {
                 "year": 1888, "place": "summit",
                 "dateEn": "21 September 1888", "dateZh": "1888 年 9 月 21 日",
-                "titleEn": "The first snow on record", "titleZh": "首次初冠雪记录",
+                "titleEn": "The first snow on record", "titleZh": "初冠雪观测之始",
                 "bodyEn": "Observers note the first snow on the peak, beginning one of Japan's longest records "
                           "of first snow. The earliest ever falls on 6 September 1925.",
                 "bodyZh": "观测者记下山顶的初冠雪，由此开始了日本历史最长的初冠雪记录之一。最早的一次出现在"
@@ -1913,7 +1913,7 @@ TIMELINES = {
                 "titleEn": "The ropeway opens", "titleZh": "缆车开通",
                 "bodyEn": "The Miyajima Ropeway climbs from Momijidani to Shishiiwa. From its top station the "
                           "summit is about 30 minutes on foot.",
-                "bodyZh": "宫岛缆车开通，从红叶谷通到狮子岩。从山上站步行约 30 分钟即可登顶。",
+                "bodyZh": "宫岛缆车开通，从红叶谷通到狮子岩。从山顶站步行约 30 分钟即可登顶。",
                 "routes": ["ropeway", "ropeway-shishiiwa"],
                 "image": ("misen-ropeway", "A ropeway car on the Shishiiwa line", "狮子岩线缆车"),
                 "pins": [("shishiiwa", "place", "Shishiiwa station", "狮子岩站")],
@@ -2227,7 +2227,7 @@ TIMELINES = {
             {
                 "year": 2012, "place": "start",
                 "dateEn": "March 2012", "dateZh": "2012 年 3 月",
-                "titleEn": "A road under the mountain", "titleZh": "山下的高速公路",
+                "titleEn": "A road under the mountain", "titleZh": "穿山而过的高速公路",
                 "bodyEn": "The Ken-ō Expressway opens through two tunnels bored beneath the mountain, near the "
                           "foot of the trail.",
                 "bodyZh": "圈央道通车，穿过在山体下方开凿的两条隧道，就在登山口附近。",

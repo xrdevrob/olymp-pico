@@ -80,14 +80,14 @@
     <string name="story_heading">%1$s · %2$s</string>
     <string name="story_chapter_of">第 %1$d / %2$d 章 · %3$s</string>
     <string name="story_go_to">第 %1$d 章</string>
-    <string name="place_mode_3d">三维</string>
+    <string name="place_mode_3d">3D</string>
     <string name="place_mode_panorama">全景</string>
     <string name="arrival_label">成功抵达</string>
     <string name="arrival_summary">%1$s · 爬升 %2$s · 步行 %3$s</string>
     <string name="passport_stamped">已登顶</string>
     <string name="arrival_new_stamp">获得第 %1$d / %2$d 枚印章</string>
     <string name="arrival_old_stamp">已在护照中 · %1$d / %2$d</string>
-    <string name="timeline_see_today">看看今天</string>
+    <string name="timeline_see_today">今日实景</string>
     <string name="pin_has_scene">%1$s，可身临其境</string>
     <string name="timeline_walk_it">走这条步道</string>
     <string name="timeline_scrubber">时间轴：拖动以穿越年代</string>
@@ -101,7 +101,7 @@
     <string name="timeline_close_picture">缩小图片</string>
     <string name="timeline_show_picture">查看图片</string>
     <string name="timeline_hide_picture">收起图片</string>
-    <string name="timeline_year_bce">前%1$d</string>
+    <string name="timeline_year_bce">公元前%1$d</string>
     <string name="weather_title">步道起点天气</string>
     <string name="weather_clear">晴</string>
     <string name="weather_clouds">多云</string>
@@ -138,7 +138,7 @@
     <string name="tab_history">历史</string>
     <string name="weather_degrees">%1$d°</string>
     <string name="weather_wind_line">%2$s风 %1$s</string>
-    <string name="weather_moon">月亮亮面 %1$d%%</string>
+    <string name="weather_moon">月面照亮 %1$d%%</string>
     <string name="weather_source">Open-Meteo.com · CC BY 4.0</string>
     <string name="settings_open">设置</string>
     <string name="settings_title">设置</string>

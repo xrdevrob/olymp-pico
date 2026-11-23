@@ -1767,7 +1767,7 @@
          "titleEn": "The north face",
          "titleZh": "北壁",
          "bodyEn": "Franz and Toni Schmid climb the 1,200 m north face, one of the great unsolved walls of the Alps, known for falling rock and storms. They reach the summit the next day.",
-         "bodyZh": "弗朗茨和托尼·施密德兄弟攀登了高 1,200 米的北壁，这是阿尔卑斯最著名的未解难题之一，以落石和风暴闻名。第二天，他们登上了峰顶。",
+         "bodyZh": "弗朗茨和托尼·施密德兄弟攀登了高 1,200 米的北壁，这是当时阿尔卑斯尚未被攻克的大岩壁之一，以落石和风暴闻名。第二天，他们登上了峰顶。",
          "image": {
           "asset": "images/history/matterhorn-north-face.webp",
           "captionEn": "The north face",
@@ -5761,7 +5761,7 @@
          "titleEn": "Walk under the wall",
          "titleZh": "在岩壁下行走",
          "bodyEn": "The Eiger Trail runs from Eigergletscher to Alpiglen along the foot of the north face. Look up: everything in this story happened above you.",
-         "bodyZh": "艾格步道从艾格冰川站沿北壁脚下通往阿尔匹格伦。抬头看：这个故事里的一切都发生在你的头顶上方。",
+         "bodyZh": "艾格步道从艾格冰川站沿北壁脚下通往阿尔皮格伦。抬头看：这个故事里的一切都发生在你的头顶上方。",
          "image": {
           "asset": "images/history/eiger-scheidegg-photochrom.webp",
           "captionEn": "The Eiger and Mönch from Kleine Scheidegg, about 1895",
@@ -8658,7 +8658,7 @@
          "image": {
           "asset": "images/history/pilatus-mittaggupfi.webp",
           "captionEn": "The Mittaggüpfi above the Oberalp",
-          "captionZh": "奥伯阿尔普上方的米塔格吕普菲峰",
+          "captionZh": "奥伯阿尔普上方的米塔格居普菲峰",
           "author": "Thomas Küng (Thomaskueng at de.wikipedia)",
           "license": "CC BY-SA 3.0",
           "url": "https://commons.wikimedia.org/wiki/File:Mittagguepfi.JPG"
@@ -9399,7 +9399,7 @@
        "liftEn": "Railway stations along the way; cable car Rigi Kaltbad → Weggis",
        "liftZh": "沿途设有铁路车站；可从瑞吉卡尔特巴德乘缆车下至韦吉斯",
        "stopsEn": "Restaurants at Rigi Kulm, Staffel, Staffelhöhe and Kaltbad",
-       "stopsZh": "瑞吉山顶、施塔费尔、施塔费尔赫厄和卡尔特巴德均有餐厅",
+       "stopsZh": "瑞吉山顶、施塔弗尔、施塔弗尔赫厄和卡尔特巴德均有餐厅",
        "noteEn": "Easy downhill walk, partly on asphalt; also kept open as a winter trail",
        "noteZh": "平缓下坡，部分为柏油路；冬季也作为雪地步道开放",
        "sources": [
@@ -10832,7 +10832,7 @@
          "image": {
           "asset": "images/history/rigi-felsenkapelle.webp",
           "captionEn": "The rock chapel at Kaltbad today (built later, about 1779)",
-          "captionZh": "今天卡尔特巴德的岩石礼拜堂（约 1779 年后建）",
+          "captionZh": "今天卡尔特巴德的岩石礼拜堂（建于后来，约 1779 年）",
           "author": "Chris j wood",
           "license": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:Felsenkapelle_Rigi_Kaltbad_2016-09-26_13.38.14.jpg"
@@ -11965,9 +11965,9 @@
         10
        ],
        "accessEn": "PostBus from Urnäsch or Nesslau to Schwägalp",
-       "accessZh": "从乌尔奈施或内斯劳乘邮政巴士至施韦格阿尔普",
+       "accessZh": "从乌尔奈施或内斯劳乘邮政巴士至施韦格阿尔卑",
        "liftEn": "Säntis cable car down to Schwägalp (closed for rebuilding since May 2026)",
-       "liftZh": "可乘森蒂斯缆车下至施韦格阿尔普（自2026年5月起改建停运）",
+       "liftZh": "可乘森蒂斯缆车下至施韦格阿尔卑（自2026年5月起改建停运）",
        "stopsEn": "Berggasthaus Tierwis (summer); Alter Säntis inn at the summit",
        "stopsZh": "蒂尔维斯山屋（夏季）；山顶有老森蒂斯客栈",
        "noteEn": "Steep rock below Tierwis; the Himmelsleiter is exposed, with fixed cables",
@@ -15443,7 +15443,7 @@
          "titleEn": "Opened to the world",
          "titleZh": "向世界敞开",
          "bodyEn": "Deng Xiaoping climbs Huangshan and calls it a fine place to develop tourism. Through the 1980s visitors come in their millions.",
-         "bodyZh": "邓小平游览黄山，说“这里是发展旅游的好地方”。整个 80 年代，游客成百万地涌来。",
+         "bodyZh": "邓小平游览黄山，说“这里是发展旅游的好地方”。整个 80 年代，数以百万计的游客涌来。",
          "image": {
           "asset": "images/history/huangshan-pine-1935.webp",
           "captionEn": "Strange Pine in the Yellow Mountain, Zhang Shanzi, 1935",
@@ -19399,7 +19399,7 @@
          "timeEn": "1982",
          "timeZh": "1982 年",
          "titleEn": "A national scenic area",
-         "titleZh": "国家风景名勝区",
+         "titleZh": "国家风景名胜区",
          "bodyEn": "Huashan is among the first national scenic areas of China. In the 1990s a cableway reaches the North Peak, and in 1998 a new path opens around Green Dragon Ridge.",
          "bodyZh": "华山入选第一批国家重点风景名胜区。20 世纪 90 年代，索道通到北峰；1998 年，绕过苍龙岭的新路开通。",
          "image": {
@@ -24976,7 +24976,7 @@
          "titleEn": "A woman on the summit",
          "titleZh": "女性登顶",
          "bodyEn": "Women are barred from the upper mountain. Takayama Tatsu, dressed as a man, climbs with a Fuji-kō group and becomes the first woman on record at the top.",
-         "bodyZh": "那时女性被禁止登上山的上部。高山たつ女扮男装，随富士讲登山，成为有记载的第一位登顶女性。"
+         "bodyZh": "那时女性不得登上富士山的上半段。高山辰女扮男装，随富士讲登山，成为有记载的第一位登顶女性。"
         },
         {
          "at": 0.5545,
@@ -27248,7 +27248,7 @@
          "timeEn": "March 2012",
          "timeZh": "2012 年 3 月",
          "titleEn": "A road under the mountain",
-         "titleZh": "山下的高速公路",
+         "titleZh": "穿山而过的高速公路",
          "bodyEn": "The Ken-ō Expressway opens through two tunnels bored beneath the mountain, near the foot of the trail.",
          "bodyZh": "圈央道通车，穿过在山体下方开凿的两条隧道，就在登山口附近。"
         },
@@ -31306,7 +31306,7 @@
          "titleEn": "The ropeway opens",
          "titleZh": "缆车开通",
          "bodyEn": "The Miyajima Ropeway climbs from Momijidani to Shishiiwa. From its top station the summit is about 30 minutes on foot.",
-         "bodyZh": "宫岛缆车开通，从红叶谷通到狮子岩。从山上站步行约 30 分钟即可登顶。",
+         "bodyZh": "宫岛缆车开通，从红叶谷通到狮子岩。从山顶站步行约 30 分钟即可登顶。",
          "image": {
           "asset": "images/history/misen-ropeway.webp",
           "captionEn": "A ropeway car on the Shishiiwa line",
@@ -31658,7 +31658,7 @@
        "accessEn": "Bus from Asahikawa to Asahidake Onsen, then the ropeway to Sugatami",
        "accessZh": "从旭川乘巴士至旭岳温泉，再乘缆车至姿见站",
        "liftEn": "Asahidake Ropeway back down from Sugatami",
-       "liftZh": "返程从姿见站乘旭岳缆车下山",
+       "liftZh": "返程从姿见站乘旭岳索道下山",
        "stopsEn": "Small restaurant at Sugatami station; no water beyond it",
        "stopsZh": "姿见站有小餐厅；之后沿途无水源",
        "noteEn": "Loose volcanic scree, fog and wind; turn back if the cloud comes down",
@@ -33156,7 +33156,7 @@
          "timeEn": "21 September 1888",
          "timeZh": "1888 年 9 月 21 日",
          "titleEn": "The first snow on record",
-         "titleZh": "首次初冠雪记录",
+         "titleZh": "初冠雪观测之始",
          "bodyEn": "Observers note the first snow on the peak, beginning one of Japan's longest records of first snow. The earliest ever falls on 6 September 1925.",
          "bodyZh": "观测者记下山顶的初冠雪，由此开始了日本历史最长的初冠雪记录之一。最早的一次出现在1925 年 9 月 6 日。"
         },
