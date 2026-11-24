@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
@@ -1409,6 +1410,8 @@ private fun WaypointPopover(
             verticalPlacement = VerticalPlacement.above(offset = (-8).dp),
         ),
         defaultMinWidth = 220.dp,
+        // Wraps its lines, as the history cards do (the preset minimum left a short card half empty).
+        defaultMinHeight = Dp.Unspecified,
     ) {
         Column(
             Modifier.width(if (facts != null) POPOVER_FACTS_WIDTH else POPOVER_WIDTH).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
