@@ -1,6 +1,7 @@
 package com.ambientintent.olymp.data.repository
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 
 /** The summit passport: ids of the mountains whose hike the viewer has walked to the finish. */
 interface PassportRepository {
@@ -23,23 +24,23 @@ class PreferencesPassportRepository(private val prefs: SharedPreferences) : Pass
     override fun load(): Set<String> = prefs.getStringSet(KEY, emptySet()).orEmpty().toSet()
 
     override fun stamp(mountainId: String) {
-        prefs.edit().putStringSet(KEY, load() + mountainId).apply()
+        prefs.edit { putStringSet(KEY, load() + mountainId) }
     }
 
     override fun clear() {
-        prefs.edit().remove(KEY).remove(KEY_HEARD).remove(KEY_EXPLORED).apply()
+        prefs.edit { remove(KEY); remove(KEY_HEARD); remove(KEY_EXPLORED) }
     }
 
     override fun storiesHeard(): Set<String> = prefs.getStringSet(KEY_HEARD, emptySet()).orEmpty().toSet()
 
     override fun markStoryHeard(mountainId: String) {
-        prefs.edit().putStringSet(KEY_HEARD, storiesHeard() + mountainId).apply()
+        prefs.edit { putStringSet(KEY_HEARD, storiesHeard() + mountainId) }
     }
 
     override fun explored(): Boolean = prefs.getBoolean(KEY_EXPLORED, false)
 
     override fun markExplored() {
-        prefs.edit().putBoolean(KEY_EXPLORED, true).apply()
+        prefs.edit { putBoolean(KEY_EXPLORED, true) }
     }
 
     private companion object {

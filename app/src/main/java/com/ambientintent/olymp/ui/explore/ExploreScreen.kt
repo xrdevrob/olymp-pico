@@ -23,6 +23,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -450,7 +451,7 @@ private fun CarouselState(
 ) {
     // Country switch: the current pucks fade out, then the new country's fade in.
     var displayedCountry by remember { mutableStateOf(state.country) }
-    var displayedRotation by remember { mutableStateOf(state.rotation) }
+    var displayedRotation by remember { mutableIntStateOf(state.rotation) }
     val countryFade = remember { Animatable(1f) }
     LaunchedEffect(state.country) {
         if (state.country != displayedCountry) {

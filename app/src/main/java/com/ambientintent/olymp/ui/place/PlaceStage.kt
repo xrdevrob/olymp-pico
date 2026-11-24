@@ -28,6 +28,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -145,7 +146,7 @@ fun PlaceStageScreen(args: PlaceStageArgs?) {
     val surround = remember { Animatable(0f) }
     val place = remember { Animatable(0f) }
     var ready by remember { mutableStateOf(false) }
-    var loadMs by remember { mutableStateOf(0L) }
+    var loadMs by remember { mutableLongStateOf(0L) }
     var leaving by remember { mutableStateOf(false) }
     // Debug builds: a panorama sphere of this splat scene, if one was built (tools/splats/panorama.py
     // --debug), to compare the two on a headset.

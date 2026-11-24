@@ -17,6 +17,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -566,7 +567,7 @@ internal fun TrailLandscape(
     // Event cards wait for the rise to finish: pins grow in over its last part, and a card shown
     // then would ride up with its pin.
     var markersRisen by remember(hike.id) { mutableStateOf(false) }
-    var readyAt by remember(hike.id) { mutableStateOf(0L) }
+    var readyAt by remember(hike.id) { mutableLongStateOf(0L) }
     // Chapter told in story mode (null: trail view), for the pins and waypoints shown.
     var storyChapter by remember(hike.id) { mutableStateOf<Int?>(null) }
     // The story has been opened on this map: its timeline's place pins exist from then on.
