@@ -29,6 +29,7 @@
     <string name="strip_stat_distance_caption">Distance</string>
     <string name="strip_stat_time_caption">Walking time</string>
     <string name="strip_stat_ascent_caption">Ascent</string>
+    <string name="strip_stat_descent_caption">Descent</string>
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">Terrain</string>
     <string name="style_aerial">Satellite</string>
@@ -84,6 +85,7 @@
     <string name="place_mode_panorama">Panorama</string>
     <string name="arrival_label">You made it</string>
     <string name="arrival_summary">%1$s · ↑ %2$s · %3$s</string>
+    <string name="arrival_summary_downhill">%1$s · ↓ %2$s · %3$s</string>
     <string name="passport_stamped">Summited</string>
     <string name="arrival_new_stamp">Stamp %1$d of %2$d collected</string>
     <string name="arrival_old_stamp">In your passport · %1$d of %2$d</string>

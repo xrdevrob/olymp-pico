@@ -136,6 +136,9 @@ data class MapStyle(
 /** The style to show: [preferred] when this hike has it, otherwise the hike's default. */
 fun Hike.style(preferred: MapStyleId?): MapStyle = styles.firstOrNull { it.id == preferred } ?: styles.first()
 
+/** The hike loses more height than it gains (Eiger Trail, Rigi): its descent describes it, not its climb. */
+val Hike.mostlyDownhill: Boolean get() = descentM > ascentM
+
 enum class MilestoneKind { Start, Waypoint, Finish }
 
 data class Milestone(

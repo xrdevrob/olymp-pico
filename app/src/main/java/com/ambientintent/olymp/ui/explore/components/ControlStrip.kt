@@ -19,6 +19,7 @@ import com.ambientintent.olymp.R
 import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MapStyle
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.mostlyDownhill
 import com.ambientintent.olymp.domain.usecase.HikeProgressUseCase
 import com.ambientintent.olymp.ui.theme.OlympButtons
 import com.pico.spatial.ui.design.Button
@@ -70,7 +71,7 @@ internal fun ControlStrip(
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else STAT_GAP_DP.dp)) {
                 StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)
                 StripStat(R.drawable.ic_clock, duration(progress.totalMinutes), R.string.strip_stat_time_caption)
-                StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)
+                ClimbStat(hike)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -123,6 +124,12 @@ internal fun StripStat(icon: Int, value: String, caption: Int) {
         Text(value, style = PicoTheme.typography.labelLarge, color = PicoTheme.colorScheme.labelPrimary, maxLines = 1)
     }
 }
+
+/** The hike's height change: its descent when it mostly goes down, otherwise its climb. */
+@Composable
+internal fun ClimbStat(hike: Hike) =
+    if (hike.mostlyDownhill) StripStat(R.drawable.ic_arrow_long_down, meters(hike.descentM), R.string.strip_stat_descent_caption)
+    else StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)
 
 /** Gap between stat columns in both bars (carousel and hike strip). */
 internal const val STAT_GAP_DP = 16f

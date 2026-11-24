@@ -142,7 +142,7 @@ internal fun CarouselBar(
                     if (!compact) {
                         Row(horizontalArrangement = Arrangement.spacedBy(STAT_GAP_DP.dp), verticalAlignment = Alignment.CenterVertically) {
                             StripStat(R.drawable.ic_route, km(hike.distanceKm), R.string.strip_stat_distance_caption)
-                            StripStat(R.drawable.ic_arrow_long_up, meters(hike.ascentM), R.string.strip_stat_ascent_caption)
+                            ClimbStat(hike)
                             hike.facts?.let { GradeChip(it.difficulty) }
                         }
                     }

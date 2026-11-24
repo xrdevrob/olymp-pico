@@ -41,6 +41,7 @@ import com.ambientintent.olymp.domain.model.Hike
 import com.ambientintent.olymp.domain.model.MilestoneKind
 import com.ambientintent.olymp.domain.model.ModelPoint
 import com.ambientintent.olymp.domain.model.Mountain
+import com.ambientintent.olymp.domain.model.mostlyDownhill
 import com.ambientintent.olymp.domain.model.StoryPinKind
 import com.ambientintent.olymp.domain.model.WeatherKind
 import com.ambientintent.olymp.domain.usecase.StoryPlaybackUseCase
@@ -739,7 +740,8 @@ internal fun TrailLandscape(
                                     onDismiss = onDismissWaypoint,
                                     onViewPlace = if (milestone.splat != null) ({ onShowPlace(index) }) else null,
                                     arrivalSummary = arrived?.let {
-                                        stringResource(R.string.arrival_summary, km(hike.distanceKm), meters(hike.ascentM), duration(walkingMinutes))
+                                        if (hike.mostlyDownhill) stringResource(R.string.arrival_summary_downhill, km(hike.distanceKm), meters(hike.descentM), duration(walkingMinutes))
+                                        else stringResource(R.string.arrival_summary, km(hike.distanceKm), meters(hike.ascentM), duration(walkingMinutes))
                                     },
                                     arrivalStamp = arrived?.takeIf { it.total > 0 }?.let {
                                         stringResource(if (it.newStamp) R.string.arrival_new_stamp else R.string.arrival_old_stamp, it.stamped, it.total)
