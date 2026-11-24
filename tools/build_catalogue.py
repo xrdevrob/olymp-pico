@@ -212,7 +212,6 @@ def hike_entry(entry: dict, data: dict, extra: dict) -> dict:
         "id": entry["id"],
         "nameEn": extra.get("hikeNameEn") or route["name"].split(" · ", 1)[-1],  # mountain name is shown separately
         "nameZh": extra["hikeNameZh"],
-        "summaryEn": route["summary"],
         "routeTypeEn": route["routeType"],
         "routeTypeZh": extra["routeTypeZh"],
         "distanceKm": route["distanceKilometers"],

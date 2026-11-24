@@ -19,7 +19,6 @@ class HikeProgressUseCaseTest {
     private val hike = Hike(
         id = "test",
         name = LocalizedText("Test", "测试"),
-        summaryEn = "",
         routeType = LocalizedText("Point to point", "点对点"),
         distanceKm = 6.0,
         ascentM = 600,

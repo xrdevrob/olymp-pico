@@ -86,7 +86,6 @@ object CatalogueParser {
         val id: String,
         val nameEn: String,
         val nameZh: String,
-        val summaryEn: String,
         val routeTypeEn: String,
         val routeTypeZh: String,
         val distanceKm: Double,
@@ -107,7 +106,6 @@ object CatalogueParser {
         fun toDomain() = Hike(
             id = id,
             name = LocalizedText(nameEn, nameZh),
-            summaryEn = summaryEn,
             routeType = LocalizedText(routeTypeEn, routeTypeZh),
             distanceKm = distanceKm,
             ascentM = ascentM,

@@ -29,7 +29,6 @@ data class Mountain(
 data class Hike(
     val id: String,
     val name: LocalizedText,
-    val summaryEn: String,
     val routeType: LocalizedText,
     val distanceKm: Double,
     val ascentM: Int,
