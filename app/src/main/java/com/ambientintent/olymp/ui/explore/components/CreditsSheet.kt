@@ -81,9 +81,11 @@ private fun PlaceCredits(places: List<Milestone>) {
         Text(stringResource(R.string.credits_places_heading), style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
         Text(stringResource(R.string.credits_places_body), style = PicoTheme.typography.bodyMediumMultiline, color = PicoTheme.colorScheme.labelSecondary)
         places.forEach { place ->
-            val credit = place.splat?.credit ?: return@forEach
+            val splat = place.splat ?: return@forEach
+            val credit = splat.credit
+            // The photo's own place when it is not the milestone's (as the place view names it).
             Text(
-                text = stringResource(R.string.credits_place_line, place.name.text(), credit.author, credit.license),
+                text = stringResource(R.string.credits_place_line, (splat.name ?: place.name).text(), credit.author, credit.license),
                 style = PicoTheme.typography.bodyMediumMultiline,
                 color = PicoTheme.colorScheme.labelSecondary,
             )
