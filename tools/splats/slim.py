@@ -39,6 +39,8 @@ PX_PER_RAD = 2160 / np.radians(105)
 # Scenes that show a loss at the default share. Taishan's world has dense foliage right in front of
 # the viewer, which went soft and dark at 50% (Säntis, bare rock, was unchanged even at 55%).
 # Pilatus Kulm's far flatlands are tiled by tiny Gaussians; at 50% they left holes (dark specks).
+# The PICO 6.2 runtime refuses splats over 1,000,000 points (BIG_RESOURCE): Taishan is merged to 1.27M
+# before this 25% (SplatBudgetTest checks every shipped scene).
 OVERRIDES = {"taishan-red-gate": 0.25, "pilatus-tomlishorn-start": 0.25}
 # Photo scenes: the band at the photo's frame left to the dome, as a fraction of its shorter side.
 # Wider than splats.py's 7% fade, so none of it is left.

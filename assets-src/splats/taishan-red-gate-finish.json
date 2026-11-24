@@ -5,22 +5,22 @@
   "sceneNameZh": "南天门",
   "asset": "splats/taishan-red-gate-finish.spz",
   "format": "spz",
-  "bytes": 26986112,
+  "bytes": 13955653,
   "gaussians": {
     "input": 5701078,
-    "final": 1869405
+    "final": 950084
   },
   "frame": "RUB (x right, y up, z back), metres; the viewer stands at the origin",
   "source": {
     "file": "world.spz",
     "inputFrame": "opencv",
     "metresPerUnit": 0.31,
-    "variant": "merge-2500000"
+    "variant": "merge-1270000"
   },
   "transform": {
     "scale": 1.0,
     "depthRemap": {
-      "farthestAfterM": 118.1
+      "farthestAfterM": 115.1
     }
   },
   "camera": {
@@ -48,7 +48,7 @@
   },
   "slim": {
     "dropShare": 0.25,
-    "from": 2492540,
+    "from": 1266778,
     "metric": "opacity x on-screen area from the viewpoint"
   }
 }
