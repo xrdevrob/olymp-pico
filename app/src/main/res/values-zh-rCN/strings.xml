@@ -20,14 +20,12 @@
     <string name="waypoint_start">起点 · A</string>
     <string name="waypoint_finish">终点 · B</string>
     <string name="waypoint_n">途经点 %1$d</string>
-    <string name="waypoint_elevation">海拔 %1$s</string>
     <string name="waypoint_distance">距起点 %1$s</string>
     <string name="back_to_mountains">返回山峰列表</string>
     <string name="strip_hike_name">%1$s · %2$s</string>
     <string name="strip_stat_distance_caption">距离</string>
     <string name="strip_stat_time_caption">预计用时</string>
     <string name="strip_stat_ascent_caption">爬升</string>
-    <string name="strip_stat_descent_caption">下降</string>
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">地形</string>
     <string name="style_aerial">卫星</string>
@@ -56,10 +54,8 @@
     <string name="credits_place_line">%1$s：%2$s，%3$s</string>
     <string name="sheet_close">关闭</string>
     <string name="credits_version">Olymp %1$s</string>
-    <string name="plan_grade">难度</string>
     <string name="plan_grade_value">%1$s · %2$s</string>
     <string name="plan_grade_value_estimated">%1$s · %2$s（估计）</string>
-    <string name="plan_season">最佳月份</string>
     <string name="plan_out_of_season">目前不在常规开放季节，出发前请确认步道和缆车是否开放。</string>
     <string name="plan_access">如何到达</string>
     <string name="plan_lift">缆车</string>

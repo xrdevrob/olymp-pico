@@ -23,14 +23,12 @@
     <string name="waypoint_start">Start · A</string>
     <string name="waypoint_finish">Finish · B</string>
     <string name="waypoint_n">Waypoint %1$d</string>
-    <string name="waypoint_elevation">Elevation %1$s</string>
     <string name="waypoint_distance">%1$s from start</string>
     <string name="back_to_mountains">Back to mountains</string>
     <string name="strip_hike_name">%1$s · %2$s</string>
     <string name="strip_stat_distance_caption">Distance</string>
     <string name="strip_stat_time_caption">Walking time</string>
     <string name="strip_stat_ascent_caption">Ascent</string>
-    <string name="strip_stat_descent_caption">Descent</string>
     <string name="strip_position">%1$s · %2$s</string>
     <string name="style_terrain">Terrain</string>
     <string name="style_aerial">Satellite</string>
@@ -60,10 +58,8 @@
     <string name="credits_place_line">%1$s: %2$s, %3$s</string>
     <string name="sheet_close">Close</string>
     <string name="credits_version">Olymp %1$s</string>
-    <string name="plan_grade">Difficulty</string>
     <string name="plan_grade_value">%1$s · %2$s</string>
     <string name="plan_grade_value_estimated">%1$s · %2$s (estimated)</string>
-    <string name="plan_season">Best months</string>
     <string name="plan_out_of_season">Outside the usual season today: check trail and lift conditions.</string>
     <string name="plan_access">Getting there</string>
     <string name="plan_lift">Lift</string>

@@ -122,10 +122,12 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     // Composed without the story party's moving place (see forComposition); the 3D views read the
     // full state on their own frames through `live`.
     val composed = remember(vm) { vm.state.map { it.forComposition() }.distinctUntilChanged() }
-    val state by composed.collectAsStateWithLifecycle(vm.state.value.forComposition())
+    // The flows' first values, read once (not on every recomposition) until collection takes over.
+    val initial = remember(vm) { vm.state.value }
+    val state by composed.collectAsStateWithLifecycle(remember(initial) { initial.forComposition() })
     // Read only where the compass needle is drawn (a turn redraws it, nothing is recomposed).
     val mapRotation = remember(vm) { vm.state.map { it.mapRotationDeg }.distinctUntilChanged() }
-        .collectAsStateWithLifecycle(vm.state.value.mapRotationDeg)
+        .collectAsStateWithLifecycle(initial.mapRotationDeg)
     LaunchedEffect(Unit) {
         com.ambientintent.olymp.ui.explore.components.PerfMarks.mark("explore screen composed")
         com.ambientintent.olymp.ui.explore.components.PerfMarks.watchMainThread()

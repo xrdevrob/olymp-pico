@@ -13,8 +13,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_spatial_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OlympTheme"
-        tools:targetApi="31">
+        android:theme="@style/Theme.OlympTheme">
 
         <!-- SpatialUI's design library (6.2.8) declares this flag; the PICO Store rejects any APK
              that carries it, and Olymp uses no experimental Spatial API. -->

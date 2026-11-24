@@ -57,14 +57,8 @@ def main() -> None:
     flat = Image.alpha_composite(background, route)
     save_quantized(flat, RES / "mipmap-xxxhdpi/ic_spatial_launcher.png")
 
-    # Adaptive icon foreground: 108 dp canvas with the round icon inside the 72 dp safe zone.
-    fg_size = 1424
-    fg = Image.new("RGBA", (fg_size, fg_size), (0, 0, 0, 0))
-    inner = round(fg_size * 72 / 108)
-    fg.alpha_composite(flat.resize((inner, inner), Image.LANCZOS), ((fg_size - inner) // 2, (fg_size - inner) // 2))
-    save_quantized(fg, RES / "drawable/ic_launcher_foreground.png")
     for f in ["drawable/icon_3d_layer_0.png", "drawable/icon_3d_layer_1.png", "drawable/icon_3d_sdf_0.png",
-              "drawable/icon_3d_sdf_1.png", "mipmap-xxxhdpi/ic_spatial_launcher.png", "drawable/ic_launcher_foreground.png"]:
+              "drawable/icon_3d_sdf_1.png", "mipmap-xxxhdpi/ic_spatial_launcher.png"]:
         print(f"{f}: {(RES / f).stat().st_size / 1024:.0f} KB")
 
 

@@ -60,6 +60,8 @@ android {
     // PICO loads splats through AssetFileDescriptor / mmap, which needs them stored uncompressed.
     androidResources {
         noCompress += listOf("spz", "ply")
+        // Only the app's two languages: drops the libraries' strings for ~90 other locales (0.2 MB).
+        localeFilters += listOf("en", "zh-rCN")
     }
     buildFeatures {
         compose = true
